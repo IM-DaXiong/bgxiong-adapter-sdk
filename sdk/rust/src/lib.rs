@@ -7,6 +7,7 @@ extern crate std;
 pub mod host;
 pub mod guest;
 pub mod submission_rejection;
+pub mod text_tools;
 pub use host::Host;
 pub use guest::Adapter;
 

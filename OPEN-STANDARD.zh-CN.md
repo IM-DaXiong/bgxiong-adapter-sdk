@@ -32,6 +32,8 @@
 
 标准保留的业务语义包括 text.generate、image.generate、video.generate、audio.synthesize、video.speech、video.edit；这是首批标准能力配置，不是未来能力的永久全局闭集。扩展能力与操作用 `<publisherNamespace>/<name>`，namespace 必须由包发布者身份证明；不能冒用他人或 std 保留命名空间。标准保留 std 命名空间；标准操作发布时须同时附唯一输入/输出schema并注册。未发布的 std 操作不得仅凭名称调用；S0 已发布 speech-v1 三个 std 操作（见 profiles/speech-v1）；其他具体操作仍使用作者自己的 namespace。业务语义与具体操作ID分离，不能同名改义。
 
+文本操作可通过 [text-tools-v1](profiles/text-tools-v1/README.zh-CN.md) 接入原生工具调用、工具结果回传和精确请求计量。同协议的模型复用 SDK 作者模块。
+
 能力定位由 package identity + modelId + capabilityKey + operationId/version 决定。宿主生成绑定账号/配置的运行时 capabilityId；作者不自行计算该 ID。显示名不是身份，同名不同配置必须区分。
 
 operations 中每项具有独立 inputSchema/outputSchema/uiSchema、媒体槽、输出角色/数量、生命周期和可选特性。新增参数只改变包内对应 operation schema，不改宿主字段枚举。注册后先校验 schema 版本/引用/摘要和原语支持，再进入目录；相同操作版本不同摘要必须升级版本或拒绝，不能最后加载者覆盖。
