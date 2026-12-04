@@ -97,7 +97,7 @@
     {
       "source": "OPEN-STANDARD.zh-CN.md",
       "target": "OPEN-STANDARD.zh-CN.md",
-      "sha256": "aff34fb79594d7656e250b790f3893a23433f81a753b860f000d83617f0d2fa3",
+      "sha256": "eee92e819de919959316e90d0dd42cad2af45feb616bf2974b7ff75cadb32b0b",
       "required": true
     },
     {
@@ -1069,7 +1069,7 @@
     {
       "source": "sdk/rust/src/lib.rs",
       "target": "sdk/rust/src/lib.rs",
-      "sha256": "7768f1f415fbf398361db8bf415823010c20fc3ecf5dcca331f0a6e2eef5d14f",
+      "sha256": "42c2a80f34a5d87b173970b755c8ecf39fbd9144f0d564522f57aee81e3d609a",
       "required": true
     },
     {
@@ -1946,6 +1946,30 @@
       "source": "profiles/speech-analysis-v1/fixtures/subtitle-result.json",
       "target": "profiles/speech-analysis-v1/fixtures/subtitle-result.json",
       "sha256": "b660c72c46c922a882f609cbe70efd3d3b7729fada1cfac66bc23d8a52e4396e",
+      "required": true
+    },
+    {
+      "source": "profiles/text-tools-v1/README.zh-CN.md",
+      "target": "profiles/text-tools-v1/README.zh-CN.md",
+      "sha256": "7f6fd00851ca4888e159973c4fdd583c0b3f95bf14446fcc2772d487dacb6248",
+      "required": true
+    },
+    {
+      "source": "profiles/text-tools-v1/agent-turn.schema.json",
+      "target": "profiles/text-tools-v1/agent-turn.schema.json",
+      "sha256": "3cb2f192c970bfa4406e1c66b726c847ebab546cc0b5164ca3f2e43a1e2260d5",
+      "required": true
+    },
+    {
+      "source": "sdk/rust/src/text_tools.rs",
+      "target": "sdk/rust/src/text_tools.rs",
+      "sha256": "6042c3124c777d87087683fe45a783ea77f88c2a1f5a3e7b61ed13a5bdbd67f6",
+      "required": true
+    },
+    {
+      "source": "sdk/rust/tests/text_tools.rs",
+      "target": "sdk/rust/tests/text_tools.rs",
+      "sha256": "06bf91778ac5e03ebea1f1cc5a18e30a1b8342aaa3974b3b1cc636dd0834dafc",
       "required": true
     }
   ]
