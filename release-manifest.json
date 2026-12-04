@@ -187,13 +187,13 @@
     {
       "source": "crates/reference-host/src/http.rs",
       "target": "crates/reference-host/src/http.rs",
-      "sha256": "7453b1e7e0dc4e6c55c26f42ef57cb5fb1749c19a2ae339af2342f0112786d3f",
+      "sha256": "bed591b2b6d3720c9dcc7ff67e1e07a9f187de0df0023f213d1bc09b2f7d6c81",
       "required": true
     },
     {
       "source": "crates/reference-host/src/http_stream.rs",
       "target": "crates/reference-host/src/http_stream.rs",
-      "sha256": "6eee3e007b067305601708aa388aacba46178888a22edd37eb3b5e00665c00a2",
+      "sha256": "8127fa66f381d030294fcc73a7b1bafeeaea7ad45b88819f11dbe79523d9c1dc",
       "required": true
     },
     {
@@ -229,7 +229,7 @@
     {
       "source": "crates/reference-host/src/profile.rs",
       "target": "crates/reference-host/src/profile.rs",
-      "sha256": "1ba2d10b2b7243884ee0d587f7ad24d32f9d6f2eed5cd1c96de70288da9ca7ba",
+      "sha256": "47dee0d707a948a96ac48c1504514cbd15534b94057ed974fbaf7b583a4999bc",
       "required": true
     },
     {
@@ -253,7 +253,7 @@
     {
       "source": "crates/reference-host/tests/http_stream.rs",
       "target": "crates/reference-host/tests/http_stream.rs",
-      "sha256": "5e7269efc879bffa31d00f44d3839a324dddac4b36cb5a0296a2bd08fd9dd933",
+      "sha256": "7e3540c8b9dc6ce54ac15d96900d71f6c3d3fd121c0ddfd8cf794c46e6458fb6",
       "required": true
     },
     {
@@ -355,7 +355,7 @@
     {
       "source": "crates/tools/src/main.rs",
       "target": "crates/tools/src/main.rs",
-      "sha256": "359bd7b8c8049d7eabb98e3678d6bc19c6f01fa907ccc574d8271f9aeb98cfc0",
+      "sha256": "ce7b41d1387a18842e7732a8acc70c878b44b62f05a00ea6b425f3f2edf34871",
       "required": true
     },
     {
@@ -367,7 +367,7 @@
     {
       "source": "crates/tools/src/run.rs",
       "target": "crates/tools/src/run.rs",
-      "sha256": "947419426e120551bd1ce8cf33507c10a77603ab1ab52f9ac526ae6a30ebb6ea",
+      "sha256": "64a93b34987661df9873b4fa0acdd597059a9008a8cc9f4d07fb648158a11a8f",
       "required": true
     },
     {
@@ -421,7 +421,7 @@
     {
       "source": "crates/transport/src/client.rs",
       "target": "crates/transport/src/client.rs",
-      "sha256": "0fe8709f41e9739df52e6785132c09b6e0863e88783738108f1263e1b786a56f",
+      "sha256": "ae3ff9791bff9fc43cc78141e01d3d2cd7d7fc810cae62e549e7f41a03f9d57c",
       "required": true
     },
     {
