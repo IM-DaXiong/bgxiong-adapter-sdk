@@ -1,34 +1,10 @@
 {
-  "type": "object",
-  "additionalProperties": false,
-  "required": ["profile", "action", "system", "tools", "messages"],
-  "properties": {
-    "profile": {"const": "text-tools-v1"},
-    "action": {"enum": ["prepare", "measure", "invoke"]},
-    "system": {"type": "string"},
-    "tools": {
-      "type": "array",
-      "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["name", "description", "input_schema"],
-        "properties": {
-          "name": {"type":"string","minLength":1},
-          "description":{"type":"string"},
-          "input_schema":{"type":"object"}
-        }
-      }
-    },
-    "messages": {
-      "type":"array", "minItems":1,
-      "items":{
-        "type":"object","additionalProperties":false,"required":["role","content"],
-        "properties":{
-          "role":{"enum":["assistant","user"]},
-          "content":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"object","required":["type"],"properties":{"type":{"enum":["text","image","tool_use","tool_result","thinking","redacted_thinking"]}}}}]},
-          "reasoning_content":{"type":"string"}
-        }
-      }
-    },
-    "maxTokens":{"type":"integer","minimum":1}
-  }
+  "type":"object",
+  "properties":{
+    "profile":{"type":"string","const":"text-tools-v1"},
+    "action":{"type":"string","enum":["prepare","measure","invoke"]},
+    "turnJson":{"type":"string","minLength":2}
+  },
+  "required":["profile","action","turnJson"],
+  "additionalProperties":false
 }

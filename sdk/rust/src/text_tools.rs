@@ -33,7 +33,7 @@ fn rows<'a>(value: &'a Value, key: &str) -> Result<&'a Vec<Value>, String> {
         .ok_or_else(|| format!("expected array field {key}"))
 }
 
-fn image_url(block: &Value) -> Result<Value, String> {
+fn media_url(block: &Value) -> Result<Value, String> {
     let source = &block["source"];
     let url = match string(source, "type")? {
         "url" => nonempty(source, "url")?.to_string(),
@@ -42,9 +42,21 @@ fn image_url(block: &Value) -> Result<Value, String> {
             nonempty(source, "media_type")?,
             nonempty(source, "data")?
         ),
-        _ => return Err("unsupported image source".into()),
+        _ => return Err("unsupported media source".into()),
     };
-    Ok(json!({"type":"image_url","image_url":{"url":url}}))
+    let field = match string(block, "type")? {
+        "image" => "image_url",
+        "video" => "video_url",
+        _ => return Err("unknown media kind".into()),
+    };
+    let mut part = json!({"type":field});
+    part[field] = json!({"url":url});
+    if field == "video_url" {
+        if let Some(fps) = block.get("fps") {
+            part["fps"] = fps.clone();
+        }
+    }
+    Ok(part)
 }
 
 fn openai_messages(message: &Value, output: &mut Vec<Value>) -> Result<(), String> {
@@ -66,7 +78,7 @@ fn openai_messages(message: &Value, output: &mut Vec<Value>) -> Result<(), Strin
     for block in rows(message, "content")? {
         match (role, string(block, "type")?) {
             (_, "text") => parts.push(json!({"type":"text","text":string(block,"text")?})),
-            ("user", "image") => parts.push(image_url(block)?),
+            ("user", "image" | "video") => parts.push(media_url(block)?),
             ("assistant", "thinking") => reasoning.push_str(string(block, "thinking")?),
             ("assistant", "tool_use") => {
                 let args = block.get("input").ok_or("missing tool input")?;
@@ -84,9 +96,9 @@ fn openai_messages(message: &Value, output: &mut Vec<Value>) -> Result<(), Strin
                     for part in rows(block, "content")? {
                         match string(part, "type")? {
                             "text" => text.push(string(part, "text")?),
-                            "image" => {
-                                parts.push(json!({"type":"text","text":format!("Image from tool result {id}")}));
-                                parts.push(image_url(part)?);
+                            kind @ ("image" | "video") => {
+                                parts.push(json!({"type":"text","text":format!("{kind} from tool result {id}")}));
+                                parts.push(media_url(part)?);
                             }
                             _ => return Err("unsupported tool result block".into()),
                         }
@@ -260,21 +272,25 @@ pub fn reply(wire: Wire, raw: &Value) -> Result<Value, String> {
     }
     Ok(turn)
 }
-// Resolve the declared image blocks only. Tool arguments are data and can contain
-// lookalike field names; those must never acquire media authority.
-pub fn resolve_images(
+/// Resolve the declared media blocks only. Tool arguments are data and can contain
+/// lookalike field names; those must never acquire media authority.
+pub fn resolve_media(
     turn: &mut Value,
-    mut read: impl FnMut(&str) -> Result<Value, String>,
+    mut read: impl FnMut(&str, &str) -> Result<Value, String>,
 ) -> Result<(), String> {
     fn resolve(
         block: &mut Value,
-        read: &mut impl FnMut(&str) -> Result<Value, String>,
+        read: &mut impl FnMut(&str, &str) -> Result<Value, String>,
     ) -> Result<(), String> {
-        if block["type"] == "image" && block["source"]["type"] == "media" {
-            let source = read(nonempty(&block["source"], "mediaId")?)?;
-            if source["type"] != "base64" || !nonempty(&source, "media_type")?.starts_with("image/")
+        let kind = string(block, "type")?;
+        if matches!(kind, "image" | "video") && block["source"]["type"] == "media" {
+            let source = read(kind, nonempty(&block["source"], "mediaId")?)?;
+            if source["type"] != "base64"
+                || !nonempty(&source, "media_type")?
+                    .split_once('/')
+                    .is_some_and(|(prefix, subtype)| prefix == kind && !subtype.is_empty())
             {
-                return Err("expected base64 image from declared media".into());
+                return Err("expected matching base64 content from declared media".into());
             }
             nonempty(&source, "data")?;
             block["source"] = source;
@@ -294,4 +310,32 @@ pub fn resolve_images(
         }
     }
     Ok(())
+}
+/// Decode the closed IPC record. Arbitrary tool parameter schemas stay in the
+/// JSON document so existing v2 schema validators can install this operation.
+pub fn decode_turn(record: &Value) -> Result<Value, String> {
+    let fields = record.as_object().ok_or("expected agentTurn object")?;
+    if fields.len() != 3
+        || record["profile"] != "text-tools-v1"
+        || !matches!(
+            record["action"].as_str(),
+            Some("prepare" | "measure" | "invoke")
+        )
+    {
+        return Err("invalid text-tools-v1 record".into());
+    }
+    let mut turn: Value =
+        serde_json::from_str(string(record, "turnJson")?).map_err(|_| "invalid turnJson")?;
+    let payload = turn
+        .as_object_mut()
+        .ok_or("turnJson must encode an object")?;
+    if !payload
+        .keys()
+        .all(|k| matches!(k.as_str(), "system" | "messages" | "tools" | "maxTokens"))
+    {
+        return Err("unexpected turnJson field".into());
+    }
+    payload.insert("profile".into(), record["profile"].clone());
+    payload.insert("action".into(), record["action"].clone());
+    Ok(turn)
 }

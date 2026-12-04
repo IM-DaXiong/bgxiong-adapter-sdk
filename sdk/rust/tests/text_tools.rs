@@ -56,7 +56,8 @@ fn only_declared_media_blocks_can_be_read() {
     let mut turn = json!({"messages":[{"role":"user","content":[image,{"type":"tool_result","tool_use_id":"a","content":[image]}]},
         {"role":"assistant","content":[{"type":"tool_use","name":"do","id":"a","input":{"image":image}}]}]});
     let mut reads = Vec::new();
-    bgx_adapter_v2_sdk::text_tools::resolve_images(&mut turn, |id| {
+    bgx_adapter_v2_sdk::text_tools::resolve_media(&mut turn, |kind, id| {
+        assert_eq!(kind, "image");
         reads.push(id.to_owned());
         Ok(json!({"type":"base64","media_type":"image/png","data":"Zg=="}))
     })
@@ -67,4 +68,43 @@ fn only_declared_media_blocks_can_be_read() {
         "Zg=="
     );
     assert_eq!(turn["messages"][1]["content"][0]["input"]["image"], image);
+}
+#[test]
+fn serialized_turn_keeps_extensions_inside_tool_arguments() {
+    let inner = json!({"system":"","messages":[{"role":"user","content":"hi"}],"tools":[{"name":"read","description":"read","input_schema":{"type":"object","properties":{"nested":{"type":"array","items":{"type":"number"}}}}}]});
+    let mut record =
+        json!({"profile":"text-tools-v1","action":"measure","turnJson":inner.to_string()});
+    let decoded = bgx_adapter_v2_sdk::text_tools::decode_turn(&record).unwrap();
+    assert_eq!(
+        request(Wire::OpenAi, "model", &decoded).unwrap()["tools"][0]["function"]["parameters"],
+        inner["tools"][0]["input_schema"]
+    );
+    record["turnJson"] = json!(r#"{"action":"invoke"}"#);
+    assert!(bgx_adapter_v2_sdk::text_tools::decode_turn(&record).is_err());
+}
+#[test]
+fn leased_and_url_video_survive_tool_results() {
+    let mut turn = json!({"profile":"text-tools-v1","action":"measure","system":"","tools":[],
+        "messages":[{"role":"user","content":[{"type":"video","fps":2,"source":{"type":"url","url":"https://media.example/clip.mp4"}},
+        {"type":"tool_result","tool_use_id":"c","content":[{"type":"video","source":{"type":"media","mediaId":"clip"}}]}]}]});
+    bgx_adapter_v2_sdk::text_tools::resolve_media(&mut turn, |kind, id| {
+        assert_eq!((kind, id), ("video", "clip"));
+        Ok(json!({"type":"base64","media_type":"video/mp4","data":"AA=="}))
+    })
+    .unwrap();
+    let open = request(Wire::OpenAi, "model", &turn).unwrap();
+    assert_eq!(
+        open["messages"][1]["content"][0]["video_url"]["url"],
+        "https://media.example/clip.mp4"
+    );
+    assert_eq!(open["messages"][1]["content"][0]["fps"], 2);
+    assert_eq!(
+        open["messages"][1]["content"][2]["video_url"]["url"],
+        "data:video/mp4;base64,AA=="
+    );
+    let anthropic = request(Wire::Anthropic, "model", &turn).unwrap();
+    assert_eq!(
+        anthropic["messages"][0]["content"][1]["content"][0]["source"]["media_type"],
+        "video/mp4"
+    );
 }
