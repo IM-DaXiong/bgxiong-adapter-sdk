@@ -15,7 +15,10 @@
             "enum": [
               "plain",
               "voice_design",
-              "reference_clone"
+              "reference_clone",
+              "audio_separate",
+              "video_dub",
+              "voice_enroll"
             ]
           },
           "support": {
@@ -84,14 +87,23 @@
             "enum": [
               "plain",
               "voice_design",
-              "reference_clone"
+              "reference_clone",
+              "audio_separate",
+              "video_dub",
+              "voice_enroll"
             ]
           },
           "field": {
             "enum": [
               "/reference/audio",
               "/reference/promptText",
-              "/voiceId"
+              "/voiceId",
+              "/referenceAudios",
+              "/referenceImage",
+              "/referenceVideoUrl",
+              "/voiceUri",
+              "/watermark",
+              "/include"
             ]
           },
           "reason": {

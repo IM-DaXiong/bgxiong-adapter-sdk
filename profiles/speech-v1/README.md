@@ -28,3 +28,5 @@ CLI：`init --template speech` 后使用原有 build/check/pack。第一次仓�
 出站审计：独立 CLI 在受管 workspace 的`cli/<requestId的SHA-256>/` 子目录写 `before-send.jsonl`，flush/sync 成功后才出站。指定 `--host-channel-v1` 时先握手接受 before-send，再对每条记录等同 exchangeId 的 `audit_ack.result.persisted=true`；拒绝、失联或超时不发起该 HTTP。最终仍返回原 SDK Response，完整媒体沿现有 retained 导出路径接管。应用 logs/ai_tasks 双写尚未接入。
 
 审计默认保留 JSON/UTF-8 正文的全部文字、multipart 的原顺序；二进制和媒体记录实际摘要/长度，不写凭据头，broker 已知秘密脱敏。`HttpRequest.audit` 自定义投影尚不接受：它会改变当前 typed WIT，按用户要求留到可选增强，基础审计不依赖它。
+
+2026-12-04 speech contract extension keeps published v1 schema bytes. `std/speech.synthesize` version 2 uses `synthesize-v2.input.schema.json` / `synthesize-v2.output.schema.json` for multiple audio references, one image reference, a video URL, voice URI, loudness, watermark and include flags. Version 1 packages stay on the original digest. Independent operations, none of which require `text`, are `std/speech.separate`, `std/speech.dub`, `std/speech.voice.enroll` and `std/speech.voice.delete`. `std/speech.voices.list` remains the list operation. Descriptor modes add `audio_separate`, `video_dub` and `voice_enroll`.

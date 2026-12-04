@@ -1,5 +1,10 @@
 # 变更记录
 
+## 未发行 · speech-v1 扩展操作 — 2026-12-04
+
+- 不改已发布的 speech synthesize/batch/voices v1 schema 字节。新增 synthesize v2 与分轨、翻配、音色登记、音色删除操作，供 Seed Audio 适配器使用。
+
+
 ## 2.5.0 工作台动态选项 — 2026-11-28
 
 操作可通过独立 probe 返回当前绑定的字段选项。新增字段、选项与受限只读 HTTP 校验以及 Palette WASM 示例。

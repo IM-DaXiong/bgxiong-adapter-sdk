@@ -15,10 +15,10 @@
       "sources": [
         {
           "path": "sdk/rust/src/generated.rs",
-          "sha256": "c540b164a4bdc8103d448208cf69f51b2481e58360d1733416a4f51f5da4f103"
+          "sha256": "b11d55ae9bbea9c1d88906c756087cbbc011ffaf32873c817fa6596e703bfc24"
         }
       ],
-      "sha256": "c540b164a4bdc8103d448208cf69f51b2481e58360d1733416a4f51f5da4f103",
+      "sha256": "b11d55ae9bbea9c1d88906c756087cbbc011ffaf32873c817fa6596e703bfc24",
       "transform": "byte-copy"
     },
     {

@@ -28,6 +28,11 @@ NAMES = {
     "profile": "ProfileV2", "policy": "SchemaPolicyV2",
     "host-channel-v1": "HostChannelV1",
     "synthesize.input": "SpeechInputV1", "synthesize.output": "SpeechOutputV1",
+    "synthesize-v2.input": "SpeechSynthesizeV2Input", "synthesize-v2.output": "SpeechSynthesizeV2Output",
+    "separate.input": "SpeechSeparateInputV1", "separate.output": "SpeechSeparateOutputV1",
+    "dub.input": "SpeechDubInputV1", "dub.output": "SpeechDubOutputV1",
+    "voice-enroll.input": "SpeechVoiceEnrollInputV1", "voice-enroll.output": "SpeechVoiceEnrollOutputV1",
+    "voice-delete.input": "SpeechVoiceDeleteInputV1", "voice-delete.output": "SpeechVoiceDeleteOutputV1",
     "batch.input": "SpeechBatchInputV1", "batch.output": "SpeechBatchOutputV1",
     "voices.input": "SpeechVoicesInputV1", "voices.output": "SpeechVoicesOutputV1",
     "resume": "SpeechResumeV1", "descriptor": "SpeechDescriptorV1",
@@ -392,6 +397,8 @@ def main():
     registry = json.loads((ROOT / "protocol/vendor-adapter-protocol.json").read_text(encoding="utf-8"))
     for entry in registry["standardProfiles"]:
         for key in ["inputSchema", "outputSchema", "resumeSchema"]:
+            if entry[key] is None:
+                continue
             reference = refs.get(entry[key]["id"])
             if reference is None:
                 # Other standard profiles keep their own fixture owner. Verify
