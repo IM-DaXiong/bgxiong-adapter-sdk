@@ -33,6 +33,7 @@ struct Arguments {
     root: Option<String>,
     create: bool,
     host_checkpoints: bool,
+    remote_wait: Option<std::time::Duration>,
     host_channel: bool,
 }
 fn observation_failure(error: crate::Error) -> HostError {
@@ -100,6 +101,7 @@ impl Arguments {
             root: None,
             create: false,
             host_checkpoints: false,
+            remote_wait: None,
             host_channel: false,
         };
         let mut index = 1;
@@ -135,6 +137,7 @@ impl Arguments {
                 "--config",
                 "--input",
                 "--output",
+                "--remote-wait-ms",
                 "--request-id",
             ]
             .contains(&flag.as_str())
@@ -145,7 +148,14 @@ impl Arguments {
                 .get(index + 1)
                 .filter(|v| !v.is_empty() && !v.starts_with("--"))
                 .ok_or_else(|| argument(flag, "Option requires a value"))?;
-            if flag == "--request-id" {
+            if flag == "--remote-wait-ms" {
+                let millis = value.parse::<u32>().ok().filter(|n| *n > 0)
+                    .ok_or_else(|| argument(flag, "Expected a positive millisecond limit"))?;
+                if !matches!(parsed.operation.as_str(), "submit" | "query")
+                    || parsed.remote_wait.replace(std::time::Duration::from_millis(millis.into())).is_some() {
+                    return Err(argument(flag, "Remote wait may be specified once for submit or query"));
+                }
+            } else if flag == "--request-id" {
                 if parsed.root.replace(value.clone()).is_some() {
                     return Err(argument(flag, "Duplicate option"));
                 }
@@ -522,7 +532,9 @@ async fn dispatch(
         policy,
     });
     let ctl = control(&invocation)?;
-    let ctl = if args.operation == "submit" && host.supports_synchronous_http_wait() {
+    let ctl = if let Some(wait) = args.remote_wait {
+        Control::with_remote_wait(ctl.deadline.expect("validated invocation deadline"), std::time::Instant::now() + wait)
+    } else if args.operation == "submit" && host.supports_synchronous_http_wait() {
         Control::with_local_deadline(ctl.deadline.expect("validated invocation deadline"))
     } else {
         ctl

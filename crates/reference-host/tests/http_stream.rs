@@ -556,3 +556,29 @@ async fn before_send_redacts_json_source_url_without_changing_request_bytes() {
     assert_eq!(record["body"]["zPrompt"], prompt);
     assert_eq!(record["text"], json!([prompt, "base_video", redacted, plain]));
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn caller_remote_wait_outlives_guest_http_hint_and_respects_absolute_deadline() {
+    for complete in [true, false] {
+        let service = Service::start().await;
+        let (_directory, http) = broker(&service.origin);
+        let now = std::time::Instant::now();
+        let control = Control::with_remote_wait(now + Duration::from_millis(300),
+            now + Duration::from_millis(if complete { 3000 } else { 650 }));
+        let plan = request(&format!("{}/gated", service.origin), 100);
+        let call = http.execute(&plan, None, &control);
+        if complete {
+            let release = async {
+                sleep(Duration::from_millis(550)).await;
+                service.gate.notify_one();
+            };
+            let (result, _) = tokio::join!(call, release);
+            assert!(result.is_ok());
+        } else {
+            let err = call.await.unwrap_err();
+            assert_eq!(serde_json::to_value(err).unwrap()["code"], "TIMEOUT");
+        }
+        assert_eq!(service.requests.load(Ordering::SeqCst), 1);
+        service.stop().await;
+    }
+}

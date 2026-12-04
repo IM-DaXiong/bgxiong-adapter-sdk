@@ -23,6 +23,7 @@ struct Stream {
     scope: LeaseScope,
     response: Option<reqwest::Response>,
     control: Control,
+    remote_wait: bool,
     pending: Vec<u8>,
     offset: usize,
     eof: bool,
@@ -129,6 +130,7 @@ impl HttpStreams {
                 scope: self.http.policy.scope().clone(),
                 response: Some(opened.response),
                 control: opened.control,
+                remote_wait: opened.synchronous_wait,
                 pending: vec![],
                 offset: 0,
                 eof: false,
@@ -186,7 +188,11 @@ impl HttpStreams {
                         let response = stream.response.as_mut().ok_or_else(|| {
                             error("INTERNAL_ERROR", "Live stream response is missing")
                         })?;
-                        match response.chunk().await {
+                        let chunk = {
+                            let _wait = stream.remote_wait.then(|| stream_control.pause_local_budget());
+                            response.chunk().await
+                        };
+                        match chunk {
                             Ok(Some(chunk)) => {
                                 if chunk.is_empty() {
                                     tokio::task::yield_now().await;

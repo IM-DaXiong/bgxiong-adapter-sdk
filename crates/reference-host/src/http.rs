@@ -106,7 +106,7 @@ impl MediaAccess {
 pub struct OpenedHttp {
     pub response: reqwest::Response,
     pub control: Control,
-    synchronous_wait: bool,
+    pub(crate) synchronous_wait: bool,
 }
 struct OutputGuard {
     access: MediaAccess,
@@ -267,7 +267,11 @@ impl HttpBroker {
             })?;
         let mut control = control.clone();
         let timeout = plan["timeoutMs"].as_u64().unwrap();
-        if timeout > 0 {
+        // Older adapters copy the local worker budget into each HTTP plan.
+        let remote_wait = control.has_remote_wait() && websocket_key.is_none()
+            && matches!(plan["method"].as_str(), Some("POST" | "GET"));
+        let synchronous_wait = synchronous_wait || remote_wait;
+        if timeout > 0 && !remote_wait {
             let deadline = Instant::now()
                 .checked_add(Duration::from_millis(timeout))
                 .ok_or_else(|| {

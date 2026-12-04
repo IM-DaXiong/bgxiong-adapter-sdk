@@ -688,11 +688,7 @@ impl Profile {
                     "Profile wall budget is not representable",
                 )
             })?;
-        scoped.deadline = Some(
-            control
-                .deadline
-                .map_or(deadline, |parent| parent.min(deadline)),
-        );
+        scoped.limit_local_work(deadline);
         let control = &scoped;
         check_control(control)?;
         if invocation.r#payload_json.len() as u64 > limit("maxFrameBytes") {
@@ -1002,7 +998,7 @@ fn check_control(control: &Control) -> std::result::Result<(), HostError> {
         ));
     }
     if control
-        .deadline
+        .effective_deadline()
         .is_some_and(|at| std::time::Instant::now() >= at)
     {
         return Err(policy::error(

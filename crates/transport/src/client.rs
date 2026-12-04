@@ -32,6 +32,7 @@ pub struct Control {
     cancel: CancellationToken,
     pub deadline: Option<Instant>,
     local_budget: Option<Arc<LocalBudget>>,
+    remote_wait: bool,
 }
 struct LocalBudget {
     deadline: watch::Sender<Option<Instant>>,
@@ -52,6 +53,7 @@ impl Control {
             cancel: CancellationToken::new(),
             deadline,
             local_budget: None,
+            remote_wait: false,
         }
     }
     /// Bounds local processing time while allowing a verified managed HTTP call
@@ -65,6 +67,27 @@ impl Control {
             ..Self::new(None)
         }
     }
+    /// Bounds the whole operation while accounting for local work separately.
+    pub fn with_remote_wait(local_deadline: Instant, remote_deadline: Instant) -> Self {
+        let mut control = Self::with_local_deadline(local_deadline);
+        control.deadline = Some(remote_deadline);
+        control.remote_wait = true;
+        control
+    }
+
+    pub fn has_remote_wait(&self) -> bool {
+        self.remote_wait
+    }
+
+    /// Apply a profile's local wall budget while preserving cancellation and the remote limit.
+    pub fn limit_local_work(&mut self, deadline: Instant) {
+        if let Some(budget) = &self.local_budget {
+            budget.deadline.send_modify(|at| *at = Some(at.unwrap_or(deadline).min(deadline)));
+        } else {
+            self.deadline = Some(self.deadline.unwrap_or(deadline).min(deadline));
+        }
+    }
+
     pub fn pause_local_budget(&self) -> Option<RemoteWait> {
         let budget = self.local_budget.as_ref()?;
         let mut remaining = budget.remaining.lock().expect("local budget");
