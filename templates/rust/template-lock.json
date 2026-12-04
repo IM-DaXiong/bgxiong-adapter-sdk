@@ -48,10 +48,10 @@
       "sources": [
         {
           "path": "sdk/rust/src/lib.rs",
-          "sha256": "7768f1f415fbf398361db8bf415823010c20fc3ecf5dcca331f0a6e2eef5d14f"
+          "sha256": "39b786bdf4f1367504df323088118060cff7337835c45b601a1ff5b6772c4817"
         }
       ],
-      "sha256": "7768f1f415fbf398361db8bf415823010c20fc3ecf5dcca331f0a6e2eef5d14f",
+      "sha256": "39b786bdf4f1367504df323088118060cff7337835c45b601a1ff5b6772c4817",
       "transform": "byte-copy"
     },
     {
@@ -63,6 +63,61 @@
         }
       ],
       "sha256": "e0a91cc6475ed5e67a2c327e20c9efbfbcdd66ce5d7813d2b9d7eac91617dab2",
+      "transform": "byte-copy"
+    },
+    {
+      "target": "vendor-sdk/sdk/rust/src/text_stream/chat.rs",
+      "sources": [
+        {
+          "path": "sdk/rust/src/text_stream/chat.rs",
+          "sha256": "65cd8d512d13038568054cea5bf01912230c597595f6e73189aeb8859fb8b375"
+        }
+      ],
+      "sha256": "65cd8d512d13038568054cea5bf01912230c597595f6e73189aeb8859fb8b375",
+      "transform": "byte-copy"
+    },
+    {
+      "target": "vendor-sdk/sdk/rust/src/text_stream/messages.rs",
+      "sources": [
+        {
+          "path": "sdk/rust/src/text_stream/messages.rs",
+          "sha256": "81208eec93900f24a86e5c0be0497df2b7f68c24230666240f597f84345f0c39"
+        }
+      ],
+      "sha256": "81208eec93900f24a86e5c0be0497df2b7f68c24230666240f597f84345f0c39",
+      "transform": "byte-copy"
+    },
+    {
+      "target": "vendor-sdk/sdk/rust/src/text_stream/tests.rs",
+      "sources": [
+        {
+          "path": "sdk/rust/src/text_stream/tests.rs",
+          "sha256": "feb72ff911dd57fd386bd02b6fddb6de2d1a536fc113d828cb1fa10b4076db99"
+        }
+      ],
+      "sha256": "feb72ff911dd57fd386bd02b6fddb6de2d1a536fc113d828cb1fa10b4076db99",
+      "transform": "byte-copy"
+    },
+    {
+      "target": "vendor-sdk/sdk/rust/src/text_stream.rs",
+      "sources": [
+        {
+          "path": "sdk/rust/src/text_stream.rs",
+          "sha256": "a061bc5e9d9d1ec2290e03e4f8c6aacb1901aaa4fddd821c5f458debf9944545"
+        }
+      ],
+      "sha256": "a061bc5e9d9d1ec2290e03e4f8c6aacb1901aaa4fddd821c5f458debf9944545",
+      "transform": "byte-copy"
+    },
+    {
+      "target": "vendor-sdk/sdk/rust/src/text_tools.rs",
+      "sources": [
+        {
+          "path": "sdk/rust/src/text_tools.rs",
+          "sha256": "6042c3124c777d87087683fe45a783ea77f88c2a1f5a3e7b61ed13a5bdbd67f6"
+        }
+      ],
+      "sha256": "6042c3124c777d87087683fe45a783ea77f88c2a1f5a3e7b61ed13a5bdbd67f6",
       "transform": "byte-copy"
     },
     {

@@ -35,6 +35,7 @@ struct Arguments {
     host_checkpoints: bool,
     remote_wait: Option<std::time::Duration>,
     host_channel: bool,
+    stream_events: bool,
 }
 fn observation_failure(error: crate::Error) -> HostError {
     // The exact development error remains sticky in Recorder. The managed port
@@ -103,10 +104,17 @@ impl Arguments {
             host_checkpoints: false,
             remote_wait: None,
             host_channel: false,
+            stream_events: false,
         };
         let mut index = 1;
         while index < args.len() {
             let flag = &args[index];
+            if flag == "--stream-events" {
+                if parsed.stream_events { return Err(argument(flag, "Duplicate option")); }
+                parsed.stream_events = true;
+                index += 1;
+                continue;
+            }
             if flag == "--host-channel-v1" {
                 if parsed.host_channel { return Err(argument(flag, "Duplicate option")); }
                 parsed.host_channel = true;
@@ -272,6 +280,7 @@ fn diagnostic_directory(
     Ok(path)
 }
 struct Sink {
+    live: bool,
     file: Arc<Mutex<File>>,
     policy: Arc<SnapshotPolicy>,
 }
@@ -281,13 +290,20 @@ impl EventSink for Sink {
             let event = serde_json::to_value(event).expect("standard event");
             let policy = self.policy.clone();
             let file = self.file.clone();
+            let live = self.live;
             tokio::task::spawn_blocking(move || {
                 policy.check(&event).map_err(|_| sink_error())?;
                 let mut file = file.lock().map_err(|_| sink_error())?;
                 serde_json::to_writer(&mut *file, &event).map_err(|_| sink_error())?;
                 file.write_all(b"\n")
                     .and_then(|_| file.sync_all())
-                    .map_err(|_| sink_error())
+                    .map_err(|_| sink_error())?;
+                if live {
+                    let mut out = std::io::stdout().lock();
+                    serde_json::to_writer(&mut out, &json!({"streamEvent":event})).map_err(|_| sink_error())?;
+                    out.write_all(b"\n").and_then(|_| out.flush()).map_err(|_| sink_error())?;
+                }
+                Ok(())
             })
             .await
             .map_err(|_| sink_error())?
@@ -528,6 +544,7 @@ async fn dispatch(
             workspace::invalid("events", "Cannot create the explicit development event log")
         })?;
     let sink = Arc::new(Sink {
+        live: args.stream_events,
         file: Arc::new(Mutex::new(events)),
         policy,
     });
