@@ -35,6 +35,12 @@
       "required": true
     },
     {
+      "source": "AUTHORING.en.md",
+      "target": "AUTHORING.en.md",
+      "sha256": "ac49e36446eb676582f92c0e638c8fdb2b63bce1d840352650ef92c407ea0ff7",
+      "required": true
+    },
+    {
       "source": "AUTHORING.zh-CN.md",
       "target": "AUTHORING.zh-CN.md",
       "sha256": "471b9beb4ce3b9c5a4835e7bf75743cd1092254b23dd322d5a6b867530843e5a",
@@ -110,6 +116,30 @@
       "source": "SDK-CONTRACT.zh-CN.md",
       "target": "SDK-CONTRACT.zh-CN.md",
       "sha256": "ae0b313d2f3c1a747082ea095867f033f9710cbaf5bd93705b2a74303a5ea765",
+      "required": true
+    },
+    {
+      "source": "SUBMISSION-RESOLUTION.zh-CN.md",
+      "target": "SUBMISSION-RESOLUTION.zh-CN.md",
+      "sha256": "45a21dab111ddfa2a2f192fbdc27cd4e268b32b581fb875702682f3d4f25d6c2",
+      "required": true
+    },
+    {
+      "source": "crates/media/Cargo.toml",
+      "target": "crates/media/Cargo.toml",
+      "sha256": "d919835f097c228cd0e4bb5adb7f3a49c0fbe9514292ec594637398210a05969",
+      "required": true
+    },
+    {
+      "source": "crates/media/src/lib.rs",
+      "target": "crates/media/src/lib.rs",
+      "sha256": "27cec4f672d64bc841c6a0d2f1b67525b4bf6bb85117a6c298a98b1c2b844546",
+      "required": true
+    },
+    {
+      "source": "crates/media/src/transcription_policy.rs",
+      "target": "crates/media/src/transcription_policy.rs",
+      "sha256": "b6feded95b67fd971276fd5a0302387ff1b329780f71165b5a0ddd6b1c76a257",
       "required": true
     },
     {
@@ -197,12 +227,6 @@
       "required": true
     },
     {
-      "source": "crates/reference-host/src/websocket.rs",
-      "target": "crates/reference-host/src/websocket.rs",
-      "sha256": "aa674719b756481a0e94922c20d056a9dd848c9fb689b55e63f9ee7a13dfd2a8",
-      "required": true
-    },
-    {
       "source": "crates/reference-host/src/imported_query.rs",
       "target": "crates/reference-host/src/imported_query.rs",
       "sha256": "f6c0f00ed6a471b7b73407051f89c348df83b0c894ae7c52f5d6214a71a669b0",
@@ -212,6 +236,12 @@
       "source": "crates/reference-host/src/lib.rs",
       "target": "crates/reference-host/src/lib.rs",
       "sha256": "9f5fc234035a2f05f03fd8cbde9d91b9f2eec9160f3338a42afc773486eae12f",
+      "required": true
+    },
+    {
+      "source": "crates/reference-host/src/managed_route.rs",
+      "target": "crates/reference-host/src/managed_route.rs",
+      "sha256": "b65e665d0d092b2bcd103df8e83896d1725e6200485bc079a264608aa57397f1",
       "required": true
     },
     {
@@ -236,6 +266,18 @@
       "source": "crates/reference-host/src/session.rs",
       "target": "crates/reference-host/src/session.rs",
       "sha256": "3d164b7eafdfcb31b566aca159ca13c545a42001c325037f0d33f46fce1c136a",
+      "required": true
+    },
+    {
+      "source": "crates/reference-host/src/submission_resolution.rs",
+      "target": "crates/reference-host/src/submission_resolution.rs",
+      "sha256": "147f709daffb9157bc448c097caa34e6e4b45d631878a2ae38613a8710e33f32",
+      "required": true
+    },
+    {
+      "source": "crates/reference-host/src/websocket.rs",
+      "target": "crates/reference-host/src/websocket.rs",
+      "sha256": "aa674719b756481a0e94922c20d056a9dd848c9fb689b55e63f9ee7a13dfd2a8",
       "required": true
     },
     {
@@ -371,6 +413,12 @@
       "required": true
     },
     {
+      "source": "crates/tools/src/session_inspect.rs",
+      "target": "crates/tools/src/session_inspect.rs",
+      "sha256": "90a9ad290a1a0c6eef23035116bc8973ed28cde2c9734702c15ceb28a8e120a4",
+      "required": true
+    },
+    {
       "source": "crates/tools/src/transcript.rs",
       "target": "crates/tools/src/transcript.rs",
       "sha256": "1eab0d09c4a23613a8dc7621cf9c2ea098b289aaec3ccf8c427ebf2590c0adf3",
@@ -455,6 +503,12 @@
       "required": true
     },
     {
+      "source": "crates/validator/src/canonical.rs",
+      "target": "crates/validator/src/canonical.rs",
+      "sha256": "45ffead5652da48460210c83adc468aa83a9e1d7af247e01fe0692dc3ab4d97d",
+      "required": true
+    },
+    {
       "source": "crates/validator/src/capabilities.rs",
       "target": "crates/validator/src/capabilities.rs",
       "sha256": "f4f1ab33cce8e90d9a725672821dea7bdaf20fc47b43975eaba4d19412d3d7ff",
@@ -463,7 +517,13 @@
     {
       "source": "crates/validator/src/context.rs",
       "target": "crates/validator/src/context.rs",
-      "sha256": "5f8edb18e3547943c4d3788009df27c3bbc5ea844268e0ab9405cfa5c6740126",
+      "sha256": "3c7329cea2565d8388c894ca1d470d57e2a74b89aec6451980e6c1357da4ac36",
+      "required": true
+    },
+    {
+      "source": "crates/validator/src/form_options.rs",
+      "target": "crates/validator/src/form_options.rs",
+      "sha256": "ad2b627998736ca6be4e733bbf8df4ea97bb406547eddfc4cfc5249125400378",
       "required": true
     },
     {
@@ -481,7 +541,7 @@
     {
       "source": "crates/validator/src/input.rs",
       "target": "crates/validator/src/input.rs",
-      "sha256": "365bfecbabc34af27ab6636b78566e8619cc5735448986d2f92ee00ba33a9174",
+      "sha256": "4c87aabb8147933c1b3fa9ef8cd8fe3f1ea78e35b31afb00483b43f13c555374",
       "required": true
     },
     {
@@ -503,6 +563,30 @@
       "required": true
     },
     {
+      "source": "crates/validator/src/media_projection.rs",
+      "target": "crates/validator/src/media_projection.rs",
+      "sha256": "fd6fbb34b1e47e0102c4d46ae5ac49dece4665c92e07f665b85d09d28a6c9b33",
+      "required": true
+    },
+    {
+      "source": "crates/validator/src/media_target_range_repair.rs",
+      "target": "crates/validator/src/media_target_range_repair.rs",
+      "sha256": "71460848ae525c8d46b4bc2baf675027cea0d7241724f251fc0d58aedc6ff4c7",
+      "required": true
+    },
+    {
+      "source": "crates/validator/src/operation_input.rs",
+      "target": "crates/validator/src/operation_input.rs",
+      "sha256": "a604a4b336d4b36f9b471f3fa3e0473dd3ec9e831c3972510b25688cd43968c5",
+      "required": true
+    },
+    {
+      "source": "crates/validator/src/operation_preflight.rs",
+      "target": "crates/validator/src/operation_preflight.rs",
+      "sha256": "06cee6a22e4c112d3b46258405a16d5926753035f0f1fd6d1537a83df33bc471",
+      "required": true
+    },
+    {
       "source": "crates/validator/src/package.rs",
       "target": "crates/validator/src/package.rs",
       "sha256": "2f52c1f5a6d0ef75f9d37b8ebc7bb32d60021b01a1775b1169f1b7bbb59f21ff",
@@ -511,13 +595,19 @@
     {
       "source": "crates/validator/src/result.rs",
       "target": "crates/validator/src/result.rs",
-      "sha256": "286f0ffcec28b8c8c726af2552cb492dc645ef97da38718fffe275114073020b",
+      "sha256": "aacc9bff99d615dd5e009be7659bac9595313cc1cc8e300f7cfa3df536f0d67b",
       "required": true
     },
     {
       "source": "crates/validator/src/schema_registry.rs",
       "target": "crates/validator/src/schema_registry.rs",
-      "sha256": "103ef6d77574cc3f03e23de35b5853976bc297c13f6e1ce5f717282cd5831277",
+      "sha256": "3c7dfd6316bae330434d388d18a561b938896552b809ed27982646bc0f955de4",
+      "required": true
+    },
+    {
+      "source": "crates/validator/src/submission_resolution.rs",
+      "target": "crates/validator/src/submission_resolution.rs",
+      "sha256": "9f8f3fa946c72f7bdad38edd281be61d34346abbe9d761eeaa144ca01a504b14",
       "required": true
     },
     {
@@ -527,15 +617,51 @@
       "required": true
     },
     {
+      "source": "crates/validator/src/video_speech.rs",
+      "target": "crates/validator/src/video_speech.rs",
+      "sha256": "d0572683f6ace1f16e93c27280c1474df42eed5098ffb9f326f02962e71677cc",
+      "required": true
+    },
+    {
+      "source": "crates/validator/src/video_target_keyframes.rs",
+      "target": "crates/validator/src/video_target_keyframes.rs",
+      "sha256": "3e2be634b2305acec13d653afa62aeebc35561120d236f034bd1c12539a29616",
+      "required": true
+    },
+    {
       "source": "crates/validator/tests/capability_registry.rs",
       "target": "crates/validator/tests/capability_registry.rs",
       "sha256": "e84e83f3ef224e98a701df551148ef8bb435bebc20e7184ad229c5f4312e565e",
       "required": true
     },
     {
+      "source": "crates/validator/tests/form_options.rs",
+      "target": "crates/validator/tests/form_options.rs",
+      "sha256": "131c4773d3f1c975c6364075b9942a6a423924b2a9dfb80d274d7dcd4af129ba",
+      "required": true
+    },
+    {
       "source": "crates/validator/tests/media_geometry.rs",
       "target": "crates/validator/tests/media_geometry.rs",
       "sha256": "c209bd6c42f1fa5d2643004ba2e9deafe4675c6e6a1d5e55ec25a22fcbd59dca",
+      "required": true
+    },
+    {
+      "source": "crates/validator/tests/media_target_range_repair.rs",
+      "target": "crates/validator/tests/media_target_range_repair.rs",
+      "sha256": "ed7541a8d0b3d5b0e011bbe28fd423f45cc9e8f0e60953c6081738f656746f47",
+      "required": true
+    },
+    {
+      "source": "crates/validator/tests/music_contract.rs",
+      "target": "crates/validator/tests/music_contract.rs",
+      "sha256": "4548961536c2e3a5733905e391a735069c1bab7f04a9f3b53a4af033b576ee47",
+      "required": true
+    },
+    {
+      "source": "crates/validator/tests/operation_preflight.rs",
+      "target": "crates/validator/tests/operation_preflight.rs",
+      "sha256": "8cbd8ac7badefb8e617e0471164477e6ab365ce912ba2af5203d22cfdb520130",
       "required": true
     },
     {
@@ -553,13 +679,25 @@
     {
       "source": "crates/validator/tests/results.rs",
       "target": "crates/validator/tests/results.rs",
-      "sha256": "1d917942509048570cf01fcebb8fe704a27cbc3fcf0ac3695ec9ff9c093af1b1",
+      "sha256": "89d1bf4846fd218843e080bb9b32ec863e642a643e4f9248111ab1aef7c9d48b",
       "required": true
     },
     {
       "source": "crates/validator/tests/strict_contract.rs",
       "target": "crates/validator/tests/strict_contract.rs",
       "sha256": "96222205bc506bfd04ba4359e012a1fc1357c6806efc883170a2b9c7ac84dcea",
+      "required": true
+    },
+    {
+      "source": "crates/validator/tests/video_target_keyframes.rs",
+      "target": "crates/validator/tests/video_target_keyframes.rs",
+      "sha256": "4c881831d7d3464e7242ca861e83e4c082aeb5e7b9764feb61d81785872e777f",
+      "required": true
+    },
+    {
+      "source": "docs/20261114-opaque-file-upload-plan.md",
+      "target": "docs/20261114-opaque-file-upload-plan.md",
+      "sha256": "865909cdf94704cd95fd714ae536ea80dc863967e6fb0cb167b50c60d3057e03",
       "required": true
     },
     {
@@ -617,6 +755,36 @@
       "required": true
     },
     {
+      "source": "examples/form-options/Cargo.lock",
+      "target": "examples/form-options/Cargo.lock",
+      "sha256": "3b821058b3be07545abec0b549645f2f1708b1911980561799ce1d61d66fdd3b",
+      "required": true
+    },
+    {
+      "source": "examples/form-options/Cargo.toml",
+      "target": "examples/form-options/Cargo.toml",
+      "sha256": "b35ee7114d59799c4955e22db717cb6714f1d16f62a377e1af756c65809b2028",
+      "required": true
+    },
+    {
+      "source": "examples/form-options/capabilities.json",
+      "target": "examples/form-options/capabilities.json",
+      "sha256": "d4f8ec5941cd6c96968e5abd12b42e67d75b6ff88249b9b64fc6357d92332760",
+      "required": true
+    },
+    {
+      "source": "examples/form-options/manifest.json",
+      "target": "examples/form-options/manifest.json",
+      "sha256": "58081f615a7dce94eba12f83f1ec61c1c1ba382f42be62ae1e0b5de11792a93b",
+      "required": true
+    },
+    {
+      "source": "examples/form-options/src/lib.rs",
+      "target": "examples/form-options/src/lib.rs",
+      "sha256": "a9f0e7d207cbe041c8c2b6884e9cb8a752c24e592c58d4192bd72a23994d2177",
+      "required": true
+    },
+    {
       "source": "examples/payloads.json",
       "target": "examples/payloads.json",
       "sha256": "e50561ddd22397d20990de74cd85b48c6d4df69b7130737a30d23c50a8ddde42",
@@ -656,6 +824,90 @@
       "source": "examples/sync-api/src/lib.rs",
       "target": "examples/sync-api/src/lib.rs",
       "sha256": "db67929eeb6fdcfd73bec784fbbc90384dd087cc863ad46cc488459f57addb8f",
+      "required": true
+    },
+    {
+      "source": "examples/video-speech-segments/Cargo.lock",
+      "target": "examples/video-speech-segments/Cargo.lock",
+      "sha256": "410c0bd642ab281b23133575ef2a7dd9729260914f0ec6786ce901329d7b028e",
+      "required": true
+    },
+    {
+      "source": "examples/video-speech-segments/Cargo.lock",
+      "target": "examples/video-speech-segments/Cargo.lock",
+      "sha256": "410c0bd642ab281b23133575ef2a7dd9729260914f0ec6786ce901329d7b028e",
+      "required": true
+    },
+    {
+      "source": "examples/video-speech-segments/Cargo.toml",
+      "target": "examples/video-speech-segments/Cargo.toml",
+      "sha256": "16d68146a8e60b0402dd69b1ebd43bd11f02d76f91b4d807ccce7a0e199b199c",
+      "required": true
+    },
+    {
+      "source": "examples/video-speech-segments/Cargo.toml",
+      "target": "examples/video-speech-segments/Cargo.toml",
+      "sha256": "16d68146a8e60b0402dd69b1ebd43bd11f02d76f91b4d807ccce7a0e199b199c",
+      "required": true
+    },
+    {
+      "source": "examples/video-speech-segments/README.md",
+      "target": "examples/video-speech-segments/README.md",
+      "sha256": "9d73e2f15de72a65bf47acf1aaf5b153af399693954e314b3dd257c1141f4cdc",
+      "required": true
+    },
+    {
+      "source": "examples/video-speech-segments/README.md",
+      "target": "examples/video-speech-segments/README.md",
+      "sha256": "9d73e2f15de72a65bf47acf1aaf5b153af399693954e314b3dd257c1141f4cdc",
+      "required": true
+    },
+    {
+      "source": "examples/video-speech-segments/manifest.json",
+      "target": "examples/video-speech-segments/manifest.json",
+      "sha256": "12187c5d2e3161567dece6dc2b1d50a2250c7fb5ffc2de9fb6b86b5685aea7e0",
+      "required": true
+    },
+    {
+      "source": "examples/video-speech-segments/manifest.json",
+      "target": "examples/video-speech-segments/manifest.json",
+      "sha256": "12187c5d2e3161567dece6dc2b1d50a2250c7fb5ffc2de9fb6b86b5685aea7e0",
+      "required": true
+    },
+    {
+      "source": "examples/video-speech-segments/result.final.example.json",
+      "target": "examples/video-speech-segments/result.final.example.json",
+      "sha256": "a7d807a2ab0971ddfcdf2ae6798ce9b537d58a023fb316e64322e54f0295fa5b",
+      "required": true
+    },
+    {
+      "source": "examples/video-speech-segments/result.final.example.json",
+      "target": "examples/video-speech-segments/result.final.example.json",
+      "sha256": "a7d807a2ab0971ddfcdf2ae6798ce9b537d58a023fb316e64322e54f0295fa5b",
+      "required": true
+    },
+    {
+      "source": "examples/video-speech-segments/result.segments.example.json",
+      "target": "examples/video-speech-segments/result.segments.example.json",
+      "sha256": "346910f7b754c988e2d8e761bab705121549c43a83ee288a4e0e67922ebbbc2b",
+      "required": true
+    },
+    {
+      "source": "examples/video-speech-segments/result.segments.example.json",
+      "target": "examples/video-speech-segments/result.segments.example.json",
+      "sha256": "346910f7b754c988e2d8e761bab705121549c43a83ee288a4e0e67922ebbbc2b",
+      "required": true
+    },
+    {
+      "source": "examples/video-speech-segments/src/lib.rs",
+      "target": "examples/video-speech-segments/src/lib.rs",
+      "sha256": "3df8936f66d59d70c0979bb64e39295b8a4947f698961547eb95f1d63a024a36",
+      "required": true
+    },
+    {
+      "source": "examples/video-speech-segments/src/lib.rs",
+      "target": "examples/video-speech-segments/src/lib.rs",
+      "sha256": "3df8936f66d59d70c0979bb64e39295b8a4947f698961547eb95f1d63a024a36",
       "required": true
     },
     {
@@ -791,6 +1043,348 @@
       "required": true
     },
     {
+      "source": "profiles/media-projection-v1/README.en.md",
+      "target": "profiles/media-projection-v1/README.en.md",
+      "sha256": "9ba9a1a842a2211fef6785bc77d5cd14420f60036b6eca1bea1eb6477c797b48",
+      "required": true
+    },
+    {
+      "source": "profiles/media-projection-v1/README.zh-CN.md",
+      "target": "profiles/media-projection-v1/README.zh-CN.md",
+      "sha256": "4eb89d9602bd20715b71ba0d58c0e60878f3516d8d60fbd2e861e402c0cf7cc2",
+      "required": true
+    },
+    {
+      "source": "profiles/media-projection-v1/input.example.schema.json",
+      "target": "profiles/media-projection-v1/input.example.schema.json",
+      "sha256": "30a47035e14fdfa1599f9906b3e0174f02ab74e8b48e97050d186eb30277cc20",
+      "required": true
+    },
+    {
+      "source": "profiles/media-projection-v1/output.schema.json",
+      "target": "profiles/media-projection-v1/output.schema.json",
+      "sha256": "5b11f6f22e2768ae00c1a80bf12e8f92ee64838bd9eae67b253c82a6b2dafa3e",
+      "required": true
+    },
+    {
+      "source": "profiles/media-projection-v1/projection.schema.json",
+      "target": "profiles/media-projection-v1/projection.schema.json",
+      "sha256": "446184e960f143c5fd71c2b1fa92e739e45d4068abd5906c2fd533cc549a3f72",
+      "required": true
+    },
+    {
+      "source": "profiles/media-target-range-repair-v1/apply.schema.json",
+      "target": "profiles/media-target-range-repair-v1/apply.schema.json",
+      "sha256": "84046a369733f2de47d7ee7a860df84b2a889e3e5cc30a9edfccf689051ca7e6",
+      "required": true
+    },
+    {
+      "source": "profiles/media-target-range-repair-v1/declaration.schema.json",
+      "target": "profiles/media-target-range-repair-v1/declaration.schema.json",
+      "sha256": "ca4c488daaf4f09a807717ec818349c37bee325589d10d09e08f89654936e3bb",
+      "required": true
+    },
+    {
+      "source": "profiles/media-target-range-repair-v1/fixtures/receipts.json",
+      "target": "profiles/media-target-range-repair-v1/fixtures/receipts.json",
+      "sha256": "5e8afda51f36a1a4fedc497a846c02e770c9879ac829c2526bc1d8f469c0625d",
+      "required": true
+    },
+    {
+      "source": "profiles/media-target-range-repair-v1/freeze.schema.json",
+      "target": "profiles/media-target-range-repair-v1/freeze.schema.json",
+      "sha256": "57c997cc074c48b208a23ed38d4a87f578833d982f42fba9551b002b0d1b59a6",
+      "required": true
+    },
+    {
+      "source": "profiles/media-target-range-repair-v1/patch.schema.json",
+      "target": "profiles/media-target-range-repair-v1/patch.schema.json",
+      "sha256": "30c36e3b11d20b2c1c2703264ee7cd0c216d79dfdc36aa9482e8707076b8960c",
+      "required": true
+    },
+    {
+      "source": "profiles/media-target-range-repair-v1/seed.schema.json",
+      "target": "profiles/media-target-range-repair-v1/seed.schema.json",
+      "sha256": "357e4d59ac6fe60ed2c4263cac757d2038a4b21a26107a4d2aa09db2c5088ba8",
+      "required": true
+    },
+    {
+      "source": "profiles/media-target-range-repair-v1/trajectory.schema.json",
+      "target": "profiles/media-target-range-repair-v1/trajectory.schema.json",
+      "sha256": "b2a9a9241457ef8dad9c1d2c3bf017d5b638c4777888d4337eef99172c059f5c",
+      "required": true
+    },
+    {
+      "source": "profiles/media-target-selection-v1/README.en.md",
+      "target": "profiles/media-target-selection-v1/README.en.md",
+      "required": true,
+      "sha256": "a65354cc2e59779055b42ac84352cf48f06db7604d9ed5433639d2b3be657c6a"
+    },
+    {
+      "source": "profiles/media-target-selection-v1/README.zh-CN.md",
+      "target": "profiles/media-target-selection-v1/README.zh-CN.md",
+      "required": true,
+      "sha256": "7143c2dee61dfeec4bdbd2e1b9aec3f82af637fe8ca4dc45aa218008baad50ba"
+    },
+    {
+      "source": "profiles/media-target-selection-v1/analysis-receipt.schema.json",
+      "target": "profiles/media-target-selection-v1/analysis-receipt.schema.json",
+      "required": true,
+      "sha256": "abf41ba24d9deab9cc69e86f5cd78cd5d78715d53a0854e0c2a97d45cf6dc5b9"
+    },
+    {
+      "source": "profiles/media-target-selection-v1/analyze.input.schema.json",
+      "target": "profiles/media-target-selection-v1/analyze.input.schema.json",
+      "required": true,
+      "sha256": "ea30b77b1f155d27313aac6a00d15e2519f6ccc74e01408f31b6bbbb22fe75bf"
+    },
+    {
+      "source": "profiles/media-target-selection-v1/analyze.output.schema.json",
+      "target": "profiles/media-target-selection-v1/analyze.output.schema.json",
+      "required": true,
+      "sha256": "78e4dc9daeebd48d7aa51d30da3aa6e2ec5aa371ac1e5ae3e3cac40e92a78124"
+    },
+    {
+      "source": "profiles/media-target-selection-v1/common.schema.json",
+      "target": "profiles/media-target-selection-v1/common.schema.json",
+      "required": true,
+      "sha256": "71673a6d21abb6b401d48491b396836c63b0641272e830045b34b1ddaa9b6018"
+    },
+    {
+      "source": "profiles/media-target-selection-v1/fixtures/receipts.json",
+      "target": "profiles/media-target-selection-v1/fixtures/receipts.json",
+      "required": true,
+      "sha256": "9cad4c8a8d24b0d48e8cdabde76c2610e15d2f0f297aa6f1c4348df0cbaa2c9c"
+    },
+    {
+      "source": "profiles/media-target-selection-v1/freeze.schema.json",
+      "target": "profiles/media-target-selection-v1/freeze.schema.json",
+      "required": true,
+      "sha256": "92f3eadd251f855f642d8d28efcedb21584217d25a1f8e03097bcb5888b0abfc"
+    },
+    {
+      "source": "profiles/media-target-selection-v1/preview.input.schema.json",
+      "target": "profiles/media-target-selection-v1/preview.input.schema.json",
+      "required": true,
+      "sha256": "7a6e833412dcf67b5e9868c0729531b5aeb9da0a769ea85a7b5ba334f7656d19"
+    },
+    {
+      "source": "profiles/media-target-selection-v1/preview.output.schema.json",
+      "target": "profiles/media-target-selection-v1/preview.output.schema.json",
+      "required": true,
+      "sha256": "4da345f2f4dfd0bcf1ed5e636ce78ab3e34f1b46e1c5ca6f20cf4b74333eb9f0"
+    },
+    {
+      "source": "profiles/media-target-selection-v1/refine.input.schema.json",
+      "target": "profiles/media-target-selection-v1/refine.input.schema.json",
+      "required": true,
+      "sha256": "4c02efd981cdfd9ad619305116eae4f30f1b780a2a1d1b9dc43c6837032ff36c"
+    },
+    {
+      "source": "profiles/media-target-selection-v1/refine.output.schema.json",
+      "target": "profiles/media-target-selection-v1/refine.output.schema.json",
+      "required": true,
+      "sha256": "7e57727d437489733c6c2b17cdf78c5766524d13933941b5bee30611dcb6bb1b"
+    },
+    {
+      "source": "profiles/media-target-selection-v1/selection.schema.json",
+      "target": "profiles/media-target-selection-v1/selection.schema.json",
+      "required": true,
+      "sha256": "4f1dadaee9a4156836f723d2cfa2f5e8d9c461355bdaeab1783d508636cae062"
+    },
+    {
+      "source": "profiles/media-target-selection-v1/source-identity.schema.json",
+      "target": "profiles/media-target-selection-v1/source-identity.schema.json",
+      "required": true,
+      "sha256": "96d19c631fb25e771eed24f9d73a7e3d60f33ba2fe25c6ad6decaca708ed163b"
+    },
+    {
+      "source": "profiles/media-target-selection-v1/tracking-receipt.schema.json",
+      "target": "profiles/media-target-selection-v1/tracking-receipt.schema.json",
+      "required": true,
+      "sha256": "9a086766fb96b064f307b465ae104f66120afe978ba148dde320683121df536d"
+    },
+    {
+      "source": "profiles/music-v1/README.md",
+      "target": "profiles/music-v1/README.md",
+      "sha256": "5bf1ab4cf823d58b34bd8311e3ef552261c2143530c3deabf9f35b574f19b949",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/complete.input.schema.json",
+      "target": "profiles/music-v1/complete.input.schema.json",
+      "sha256": "f4a139726ce6388e566b5c992aef9c1cf19f3ca3c7cd030ff9366c0e69f1b244",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/cover.input.schema.json",
+      "target": "profiles/music-v1/cover.input.schema.json",
+      "sha256": "e45f17586b34054be1a196b6b328d41aa89b192e7904284e9f9f253b6d83e019",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/extend.input.schema.json",
+      "target": "profiles/music-v1/extend.input.schema.json",
+      "sha256": "0c09b56aee103c846bac07691588177865c53d3948ef0d3c87f3e6823498d67b",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/extract.input.schema.json",
+      "target": "profiles/music-v1/extract.input.schema.json",
+      "sha256": "077324a121766800c20015b99a0a660479ce0f150f887e4314a950924ac87713",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/generate.input.schema.json",
+      "target": "profiles/music-v1/generate.input.schema.json",
+      "sha256": "9893161a216dd992c87015684b2d0a5dae4eac1a7971762bf6098c7a687aa462",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/lego.input.schema.json",
+      "target": "profiles/music-v1/lego.input.schema.json",
+      "sha256": "9ed290e52ecc546e52cd9a338f9166988152eecb4644eb829834a57514802c6b",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/output.schema.json",
+      "target": "profiles/music-v1/output.schema.json",
+      "sha256": "45512e2a1c538d44a23bf7bab67090d9c95684a846326661a0dfa7f4b4138599",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/repaint.input.schema.json",
+      "target": "profiles/music-v1/repaint.input.schema.json",
+      "sha256": "a155be30d95ba57a1997b7b23a36e35f396dd9bc03bd74f0af07b8b81faf2f7a",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/resume.schema.json",
+      "target": "profiles/music-v1/resume.schema.json",
+      "sha256": "d9a4583fa5222247f8caacb0567a42bdf23bae13376c7b81651a639400f505b4",
+      "required": true
+    },
+    {
+      "source": "profiles/operation-input-v1/README.en.md",
+      "target": "profiles/operation-input-v1/README.en.md",
+      "sha256": "42a340d329e0da90122ea11d736650f387dc578a4de2635b48b01eff4ce149c5",
+      "required": true
+    },
+    {
+      "source": "profiles/operation-input-v1/README.zh-CN.md",
+      "target": "profiles/operation-input-v1/README.zh-CN.md",
+      "sha256": "59ddd3d83dab51e4d2ee09cbbba0d8d7d2b72de14711a1991c904c95fc962bcc",
+      "required": true
+    },
+    {
+      "source": "profiles/operation-input-v1/examples.json",
+      "target": "profiles/operation-input-v1/examples.json",
+      "sha256": "9f346d7c76588299f9f2bc7f83249590bbb3d04c53503ac269810f28108d9839",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/README.md",
+      "target": "profiles/speech-analysis-v1/README.md",
+      "sha256": "4f18d30205c0e6b84dc1ded37e58ec5a6e42c39f0084922277ab4d4024047935",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/diarize.input.schema.json",
+      "target": "profiles/speech-analysis-v1/diarize.input.schema.json",
+      "sha256": "c2d18acd6d667a6d6b5d265e87ac5a6da7fcee4429d26f2337568e1bad10c94f",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/diarize.output.schema.json",
+      "target": "profiles/speech-analysis-v1/diarize.output.schema.json",
+      "sha256": "42355d8b291c4624d3c761a6176e4ced7adadf7bc9e53333b8067e5e58893cfa",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/fixtures/subtitle-capability.json",
+      "target": "profiles/speech-analysis-v1/fixtures/subtitle-capability.json",
+      "sha256": "6925d8aaf1b0335aef947b569b9b21d2ca8619674a16543c640d71a73afcaa47",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/fixtures/subtitle-result.json",
+      "target": "profiles/speech-analysis-v1/fixtures/subtitle-result.json",
+      "sha256": "b660c72c46c922a882f609cbe70efd3d3b7729fada1cfac66bc23d8a52e4396e",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/fixtures/transcribe-capability.json",
+      "target": "profiles/speech-analysis-v1/fixtures/transcribe-capability.json",
+      "sha256": "9169bf938055078f33892f50e2cf8dd98e7136c89e066dc95b7be75a9cd5a693",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/fixtures/transcribe-policy-capability.json",
+      "target": "profiles/speech-analysis-v1/fixtures/transcribe-policy-capability.json",
+      "sha256": "0de852e011b87fa343b63847b6066738c8ebd96ab85a0e636df5b48e3edda48b",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/fixtures/transcribe-result.json",
+      "target": "profiles/speech-analysis-v1/fixtures/transcribe-result.json",
+      "sha256": "ec8bbfa8f10df72d35d15bd1feab6adb9a1533a67eeb611b78bdc3e79030cbb4",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/resume.schema.json",
+      "target": "profiles/speech-analysis-v1/resume.schema.json",
+      "sha256": "f921c5cc7d877dd004f220fea6304d260c908ce45a2898e53bbd95b38a98e327",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/subtitle.input.schema.json",
+      "target": "profiles/speech-analysis-v1/subtitle.input.schema.json",
+      "sha256": "2aaaa586a8298ca72668cec2537d731ec80918f7ef71d269ec948565687b9211",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/subtitle.output.schema.json",
+      "target": "profiles/speech-analysis-v1/subtitle.output.schema.json",
+      "sha256": "3b7f80f34b552b119c7264557249adbffdc6f4ecc50d9d6ddcea46e67cdb119e",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/transcribe-policy.configuration.schema.json",
+      "target": "profiles/speech-analysis-v1/transcribe-policy.configuration.schema.json",
+      "sha256": "0c6bf69f5336c00d77f5bdcdb17f1fdda3d1462a47796b35cf8ff5d230f2cfa9",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/transcribe-policy.input.schema.json",
+      "target": "profiles/speech-analysis-v1/transcribe-policy.input.schema.json",
+      "sha256": "be2956fa53c770345f359db2aa66d1fd1c95d4cfba75683b09ef1c4f84218cd5",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/transcribe-policy.output.schema.json",
+      "target": "profiles/speech-analysis-v1/transcribe-policy.output.schema.json",
+      "sha256": "4525fd177c4c671aeb5d74a96e523592b16a77c921b1d6f129fb1cb4c25f8c35",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/transcribe.input.schema.json",
+      "target": "profiles/speech-analysis-v1/transcribe.input.schema.json",
+      "sha256": "c55edfe76ed70230fcb4a4b7c46c5207f2e5e90de1bd15cda91c7743a66a1e23",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/transcribe.output.schema.json",
+      "target": "profiles/speech-analysis-v1/transcribe.output.schema.json",
+      "sha256": "13810cacacb7a3c720117f7d6c7668ce83d0e734f8562e2a0c8696d3d387e6bc",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-analysis-v1/transcribe.resume.schema.json",
+      "target": "profiles/speech-analysis-v1/transcribe.resume.schema.json",
+      "sha256": "3e85938eefb1467f21e84f156115c1ba0c53638e7b2b544ac6f93be9d11593bd",
+      "required": true
+    },
+    {
       "source": "profiles/speech-v1/README.md",
       "target": "profiles/speech-v1/README.md",
       "sha256": "02b67f2dc8b215e508cea7b99dd227a9ea1d143e31840395d0650632383bf0f1",
@@ -818,6 +1412,18 @@
       "source": "profiles/speech-v1/descriptor.schema.json",
       "target": "profiles/speech-v1/descriptor.schema.json",
       "sha256": "7a4876916baf76e188e74bac6c5cf734ce177aed982bbb964098075cf9ea352a",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/dub.input.schema.json",
+      "target": "profiles/speech-v1/dub.input.schema.json",
+      "sha256": "e56cc051b72338452d9338e4f1135b730781fbe8b03e9a2d8190d77903171875",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/dub.output.schema.json",
+      "target": "profiles/speech-v1/dub.output.schema.json",
+      "sha256": "bb2814f139495afb162f5b5370eedb7cdf527cb0103c00e7a340c7cdcfee8db7",
       "required": true
     },
     {
@@ -857,6 +1463,30 @@
       "required": true
     },
     {
+      "source": "profiles/speech-v1/separate.input.schema.json",
+      "target": "profiles/speech-v1/separate.input.schema.json",
+      "sha256": "130f22a77b9f006a36d257016c033d24923a5bc21745360a7a63f2245abecb0c",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/separate.output.schema.json",
+      "target": "profiles/speech-v1/separate.output.schema.json",
+      "sha256": "3c20fb9d261f114ee65270cda86605f10c948db6898e031d48d7f66c5dc126a3",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/synthesize-v2.input.schema.json",
+      "target": "profiles/speech-v1/synthesize-v2.input.schema.json",
+      "sha256": "5d5c6c49be26ddcc667a29c574272182b1bb29ae33870c74072e1b3dae27a93e",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/synthesize-v2.output.schema.json",
+      "target": "profiles/speech-v1/synthesize-v2.output.schema.json",
+      "sha256": "95769463c3d375d2b930a986cc3a70ad8ba3d70b4b5ad6db30df65018eb506e3",
+      "required": true
+    },
+    {
       "source": "profiles/speech-v1/synthesize.input.schema.json",
       "target": "profiles/speech-v1/synthesize.input.schema.json",
       "sha256": "f51eacb5d1d76023638e8c66646132abca32a5be4599d115f2c5102b822360c2",
@@ -869,6 +1499,30 @@
       "required": true
     },
     {
+      "source": "profiles/speech-v1/voice-delete.input.schema.json",
+      "target": "profiles/speech-v1/voice-delete.input.schema.json",
+      "sha256": "a514eb7c4a0d2d7a78153279414a129c8d5f02ae57a25262462e5fd16412a5c8",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/voice-delete.output.schema.json",
+      "target": "profiles/speech-v1/voice-delete.output.schema.json",
+      "sha256": "a515d78b2abae46a2a1c9cbb9f4f8b610af92de946c5c44791989f41053936f2",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/voice-enroll.input.schema.json",
+      "target": "profiles/speech-v1/voice-enroll.input.schema.json",
+      "sha256": "4ae4a13bf7a1861f5a3e65fc920d34a3a6b4a4d384f65a7428997ca8125e32fc",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/voice-enroll.output.schema.json",
+      "target": "profiles/speech-v1/voice-enroll.output.schema.json",
+      "sha256": "7767fb4c0ddd02860c1353c6a9dd9345e6f3736fe07b8089aaabf85dbb7f26d2",
+      "required": true
+    },
+    {
       "source": "profiles/speech-v1/voices.input.schema.json",
       "target": "profiles/speech-v1/voices.input.schema.json",
       "sha256": "a350197633901794aa2c50ba6d6d06c8995bda981793ec0d84164d7dcdcf3888",
@@ -878,6 +1532,18 @@
       "source": "profiles/speech-v1/voices.output.schema.json",
       "target": "profiles/speech-v1/voices.output.schema.json",
       "sha256": "0bb81be3f27adf72e1d82b03accff9937c5befb733dded062c1c6ffe193bcc8b",
+      "required": true
+    },
+    {
+      "source": "profiles/text-tools-v1/README.zh-CN.md",
+      "target": "profiles/text-tools-v1/README.zh-CN.md",
+      "sha256": "7f6fd00851ca4888e159973c4fdd583c0b3f95bf14446fcc2772d487dacb6248",
+      "required": true
+    },
+    {
+      "source": "profiles/text-tools-v1/agent-turn.schema.json",
+      "target": "profiles/text-tools-v1/agent-turn.schema.json",
+      "sha256": "3cb2f192c970bfa4406e1c66b726c847ebab546cc0b5164ca3f2e43a1e2260d5",
       "required": true
     },
     {
@@ -899,6 +1565,156 @@
       "required": true
     },
     {
+      "source": "profiles/video-speech-segments-v1/README.en.md",
+      "target": "profiles/video-speech-segments-v1/README.en.md",
+      "sha256": "c60d633083e20b60c2a44b356a456522f743361f43871e8ea61f0a8d6654eb22",
+      "required": true
+    },
+    {
+      "source": "profiles/video-speech-segments-v1/README.en.md",
+      "target": "profiles/video-speech-segments-v1/README.en.md",
+      "sha256": "c60d633083e20b60c2a44b356a456522f743361f43871e8ea61f0a8d6654eb22",
+      "required": true
+    },
+    {
+      "source": "profiles/video-speech-segments-v1/README.zh-CN.md",
+      "target": "profiles/video-speech-segments-v1/README.zh-CN.md",
+      "sha256": "6902dac2763fdac79bb0e59535a580b611dc81adbc9efb253df042a1184f7f68",
+      "required": true
+    },
+    {
+      "source": "profiles/video-speech-segments-v1/README.zh-CN.md",
+      "target": "profiles/video-speech-segments-v1/README.zh-CN.md",
+      "sha256": "6902dac2763fdac79bb0e59535a580b611dc81adbc9efb253df042a1184f7f68",
+      "required": true
+    },
+    {
+      "source": "profiles/video-speech-segments-v1/output.final.example.json",
+      "target": "profiles/video-speech-segments-v1/output.final.example.json",
+      "sha256": "a7d807a2ab0971ddfcdf2ae6798ce9b537d58a023fb316e64322e54f0295fa5b",
+      "required": true
+    },
+    {
+      "source": "profiles/video-speech-segments-v1/output.final.example.json",
+      "target": "profiles/video-speech-segments-v1/output.final.example.json",
+      "sha256": "a7d807a2ab0971ddfcdf2ae6798ce9b537d58a023fb316e64322e54f0295fa5b",
+      "required": true
+    },
+    {
+      "source": "profiles/video-speech-segments-v1/output.schema.json",
+      "target": "profiles/video-speech-segments-v1/output.schema.json",
+      "sha256": "fde230e037c9e3bb626e1897431cebb4515294c64f5810f68f03cbb035e3dff7",
+      "required": true
+    },
+    {
+      "source": "profiles/video-speech-segments-v1/output.schema.json",
+      "target": "profiles/video-speech-segments-v1/output.schema.json",
+      "sha256": "fde230e037c9e3bb626e1897431cebb4515294c64f5810f68f03cbb035e3dff7",
+      "required": true
+    },
+    {
+      "source": "profiles/video-speech-segments-v1/output.segments.example.json",
+      "target": "profiles/video-speech-segments-v1/output.segments.example.json",
+      "sha256": "346910f7b754c988e2d8e761bab705121549c43a83ee288a4e0e67922ebbbc2b",
+      "required": true
+    },
+    {
+      "source": "profiles/video-speech-segments-v1/output.segments.example.json",
+      "target": "profiles/video-speech-segments-v1/output.segments.example.json",
+      "sha256": "346910f7b754c988e2d8e761bab705121549c43a83ee288a4e0e67922ebbbc2b",
+      "required": true
+    },
+    {
+      "source": "profiles/video-speech-v1/README.en.md",
+      "target": "profiles/video-speech-v1/README.en.md",
+      "sha256": "2dae34cb7d7f585320bdce9a1057a1cfa8e3243c51a530434cf60ebde6b75ebe",
+      "required": true
+    },
+    {
+      "source": "profiles/video-speech-v1/README.zh-CN.md",
+      "target": "profiles/video-speech-v1/README.zh-CN.md",
+      "sha256": "2fec017156c2e9a110df6a3e8c621595153713a889f84eb9b9c786bee24ed40d",
+      "required": true
+    },
+    {
+      "source": "profiles/video-speech-v1/input.schema.json",
+      "target": "profiles/video-speech-v1/input.schema.json",
+      "sha256": "74a645b0ae4e562037c8c148249661c4adf4e781f49f598370623c9023f8f5a4",
+      "required": true
+    },
+    {
+      "source": "profiles/video-speech-v1/output.schema.json",
+      "target": "profiles/video-speech-v1/output.schema.json",
+      "sha256": "cc45859927163a8e4f1e776251511069d9e891e3a537a01e7175d4f38f5cc76b",
+      "required": true
+    },
+    {
+      "source": "profiles/video-speech-v1/preflight.schema.json",
+      "target": "profiles/video-speech-v1/preflight.schema.json",
+      "sha256": "0f374fc60bd969ea01a40fd9ecdb26246ed9b6073c94fea759af53b8de9b49cb",
+      "required": true
+    },
+    {
+      "source": "profiles/video-target-keyframes-v1/README.en.md",
+      "target": "profiles/video-target-keyframes-v1/README.en.md",
+      "sha256": "8cec786482fa9f9fc9704aba407443e5f0e936aa2145506f6ca40f639f7d1aa3",
+      "required": true
+    },
+    {
+      "source": "profiles/video-target-keyframes-v1/README.zh-CN.md",
+      "target": "profiles/video-target-keyframes-v1/README.zh-CN.md",
+      "sha256": "32860533b704870fe47ba1ee976e9b19ce0a1292b1b5efd594885256bb8895c6",
+      "required": true
+    },
+    {
+      "source": "profiles/video-target-keyframes-v1/declaration.schema.json",
+      "target": "profiles/video-target-keyframes-v1/declaration.schema.json",
+      "sha256": "1c6a1d0c402980dbcab9dbadf5aa6365f6b2dfeccf75e25efae935a3dedb41e8",
+      "required": true
+    },
+    {
+      "source": "profiles/video-target-keyframes-v1/fixtures/receipts.json",
+      "target": "profiles/video-target-keyframes-v1/fixtures/receipts.json",
+      "sha256": "6dfd064cfcfb5e4d585d5cc7b629b525a14572dfafa905208f9ac7bde995044f",
+      "required": true
+    },
+    {
+      "source": "profiles/video-target-keyframes-v1/frame-page.schema.json",
+      "target": "profiles/video-target-keyframes-v1/frame-page.schema.json",
+      "sha256": "4d1ff7ee3fe361040d8eb2d46e7863fb62307fe77033064be28490949bd758ab",
+      "required": true
+    },
+    {
+      "source": "profiles/video-target-keyframes-v1/generation-freeze.schema.json",
+      "target": "profiles/video-target-keyframes-v1/generation-freeze.schema.json",
+      "sha256": "89d01357bc78f5b9930328c6a02fd05e6000c8cbcbe4c912ed5b25a2c90df8a2",
+      "required": true
+    },
+    {
+      "source": "profiles/video-target-keyframes-v1/progress.schema.json",
+      "target": "profiles/video-target-keyframes-v1/progress.schema.json",
+      "sha256": "a45298f139be92567b37d7976b67df94c22ce7f042dc23fbaabf63198e875a4a",
+      "required": true
+    },
+    {
+      "source": "profiles/video-target-keyframes-v1/selection.schema.json",
+      "target": "profiles/video-target-keyframes-v1/selection.schema.json",
+      "sha256": "e5cdaee30069b350946eba046ca8940d001ed4876813932cf22d731fd4b5b1de",
+      "required": true
+    },
+    {
+      "source": "profiles/video-target-keyframes-v1/tracking-receipt.schema.json",
+      "target": "profiles/video-target-keyframes-v1/tracking-receipt.schema.json",
+      "sha256": "3abb762975b5d5dc34cee80c521630702f7da791a67e95f7bae8a168b3f12257",
+      "required": true
+    },
+    {
+      "source": "profiles/video-target-keyframes-v1/tracking.input.schema.json",
+      "target": "profiles/video-target-keyframes-v1/tracking.input.schema.json",
+      "sha256": "7a4509c6a3959ee8ec4e0706e9e0d5b6f354d3d2596c5dcfdf5bd888573f5a67",
+      "required": true
+    },
+    {
       "source": "protocol/conformance-cases.json",
       "target": "protocol/conformance-cases.json",
       "sha256": "5b05f79a1192f42e27617552de58e855c043accc7c9751f9a08fde916fc66790",
@@ -907,7 +1723,7 @@
     {
       "source": "protocol/host-feature-catalog.json",
       "target": "protocol/host-feature-catalog.json",
-      "sha256": "62c630875be04eb080c64c7ead4b717b65fd2c967bc7e8f882ac23f38de07698",
+      "sha256": "d295ff7e22fa8b10dfa835c8ee18f0935d1989c8855f7c3d2f17bbbcd54a803b",
       "required": true
     },
     {
@@ -995,9 +1811,21 @@
       "required": true
     },
     {
+      "source": "schemas/operation-input.schema.json",
+      "target": "schemas/operation-input.schema.json",
+      "sha256": "53d9f1c340fc60ac6a6ece3ee01af2579508605d22195713d2c1cf3612daab82",
+      "required": true
+    },
+    {
       "source": "schemas/operation-payload.schema.json",
       "target": "schemas/operation-payload.schema.json",
       "sha256": "871bdb9738b0f392f726a4ce24bfa31fe6bcdd685278259492724d5dfc0a4d67",
+      "required": true
+    },
+    {
+      "source": "schemas/operation-preflight.schema.json",
+      "target": "schemas/operation-preflight.schema.json",
+      "sha256": "e71fdb4bc936611b78594ede6f55a74e7173a76bbb239f0ba164adca352b9be4",
       "required": true
     },
     {
@@ -1028,6 +1856,12 @@
       "source": "schemas/stream-event.schema.json",
       "target": "schemas/stream-event.schema.json",
       "sha256": "48a4eca57ab8785c3f5f53b3f79573e28ce44f576f4e4cea7b70d7265849ee1c",
+      "required": true
+    },
+    {
+      "source": "schemas/submission-resolution.schema.json",
+      "target": "schemas/submission-resolution.schema.json",
+      "sha256": "8addc8d373c34885d726fe3131c050b978bab38857ade21d02f0b29d5271df85",
       "required": true
     },
     {
@@ -1079,6 +1913,42 @@
       "required": true
     },
     {
+      "source": "sdk/rust/src/submission_rejection.rs",
+      "target": "sdk/rust/src/submission_rejection.rs",
+      "sha256": "e0a91cc6475ed5e67a2c327e20c9efbfbcdd66ce5d7813d2b9d7eac91617dab2",
+      "required": true
+    },
+    {
+      "source": "sdk/rust/src/text_stream.rs",
+      "target": "sdk/rust/src/text_stream.rs",
+      "sha256": "a061bc5e9d9d1ec2290e03e4f8c6aacb1901aaa4fddd821c5f458debf9944545",
+      "required": true
+    },
+    {
+      "source": "sdk/rust/src/text_stream/chat.rs",
+      "target": "sdk/rust/src/text_stream/chat.rs",
+      "sha256": "65cd8d512d13038568054cea5bf01912230c597595f6e73189aeb8859fb8b375",
+      "required": true
+    },
+    {
+      "source": "sdk/rust/src/text_stream/messages.rs",
+      "target": "sdk/rust/src/text_stream/messages.rs",
+      "sha256": "81208eec93900f24a86e5c0be0497df2b7f68c24230666240f597f84345f0c39",
+      "required": true
+    },
+    {
+      "source": "sdk/rust/src/text_stream/tests.rs",
+      "target": "sdk/rust/src/text_stream/tests.rs",
+      "sha256": "feb72ff911dd57fd386bd02b6fddb6de2d1a536fc113d828cb1fa10b4076db99",
+      "required": true
+    },
+    {
+      "source": "sdk/rust/src/text_tools.rs",
+      "target": "sdk/rust/src/text_tools.rs",
+      "sha256": "6042c3124c777d87087683fe45a783ea77f88c2a1f5a3e7b61ed13a5bdbd67f6",
+      "required": true
+    },
+    {
       "source": "sdk/rust/tests/compile_guest.rs",
       "target": "sdk/rust/tests/compile_guest.rs",
       "sha256": "d7b925657e4874cd77de6cc1686834abe9c382428d61011f5f3873e1b6e3534e",
@@ -1088,6 +1958,12 @@
       "source": "sdk/rust/tests/native_host.rs",
       "target": "sdk/rust/tests/native_host.rs",
       "sha256": "2a257f04bb6c7d3f3981bcbd4b36b1a8140ef5b65a88351c66fc78be3596bccb",
+      "required": true
+    },
+    {
+      "source": "sdk/rust/tests/text_tools.rs",
+      "target": "sdk/rust/tests/text_tools.rs",
+      "sha256": "06bf91778ac5e03ebea1f1cc5a18e30a1b8342aaa3974b3b1cc636dd0834dafc",
       "required": true
     },
     {
@@ -1196,6 +2072,42 @@
       "source": "templates/rust/vendor-sdk/sdk/rust/src/lib.rs",
       "target": "templates/rust/vendor-sdk/sdk/rust/src/lib.rs",
       "sha256": "39b786bdf4f1367504df323088118060cff7337835c45b601a1ff5b6772c4817",
+      "required": true
+    },
+    {
+      "source": "templates/rust/vendor-sdk/sdk/rust/src/submission_rejection.rs",
+      "target": "templates/rust/vendor-sdk/sdk/rust/src/submission_rejection.rs",
+      "sha256": "e0a91cc6475ed5e67a2c327e20c9efbfbcdd66ce5d7813d2b9d7eac91617dab2",
+      "required": true
+    },
+    {
+      "source": "templates/rust/vendor-sdk/sdk/rust/src/text_stream.rs",
+      "target": "templates/rust/vendor-sdk/sdk/rust/src/text_stream.rs",
+      "sha256": "a061bc5e9d9d1ec2290e03e4f8c6aacb1901aaa4fddd821c5f458debf9944545",
+      "required": true
+    },
+    {
+      "source": "templates/rust/vendor-sdk/sdk/rust/src/text_stream/chat.rs",
+      "target": "templates/rust/vendor-sdk/sdk/rust/src/text_stream/chat.rs",
+      "sha256": "65cd8d512d13038568054cea5bf01912230c597595f6e73189aeb8859fb8b375",
+      "required": true
+    },
+    {
+      "source": "templates/rust/vendor-sdk/sdk/rust/src/text_stream/messages.rs",
+      "target": "templates/rust/vendor-sdk/sdk/rust/src/text_stream/messages.rs",
+      "sha256": "81208eec93900f24a86e5c0be0497df2b7f68c24230666240f597f84345f0c39",
+      "required": true
+    },
+    {
+      "source": "templates/rust/vendor-sdk/sdk/rust/src/text_stream/tests.rs",
+      "target": "templates/rust/vendor-sdk/sdk/rust/src/text_stream/tests.rs",
+      "sha256": "feb72ff911dd57fd386bd02b6fddb6de2d1a536fc113d828cb1fa10b4076db99",
+      "required": true
+    },
+    {
+      "source": "templates/rust/vendor-sdk/sdk/rust/src/text_tools.rs",
+      "target": "templates/rust/vendor-sdk/sdk/rust/src/text_tools.rs",
+      "sha256": "6042c3124c777d87087683fe45a783ea77f88c2a1f5a3e7b61ed13a5bdbd67f6",
       "required": true
     },
     {
@@ -1388,774 +2300,6 @@
       "source": "wit/vendor-adapter.wit",
       "target": "wit/vendor-adapter.wit",
       "sha256": "e7c09cf055e83e0a64f7b7c866c8d1d5f7837146e403664e42dd81720137015d",
-      "required": true
-    },
-    {
-      "source": "profiles/media-target-selection-v1/analysis-receipt.schema.json",
-      "target": "profiles/media-target-selection-v1/analysis-receipt.schema.json",
-      "required": true,
-      "sha256": "abf41ba24d9deab9cc69e86f5cd78cd5d78715d53a0854e0c2a97d45cf6dc5b9"
-    },
-    {
-      "source": "profiles/media-target-selection-v1/analyze.input.schema.json",
-      "target": "profiles/media-target-selection-v1/analyze.input.schema.json",
-      "required": true,
-      "sha256": "ea30b77b1f155d27313aac6a00d15e2519f6ccc74e01408f31b6bbbb22fe75bf"
-    },
-    {
-      "source": "profiles/media-target-selection-v1/analyze.output.schema.json",
-      "target": "profiles/media-target-selection-v1/analyze.output.schema.json",
-      "required": true,
-      "sha256": "78e4dc9daeebd48d7aa51d30da3aa6e2ec5aa371ac1e5ae3e3cac40e92a78124"
-    },
-    {
-      "source": "profiles/media-target-selection-v1/common.schema.json",
-      "target": "profiles/media-target-selection-v1/common.schema.json",
-      "required": true,
-      "sha256": "71673a6d21abb6b401d48491b396836c63b0641272e830045b34b1ddaa9b6018"
-    },
-    {
-      "source": "profiles/media-target-selection-v1/fixtures/receipts.json",
-      "target": "profiles/media-target-selection-v1/fixtures/receipts.json",
-      "required": true,
-      "sha256": "9cad4c8a8d24b0d48e8cdabde76c2610e15d2f0f297aa6f1c4348df0cbaa2c9c"
-    },
-    {
-      "source": "profiles/media-target-selection-v1/freeze.schema.json",
-      "target": "profiles/media-target-selection-v1/freeze.schema.json",
-      "required": true,
-      "sha256": "92f3eadd251f855f642d8d28efcedb21584217d25a1f8e03097bcb5888b0abfc"
-    },
-    {
-      "source": "profiles/media-target-selection-v1/preview.input.schema.json",
-      "target": "profiles/media-target-selection-v1/preview.input.schema.json",
-      "required": true,
-      "sha256": "7a6e833412dcf67b5e9868c0729531b5aeb9da0a769ea85a7b5ba334f7656d19"
-    },
-    {
-      "source": "profiles/media-target-selection-v1/preview.output.schema.json",
-      "target": "profiles/media-target-selection-v1/preview.output.schema.json",
-      "required": true,
-      "sha256": "4da345f2f4dfd0bcf1ed5e636ce78ab3e34f1b46e1c5ca6f20cf4b74333eb9f0"
-    },
-    {
-      "source": "profiles/media-target-selection-v1/README.en.md",
-      "target": "profiles/media-target-selection-v1/README.en.md",
-      "required": true,
-      "sha256": "a65354cc2e59779055b42ac84352cf48f06db7604d9ed5433639d2b3be657c6a"
-    },
-    {
-      "source": "profiles/media-target-selection-v1/README.zh-CN.md",
-      "target": "profiles/media-target-selection-v1/README.zh-CN.md",
-      "required": true,
-      "sha256": "7143c2dee61dfeec4bdbd2e1b9aec3f82af637fe8ca4dc45aa218008baad50ba"
-    },
-    {
-      "source": "profiles/media-target-selection-v1/refine.input.schema.json",
-      "target": "profiles/media-target-selection-v1/refine.input.schema.json",
-      "required": true,
-      "sha256": "4c02efd981cdfd9ad619305116eae4f30f1b780a2a1d1b9dc43c6837032ff36c"
-    },
-    {
-      "source": "profiles/media-target-selection-v1/refine.output.schema.json",
-      "target": "profiles/media-target-selection-v1/refine.output.schema.json",
-      "required": true,
-      "sha256": "7e57727d437489733c6c2b17cdf78c5766524d13933941b5bee30611dcb6bb1b"
-    },
-    {
-      "source": "profiles/media-target-selection-v1/selection.schema.json",
-      "target": "profiles/media-target-selection-v1/selection.schema.json",
-      "required": true,
-      "sha256": "4f1dadaee9a4156836f723d2cfa2f5e8d9c461355bdaeab1783d508636cae062"
-    },
-    {
-      "source": "profiles/media-target-selection-v1/source-identity.schema.json",
-      "target": "profiles/media-target-selection-v1/source-identity.schema.json",
-      "required": true,
-      "sha256": "96d19c631fb25e771eed24f9d73a7e3d60f33ba2fe25c6ad6decaca708ed163b"
-    },
-    {
-      "source": "profiles/media-target-selection-v1/tracking-receipt.schema.json",
-      "target": "profiles/media-target-selection-v1/tracking-receipt.schema.json",
-      "required": true,
-      "sha256": "9a086766fb96b064f307b465ae104f66120afe978ba148dde320683121df536d"
-    },
-    {
-      "source": "profiles/video-target-keyframes-v1/README.en.md",
-      "target": "profiles/video-target-keyframes-v1/README.en.md",
-      "sha256": "8cec786482fa9f9fc9704aba407443e5f0e936aa2145506f6ca40f639f7d1aa3",
-      "required": true
-    },
-    {
-      "source": "profiles/video-target-keyframes-v1/README.zh-CN.md",
-      "target": "profiles/video-target-keyframes-v1/README.zh-CN.md",
-      "sha256": "32860533b704870fe47ba1ee976e9b19ce0a1292b1b5efd594885256bb8895c6",
-      "required": true
-    },
-    {
-      "source": "profiles/video-target-keyframes-v1/declaration.schema.json",
-      "target": "profiles/video-target-keyframes-v1/declaration.schema.json",
-      "sha256": "1c6a1d0c402980dbcab9dbadf5aa6365f6b2dfeccf75e25efae935a3dedb41e8",
-      "required": true
-    },
-    {
-      "source": "profiles/video-target-keyframes-v1/selection.schema.json",
-      "target": "profiles/video-target-keyframes-v1/selection.schema.json",
-      "sha256": "e5cdaee30069b350946eba046ca8940d001ed4876813932cf22d731fd4b5b1de",
-      "required": true
-    },
-    {
-      "source": "profiles/video-target-keyframes-v1/tracking.input.schema.json",
-      "target": "profiles/video-target-keyframes-v1/tracking.input.schema.json",
-      "sha256": "7a4509c6a3959ee8ec4e0706e9e0d5b6f354d3d2596c5dcfdf5bd888573f5a67",
-      "required": true
-    },
-    {
-      "source": "profiles/video-target-keyframes-v1/progress.schema.json",
-      "target": "profiles/video-target-keyframes-v1/progress.schema.json",
-      "sha256": "a45298f139be92567b37d7976b67df94c22ce7f042dc23fbaabf63198e875a4a",
-      "required": true
-    },
-    {
-      "source": "profiles/video-target-keyframes-v1/tracking-receipt.schema.json",
-      "target": "profiles/video-target-keyframes-v1/tracking-receipt.schema.json",
-      "sha256": "3abb762975b5d5dc34cee80c521630702f7da791a67e95f7bae8a168b3f12257",
-      "required": true
-    },
-    {
-      "source": "profiles/video-target-keyframes-v1/frame-page.schema.json",
-      "target": "profiles/video-target-keyframes-v1/frame-page.schema.json",
-      "sha256": "4d1ff7ee3fe361040d8eb2d46e7863fb62307fe77033064be28490949bd758ab",
-      "required": true
-    },
-    {
-      "source": "profiles/video-target-keyframes-v1/generation-freeze.schema.json",
-      "target": "profiles/video-target-keyframes-v1/generation-freeze.schema.json",
-      "sha256": "89d01357bc78f5b9930328c6a02fd05e6000c8cbcbe4c912ed5b25a2c90df8a2",
-      "required": true
-    },
-    {
-      "source": "profiles/video-target-keyframes-v1/fixtures/receipts.json",
-      "target": "profiles/video-target-keyframes-v1/fixtures/receipts.json",
-      "sha256": "6dfd064cfcfb5e4d585d5cc7b629b525a14572dfafa905208f9ac7bde995044f",
-      "required": true
-    },
-    {
-      "source": "crates/validator/src/video_target_keyframes.rs",
-      "target": "crates/validator/src/video_target_keyframes.rs",
-      "sha256": "3e2be634b2305acec13d653afa62aeebc35561120d236f034bd1c12539a29616",
-      "required": true
-    },
-    {
-      "source": "crates/validator/tests/video_target_keyframes.rs",
-      "target": "crates/validator/tests/video_target_keyframes.rs",
-      "sha256": "4c881831d7d3464e7242ca861e83e4c082aeb5e7b9764feb61d81785872e777f",
-      "required": true
-    },
-    {
-      "source": "AUTHORING.en.md",
-      "target": "AUTHORING.en.md",
-      "sha256": "ac49e36446eb676582f92c0e638c8fdb2b63bce1d840352650ef92c407ea0ff7",
-      "required": true
-    },
-    {
-      "source": "crates/validator/src/operation_preflight.rs",
-      "target": "crates/validator/src/operation_preflight.rs",
-      "sha256": "06cee6a22e4c112d3b46258405a16d5926753035f0f1fd6d1537a83df33bc471",
-      "required": true
-    },
-    {
-      "source": "crates/validator/src/video_speech.rs",
-      "target": "crates/validator/src/video_speech.rs",
-      "sha256": "b6ac660139dd38ff76790fd267aafbb537f3c1ccb4b1134b07871d53b059b384",
-      "required": true
-    },
-    {
-      "source": "crates/validator/tests/operation_preflight.rs",
-      "target": "crates/validator/tests/operation_preflight.rs",
-      "sha256": "8cbd8ac7badefb8e617e0471164477e6ab365ce912ba2af5203d22cfdb520130",
-      "required": true
-    },
-    {
-      "source": "profiles/video-speech-v1/README.en.md",
-      "target": "profiles/video-speech-v1/README.en.md",
-      "sha256": "2dae34cb7d7f585320bdce9a1057a1cfa8e3243c51a530434cf60ebde6b75ebe",
-      "required": true
-    },
-    {
-      "source": "profiles/video-speech-v1/README.zh-CN.md",
-      "target": "profiles/video-speech-v1/README.zh-CN.md",
-      "sha256": "2fec017156c2e9a110df6a3e8c621595153713a889f84eb9b9c786bee24ed40d",
-      "required": true
-    },
-    {
-      "source": "profiles/video-speech-v1/input.schema.json",
-      "target": "profiles/video-speech-v1/input.schema.json",
-      "sha256": "74a645b0ae4e562037c8c148249661c4adf4e781f49f598370623c9023f8f5a4",
-      "required": true
-    },
-    {
-      "source": "profiles/video-speech-v1/output.schema.json",
-      "target": "profiles/video-speech-v1/output.schema.json",
-      "sha256": "cc45859927163a8e4f1e776251511069d9e891e3a537a01e7175d4f38f5cc76b",
-      "required": true
-    },
-    {
-      "source": "profiles/video-speech-v1/preflight.schema.json",
-      "target": "profiles/video-speech-v1/preflight.schema.json",
-      "sha256": "0f374fc60bd969ea01a40fd9ecdb26246ed9b6073c94fea759af53b8de9b49cb",
-      "required": true
-    },
-    {
-      "source": "schemas/operation-preflight.schema.json",
-      "target": "schemas/operation-preflight.schema.json",
-      "sha256": "e71fdb4bc936611b78594ede6f55a74e7173a76bbb239f0ba164adca352b9be4",
-      "required": true
-    },
-    {
-      "source": "templates/rust/vendor-sdk/sdk/rust/src/submission_rejection.rs",
-      "target": "templates/rust/vendor-sdk/sdk/rust/src/submission_rejection.rs",
-      "sha256": "e0a91cc6475ed5e67a2c327e20c9efbfbcdd66ce5d7813d2b9d7eac91617dab2",
-      "required": true
-    },
-    {
-      "source": "sdk/rust/src/submission_rejection.rs",
-      "target": "sdk/rust/src/submission_rejection.rs",
-      "sha256": "e0a91cc6475ed5e67a2c327e20c9efbfbcdd66ce5d7813d2b9d7eac91617dab2",
-      "required": true
-    },
-    {
-      "source": "crates/media/Cargo.toml",
-      "target": "crates/media/Cargo.toml",
-      "sha256": "d919835f097c228cd0e4bb5adb7f3a49c0fbe9514292ec594637398210a05969",
-      "required": true
-    },
-    {
-      "source": "crates/media/src/lib.rs",
-      "target": "crates/media/src/lib.rs",
-      "sha256": "27cec4f672d64bc841c6a0d2f1b67525b4bf6bb85117a6c298a98b1c2b844546",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/README.md",
-      "target": "profiles/speech-analysis-v1/README.md",
-      "sha256": "4f18d30205c0e6b84dc1ded37e58ec5a6e42c39f0084922277ab4d4024047935",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/diarize.input.schema.json",
-      "target": "profiles/speech-analysis-v1/diarize.input.schema.json",
-      "sha256": "c2d18acd6d667a6d6b5d265e87ac5a6da7fcee4429d26f2337568e1bad10c94f",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/diarize.output.schema.json",
-      "target": "profiles/speech-analysis-v1/diarize.output.schema.json",
-      "sha256": "42355d8b291c4624d3c761a6176e4ced7adadf7bc9e53333b8067e5e58893cfa",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/resume.schema.json",
-      "target": "profiles/speech-analysis-v1/resume.schema.json",
-      "sha256": "f921c5cc7d877dd004f220fea6304d260c908ce45a2898e53bbd95b38a98e327",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/fixtures/transcribe-capability.json",
-      "target": "profiles/speech-analysis-v1/fixtures/transcribe-capability.json",
-      "sha256": "9169bf938055078f33892f50e2cf8dd98e7136c89e066dc95b7be75a9cd5a693",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/fixtures/transcribe-result.json",
-      "target": "profiles/speech-analysis-v1/fixtures/transcribe-result.json",
-      "sha256": "ec8bbfa8f10df72d35d15bd1feab6adb9a1533a67eeb611b78bdc3e79030cbb4",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/transcribe.input.schema.json",
-      "target": "profiles/speech-analysis-v1/transcribe.input.schema.json",
-      "sha256": "c55edfe76ed70230fcb4a4b7c46c5207f2e5e90de1bd15cda91c7743a66a1e23",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/transcribe.output.schema.json",
-      "target": "profiles/speech-analysis-v1/transcribe.output.schema.json",
-      "sha256": "13810cacacb7a3c720117f7d6c7668ce83d0e734f8562e2a0c8696d3d387e6bc",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/transcribe.resume.schema.json",
-      "target": "profiles/speech-analysis-v1/transcribe.resume.schema.json",
-      "sha256": "3e85938eefb1467f21e84f156115c1ba0c53638e7b2b544ac6f93be9d11593bd",
-      "required": true
-    },
-    {
-      "source": "SUBMISSION-RESOLUTION.zh-CN.md",
-      "target": "SUBMISSION-RESOLUTION.zh-CN.md",
-      "sha256": "45a21dab111ddfa2a2f192fbdc27cd4e268b32b581fb875702682f3d4f25d6c2",
-      "required": true
-    },
-    {
-      "source": "schemas/submission-resolution.schema.json",
-      "target": "schemas/submission-resolution.schema.json",
-      "sha256": "8addc8d373c34885d726fe3131c050b978bab38857ade21d02f0b29d5271df85",
-      "required": true
-    },
-    {
-      "source": "crates/reference-host/src/submission_resolution.rs",
-      "target": "crates/reference-host/src/submission_resolution.rs",
-      "sha256": "147f709daffb9157bc448c097caa34e6e4b45d631878a2ae38613a8710e33f32",
-      "required": true
-    },
-    {
-      "source": "crates/validator/src/submission_resolution.rs",
-      "target": "crates/validator/src/submission_resolution.rs",
-      "sha256": "9f8f3fa946c72f7bdad38edd281be61d34346abbe9d761eeaa144ca01a504b14",
-      "required": true
-    },
-    {
-      "source": "crates/tools/src/session_inspect.rs",
-      "target": "crates/tools/src/session_inspect.rs",
-      "sha256": "90a9ad290a1a0c6eef23035116bc8973ed28cde2c9734702c15ceb28a8e120a4",
-      "required": true
-    },
-    {
-      "source": "crates/reference-host/src/managed_route.rs",
-      "target": "crates/reference-host/src/managed_route.rs",
-      "sha256": "b65e665d0d092b2bcd103df8e83896d1725e6200485bc079a264608aa57397f1",
-      "required": true
-    },
-    {
-      "source": "docs/20261114-opaque-file-upload-plan.md",
-      "target": "docs/20261114-opaque-file-upload-plan.md",
-      "sha256": "865909cdf94704cd95fd714ae536ea80dc863967e6fb0cb167b50c60d3057e03",
-      "required": true
-    },
-    {
-      "source": "crates/validator/src/media_projection.rs",
-      "target": "crates/validator/src/media_projection.rs",
-      "sha256": "fd6fbb34b1e47e0102c4d46ae5ac49dece4665c92e07f665b85d09d28a6c9b33",
-      "required": true
-    },
-    {
-      "source": "profiles/media-projection-v1/README.en.md",
-      "target": "profiles/media-projection-v1/README.en.md",
-      "sha256": "9ba9a1a842a2211fef6785bc77d5cd14420f60036b6eca1bea1eb6477c797b48",
-      "required": true
-    },
-    {
-      "source": "profiles/media-projection-v1/README.zh-CN.md",
-      "target": "profiles/media-projection-v1/README.zh-CN.md",
-      "sha256": "4eb89d9602bd20715b71ba0d58c0e60878f3516d8d60fbd2e861e402c0cf7cc2",
-      "required": true
-    },
-    {
-      "source": "profiles/media-projection-v1/input.example.schema.json",
-      "target": "profiles/media-projection-v1/input.example.schema.json",
-      "sha256": "30a47035e14fdfa1599f9906b3e0174f02ab74e8b48e97050d186eb30277cc20",
-      "required": true
-    },
-    {
-      "source": "profiles/media-projection-v1/output.schema.json",
-      "target": "profiles/media-projection-v1/output.schema.json",
-      "sha256": "5b11f6f22e2768ae00c1a80bf12e8f92ee64838bd9eae67b253c82a6b2dafa3e",
-      "required": true
-    },
-    {
-      "source": "profiles/media-projection-v1/projection.schema.json",
-      "target": "profiles/media-projection-v1/projection.schema.json",
-      "sha256": "446184e960f143c5fd71c2b1fa92e739e45d4068abd5906c2fd533cc549a3f72",
-      "required": true
-    },
-    {
-      "source": "crates/validator/src/canonical.rs",
-      "target": "crates/validator/src/canonical.rs",
-      "sha256": "45ffead5652da48460210c83adc468aa83a9e1d7af247e01fe0692dc3ab4d97d",
-      "required": true
-    },
-    {
-      "source": "crates/validator/src/operation_input.rs",
-      "target": "crates/validator/src/operation_input.rs",
-      "sha256": "a604a4b336d4b36f9b471f3fa3e0473dd3ec9e831c3972510b25688cd43968c5",
-      "required": true
-    },
-    {
-      "source": "schemas/operation-input.schema.json",
-      "target": "schemas/operation-input.schema.json",
-      "sha256": "53d9f1c340fc60ac6a6ece3ee01af2579508605d22195713d2c1cf3612daab82",
-      "required": true
-    },
-    {
-      "source": "profiles/operation-input-v1/README.en.md",
-      "target": "profiles/operation-input-v1/README.en.md",
-      "sha256": "42a340d329e0da90122ea11d736650f387dc578a4de2635b48b01eff4ce149c5",
-      "required": true
-    },
-    {
-      "source": "profiles/operation-input-v1/README.zh-CN.md",
-      "target": "profiles/operation-input-v1/README.zh-CN.md",
-      "sha256": "59ddd3d83dab51e4d2ee09cbbba0d8d7d2b72de14711a1991c904c95fc962bcc",
-      "required": true
-    },
-    {
-      "source": "profiles/operation-input-v1/examples.json",
-      "target": "profiles/operation-input-v1/examples.json",
-      "sha256": "9f346d7c76588299f9f2bc7f83249590bbb3d04c53503ac269810f28108d9839",
-      "required": true
-    },
-    {
-      "source": "profiles/media-target-range-repair-v1/apply.schema.json",
-      "target": "profiles/media-target-range-repair-v1/apply.schema.json",
-      "sha256": "84046a369733f2de47d7ee7a860df84b2a889e3e5cc30a9edfccf689051ca7e6",
-      "required": true
-    },
-    {
-      "source": "profiles/media-target-range-repair-v1/declaration.schema.json",
-      "target": "profiles/media-target-range-repair-v1/declaration.schema.json",
-      "sha256": "ca4c488daaf4f09a807717ec818349c37bee325589d10d09e08f89654936e3bb",
-      "required": true
-    },
-    {
-      "source": "profiles/media-target-range-repair-v1/fixtures/receipts.json",
-      "target": "profiles/media-target-range-repair-v1/fixtures/receipts.json",
-      "sha256": "5e8afda51f36a1a4fedc497a846c02e770c9879ac829c2526bc1d8f469c0625d",
-      "required": true
-    },
-    {
-      "source": "profiles/media-target-range-repair-v1/freeze.schema.json",
-      "target": "profiles/media-target-range-repair-v1/freeze.schema.json",
-      "sha256": "57c997cc074c48b208a23ed38d4a87f578833d982f42fba9551b002b0d1b59a6",
-      "required": true
-    },
-    {
-      "source": "profiles/media-target-range-repair-v1/patch.schema.json",
-      "target": "profiles/media-target-range-repair-v1/patch.schema.json",
-      "sha256": "30c36e3b11d20b2c1c2703264ee7cd0c216d79dfdc36aa9482e8707076b8960c",
-      "required": true
-    },
-    {
-      "source": "profiles/media-target-range-repair-v1/seed.schema.json",
-      "target": "profiles/media-target-range-repair-v1/seed.schema.json",
-      "sha256": "357e4d59ac6fe60ed2c4263cac757d2038a4b21a26107a4d2aa09db2c5088ba8",
-      "required": true
-    },
-    {
-      "source": "profiles/media-target-range-repair-v1/trajectory.schema.json",
-      "target": "profiles/media-target-range-repair-v1/trajectory.schema.json",
-      "sha256": "b2a9a9241457ef8dad9c1d2c3bf017d5b638c4777888d4337eef99172c059f5c",
-      "required": true
-    },
-    {
-      "source": "crates/validator/src/media_target_range_repair.rs",
-      "target": "crates/validator/src/media_target_range_repair.rs",
-      "sha256": "71460848ae525c8d46b4bc2baf675027cea0d7241724f251fc0d58aedc6ff4c7",
-      "required": true
-    },
-    {
-      "source": "crates/validator/tests/media_target_range_repair.rs",
-      "target": "crates/validator/tests/media_target_range_repair.rs",
-      "sha256": "ed7541a8d0b3d5b0e011bbe28fd423f45cc9e8f0e60953c6081738f656746f47",
-      "required": true
-    },
-    {
-      "source": "crates/validator/src/form_options.rs",
-      "target": "crates/validator/src/form_options.rs",
-      "sha256": "ad2b627998736ca6be4e733bbf8df4ea97bb406547eddfc4cfc5249125400378",
-      "required": true
-    },
-    {
-      "source": "crates/validator/tests/form_options.rs",
-      "target": "crates/validator/tests/form_options.rs",
-      "sha256": "131c4773d3f1c975c6364075b9942a6a423924b2a9dfb80d274d7dcd4af129ba",
-      "required": true
-    },
-    {
-      "source": "examples/form-options/Cargo.lock",
-      "target": "examples/form-options/Cargo.lock",
-      "sha256": "3b821058b3be07545abec0b549645f2f1708b1911980561799ce1d61d66fdd3b",
-      "required": true
-    },
-    {
-      "source": "examples/form-options/Cargo.toml",
-      "target": "examples/form-options/Cargo.toml",
-      "sha256": "b35ee7114d59799c4955e22db717cb6714f1d16f62a377e1af756c65809b2028",
-      "required": true
-    },
-    {
-      "source": "examples/form-options/capabilities.json",
-      "target": "examples/form-options/capabilities.json",
-      "sha256": "d4f8ec5941cd6c96968e5abd12b42e67d75b6ff88249b9b64fc6357d92332760",
-      "required": true
-    },
-    {
-      "source": "examples/form-options/manifest.json",
-      "target": "examples/form-options/manifest.json",
-      "sha256": "58081f615a7dce94eba12f83f1ec61c1c1ba382f42be62ae1e0b5de11792a93b",
-      "required": true
-    },
-    {
-      "source": "examples/form-options/src/lib.rs",
-      "target": "examples/form-options/src/lib.rs",
-      "sha256": "a9f0e7d207cbe041c8c2b6884e9cb8a752c24e592c58d4192bd72a23994d2177",
-      "required": true
-    },
-    {
-      "source": "crates/media/src/transcription_policy.rs",
-      "target": "crates/media/src/transcription_policy.rs",
-      "sha256": "b6feded95b67fd971276fd5a0302387ff1b329780f71165b5a0ddd6b1c76a257",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/fixtures/transcribe-policy-capability.json",
-      "target": "profiles/speech-analysis-v1/fixtures/transcribe-policy-capability.json",
-      "sha256": "0de852e011b87fa343b63847b6066738c8ebd96ab85a0e636df5b48e3edda48b",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/transcribe-policy.input.schema.json",
-      "target": "profiles/speech-analysis-v1/transcribe-policy.input.schema.json",
-      "sha256": "be2956fa53c770345f359db2aa66d1fd1c95d4cfba75683b09ef1c4f84218cd5",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/transcribe-policy.output.schema.json",
-      "target": "profiles/speech-analysis-v1/transcribe-policy.output.schema.json",
-      "sha256": "4525fd177c4c671aeb5d74a96e523592b16a77c921b1d6f129fb1cb4c25f8c35",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/transcribe-policy.configuration.schema.json",
-      "target": "profiles/speech-analysis-v1/transcribe-policy.configuration.schema.json",
-      "sha256": "0c6bf69f5336c00d77f5bdcdb17f1fdda3d1462a47796b35cf8ff5d230f2cfa9",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/subtitle.input.schema.json",
-      "target": "profiles/speech-analysis-v1/subtitle.input.schema.json",
-      "sha256": "2aaaa586a8298ca72668cec2537d731ec80918f7ef71d269ec948565687b9211",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/subtitle.output.schema.json",
-      "target": "profiles/speech-analysis-v1/subtitle.output.schema.json",
-      "sha256": "3b7f80f34b552b119c7264557249adbffdc6f4ecc50d9d6ddcea46e67cdb119e",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/fixtures/subtitle-capability.json",
-      "target": "profiles/speech-analysis-v1/fixtures/subtitle-capability.json",
-      "sha256": "6925d8aaf1b0335aef947b569b9b21d2ca8619674a16543c640d71a73afcaa47",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-analysis-v1/fixtures/subtitle-result.json",
-      "target": "profiles/speech-analysis-v1/fixtures/subtitle-result.json",
-      "sha256": "b660c72c46c922a882f609cbe70efd3d3b7729fada1cfac66bc23d8a52e4396e",
-      "required": true
-    },
-    {
-      "source": "profiles/text-tools-v1/README.zh-CN.md",
-      "target": "profiles/text-tools-v1/README.zh-CN.md",
-      "sha256": "7f6fd00851ca4888e159973c4fdd583c0b3f95bf14446fcc2772d487dacb6248",
-      "required": true
-    },
-    {
-      "source": "profiles/text-tools-v1/agent-turn.schema.json",
-      "target": "profiles/text-tools-v1/agent-turn.schema.json",
-      "sha256": "3cb2f192c970bfa4406e1c66b726c847ebab546cc0b5164ca3f2e43a1e2260d5",
-      "required": true
-    },
-    {
-      "source": "sdk/rust/src/text_tools.rs",
-      "target": "sdk/rust/src/text_tools.rs",
-      "sha256": "6042c3124c777d87087683fe45a783ea77f88c2a1f5a3e7b61ed13a5bdbd67f6",
-      "required": true
-    },
-    {
-      "source": "sdk/rust/tests/text_tools.rs",
-      "target": "sdk/rust/tests/text_tools.rs",
-      "sha256": "06bf91778ac5e03ebea1f1cc5a18e30a1b8342aaa3974b3b1cc636dd0834dafc",
-      "required": true
-    },
-    {
-      "source": "sdk/rust/src/text_stream/chat.rs",
-      "target": "sdk/rust/src/text_stream/chat.rs",
-      "sha256": "65cd8d512d13038568054cea5bf01912230c597595f6e73189aeb8859fb8b375",
-      "required": true
-    },
-    {
-      "source": "sdk/rust/src/text_stream/messages.rs",
-      "target": "sdk/rust/src/text_stream/messages.rs",
-      "sha256": "81208eec93900f24a86e5c0be0497df2b7f68c24230666240f597f84345f0c39",
-      "required": true
-    },
-    {
-      "source": "sdk/rust/src/text_stream/tests.rs",
-      "target": "sdk/rust/src/text_stream/tests.rs",
-      "sha256": "feb72ff911dd57fd386bd02b6fddb6de2d1a536fc113d828cb1fa10b4076db99",
-      "required": true
-    },
-    {
-      "source": "sdk/rust/src/text_stream.rs",
-      "target": "sdk/rust/src/text_stream.rs",
-      "sha256": "a061bc5e9d9d1ec2290e03e4f8c6aacb1901aaa4fddd821c5f458debf9944545",
-      "required": true
-    },
-    {
-      "source": "templates/rust/vendor-sdk/sdk/rust/src/text_stream/chat.rs",
-      "target": "templates/rust/vendor-sdk/sdk/rust/src/text_stream/chat.rs",
-      "sha256": "65cd8d512d13038568054cea5bf01912230c597595f6e73189aeb8859fb8b375",
-      "required": true
-    },
-    {
-      "source": "templates/rust/vendor-sdk/sdk/rust/src/text_stream/messages.rs",
-      "target": "templates/rust/vendor-sdk/sdk/rust/src/text_stream/messages.rs",
-      "sha256": "81208eec93900f24a86e5c0be0497df2b7f68c24230666240f597f84345f0c39",
-      "required": true
-    },
-    {
-      "source": "templates/rust/vendor-sdk/sdk/rust/src/text_stream/tests.rs",
-      "target": "templates/rust/vendor-sdk/sdk/rust/src/text_stream/tests.rs",
-      "sha256": "feb72ff911dd57fd386bd02b6fddb6de2d1a536fc113d828cb1fa10b4076db99",
-      "required": true
-    },
-    {
-      "source": "templates/rust/vendor-sdk/sdk/rust/src/text_stream.rs",
-      "target": "templates/rust/vendor-sdk/sdk/rust/src/text_stream.rs",
-      "sha256": "a061bc5e9d9d1ec2290e03e4f8c6aacb1901aaa4fddd821c5f458debf9944545",
-      "required": true
-    },
-    {
-      "source": "templates/rust/vendor-sdk/sdk/rust/src/text_tools.rs",
-      "target": "templates/rust/vendor-sdk/sdk/rust/src/text_tools.rs",
-      "sha256": "6042c3124c777d87087683fe45a783ea77f88c2a1f5a3e7b61ed13a5bdbd67f6",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-v1/dub.input.schema.json",
-      "target": "profiles/speech-v1/dub.input.schema.json",
-      "sha256": "e56cc051b72338452d9338e4f1135b730781fbe8b03e9a2d8190d77903171875",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-v1/dub.output.schema.json",
-      "target": "profiles/speech-v1/dub.output.schema.json",
-      "sha256": "bb2814f139495afb162f5b5370eedb7cdf527cb0103c00e7a340c7cdcfee8db7",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-v1/separate.input.schema.json",
-      "target": "profiles/speech-v1/separate.input.schema.json",
-      "sha256": "130f22a77b9f006a36d257016c033d24923a5bc21745360a7a63f2245abecb0c",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-v1/separate.output.schema.json",
-      "target": "profiles/speech-v1/separate.output.schema.json",
-      "sha256": "3c20fb9d261f114ee65270cda86605f10c948db6898e031d48d7f66c5dc126a3",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-v1/synthesize-v2.input.schema.json",
-      "target": "profiles/speech-v1/synthesize-v2.input.schema.json",
-      "sha256": "5d5c6c49be26ddcc667a29c574272182b1bb29ae33870c74072e1b3dae27a93e",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-v1/synthesize-v2.output.schema.json",
-      "target": "profiles/speech-v1/synthesize-v2.output.schema.json",
-      "sha256": "95769463c3d375d2b930a986cc3a70ad8ba3d70b4b5ad6db30df65018eb506e3",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-v1/voice-delete.input.schema.json",
-      "target": "profiles/speech-v1/voice-delete.input.schema.json",
-      "sha256": "a514eb7c4a0d2d7a78153279414a129c8d5f02ae57a25262462e5fd16412a5c8",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-v1/voice-delete.output.schema.json",
-      "target": "profiles/speech-v1/voice-delete.output.schema.json",
-      "sha256": "a515d78b2abae46a2a1c9cbb9f4f8b610af92de946c5c44791989f41053936f2",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-v1/voice-enroll.input.schema.json",
-      "target": "profiles/speech-v1/voice-enroll.input.schema.json",
-      "sha256": "4ae4a13bf7a1861f5a3e65fc920d34a3a6b4a4d384f65a7428997ca8125e32fc",
-      "required": true
-    },
-    {
-      "source": "profiles/speech-v1/voice-enroll.output.schema.json",
-      "target": "profiles/speech-v1/voice-enroll.output.schema.json",
-      "sha256": "7767fb4c0ddd02860c1353c6a9dd9345e6f3736fe07b8089aaabf85dbb7f26d2",
-      "required": true
-    },
-    {
-      "source": "crates/validator/tests/music_contract.rs",
-      "target": "crates/validator/tests/music_contract.rs",
-      "sha256": "4548961536c2e3a5733905e391a735069c1bab7f04a9f3b53a4af033b576ee47",
-      "required": true
-    },
-    {
-      "source": "profiles/music-v1/complete.input.schema.json",
-      "target": "profiles/music-v1/complete.input.schema.json",
-      "sha256": "f4a139726ce6388e566b5c992aef9c1cf19f3ca3c7cd030ff9366c0e69f1b244",
-      "required": true
-    },
-    {
-      "source": "profiles/music-v1/cover.input.schema.json",
-      "target": "profiles/music-v1/cover.input.schema.json",
-      "sha256": "e45f17586b34054be1a196b6b328d41aa89b192e7904284e9f9f253b6d83e019",
-      "required": true
-    },
-    {
-      "source": "profiles/music-v1/extend.input.schema.json",
-      "target": "profiles/music-v1/extend.input.schema.json",
-      "sha256": "0c09b56aee103c846bac07691588177865c53d3948ef0d3c87f3e6823498d67b",
-      "required": true
-    },
-    {
-      "source": "profiles/music-v1/extract.input.schema.json",
-      "target": "profiles/music-v1/extract.input.schema.json",
-      "sha256": "077324a121766800c20015b99a0a660479ce0f150f887e4314a950924ac87713",
-      "required": true
-    },
-    {
-      "source": "profiles/music-v1/generate.input.schema.json",
-      "target": "profiles/music-v1/generate.input.schema.json",
-      "sha256": "9893161a216dd992c87015684b2d0a5dae4eac1a7971762bf6098c7a687aa462",
-      "required": true
-    },
-    {
-      "source": "profiles/music-v1/lego.input.schema.json",
-      "target": "profiles/music-v1/lego.input.schema.json",
-      "sha256": "9ed290e52ecc546e52cd9a338f9166988152eecb4644eb829834a57514802c6b",
-      "required": true
-    },
-    {
-      "source": "profiles/music-v1/output.schema.json",
-      "target": "profiles/music-v1/output.schema.json",
-      "sha256": "45512e2a1c538d44a23bf7bab67090d9c95684a846326661a0dfa7f4b4138599",
-      "required": true
-    },
-    {
-      "source": "profiles/music-v1/README.md",
-      "target": "profiles/music-v1/README.md",
-      "sha256": "5bf1ab4cf823d58b34bd8311e3ef552261c2143530c3deabf9f35b574f19b949",
-      "required": true
-    },
-    {
-      "source": "profiles/music-v1/repaint.input.schema.json",
-      "target": "profiles/music-v1/repaint.input.schema.json",
-      "sha256": "a155be30d95ba57a1997b7b23a36e35f396dd9bc03bd74f0af07b8b81faf2f7a",
-      "required": true
-    },
-    {
-      "source": "profiles/music-v1/resume.schema.json",
-      "target": "profiles/music-v1/resume.schema.json",
-      "sha256": "d9a4583fa5222247f8caacb0567a42bdf23bae13376c7b81651a639400f505b4",
       "required": true
     }
   ]
