@@ -108,7 +108,7 @@ pub(crate) fn worker_path(sdk: &Path, worker: &Path, options: &Options) -> Resul
     }
     Ok(worker)
 }
-pub(crate) fn spawn(worker: &Path, package: &Path) -> Result<Child, Fault> {
+pub(crate) fn spawn(worker: &Path, package: &Path, compilation_cache: Option<&Path>) -> Result<Child, Fault> {
     if !package.is_absolute() {
         return Err(Fault::new(
             FaultKind::InvalidConfiguration,
@@ -128,9 +128,11 @@ pub(crate) fn spawn(worker: &Path, package: &Path) -> Result<Child, Fault> {
         ));
     }
     let mut command = Command::new(worker);
+    command.arg("--package").arg(&package);
+    if let Some(directory) = compilation_cache {
+        command.arg("--trusted-compilation-cache").arg(directory);
+    }
     command
-        .arg("--package")
-        .arg(&package)
         .current_dir(&package)
         .env_clear()
         .stdin(Stdio::piped())

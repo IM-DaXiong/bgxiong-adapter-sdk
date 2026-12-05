@@ -166,6 +166,7 @@ impl Arguments {
             if ![
                 "--sdk",
                 "--worker",
+                "--trusted-compilation-cache",
                 "--package",
                 "--workspace",
                 "--config",
@@ -621,6 +622,21 @@ async fn dispatch(
     }
     Ok(response)
 }
+fn compilation_cache_root(cache: &Path, sdk: &Path, package: &Path, workspace_root: &Path) -> crate::Result<PathBuf> {
+    workspace::plain_path(cache)?;
+    let invalid = || workspace::invalid("--trusted-compilation-cache",
+        "Select an existing host-private compilation cache outside the SDK, package and workspace directories");
+    let cache = cache.canonicalize().map_err(|_| invalid())?;
+    let sdk = sdk.canonicalize().map_err(|_| invalid())?;
+    let package = package.canonicalize().map_err(|_| invalid())?;
+    let workspace = workspace_root.canonicalize().map_err(|_| invalid())?;
+    let overlaps = |root: &Path| cache.starts_with(root) || root.starts_with(&cache);
+    if !cache.is_dir() || overlaps(&sdk) || overlaps(&package) || overlaps(&workspace) {
+        return Err(invalid());
+    }
+    Ok(cache)
+}
+
 pub async fn execute(args: &[String]) -> crate::Result<Value> {
     execute_inner(args, None).await
 }
@@ -782,6 +798,12 @@ async fn execute_inner(
     let directory = diagnostic_directory(&workspace, input["requestId"].as_str().unwrap())?;
     let auditor = crate::host_channel::AuditChannel::open(&directory, args.host_channel).await?;
     let host = host.with_before_send(Arc::new(auditor));
+    let host = if let Some(cache) = args.paths.get("--trusted-compilation-cache") {
+        let cache = compilation_cache_root(cache, args.path("--sdk"), args.path("--package"), workspace.root())?;
+        host.with_trusted_compilation_cache(cache)
+    } else {
+        host
+    };
     workspace::atomic_json(&workspace, &directory.join("input.invocation.json"), &input)?;
     workspace::atomic_json(
         &workspace,
@@ -836,4 +858,42 @@ async fn execute_inner(
     workspace::atomic_json(&workspace, args.path("--output"), &response)?;
     workspace::atomic_json(&workspace, &directory.join("response.json"), &response)?;
     Ok(response)
+}
+
+#[cfg(test)]
+mod compilation_cache_tests {
+    use super::*;
+
+    #[test]
+    fn permits_only_a_separate_host_cache() {
+        let scratch = tempfile::tempdir().unwrap();
+        let sdk = scratch.path().join("sdk");
+        let cache = scratch.path().join("compiled");
+        let inside_sdk = sdk.join("compiled");
+        let package = scratch.path().join("example-package");
+        let workspace = scratch.path().join("workspace");
+        for path in [&cache, &inside_sdk, &package, &workspace] {
+            fs::create_dir_all(path).unwrap();
+        }
+        let approved = compilation_cache_root(&cache, &sdk, &package, &workspace).unwrap();
+        assert_eq!(approved, cache.canonicalize().unwrap());
+        assert!(compilation_cache_root(&sdk, &sdk, &package, &workspace).is_err());
+        assert!(compilation_cache_root(&inside_sdk, &sdk, &package, &workspace).is_err());
+        assert!(compilation_cache_root(scratch.path(), &sdk, &package, &workspace).is_err());
+        assert!(compilation_cache_root(&package, &sdk, &package, &workspace).is_err());
+        assert!(compilation_cache_root(&workspace, &sdk, &package, &workspace).is_err());
+        assert!(compilation_cache_root(&cache, &sdk, &package, &cache).is_err());
+        assert!(compilation_cache_root(&sdk.join("missing"), &sdk, &package, &workspace).is_err());
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn refuses_a_link_instead_of_a_local_cache() {
+        let scratch = tempfile::tempdir().unwrap();
+        let sdk = scratch.path().join("sdk");
+        let cache = sdk.join("compiled");
+        fs::create_dir(&sdk).unwrap();
+        std::os::unix::fs::symlink(scratch.path(), &cache).unwrap();
+        assert!(compilation_cache_root(&cache, &sdk, scratch.path(), scratch.path()).is_err());
+    }
 }

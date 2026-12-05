@@ -17,7 +17,7 @@ hex = "=0.4.3"
 minisign-verify = "=0.2.5"
 semver = "=1.0.28"
 anyhow = "=1.0.104"
-wasmtime = { version = "=48.0.6", default-features = false, features = ["cranelift", "component-model", "runtime", "anyhow"] }
+wasmtime = { version = "=48.0.6", default-features = false, features = ["cranelift", "component-model", "runtime", "anyhow", "cache"] }
 tokio = { version = "=1.52.1", features = ["rt-multi-thread", "macros", "process", "io-util", "sync", "time", "net"] }
 tokio-util = { version = "=0.7.18", features = ["rt"] }
 uuid = { version = "=1.23.1", features = ["v4", "serde"] }

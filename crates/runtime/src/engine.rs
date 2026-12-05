@@ -221,7 +221,20 @@ pub struct Runtime {
 }
 impl Runtime {
     pub fn new() -> Outcome<Self> {
+        Self::with_trusted_compilation_cache(None)
+    }
+
+    pub(crate) fn with_trusted_compilation_cache(directory: Option<&Path>) -> Outcome<Self> {
         let mut config = Config::new();
+        if let Some(directory) = directory {
+            let mut settings = wasmtime::CacheConfig::new();
+            settings.with_directory(directory.to_path_buf());
+            settings.with_file_count_soft_limit(32);
+            settings.with_files_total_size_soft_limit(128 * 1024 * 1024);
+            let cache = wasmtime::Cache::new(settings)
+                .map_err(|error| RuntimeFault::new("RESOURCE_UNAVAILABLE", error.to_string()))?;
+            config.cache(Some(cache));
+        }
         config
             .wasm_component_model(true)
             .consume_fuel(true)

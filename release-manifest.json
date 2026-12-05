@@ -67,13 +67,13 @@
     {
       "source": "Cargo.lock",
       "target": "Cargo.lock",
-      "sha256": "bd199a1d7ebeb6f079dd1841e577aee4f41940f2b0b388133f73f644fc8c7ecf",
+      "sha256": "f9c2dd1d30ccb3006a3a797653752fedec1f347f262964ffc936c75b56323702",
       "required": true
     },
     {
       "source": "Cargo.toml",
       "target": "Cargo.toml",
-      "sha256": "17689dea88c752a455076104de08678705caa74f93a260c443d4bce2e5074955",
+      "sha256": "f361ba98f97c6f245087133b5f1a399157709636998b2ac702f59df1b44c882c",
       "required": true
     },
     {
@@ -109,7 +109,7 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "50e4d34b1ce5c49ef4a75a02ae7524bca30efd5c3683a2979b05872fb6912e38",
+      "sha256": "384cb25859d29c4aae2c93fc54b1218e0fa2431de88ae2dc79c06f09b6108aa7",
       "required": true
     },
     {
@@ -205,7 +205,7 @@
     {
       "source": "crates/reference-host/src/dispatch.rs",
       "target": "crates/reference-host/src/dispatch.rs",
-      "sha256": "4b240763dd09fb035515dd93e24e565ae0ddef877a5446ab33f6cb631ba924fe",
+      "sha256": "e69ba077dc83b396382cc22e285775811a31287965b7707c5d24dddde2787e93",
       "required": true
     },
     {
@@ -337,13 +337,13 @@
     {
       "source": "crates/runtime/src/bin/bgx-adapter-v2-worker.rs",
       "target": "crates/runtime/src/bin/bgx-adapter-v2-worker.rs",
-      "sha256": "af6f20a8a8c763facd08b3b415e489409f2e098ad8b913217f6043ebde60080c",
+      "sha256": "2a944e8193f121bc758ca075006d936cbf4734d57be670e114b9d54fe3a67736",
       "required": true
     },
     {
       "source": "crates/runtime/src/engine.rs",
       "target": "crates/runtime/src/engine.rs",
-      "sha256": "392123d9468922543332fa848358e8a7a5e5c219819d69c4e8e7f22e1f62416e",
+      "sha256": "064569c39501fdcdabe5fefb28790ea49f99b53cc3ba434febbeeea0c6e69f15",
       "required": true
     },
     {
@@ -361,7 +361,7 @@
     {
       "source": "crates/runtime/src/server.rs",
       "target": "crates/runtime/src/server.rs",
-      "sha256": "fac2f659e838eee789270c5207b241b893d4f5a31fb4328c23564b7f39b04dce",
+      "sha256": "b75b14073bd2cb5b0778ace7188be1cd8c0ca1c4b1e88e8c1aa58cd17bd6a4cd",
       "required": true
     },
     {
@@ -397,7 +397,7 @@
     {
       "source": "crates/tools/src/main.rs",
       "target": "crates/tools/src/main.rs",
-      "sha256": "6bb866d660606ba6a3d89d274c34c9e4a239beb5a9fe6886adca4e6cc351ff9d",
+      "sha256": "0565bc50faa392553ea8986ee4de359b6af61d242c687836ee900ba9fe90aed6",
       "required": true
     },
     {
@@ -409,7 +409,7 @@
     {
       "source": "crates/tools/src/run.rs",
       "target": "crates/tools/src/run.rs",
-      "sha256": "4c7d62dbfacbbc49517f1fc7aaaa16ea12be1f6b739ff0b4e701c8af9ce227d9",
+      "sha256": "edfbdeb77e1959a880f0cb023be8299c2d820884cd79d1b83743999e088f79fb",
       "required": true
     },
     {
@@ -469,7 +469,7 @@
     {
       "source": "crates/transport/src/client.rs",
       "target": "crates/transport/src/client.rs",
-      "sha256": "17994b309fc42da6ca357979816a75dc336261b8e42aa883f56e25269c2c3d3f",
+      "sha256": "24dcc4e096cfb32fbfa49ff8f51313609a60ca4892aeddc5479a31814d44d6dc",
       "required": true
     },
     {
@@ -487,7 +487,7 @@
     {
       "source": "crates/transport/src/process.rs",
       "target": "crates/transport/src/process.rs",
-      "sha256": "fc1ebad46a7bd4ff7f0cd84e77465302e8aed754bc3464bfca4af4f1b093cde6",
+      "sha256": "94a3ee7bb3c8ecc2c70bec7c19507c0a3eb3ce5ebfca975d39dbc74b85aa8115",
       "required": true
     },
     {

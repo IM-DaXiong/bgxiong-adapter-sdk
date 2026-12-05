@@ -194,6 +194,7 @@ impl Drop for Lease {
 pub struct WorkerClient {
     worker: PathBuf,
     options: Options,
+    compilation_cache: Option<PathBuf>,
     active: Arc<Active>,
 }
 fn packet(value: Value) -> Result<WorkerEnvelopeV2, Fault> {
@@ -205,12 +206,19 @@ impl WorkerClient {
         Ok(Self {
             worker: process::worker_path(sdk, worker, &options)?,
             options,
+            compilation_cache: None,
             active: Arc::new(Active {
                 count: AtomicUsize::new(0),
                 idle: Notify::new(),
             }),
         })
     }
+    /// Select a compilation cache with the same trust guarantees as the worker binary.
+    pub fn with_trusted_compilation_cache(mut self, directory: PathBuf) -> Self {
+        self.compilation_cache = Some(directory);
+        self
+    }
+
     pub fn active_workers(&self) -> usize {
         self.active.count.load(Ordering::SeqCst)
     }
@@ -277,7 +285,7 @@ impl WorkerClient {
                 "Host request deadline expired before start",
             ));
         }
-        let mut child = process::spawn(&self.worker, &root)?;
+        let mut child = process::spawn(&self.worker, &root, self.compilation_cache.as_deref())?;
         let pid = child
             .id()
             .ok_or_else(|| Fault::new(FaultKind::Spawn, "Worker identity unavailable"))?;

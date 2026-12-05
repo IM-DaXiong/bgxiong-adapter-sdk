@@ -178,6 +178,15 @@ impl Host for Proxy {
 /// One process owns one invocation. Concurrent invocations use independent workers.
 /// Stdin stays open until the final response; there are no global interrupts.
 pub fn run_stdio(package_root: &Path) -> anyhow::Result<()> {
+    run_stdio_with_trusted_compilation_cache(package_root, None)
+}
+
+/// The embedding host provisions a private cache separate from runtime and package files.
+/// A cache contains compiled machine code and must be protected like the worker executable.
+pub fn run_stdio_with_trusted_compilation_cache(
+    package_root: &Path,
+    directory: Option<&Path>,
+) -> anyhow::Result<()> {
     let mut reader = io::stdin();
     let hello = read_frame(&mut reader)?.ok_or_else(|| anyhow::anyhow!("Missing handshake"))?;
     let value = serde_json::to_value(&hello)?;
@@ -262,7 +271,7 @@ pub fn run_stdio(package_root: &Path) -> anyhow::Result<()> {
         cancel: cancel.clone(),
         fault: fault.clone(),
     };
-    let result = match Runtime::new() {
+    let result = match Runtime::with_trusted_compilation_cache(directory) {
         Ok(mut runtime) => runtime.execute_file(
             &descriptor.module,
             &descriptor.module_hash,

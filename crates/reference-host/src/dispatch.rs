@@ -35,6 +35,7 @@ use std::{
     fs::{self, File, OpenOptions},
     future::Future,
     io::Write,
+    path::PathBuf,
     pin::Pin,
     sync::{
         atomic::{AtomicBool, Ordering},
@@ -240,6 +241,11 @@ impl ReferenceHost {
             }),
         })
     }
+    pub fn with_trusted_compilation_cache(mut self, directory: PathBuf) -> Self {
+        self.client = self.client.with_trusted_compilation_cache(directory);
+        self
+    }
+
     pub fn with_before_send(mut self, sink: Arc<dyn crate::before_send::BeforeSendSink>) -> Self {
         self.before_send = Some(sink);
         self
