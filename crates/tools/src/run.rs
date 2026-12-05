@@ -48,10 +48,19 @@ fn observation_failure(error: crate::Error) -> HostError {
     };
     serde_json::from_value(json!({"code":code,"message":"Development recording refused this interaction; inspect the recording diagnostic"})).expect("public host error")
 }
-struct RecordingObserver(Arc<Recorder>);
+struct RecordingObserver {
+    recorder: Option<Arc<Recorder>>,
+    stream_activity: bool,
+    last_activity: Mutex<Option<Instant>>,
+}
 impl PortObserver for RecordingObserver {
     fn started<'a>(&'a self, invocation: &'a Invocation) -> PortObservationFuture<'a> {
-        Box::pin(async move { self.0.started(invocation).map_err(observation_failure) })
+        Box::pin(async move {
+            if let Some(recorder) = &self.recorder {
+                recorder.started(invocation).map_err(observation_failure)?;
+            }
+            Ok(())
+        })
     }
     fn completed_port<'a>(
         &'a self,
@@ -60,9 +69,26 @@ impl PortObserver for RecordingObserver {
         result: &'a std::result::Result<Value, HostError>,
     ) -> PortObservationFuture<'a> {
         Box::pin(async move {
-            self.0
-                .completed_port(invocation, call, result)
-                .map_err(observation_failure)
+            if let Some(recorder) = &self.recorder {
+                recorder.completed_port(invocation, call, result).map_err(observation_failure)?;
+            }
+            if self.stream_activity
+                && invocation.r#operation == "submit"
+                && call.r#method == "host-http-stream.read"
+                && result.as_ref().ok()
+                    .and_then(|value| value["bytes"].as_array())
+                    .is_some_and(|bytes| !bytes.is_empty())
+            {
+                let mut last = self.last_activity.lock().map_err(|_| sink_error())?;
+                if last.is_none_or(|instant| instant.elapsed() >= Duration::from_secs(1)) {
+                    let mut out = std::io::stdout().lock();
+                    let frame = json!({"streamActivity":{"requestId":invocation.r#request_id}});
+                    serde_json::to_writer(&mut out, &frame).map_err(|_| sink_error())?;
+                    out.write_all(b"\n").and_then(|_| out.flush()).map_err(|_| sink_error())?;
+                    *last = Some(Instant::now());
+                }
+            }
+            Ok(())
         })
     }
     fn finished<'a>(
@@ -71,9 +97,10 @@ impl PortObserver for RecordingObserver {
         response: &'a Response,
     ) -> PortObservationFuture<'a> {
         Box::pin(async move {
-            self.0
-                .finished(invocation, response)
-                .map_err(observation_failure)
+            if let Some(recorder) = &self.recorder {
+                recorder.finished(invocation, response).map_err(observation_failure)?;
+            }
+            Ok(())
         })
     }
 }
@@ -295,9 +322,10 @@ impl EventSink for Sink {
                 policy.check(&event).map_err(|_| sink_error())?;
                 let mut file = file.lock().map_err(|_| sink_error())?;
                 serde_json::to_writer(&mut *file, &event).map_err(|_| sink_error())?;
-                file.write_all(b"\n")
-                    .and_then(|_| file.sync_all())
-                    .map_err(|_| sink_error())?;
+                file.write_all(b"\n").map_err(|_| sink_error())?;
+                if !live {
+                    file.sync_all().map_err(|_| sink_error())?;
+                }
                 if live {
                     let mut out = std::io::stdout().lock();
                     serde_json::to_writer(&mut out, &json!({"streamEvent":event})).map_err(|_| sink_error())?;
@@ -562,6 +590,7 @@ async fn dispatch(
             "Invocation cannot be decoded by the public wire types",
         )
     })?;
+    let stream_journal = args.stream_events.then(|| sink.file.clone());
     let receipt = host
         .invoke_observed(
             invocation,
@@ -573,6 +602,13 @@ async fn dispatch(
         )
         .await
         .map_err(host_error)?;
+    if let Some(journal) = stream_journal {
+        tokio::task::spawn_blocking(move || {
+            journal.lock().map_err(|_| sink_error())?.sync_all().map_err(|_| sink_error())
+        }).await.ok().and_then(Result::ok).ok_or_else(||
+            workspace::invalid("events", "Cannot sync the completed live event journal")
+        )?;
+    }
     let response = serde_json::to_value(receipt.response).expect("standard response");
     if input_preflight {
         if let Some(data) = response["dataJson"].as_str() {
@@ -703,9 +739,15 @@ async fn execute_inner(
             .map(Arc::new)
         })
         .transpose()?;
-    let observer: Option<Arc<dyn PortObserver>> = recorder
-        .as_ref()
-        .map(|r| Arc::new(RecordingObserver(r.clone())) as Arc<dyn PortObserver>);
+    let stream_activity = args.stream_events && input["capabilitySlot"] == "text"
+        && input["operation"] == "submit";
+    let observer: Option<Arc<dyn PortObserver>> = (recorder.is_some() || stream_activity).then(|| {
+        Arc::new(RecordingObserver {
+            recorder: recorder.clone(),
+            stream_activity,
+            last_activity: Mutex::new(None),
+        }) as Arc<dyn PortObserver>
+    });
     let binding = Binding::new(
         config.binding_id.clone(),
         package.verified(),
