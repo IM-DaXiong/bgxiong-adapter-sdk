@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/extend.input.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "lyrics": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "instrumental": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "outputFormat": {
+      "enum": [
+        "mp3",
+        "wav",
+        "flac"
+      ]
+    },
+    "sourceAudio": {
+      "type": "string",
+      "minLength": 1
+    },
+    "startSec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "durationSec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "bpm": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "timeSignature": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {}
+        },
+        "required": [
+          "namespace",
+          "key",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "sourceAudio",
+    "startSec"
+  ],
+  "additionalProperties": false,
+  "not": {
+    "required": [
+      "instrumental",
+      "lyrics"
+    ],
+    "properties": {
+      "instrumental": {
+        "const": true
+      }
+    }
+  }
+}

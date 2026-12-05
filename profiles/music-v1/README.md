@@ -1,0 +1,7 @@
+# Music operations
+
+`music.generate` uses the existing V2 lifecycle and the `generic` transport slot. The standard operations are `std/music.generate`, `std/music.cover`, `std/music.extend`, `std/music.repaint`, `std/music.extract`, `std/music.lego`, and `std/music.complete`. A package declares only operations and editable controls it supports. Generate accepts a prompt, lyrics, or a reference. Extract and lego use a single track. Complete can fill several tracks. Extend starts from a source and a time offset. Repaint replaces a bounded source interval. The host validates intervals against measured source duration before sending media.
+
+`sourceAudio` and `referenceAudio` carry IDs from the declared audio media slots. The host owns media leases. Time fields use seconds. `durationSec` is a requested target and availability depends on the selected operation. `instrumental: true` excludes supplied lyrics. Provider-specific inputs use declared extensions.
+
+The result uses the standard V2 `outputs` with leased audio items. The terminal `data.primaryOutputId` identifies one of those items. Each candidate has its own stable media ID. An asynchronous adapter returns an accepted task identity and a schema-versioned token, then reports status through query. A synchronous service can return completed with audio immediately. A partial preview can publish `outputs` while running with `data: null`. Only terminal success selects the primary audio item.

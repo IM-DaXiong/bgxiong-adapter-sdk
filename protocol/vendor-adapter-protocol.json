@@ -44,6 +44,7 @@
     "image.generate",
     "video.generate",
     "audio.synthesize",
+    "music.generate",
     "video.speech",
     "video.edit",
     "speech.diarize",
@@ -52,6 +53,118 @@
     "speech.transcribe.policy"
   ],
   "standardProfiles": [
+    {
+      "operationId": "std/music.generate",
+      "operationVersion": 1,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/generate.input.schema.json",
+        "digest": "9893161a216dd992c87015684b2d0a5dae4eac1a7971762bf6098c7a687aa462"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/output.schema.json",
+        "digest": "45512e2a1c538d44a23bf7bab67090d9c95684a846326661a0dfa7f4b4138599"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/resume.schema.json",
+        "digest": "d9a4583fa5222247f8caacb0567a42bdf23bae13376c7b81651a639400f505b4"
+      }
+    },
+    {
+      "operationId": "std/music.cover",
+      "operationVersion": 1,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/cover.input.schema.json",
+        "digest": "e45f17586b34054be1a196b6b328d41aa89b192e7904284e9f9f253b6d83e019"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/output.schema.json",
+        "digest": "45512e2a1c538d44a23bf7bab67090d9c95684a846326661a0dfa7f4b4138599"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/resume.schema.json",
+        "digest": "d9a4583fa5222247f8caacb0567a42bdf23bae13376c7b81651a639400f505b4"
+      }
+    },
+    {
+      "operationId": "std/music.extend",
+      "operationVersion": 1,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/extend.input.schema.json",
+        "digest": "0c09b56aee103c846bac07691588177865c53d3948ef0d3c87f3e6823498d67b"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/output.schema.json",
+        "digest": "45512e2a1c538d44a23bf7bab67090d9c95684a846326661a0dfa7f4b4138599"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/resume.schema.json",
+        "digest": "d9a4583fa5222247f8caacb0567a42bdf23bae13376c7b81651a639400f505b4"
+      }
+    },
+    {
+      "operationId": "std/music.repaint",
+      "operationVersion": 1,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/repaint.input.schema.json",
+        "digest": "a155be30d95ba57a1997b7b23a36e35f396dd9bc03bd74f0af07b8b81faf2f7a"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/output.schema.json",
+        "digest": "45512e2a1c538d44a23bf7bab67090d9c95684a846326661a0dfa7f4b4138599"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/resume.schema.json",
+        "digest": "d9a4583fa5222247f8caacb0567a42bdf23bae13376c7b81651a639400f505b4"
+      }
+    },
+    {
+      "operationId": "std/music.extract",
+      "operationVersion": 1,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/extract.input.schema.json",
+        "digest": "077324a121766800c20015b99a0a660479ce0f150f887e4314a950924ac87713"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/output.schema.json",
+        "digest": "45512e2a1c538d44a23bf7bab67090d9c95684a846326661a0dfa7f4b4138599"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/resume.schema.json",
+        "digest": "d9a4583fa5222247f8caacb0567a42bdf23bae13376c7b81651a639400f505b4"
+      }
+    },
+    {
+      "operationId": "std/music.lego",
+      "operationVersion": 1,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/lego.input.schema.json",
+        "digest": "9ed290e52ecc546e52cd9a338f9166988152eecb4644eb829834a57514802c6b"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/output.schema.json",
+        "digest": "45512e2a1c538d44a23bf7bab67090d9c95684a846326661a0dfa7f4b4138599"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/resume.schema.json",
+        "digest": "d9a4583fa5222247f8caacb0567a42bdf23bae13376c7b81651a639400f505b4"
+      }
+    },
+    {
+      "operationId": "std/music.complete",
+      "operationVersion": 1,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/complete.input.schema.json",
+        "digest": "f4a139726ce6388e566b5c992aef9c1cf19f3ca3c7cd030ff9366c0e69f1b244"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/output.schema.json",
+        "digest": "45512e2a1c538d44a23bf7bab67090d9c95684a846326661a0dfa7f4b4138599"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/resume.schema.json",
+        "digest": "d9a4583fa5222247f8caacb0567a42bdf23bae13376c7b81651a639400f505b4"
+      }
+    },
     {
       "operationId": "std/speech.transcribe.policy",
       "operationVersion": 1,

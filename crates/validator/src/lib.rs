@@ -40,6 +40,14 @@ pub fn validate_configuration(contract:&bgx_adapter_v2_sdk::CapabilityContractV2
 pub fn validate_input(contract: &bgx_adapter_v2_sdk::CapabilityContractV2,
                       request: &bgx_adapter_v2_sdk::OperationSubmitV2) -> Result<ValidatedOperationInput, ContractError> {
     let context = input::validate_input(contract, request)?;
+    if context.operation()["id"] == "std/music.repaint" {
+        let input = &context.request()["input"];
+        if !matches!((input["startSec"].as_f64(), input["endSec"].as_f64()),
+            (Some(start), Some(end)) if start < end)
+        {
+            return Err(ContractError::new("INVALID_INPUT", "/input/endSec", "music repaint end must follow its start"));
+        }
+    }
     media::validate_slots(context.contract())?;
     media::validate_references(&context)?;
     interaction::validate_shapes(&context)?;

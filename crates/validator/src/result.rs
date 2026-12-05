@@ -254,6 +254,20 @@ fn declared_result(
         ));
     }
     declared_output_slots(operation, value)?;
+    if operation["id"].as_str().is_some_and(|id| id.starts_with("std/music."))
+        && (value["kind"] == "completed" || value["status"] == "succeeded")
+        && !value["outputs"].as_array().into_iter().flatten().any(|output| {
+            output["kind"] == "media"
+                && output["media"]["kind"] == "audio"
+                && output["media"]["id"] == value["data"]["primaryOutputId"]
+        })
+    {
+        return Err(ContractError::new(
+            "INVALID_INPUT",
+            "/data/primaryOutputId",
+            "the primary music output must identify a delivered audio item",
+        ));
+    }
     let namespace = operation["id"]
         .as_str()
         .unwrap()

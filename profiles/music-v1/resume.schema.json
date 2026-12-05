@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgxiong.local/vendor-adapter/v2/profiles/music-v1/resume.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "token": {}
+  },
+  "required": [
+    "schemaVersion",
+    "token"
+  ],
+  "additionalProperties": false
+}
