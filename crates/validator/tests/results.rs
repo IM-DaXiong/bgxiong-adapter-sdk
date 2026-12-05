@@ -243,3 +243,76 @@ fn applied_parameters_and_reported_usage_never_silently_change_input_or_sum_snap
     media.observe(&[output.clone()]).unwrap();let mut renewed=output;renewed["media"]["handle"]=json!("new-lease");media.observe(&[renewed.clone()]).unwrap();assert_eq!(media.outputs(),vec![renewed.clone()]);
     renewed["media"]["fileName"]=json!("changed.bin");assert!(media.observe(&[renewed]).is_err());
 }
+
+fn speech_segments_context() -> bgx_adapter_v2_validator::ValidatedOperationInput {
+    let fixture:Value=serde_json::from_str(include_str!("../../../examples/capabilities.json")).unwrap();
+    let mut c=fixture["capabilities"][0].clone();
+    c["capabilityKey"]=json!("video.speech");
+    c["operations"][0]["mediaSlots"]=json!([
+        {"role":"portrait","inputPointer":"/portrait","mediaKind":"image","minCount":1,"maxCount":1},
+        {"role":"driving_audio","inputPointer":"/drivingAudio","mediaKind":"audio","minCount":1,"maxCount":1}]);
+    c["operations"][0]["outputSlots"]=json!([{"role":"video","kind":"video","minCount":1,"maxCount":8}]);
+    c["operations"][0]["uiSchema"]["controls"]=json!([]);
+    for (name, path) in [("input", "input"), ("output", "output")] {
+        let profile = if name == "output" { "video-speech-segments-v1" } else { "video-speech-v1" };
+        let raw=json!({"$ref":format!("https://bgxiong.local/vendor-adapter/v2/profiles/{profile}/{path}.schema.json")}).to_string();
+        let digest=bgx_adapter_v2_validator::hash_bytes(raw.as_bytes());
+        for resource in c["schemas"].as_array_mut().unwrap() {
+            if resource["id"]==name {resource["schemaJson"]=json!(raw);resource["digest"]=json!(digest);}
+        }
+        c["operations"][0][format!("{name}Schema")]["digest"]=json!(digest);
+    }
+    let mut p:Value=serde_json::from_str::<Value>(include_str!("../../../examples/payloads.json")).unwrap()["validSubmit"].clone();
+    p["capabilityKey"]=json!("video.speech");p["inputSchemaDigest"]=c["operations"][0]["inputSchema"]["digest"].clone();
+    p["input"]=json!({"schemaVersion":1,"portrait":[{"mediaId":"portrait"}],"drivingAudio":[{"mediaId":"drive"}],
+        "audio":{"durationMs":2000,"sampleRateHz":48000,"channels":1,"sha256":"a".repeat(64)},"instruction":"","parameters":{}});
+    p["media"]=json!([
+        {"id":"portrait","kind":"image","handle":"image-lease","mime":"image/png","fileName":"portrait.png","byteLength":"10"},
+        {"id":"drive","kind":"audio","handle":"audio-lease","mime":"audio/wav","fileName":"drive.wav","byteLength":"10"}]);
+    let context=validate_input(&serde_json::from_value(c).unwrap(),&serde_json::from_value(p).unwrap()).unwrap();
+    bgx_adapter_v2_validator::video_speech::enable(context,&std::collections::BTreeSet::from([
+        "video-speech-v1".into(),"operation-preflight-v1".into(),"video-speech-segments-v1".into()])).unwrap()
+}
+
+fn receipt() -> Value {
+    json!({"portraitMediaId":"portrait","drivingAudioMediaId":"drive","drivingAudioSha256":"a".repeat(64),
+        "drivingAudioDurationMs":2000,"audioPolicy":"preserve_driving_audio"})
+}
+
+#[test]
+fn speech_segments_final_kind_keeps_single_video() {
+    let context=speech_segments_context();
+    let mut result=completed(json!([{"kind":"media","role":"video","media":{
+        "id":"video-final","kind":"video","handle":"video-lease","mime":"video/mp4","fileName":"speech.mp4","byteLength":"42"}}]));
+    result["data"]=json!({"schemaVersion":1,"kind":"final","video":{"mediaId":"video-final"},"receipt":receipt()});
+    validate_result(&context,&serde_json::from_value::<OperationResultV2>(result.clone()).unwrap()).unwrap();
+}
+
+#[test]
+fn speech_segments_cover_sample_range_without_gaps() {
+    let context=speech_segments_context();
+    let mut result=completed(json!([
+        {"kind":"media","role":"video","media":{"id":"video-0","kind":"video","handle":"v0","mime":"video/mp4","fileName":"0.mp4","byteLength":"1"}},
+        {"kind":"media","role":"video","media":{"id":"video-1","kind":"video","handle":"v1","mime":"video/mp4","fileName":"1.mp4","byteLength":"1"}}
+    ]));
+    result["data"]=json!({"schemaVersion":1,"kind":"segments","sampleRateHz":48000,"sampleCount":96000,
+        "segments":[
+            {"id":"seg-0","startSample":0,"endSample":48000,"video":{"mediaId":"video-0"}},
+            {"id":"seg-1","startSample":48000,"endSample":96000,"video":{"mediaId":"video-1"}}
+        ],"receipt":receipt()});
+    validate_result(&context,&serde_json::from_value::<OperationResultV2>(result.clone()).unwrap()).unwrap();
+
+    result["data"]["segments"][1]["startSample"]=json!(50000);
+    assert!(validate_result(&context,&serde_json::from_value::<OperationResultV2>(result).unwrap()).is_err());
+}
+
+#[test]
+fn legacy_speech_still_rejects_multi_video_without_segments_feature() {
+    let context=speech_context();
+    let mut result=completed(json!([
+        {"kind":"media","role":"video","media":{"id":"video-0","kind":"video","handle":"v0","mime":"video/mp4","fileName":"0.mp4","byteLength":"1"}},
+        {"kind":"media","role":"video","media":{"id":"video-1","kind":"video","handle":"v1","mime":"video/mp4","fileName":"1.mp4","byteLength":"1"}}
+    ]));
+    result["data"]=json!({"schemaVersion":1,"video":{"mediaId":"video-0"},"receipt":receipt()});
+    assert!(validate_result(&context,&serde_json::from_value::<OperationResultV2>(result).unwrap()).is_err());
+}

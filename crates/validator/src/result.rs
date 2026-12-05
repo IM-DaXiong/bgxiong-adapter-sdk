@@ -20,6 +20,7 @@ pub fn validate_retained_query(
     let registry = crate::input::registry(&contract)?;
     let original = ValidatedOperationInput {
         video_speech: false,
+        video_speech_segments: false,
         image_projection: false,
         media_projection: false,
         contract_digest: crate::hash_bytes(&serde_json::to_vec(&contract).expect("JSON contract")),
@@ -95,6 +96,7 @@ pub fn validate_task_input(
     }
     Ok(ValidatedOperationInput {
         video_speech: original.video_speech,
+        video_speech_segments: original.video_speech_segments,
         image_projection: original.image_projection,
         media_projection: original.media_projection,
         contract: original.contract.clone(),

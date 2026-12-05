@@ -55,6 +55,11 @@
       "semantics": "Portrait and driving audio to a new video preserving the selected driving audio; separate from TTS and reference audio"
     },
     {
+      "id": "video-speech-segments-v1",
+      "requiredImports": [],
+      "semantics": "Optional overlay on video-speech-v1: one whole-audio submit may return kind=final or a flat segments[] covering 0..sampleCount"
+    },
+    {
       "id": "submission-resolution-v1",
       "requiredImports": [],
       "semantics": "Before submit freeze durable service scope; reconcile the original request with CAS, accepted query reference or atomic late-submit-fencing tombstone; never resubmit unknown work"

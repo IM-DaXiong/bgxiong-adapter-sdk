@@ -48,6 +48,7 @@ pub(crate) fn public_documents() -> Vec<Value> {
     for source in [
         include_str!("../../../profiles/video-speech-v1/input.schema.json"),
         include_str!("../../../profiles/video-speech-v1/output.schema.json"),
+        include_str!("../../../profiles/video-speech-segments-v1/output.schema.json"),
         include_str!("../../../profiles/image-projection-v1/projection.schema.json"),
         include_str!("../../../profiles/media-projection-v1/projection.schema.json"),
         include_str!("../../../profiles/media-projection-v1/output.schema.json"),

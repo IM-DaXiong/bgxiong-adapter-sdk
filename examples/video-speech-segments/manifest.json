@@ -1,0 +1,8 @@
+{
+  "pluginId": "local.examples.video-speech-segments",
+  "version": "0.1.0",
+  "displayName": "Local speech segments sample",
+  "entry": "adapter.wasm",
+  "requiredFeatures": ["video-speech-v1", "operation-preflight-v1", "video-speech-segments-v1"],
+  "optionalFeatures": []
+}

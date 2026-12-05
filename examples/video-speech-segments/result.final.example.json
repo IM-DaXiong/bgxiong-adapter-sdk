@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "final",
+  "video": { "mediaId": "video-final" },
+  "receipt": {
+    "portraitMediaId": "portrait",
+    "drivingAudioMediaId": "drive",
+    "drivingAudioSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "drivingAudioDurationMs": 2000,
+    "audioPolicy": "preserve_driving_audio"
+  }
+}

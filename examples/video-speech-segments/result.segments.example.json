@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "segments",
+  "sampleRateHz": 48000,
+  "sampleCount": 96000,
+  "segments": [
+    {
+      "id": "seg-0",
+      "startSample": 0,
+      "endSample": 48000,
+      "video": { "mediaId": "video-0" }
+    },
+    {
+      "id": "seg-1",
+      "startSample": 48000,
+      "endSample": 96000,
+      "video": { "mediaId": "video-1" }
+    }
+  ],
+  "receipt": {
+    "portraitMediaId": "portrait",
+    "drivingAudioMediaId": "drive",
+    "drivingAudioSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "drivingAudioDurationMs": 2000,
+    "audioPolicy": "preserve_driving_audio"
+  }
+}
