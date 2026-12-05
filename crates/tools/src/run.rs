@@ -50,7 +50,7 @@ fn observation_failure(error: crate::Error) -> HostError {
 }
 struct RecordingObserver {
     recorder: Option<Arc<Recorder>>,
-    stream_activity: bool,
+    stream_request: Option<String>,
     last_activity: Mutex<Option<Instant>>,
 }
 impl PortObserver for RecordingObserver {
@@ -72,9 +72,8 @@ impl PortObserver for RecordingObserver {
             if let Some(recorder) = &self.recorder {
                 recorder.completed_port(invocation, call, result).map_err(observation_failure)?;
             }
-            if self.stream_activity
-                && invocation.r#operation == "submit"
-                && call.r#method == "host-http-stream.read"
+            if self.stream_request.as_deref() == Some(invocation.r#request_id.as_str())
+                && serde_json::to_value(call).is_ok_and(|call| call["method"] == "host-http-stream.read")
                 && result.as_ref().ok()
                     .and_then(|value| value["bytes"].as_array())
                     .is_some_and(|bytes| !bytes.is_empty())
@@ -744,7 +743,7 @@ async fn execute_inner(
     let observer: Option<Arc<dyn PortObserver>> = (recorder.is_some() || stream_activity).then(|| {
         Arc::new(RecordingObserver {
             recorder: recorder.clone(),
-            stream_activity,
+            stream_request: stream_activity.then(|| input["requestId"].as_str().unwrap().to_owned()),
             last_activity: Mutex::new(None),
         }) as Arc<dyn PortObserver>
     });
