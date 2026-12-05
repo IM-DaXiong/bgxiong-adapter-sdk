@@ -582,3 +582,40 @@ async fn caller_remote_wait_outlives_guest_http_hint_and_respects_absolute_deadl
         service.stop().await;
     }
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn only_fresh_stream_bytes_renew_the_text_processing_window() {
+    use std::time::Instant;
+
+    let service = Service::start().await;
+    let (_directory, http) = broker(&service.origin);
+    let scope = http.policy.scope().clone();
+    let start = Instant::now();
+    let local = start + Duration::from_millis(600);
+    let absolute = start + Duration::from_secs(5);
+    let mut control = Control::with_remote_wait(local, absolute);
+    control.track_text_stream_progress();
+    let mut streams = HttpStreams::new(http, features());
+    let plan = request(&format!("{}/gated", service.origin), 100);
+    let stream = id(streams.open(&plan, None, &control).await.unwrap());
+
+    sleep(Duration::from_millis(350)).await;
+    let first = streams.read(&scope, &stream, 1, &control).await.unwrap();
+    assert_eq!(chunk(first).0, FIRST[..1]);
+    let refreshed = control.effective_deadline().unwrap();
+    assert!(refreshed > local);
+
+    sleep(Duration::from_millis(350)).await;
+    let buffered = streams.read(&scope, &stream, FIRST.len(), &control).await.unwrap();
+    assert_eq!(chunk(buffered).0, FIRST[1..]);
+    assert_eq!(control.effective_deadline(), Some(refreshed));
+
+    service.gate.notify_one();
+    let second = streams.read(&scope, &stream, SECOND.len(), &control).await.unwrap();
+    assert_eq!(chunk(second).0, SECOND);
+    assert!(control.effective_deadline().unwrap() > refreshed);
+    assert_eq!(control.deadline, Some(absolute));
+    control.cancel();
+    assert!(streams.read(&scope, &stream, 1, &control).await.is_err());
+    service.stop().await;
+}

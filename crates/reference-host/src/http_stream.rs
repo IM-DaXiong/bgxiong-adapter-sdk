@@ -211,6 +211,7 @@ impl HttpStreams {
                                         "Retained HTTP stream buffers exceed public policy",
                                     ));
                                 }
+                                stream_control.received_stream_bytes();
                                 stream.pending = chunk.to_vec();
                                 stream.offset = 0;
                             }

@@ -365,7 +365,7 @@ impl ReferenceHost {
         invocation: Invocation,
         reference: Option<CapabilityRef>,
         checkpoint_request: Option<String>,
-        control: Control,
+        mut control: Control,
         sink: Option<Arc<dyn EventSink>>,
         observer: Option<Arc<dyn PortObserver>>,
     ) -> Result<DispatchReceipt> {
@@ -374,6 +374,9 @@ impl ReferenceHost {
         }
         let i = encode(&invocation);
         SchemaRegistry::validate_public("invocation", &i).map_err(cv)?;
+        if i["operation"] == "submit" && i["capabilitySlot"] == "text" {
+            control.track_text_stream_progress();
+        }
         if self.imported_query.is_some()
             && (self.managed_recovery_route.is_some() || !matches!(i["operation"].as_str(), Some("capabilities" | "query")))
         {

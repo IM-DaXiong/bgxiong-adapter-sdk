@@ -33,6 +33,7 @@ pub struct Control {
     pub deadline: Option<Instant>,
     local_budget: Option<Arc<LocalBudget>>,
     remote_wait: bool,
+    stream_progress_window: Option<Duration>,
 }
 struct LocalBudget {
     deadline: watch::Sender<Option<Instant>>,
@@ -54,6 +55,7 @@ impl Control {
             deadline,
             local_budget: None,
             remote_wait: false,
+            stream_progress_window: None,
         }
     }
     /// Bounds local processing time while allowing a verified managed HTTP call
@@ -79,8 +81,33 @@ impl Control {
         self.remote_wait
     }
 
+    /// For remote text streams, real input starts a new local processing window.
+    pub fn track_text_stream_progress(&mut self) {
+        if self.remote_wait {
+            self.stream_progress_window = self.local_budget.as_ref()
+                .and_then(|budget| *budget.deadline.borrow())
+                .map(|at| at.saturating_duration_since(Instant::now()));
+        }
+    }
+
+    pub fn received_stream_bytes(&self) {
+        if let (Some(window), Some(budget)) = (self.stream_progress_window, &self.local_budget) {
+            let now = Instant::now();
+            budget.deadline.send_if_modified(|at| {
+                if at.is_some_and(|deadline| deadline > now) {
+                    *at = Some(now + window);
+                    return true;
+                }
+                false
+            });
+        }
+    }
+
     /// Apply a profile's local wall budget while preserving cancellation and the remote limit.
     pub fn limit_local_work(&mut self, deadline: Instant) {
+        if let Some(window) = &mut self.stream_progress_window {
+            *window = (*window).min(deadline.saturating_duration_since(Instant::now()));
+        }
         if let Some(budget) = &self.local_budget {
             budget.deadline.send_modify(|at| *at = Some(at.unwrap_or(deadline).min(deadline)));
         } else {
