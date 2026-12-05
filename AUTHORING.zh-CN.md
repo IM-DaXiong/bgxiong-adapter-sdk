@@ -243,6 +243,15 @@ command/exitCode 是证据声明，conform 不代替你执行所写命令；EVID
 
 返回 `{"kind":"operation_form_options","fields":[{"fieldPointer":"/palette","choices":["ink","chalk"]}]}`。每个声明字段须恰好出现一次，选项保持顺序且互异。服务不可用或没有选项时，返回空数组及简短的字段级 `reason`。查询仅支持诊断日志和受已授权 origin 约束的 GET，HTTP 请求体为空，响应使用最大 4 MiB 的 buffer。将业务的可用性判定同时保留在实际 submit 中。
 
+## 文本思考设置
+
+在 `text.generate` 的各个操作中分别声明可调的思考模式和深度。沿用操作的 `inputSchema` 与 `uiSchema.controls`。`displayRole` 帮助宿主把设置放进同一组，`fieldPointer` 指向该操作实际提交的字段。未声明的控件不显示，宿主按合法输入发送已提交的选项，适配器负责转换厂商协议。
+
+- `displayRole: "thinkingMode"` 表示模式。能开关时使用布尔字段和 `toggle` 控件，例如 `/parameters/thinking`。支持多个模式时使用字符串枚举和 `select` 控件，仅列出该操作接受的值，例如 `off`、`on` 或 `auto`。`auto` 仅用于上游确实提供的自适应模式。
+- `displayRole: "thinkingEffort"` 表示深度。使用有序字符串枚举和 `select` 控件，例如 `/parameters/effort`。枚举顺序从浅到深，档位由每个操作声明。关思考应通过模式表示，最低深度仍然会思考。只允许调深度的模型只声明深度控件。
+
+每个角色在同一操作中最多声明一次。`default` 必须是该字段可接受的值，并与适配器省略该字段时的行为一致。默认值随服务变化时应允许省略，交由服务决定。若关闭思考时深度不适用，宿主可以保留草稿中的深度，在该次提交中省略它。其他模式与档位组合限制由操作 schema 声明，并在适配器提交时、发出厂商请求前复核。
+
 ## 文本流式接收
 
 Rust 适配包在 manifest.requiredFeatures 声明 stream-events-v1，并在同步 text.generate 操作声明 execution.streaming=true。按上游格式在包内选一个 bgx_adapter_v2_sdk::text_tools::Wire 常量（OpenAi 或 Anthropic），同格式模型共享它。构建厂商请求后调用 text_stream::configure，prepare、measure 与 invoke 使用同一请求正文。把现有鉴权和媒体租约组成的 HTTP plan 交给 text_stream::receive。返回的 status、headers 和 body 可进入原包的 HTTP 错误、模型身份、用量、工具与输出校验器。新的模型操作复用这条提交路径。
