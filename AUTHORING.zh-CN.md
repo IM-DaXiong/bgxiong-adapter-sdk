@@ -248,7 +248,7 @@ command/exitCode 是证据声明，conform 不代替你执行所写命令；EVID
 在 `text.generate` 的各个操作中分别声明可调的思考模式和深度。沿用操作的 `inputSchema` 与 `uiSchema.controls`。`displayRole` 帮助宿主把设置放进同一组，`fieldPointer` 指向该操作实际提交的字段。未声明的控件不显示，宿主按合法输入发送已提交的选项，适配器负责转换厂商协议。
 
 - `displayRole: "thinkingMode"` 表示模式。能开关时使用布尔字段和 `toggle` 控件，例如 `/parameters/thinking`。支持多个模式时使用字符串枚举和 `select` 控件，仅列出该操作接受的值，例如 `off`、`on` 或 `auto`。`auto` 仅用于上游确实提供的自适应模式。
-- `displayRole: "thinkingEffort"` 表示深度。使用有序字符串枚举和 `select` 控件，例如 `/parameters/effort`。枚举顺序从浅到深，档位由每个操作声明。关思考应通过模式表示，最低深度仍然会思考。只允许调深度的模型只声明深度控件。
+- `displayRole: "thinkingEffort"` 表示深度。使用有序字符串枚举和 `select` 控件，例如 `/parameters/effort`。枚举顺序从浅到深，档位由每个操作声明。关思考应通过模式表示，最低深度仍允许模型思考。只允许调深度的模型只声明深度控件。
 
 每个角色在同一操作中最多声明一次。`default` 必须是该字段可接受的值，并与适配器省略该字段时的行为一致。默认值随服务变化时应允许省略，交由服务决定。若关闭思考时深度不适用，宿主可以保留草稿中的深度，在该次提交中省略它。其他模式与档位组合限制由操作 schema 声明，并在适配器提交时、发出厂商请求前复核。
 
