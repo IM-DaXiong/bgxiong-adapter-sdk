@@ -175,7 +175,7 @@
     {
       "source": "crates/reference-host/src/dispatch.rs",
       "target": "crates/reference-host/src/dispatch.rs",
-      "sha256": "45bab868f76aa69923f6c67c065358c771c01c6f8a1171edf6df838038a8cab3",
+      "sha256": "4b240763dd09fb035515dd93e24e565ae0ddef877a5446ab33f6cb631ba924fe",
       "required": true
     },
     {
@@ -493,7 +493,7 @@
     {
       "source": "crates/validator/src/lib.rs",
       "target": "crates/validator/src/lib.rs",
-      "sha256": "7f8ac14696ecb1f6554b1417af920bab65383404670ea3fac108a7d888f594c5",
+      "sha256": "1cbc2f9d1af08ada288f7c15e52302b18b9ec10491eb4ebbc3a5fdf1798e7789",
       "required": true
     },
     {
@@ -517,7 +517,7 @@
     {
       "source": "crates/validator/src/schema_registry.rs",
       "target": "crates/validator/src/schema_registry.rs",
-      "sha256": "3b0e12f94faedfe02b858b7738dc8fc47b44680e08775cadcbaac8058c25f511",
+      "sha256": "103ef6d77574cc3f03e23de35b5853976bc297c13f6e1ce5f717282cd5831277",
       "required": true
     },
     {
@@ -542,6 +542,12 @@
       "source": "crates/validator/tests/package_identity.rs",
       "target": "crates/validator/tests/package_identity.rs",
       "sha256": "ff8d55bd0341c75a14734d88bfa2bb802025320e348070fc9bc564a002dc4221",
+      "required": true
+    },
+    {
+      "source": "crates/validator/tests/public_protocol_cache.rs",
+      "target": "crates/validator/tests/public_protocol_cache.rs",
+      "sha256": "8ac32ae4d757962e1b80597d2d72a3928e65b29aa0073c8a38685499b0d606f8",
       "required": true
     },
     {

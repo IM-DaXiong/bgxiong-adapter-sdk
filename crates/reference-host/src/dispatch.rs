@@ -1483,31 +1483,7 @@ impl ManagedHost for Kernel {
                 }
                 _ => return Err(policy::error("INVALID_INPUT", "Unknown managed host port")),
             };
-            let schema: Value =
-                serde_json::from_str(include_str!("../../../schemas/host-ports.schema.json"))
-                    .unwrap();
-            let signature = schema["x-wit-functions"]
-                .as_array()
-                .unwrap()
-                .iter()
-                .find(|m| {
-                    format!(
-                        "{}.{}",
-                        m["interface"].as_str().unwrap(),
-                        m["name"].as_str().unwrap()
-                    ) == method
-                })
-                .ok_or_else(|| policy::error("INTERNAL_ERROR", "Public port signature missing"))?;
-            let reference = signature["returns"]["$ref"].as_str().unwrap();
-            let pointer = reference.split_once('#').unwrap().1;
-            SchemaRegistry::public()
-                .and_then(|r| {
-                    r.validate_at(
-                        "https://bgxiong.local/vendor-adapter/v2/host-ports.schema.json",
-                        pointer,
-                        &result,
-                    )
-                })
+            SchemaRegistry::validate_fixed_port_return(method, &result)
                 .map_err(cv)
                 .map_err(host_error)?;
             Ok(result)

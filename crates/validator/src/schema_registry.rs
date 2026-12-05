@@ -4,6 +4,8 @@ use referencing::{Resolver, ResourceRef};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex, OnceLock};
 
 pub fn hash_bytes(bytes: &[u8]) -> String {
     hex::encode(Sha256::digest(bytes))
@@ -341,10 +343,21 @@ fn visit(
     Ok(())
 }
 
-pub struct SchemaRegistry {
+struct RegistryBody {
     documents: BTreeMap<String, Value>,
     compiled: BTreeMap<String, Validator>,
     prepared: Registry<'static>,
+}
+
+/// Owned handle. Cloning shares the compiled documents; it does not rebuild them.
+pub struct SchemaRegistry {
+    body: Arc<RegistryBody>,
+}
+
+impl Clone for SchemaRegistry {
+    fn clone(&self) -> Self {
+        Self { body: Arc::clone(&self.body) }
+    }
 }
 
 fn resolve_node<'r>(
@@ -463,17 +476,16 @@ impl SchemaRegistry {
             compiled.insert(id.clone(), validator);
         }
         Ok(Self {
-            documents: docs,
-            compiled,
-            prepared,
+            body: Arc::new(RegistryBody { documents: docs, compiled, prepared }),
         })
     }
 
+    /// Owned handle to the process-wide compiled builtin protocol.
     pub fn public() -> Result<Self, ContractError> {
-        Self::register(Vec::new())
+        Ok(shared_public()?.registry.clone())
     }
     pub fn schema(&self, id: &str) -> Option<&Value> {
-        self.documents.get(id)
+        self.body.documents.get(id)
     }
     /// Resolve a JSON Pointer through properties and indexed array items using the native registry's
     /// scoped IDs, anchors and references; this is structural form introspection.
@@ -485,7 +497,7 @@ impl SchemaRegistry {
     pub(crate) fn input_field_validator(&self, id: &str, pointer: &str) -> Result<jsonschema::Validator, ContractError> {
         let (schema, base) = self.resolved_field(id, pointer)?;
         jsonschema::draft202012::options()
-            .with_registry(&self.prepared).offline().with_base_uri(base)
+            .with_registry(&self.body.prepared).offline().with_base_uri(base)
             .should_validate_formats(true).should_ignore_unknown_formats(false)
             .build(&schema)
             .map_err(|_| ContractError::new("INVALID_PACKAGE", pointer, "Cannot compile dynamic field schema"))
@@ -500,6 +512,7 @@ impl SchemaRegistry {
             ));
         }
         let resolver = self
+            .body
             .prepared
             .resolver(jsonschema::uri::from_str(&resource_uri(id)?).unwrap());
         let root = resolver
@@ -547,7 +560,7 @@ impl SchemaRegistry {
         Ok((node.clone(), resolver.base_uri().to_string()))
     }
     pub fn validate(&self, id: &str, input: &Value) -> Result<(), ContractError> {
-        self.compiled
+        self.body.compiled
             .get(id)
             .ok_or_else(|| ContractError::new("INVALID_PACKAGE", id, "schema not registered"))?
             .validate(input)
@@ -561,7 +574,7 @@ impl SchemaRegistry {
     }
 
     pub fn validate_public(name: &str, input: &Value) -> Result<(), ContractError> {
-        Self::public()?.validate(
+        shared_public()?.registry.validate(
             &format!("https://bgxiong.local/vendor-adapter/v2/{name}.schema.json"),
             input,
         )
@@ -569,15 +582,7 @@ impl SchemaRegistry {
 
     pub fn validate_at(&self, id: &str, pointer: &str, input: &Value) -> Result<(), ContractError> {
         let target = format!("{}#{pointer}", resource_uri(id)?);
-        let validator = jsonschema::draft202012::options()
-            .with_registry(&self.prepared)
-            .offline()
-            .should_validate_formats(true)
-            .should_ignore_unknown_formats(false)
-            .build(&json!({"$ref":target}))
-            .map_err(|_| {
-                ContractError::new("INVALID_PACKAGE", pointer, "unresolved schema fragment")
-            })?;
+        let validator = compile_fragment(&self.body.prepared, &target, pointer)?;
         validator.validate(input).map_err(|e| {
             ContractError::new(
                 "INVALID_INPUT",
@@ -621,4 +626,116 @@ impl SchemaRegistry {
             "incorrect result or payload branch for operation",
         ))
     }
+
+    /// Validate one fixed managed-port return. The fragment compiler runs once per published pointer.
+    pub fn validate_fixed_port_return(method: &str, input: &Value) -> Result<(), ContractError> {
+        let shared = shared_public()?;
+        let pointer = shared.returns.get(method).ok_or_else(|| {
+            ContractError::new("INTERNAL_ERROR", method, "Public port signature missing")
+        })?;
+        let mut cache = shared.fragments.lock().map_err(|_| {
+            ContractError::new("INTERNAL_ERROR", method, "Public port validator lock failed")
+        })?;
+        if !cache.contains_key(pointer) {
+            let target = format!(
+                "{}#{pointer}",
+                resource_uri("https://bgxiong.local/vendor-adapter/v2/host-ports.schema.json")?
+            );
+            RETURN_FRAGMENT_COMPILES.fetch_add(1, Ordering::Relaxed);
+            let validator = compile_fragment(&shared.registry.body.prepared, &target, pointer)?;
+            cache.insert(pointer.clone(), validator);
+        }
+        cache.get(pointer).expect("just inserted").validate(input).map_err(|error| {
+            ContractError::new(
+                "INVALID_INPUT",
+                error.instance_path().to_string(),
+                "value does not satisfy schema fragment",
+            )
+        })
+    }
+}
+
+const HOST_PORTS_ID: &str = "https://bgxiong.local/vendor-adapter/v2/host-ports.schema.json";
+static PUBLIC_REGISTRY_COMPILES: AtomicU64 = AtomicU64::new(0);
+static RETURN_FRAGMENT_COMPILES: AtomicU64 = AtomicU64::new(0);
+
+struct SharedPublic {
+    registry: SchemaRegistry,
+    /// method -> JSON Pointer into the published host-ports schema. Keys come only from that table.
+    returns: BTreeMap<String, String>,
+    fragments: Mutex<BTreeMap<String, Validator>>,
+}
+
+static SHARED_PUBLIC: OnceLock<SharedPublic> = OnceLock::new();
+
+pub fn public_registry_compile_count() -> u64 {
+    PUBLIC_REGISTRY_COMPILES.load(Ordering::Relaxed)
+}
+
+pub fn return_fragment_compile_count() -> u64 {
+    RETURN_FRAGMENT_COMPILES.load(Ordering::Relaxed)
+}
+
+fn shared_public() -> Result<&'static SharedPublic, ContractError> {
+    if let Some(shared) = SHARED_PUBLIC.get() {
+        return Ok(shared);
+    }
+    // One compiler for the immutable builtin protocol, including the first parallel callers.
+    static INIT: Mutex<()> = Mutex::new(());
+    let _guard = INIT.lock().map_err(|_| {
+        ContractError::new("INTERNAL_ERROR", HOST_PORTS_ID, "Public protocol init lock failed")
+    })?;
+    if let Some(shared) = SHARED_PUBLIC.get() {
+        return Ok(shared);
+    }
+    let built = build_shared_public()?;
+    PUBLIC_REGISTRY_COMPILES.fetch_add(1, Ordering::Relaxed);
+    let _ = SHARED_PUBLIC.set(built);
+    SHARED_PUBLIC.get().ok_or_else(|| {
+        ContractError::new("INTERNAL_ERROR", HOST_PORTS_ID, "Public protocol cache missing")
+    })
+}
+
+fn build_shared_public() -> Result<SharedPublic, ContractError> {
+    let registry = SchemaRegistry::register(Vec::new())?;
+    let document = registry.schema(HOST_PORTS_ID).ok_or_else(|| {
+        ContractError::new("INTERNAL_ERROR", HOST_PORTS_ID, "Published port schema missing")
+    })?;
+    let mut returns = BTreeMap::new();
+    let functions = document["x-wit-functions"].as_array().ok_or_else(|| {
+        ContractError::new("INTERNAL_ERROR", "/x-wit-functions", "Published port table missing")
+    })?;
+    for function in functions {
+        let interface = function["interface"].as_str().unwrap_or("");
+        let name = function["name"].as_str().unwrap_or("");
+        let method = format!("{interface}.{name}");
+        let reference = function["returns"]["$ref"].as_str().ok_or_else(|| {
+            ContractError::new("INTERNAL_ERROR", &method, "Published port return is not a fixed pointer")
+        })?;
+        let pointer = reference.split_once('#').map(|(_, pointer)| pointer).ok_or_else(|| {
+            ContractError::new("INTERNAL_ERROR", &method, "Published port return has no pointer")
+        })?;
+        if pointer.is_empty() || returns.insert(method.clone(), pointer.to_owned()).is_some() {
+            return Err(ContractError::new(
+                "INTERNAL_ERROR",
+                method,
+                "Published port return pointer is empty or duplicated",
+            ));
+        }
+    }
+    Ok(SharedPublic {
+        registry,
+        returns,
+        fragments: Mutex::new(BTreeMap::new()),
+    })
+}
+
+fn compile_fragment(prepared: &Registry<'static>, target: &str, pointer: &str) -> Result<Validator, ContractError> {
+    jsonschema::draft202012::options()
+        .with_registry(prepared)
+        .offline()
+        .should_validate_formats(true)
+        .should_ignore_unknown_formats(false)
+        .build(&json!({"$ref": target}))
+        .map_err(|_| ContractError::new("INVALID_PACKAGE", pointer, "unresolved schema fragment"))
 }

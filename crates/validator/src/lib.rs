@@ -23,7 +23,9 @@ pub mod video_speech;
 
 pub use context::{ContractError, ValidatedOperationInput};
 pub use result::{validate_result, validate_response, validate_task_input};
-pub use schema_registry::{SchemaRegistry, hash_bytes};
+pub use schema_registry::{
+    hash_bytes, public_registry_compile_count, return_fragment_compile_count, SchemaRegistry,
+};
 
 pub fn validate_contract(contract: &bgx_adapter_v2_sdk::CapabilityContractV2) -> Result<(), ContractError> {
     input::validate_contract(contract)?;
