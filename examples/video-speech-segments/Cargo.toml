@@ -1,0 +1,14 @@
+[workspace]
+members = ["."]
+
+[package]
+name = "bgx-example-video-speech-segments"
+version = "0.1.0"
+edition = "2021"
+license = "LicenseRef-Proprietary"
+publish = false
+
+[dependencies]
+serde_json = { version = "=1.0.149", default-features = false, features = ["std"] }
+
+[dev-dependencies]
