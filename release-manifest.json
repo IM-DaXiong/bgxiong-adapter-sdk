@@ -833,27 +833,9 @@
       "required": true
     },
     {
-      "source": "examples/video-speech-segments/Cargo.lock",
-      "target": "examples/video-speech-segments/Cargo.lock",
-      "sha256": "410c0bd642ab281b23133575ef2a7dd9729260914f0ec6786ce901329d7b028e",
-      "required": true
-    },
-    {
       "source": "examples/video-speech-segments/Cargo.toml",
       "target": "examples/video-speech-segments/Cargo.toml",
       "sha256": "16d68146a8e60b0402dd69b1ebd43bd11f02d76f91b4d807ccce7a0e199b199c",
-      "required": true
-    },
-    {
-      "source": "examples/video-speech-segments/Cargo.toml",
-      "target": "examples/video-speech-segments/Cargo.toml",
-      "sha256": "16d68146a8e60b0402dd69b1ebd43bd11f02d76f91b4d807ccce7a0e199b199c",
-      "required": true
-    },
-    {
-      "source": "examples/video-speech-segments/README.md",
-      "target": "examples/video-speech-segments/README.md",
-      "sha256": "9d73e2f15de72a65bf47acf1aaf5b153af399693954e314b3dd257c1141f4cdc",
       "required": true
     },
     {
@@ -869,18 +851,6 @@
       "required": true
     },
     {
-      "source": "examples/video-speech-segments/manifest.json",
-      "target": "examples/video-speech-segments/manifest.json",
-      "sha256": "12187c5d2e3161567dece6dc2b1d50a2250c7fb5ffc2de9fb6b86b5685aea7e0",
-      "required": true
-    },
-    {
-      "source": "examples/video-speech-segments/result.final.example.json",
-      "target": "examples/video-speech-segments/result.final.example.json",
-      "sha256": "a7d807a2ab0971ddfcdf2ae6798ce9b537d58a023fb316e64322e54f0295fa5b",
-      "required": true
-    },
-    {
       "source": "examples/video-speech-segments/result.final.example.json",
       "target": "examples/video-speech-segments/result.final.example.json",
       "sha256": "a7d807a2ab0971ddfcdf2ae6798ce9b537d58a023fb316e64322e54f0295fa5b",
@@ -890,18 +860,6 @@
       "source": "examples/video-speech-segments/result.segments.example.json",
       "target": "examples/video-speech-segments/result.segments.example.json",
       "sha256": "346910f7b754c988e2d8e761bab705121549c43a83ee288a4e0e67922ebbbc2b",
-      "required": true
-    },
-    {
-      "source": "examples/video-speech-segments/result.segments.example.json",
-      "target": "examples/video-speech-segments/result.segments.example.json",
-      "sha256": "346910f7b754c988e2d8e761bab705121549c43a83ee288a4e0e67922ebbbc2b",
-      "required": true
-    },
-    {
-      "source": "examples/video-speech-segments/src/lib.rs",
-      "target": "examples/video-speech-segments/src/lib.rs",
-      "sha256": "3df8936f66d59d70c0979bb64e39295b8a4947f698961547eb95f1d63a024a36",
       "required": true
     },
     {
@@ -1571,18 +1529,6 @@
       "required": true
     },
     {
-      "source": "profiles/video-speech-segments-v1/README.en.md",
-      "target": "profiles/video-speech-segments-v1/README.en.md",
-      "sha256": "c60d633083e20b60c2a44b356a456522f743361f43871e8ea61f0a8d6654eb22",
-      "required": true
-    },
-    {
-      "source": "profiles/video-speech-segments-v1/README.zh-CN.md",
-      "target": "profiles/video-speech-segments-v1/README.zh-CN.md",
-      "sha256": "6902dac2763fdac79bb0e59535a580b611dc81adbc9efb253df042a1184f7f68",
-      "required": true
-    },
-    {
       "source": "profiles/video-speech-segments-v1/README.zh-CN.md",
       "target": "profiles/video-speech-segments-v1/README.zh-CN.md",
       "sha256": "6902dac2763fdac79bb0e59535a580b611dc81adbc9efb253df042a1184f7f68",
@@ -1595,27 +1541,9 @@
       "required": true
     },
     {
-      "source": "profiles/video-speech-segments-v1/output.final.example.json",
-      "target": "profiles/video-speech-segments-v1/output.final.example.json",
-      "sha256": "a7d807a2ab0971ddfcdf2ae6798ce9b537d58a023fb316e64322e54f0295fa5b",
-      "required": true
-    },
-    {
       "source": "profiles/video-speech-segments-v1/output.schema.json",
       "target": "profiles/video-speech-segments-v1/output.schema.json",
       "sha256": "fde230e037c9e3bb626e1897431cebb4515294c64f5810f68f03cbb035e3dff7",
-      "required": true
-    },
-    {
-      "source": "profiles/video-speech-segments-v1/output.schema.json",
-      "target": "profiles/video-speech-segments-v1/output.schema.json",
-      "sha256": "fde230e037c9e3bb626e1897431cebb4515294c64f5810f68f03cbb035e3dff7",
-      "required": true
-    },
-    {
-      "source": "profiles/video-speech-segments-v1/output.segments.example.json",
-      "target": "profiles/video-speech-segments-v1/output.segments.example.json",
-      "sha256": "346910f7b754c988e2d8e761bab705121549c43a83ee288a4e0e67922ebbbc2b",
       "required": true
     },
     {
