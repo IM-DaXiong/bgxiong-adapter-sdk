@@ -37,13 +37,13 @@
     {
       "source": "AUTHORING.en.md",
       "target": "AUTHORING.en.md",
-      "sha256": "ac49e36446eb676582f92c0e638c8fdb2b63bce1d840352650ef92c407ea0ff7",
+      "sha256": "6eb4f58b0d412fbc23893cbfda7d43715f3003a2b0825cd27f3486669f9d191e",
       "required": true
     },
     {
       "source": "AUTHORING.zh-CN.md",
       "target": "AUTHORING.zh-CN.md",
-      "sha256": "471b9beb4ce3b9c5a4835e7bf75743cd1092254b23dd322d5a6b867530843e5a",
+      "sha256": "74a6b30891bbbec2d92b869281cdd6046064faf9961706308441b66b3ed9f22b",
       "required": true
     },
     {
