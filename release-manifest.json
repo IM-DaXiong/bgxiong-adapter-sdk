@@ -493,7 +493,7 @@
     {
       "source": "crates/validator/src/lib.rs",
       "target": "crates/validator/src/lib.rs",
-      "sha256": "87eb7558e1e8fd48045852adecda34da71b13b5daa12e354d2d5245a53953f98",
+      "sha256": "7f8ac14696ecb1f6554b1417af920bab65383404670ea3fac108a7d888f594c5",
       "required": true
     },
     {
@@ -511,7 +511,7 @@
     {
       "source": "crates/validator/src/result.rs",
       "target": "crates/validator/src/result.rs",
-      "sha256": "d1f2a7b0dd7f63e0c3649a842d364079cb2043219f8ed99d1e1979ae81285d44",
+      "sha256": "286f0ffcec28b8c8c726af2552cb492dc645ef97da38718fffe275114073020b",
       "required": true
     },
     {
@@ -919,7 +919,7 @@
     {
       "source": "protocol/vendor-adapter-protocol.json",
       "target": "protocol/vendor-adapter-protocol.json",
-      "sha256": "06ba3f317d73dd88751a83785e30bdd2ac085830640900e8e19f1732bcfbfcd0",
+      "sha256": "c0952041569e74c0606d607c688d49d13fad18983a91d5a7236a3d4c19cdc9e5",
       "required": true
     },
     {
@@ -2084,6 +2084,72 @@
       "source": "profiles/speech-v1/voice-enroll.output.schema.json",
       "target": "profiles/speech-v1/voice-enroll.output.schema.json",
       "sha256": "7767fb4c0ddd02860c1353c6a9dd9345e6f3736fe07b8089aaabf85dbb7f26d2",
+      "required": true
+    },
+    {
+      "source": "crates/validator/tests/music_contract.rs",
+      "target": "crates/validator/tests/music_contract.rs",
+      "sha256": "4548961536c2e3a5733905e391a735069c1bab7f04a9f3b53a4af033b576ee47",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/complete.input.schema.json",
+      "target": "profiles/music-v1/complete.input.schema.json",
+      "sha256": "f4a139726ce6388e566b5c992aef9c1cf19f3ca3c7cd030ff9366c0e69f1b244",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/cover.input.schema.json",
+      "target": "profiles/music-v1/cover.input.schema.json",
+      "sha256": "e45f17586b34054be1a196b6b328d41aa89b192e7904284e9f9f253b6d83e019",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/extend.input.schema.json",
+      "target": "profiles/music-v1/extend.input.schema.json",
+      "sha256": "0c09b56aee103c846bac07691588177865c53d3948ef0d3c87f3e6823498d67b",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/extract.input.schema.json",
+      "target": "profiles/music-v1/extract.input.schema.json",
+      "sha256": "077324a121766800c20015b99a0a660479ce0f150f887e4314a950924ac87713",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/generate.input.schema.json",
+      "target": "profiles/music-v1/generate.input.schema.json",
+      "sha256": "9893161a216dd992c87015684b2d0a5dae4eac1a7971762bf6098c7a687aa462",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/lego.input.schema.json",
+      "target": "profiles/music-v1/lego.input.schema.json",
+      "sha256": "9ed290e52ecc546e52cd9a338f9166988152eecb4644eb829834a57514802c6b",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/output.schema.json",
+      "target": "profiles/music-v1/output.schema.json",
+      "sha256": "45512e2a1c538d44a23bf7bab67090d9c95684a846326661a0dfa7f4b4138599",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/README.md",
+      "target": "profiles/music-v1/README.md",
+      "sha256": "5bf1ab4cf823d58b34bd8311e3ef552261c2143530c3deabf9f35b574f19b949",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/repaint.input.schema.json",
+      "target": "profiles/music-v1/repaint.input.schema.json",
+      "sha256": "a155be30d95ba57a1997b7b23a36e35f396dd9bc03bd74f0af07b8b81faf2f7a",
+      "required": true
+    },
+    {
+      "source": "profiles/music-v1/resume.schema.json",
+      "target": "profiles/music-v1/resume.schema.json",
+      "sha256": "d9a4583fa5222247f8caacb0567a42bdf23bae13376c7b81651a639400f505b4",
       "required": true
     }
   ]
