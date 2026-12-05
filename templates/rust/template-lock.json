@@ -136,7 +136,7 @@
       "sources": [
         {
           "path": "Cargo.toml",
-          "sha256": "17689dea88c752a455076104de08678705caa74f93a260c443d4bce2e5074955"
+          "sha256": "f361ba98f97c6f245087133b5f1a399157709636998b2ac702f59df1b44c882c"
         },
         {
           "path": "sdk/rust/Cargo.toml",
@@ -151,7 +151,7 @@
       "sources": [
         {
           "path": "Cargo.lock",
-          "sha256": "bd199a1d7ebeb6f079dd1841e577aee4f41940f2b0b388133f73f644fc8c7ecf"
+          "sha256": "f9c2dd1d30ccb3006a3a797653752fedec1f347f262964ffc936c75b56323702"
         },
         {
           "path": "sdk/rust/Cargo.toml",

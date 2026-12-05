@@ -1969,7 +1969,7 @@
     {
       "source": "templates/rust/template-lock.json",
       "target": "templates/rust/template-lock.json",
-      "sha256": "c2b9cfb2deedea7b5fadd7daf08a33759ef318f29f9585085ccf0ed940858ac6",
+      "sha256": "972fdab124fa4ddcaf92ba7182a0c0c92ac359fe69f8696293f8ec30d81ea25e",
       "required": true
     },
     {
@@ -2047,7 +2047,7 @@
     {
       "source": "templates/template-lock.json",
       "target": "templates/template-lock.json",
-      "sha256": "c2b9cfb2deedea7b5fadd7daf08a33759ef318f29f9585085ccf0ed940858ac6",
+      "sha256": "972fdab124fa4ddcaf92ba7182a0c0c92ac359fe69f8696293f8ec30d81ea25e",
       "required": true
     },
     {
