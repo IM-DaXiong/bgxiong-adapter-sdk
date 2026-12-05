@@ -391,7 +391,7 @@
     {
       "source": "crates/tools/src/host_channel.rs",
       "target": "crates/tools/src/host_channel.rs",
-      "sha256": "206f1dadfb60ed2e775498f140ded424928ad297f24b2cd8b04c9f30b96017d5",
+      "sha256": "afed0d98cee901012cefaf7d1cf055a9fe7cbb20ab59cc9bf7da1e4a1b26f660",
       "required": true
     },
     {
@@ -409,7 +409,7 @@
     {
       "source": "crates/tools/src/run.rs",
       "target": "crates/tools/src/run.rs",
-      "sha256": "edfbdeb77e1959a880f0cb023be8299c2d820884cd79d1b83743999e088f79fb",
+      "sha256": "421a0bad2fefa2d28ef66e3eaa94f015dd24511e742391a9b75d68a2c4ce3efc",
       "required": true
     },
     {

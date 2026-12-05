@@ -754,12 +754,13 @@ async fn execute_inner(
             .map(Arc::new)
         })
         .transpose()?;
-    let stream_activity = args.stream_events && input["capabilitySlot"] == "text"
-        && input["operation"] == "submit";
-    let observer: Option<Arc<dyn PortObserver>> = (recorder.is_some() || stream_activity).then(|| {
+    let stream_request = (args.stream_events && input["capabilitySlot"] == "text"
+        && input["operation"] == "submit")
+        .then(|| input["requestId"].as_str().unwrap().to_owned());
+    let observer: Option<Arc<dyn PortObserver>> = (recorder.is_some() || stream_request.is_some()).then(|| {
         Arc::new(RecordingObserver {
             recorder: recorder.clone(),
-            stream_request: stream_activity.then(|| input["requestId"].as_str().unwrap().to_owned()),
+            stream_request: stream_request.clone(),
             last_activity: Mutex::new(None),
         }) as Arc<dyn PortObserver>
     });
@@ -796,7 +797,7 @@ async fn execute_inner(
         host.with_imported_query(imported.clone()).map_err(host_error)?
     } else { host };
     let directory = diagnostic_directory(&workspace, input["requestId"].as_str().unwrap())?;
-    let auditor = crate::host_channel::AuditChannel::open(&directory, args.host_channel).await?;
+    let auditor = crate::host_channel::AuditChannel::open(&directory, args.host_channel, stream_request).await?;
     let host = host.with_before_send(Arc::new(auditor));
     let host = if let Some(cache) = args.paths.get("--trusted-compilation-cache") {
         let cache = compilation_cache_root(cache, args.path("--sdk"), args.path("--package"), workspace.root())?;
