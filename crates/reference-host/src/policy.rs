@@ -281,18 +281,70 @@ impl NetworkPolicy {
         let ips = match url.host().unwrap() {
             url::Host::Ipv4(ip) => vec![IpAddr::V4(ip)],
             url::Host::Ipv6(ip) => vec![IpAddr::V6(ip)],
-            url::Host::Domain(host) => tokio::net::lookup_host((host, port))
-                .await
-                .map_err(|cause| {
-                    error("RESOURCE_UNAVAILABLE", &format!(
-                        "Outbound DNS resolution failed; test address: {}/; system error: {}",
-                        url.origin().ascii_serialization(), cause
-                    ))
-                })?
-                .map(|a| a.ip())
-                .collect(),
+            url::Host::Domain(host) => {
+                resolve_domain_with(
+                    || self.check(scope),
+                    || tokio::net::lookup_host((host, port)),
+                    &url.origin().ascii_serialization(),
+                )
+                .await?
+            }
         };
         self.check_url(scope, raw, &ips)
+    }
+}
+
+const DNS_RETRY_BACKOFFS_MS: [u64; 2] = [150, 400];
+
+fn is_transient_dns_error(cause: &std::io::Error) -> bool {
+    // Windows WSATRY_AGAIN (11002) is a transient DNS lookup failure common under concurrent bursts.
+    if cause.raw_os_error() == Some(11002) {
+        return true;
+    }
+    if matches!(
+        cause.kind(),
+        std::io::ErrorKind::TimedOut
+            | std::io::ErrorKind::Interrupted
+            | std::io::ErrorKind::WouldBlock
+    ) {
+        return true;
+    }
+    let text = cause.to_string().to_ascii_lowercase();
+    text.contains("temporary failure in name resolution") || text.contains("try again")
+}
+
+/// Bounded pre-connect DNS retry. Runs strictly before any TCP socket or HTTP request is created.
+async fn resolve_domain_with<F, Fut, I>(
+    check_scope: impl Fn() -> Result<()>,
+    mut lookup: F,
+    origin: &str,
+) -> Result<Vec<IpAddr>>
+where
+    F: FnMut() -> Fut,
+    Fut: std::future::Future<Output = std::io::Result<I>>,
+    I: IntoIterator<Item = SocketAddr>,
+{
+    let mut attempt = 0usize;
+    loop {
+        check_scope()?;
+        match lookup().await {
+            Ok(addrs) => return Ok(addrs.into_iter().map(|a| a.ip()).collect()),
+            Err(cause) => {
+                if let Some(&delay_ms) =
+                    is_transient_dns_error(&cause).then(|| DNS_RETRY_BACKOFFS_MS.get(attempt)).flatten()
+                {
+                    attempt += 1;
+                    tokio::time::sleep(std::time::Duration::from_millis(delay_ms)).await;
+                    continue;
+                }
+                return Err(error(
+                    "RESOURCE_UNAVAILABLE",
+                    &format!(
+                        "Outbound DNS resolution failed; test address: {origin}/; system error: {cause}"
+                    ),
+                ));
+            }
+        }
     }
 }
 /// Audit metadata deliberately excludes URL paths/query, header values, bodies,
@@ -320,5 +372,72 @@ impl HttpAudit {
             outcome: "started".into(),
             managed_recovery_route: None,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    #[test]
+    fn transient_dns_classifier_matches_wsatry_again_and_timeout_only() {
+        assert!(is_transient_dns_error(&std::io::Error::from_raw_os_error(11002)));
+        assert!(is_transient_dns_error(&std::io::Error::new(
+            std::io::ErrorKind::TimedOut,
+            "timed out",
+        )));
+        assert!(is_transient_dns_error(&std::io::Error::other(
+            "failed to lookup address information: Temporary failure in name resolution",
+        )));
+        assert!(!is_transient_dns_error(&std::io::Error::new(
+            std::io::ErrorKind::PermissionDenied,
+            "denied",
+        )));
+        assert!(!is_transient_dns_error(&std::io::Error::other(
+            "no such host is known",
+        )));
+    }
+
+    #[tokio::test]
+    async fn resolve_domain_retries_transient_dns_error_and_succeeds() {
+        let attempts = AtomicUsize::new(0);
+        let ips = resolve_domain_with(
+            || Ok(()),
+            || {
+                let n = attempts.fetch_add(1, Ordering::SeqCst);
+                async move {
+                    if n < 2 {
+                        Err(std::io::Error::from_raw_os_error(11002))
+                    } else {
+                        Ok(vec![SocketAddr::from(([1, 1, 1, 1], 443))])
+                    }
+                }
+            },
+            "https://www.runninghub.cn",
+        )
+        .await
+        .expect("third attempt succeeds");
+        assert_eq!(attempts.load(Ordering::SeqCst), 3);
+        assert_eq!(ips, vec![IpAddr::from([1, 1, 1, 1])]);
+    }
+
+    #[tokio::test]
+    async fn resolve_domain_does_not_retry_non_transient_dns_error() {
+        let attempts = AtomicUsize::new(0);
+        let err = resolve_domain_with(
+            || Ok(()),
+            || {
+                attempts.fetch_add(1, Ordering::SeqCst);
+                async {
+                    Err::<Vec<SocketAddr>, _>(std::io::Error::other("no such host is known"))
+                }
+            },
+            "https://nonexistent.invalid",
+        )
+        .await
+        .unwrap_err();
+        assert_eq!(attempts.load(Ordering::SeqCst), 1);
+        assert!(err.r#message.contains("Outbound DNS resolution failed; test address: https://nonexistent.invalid/;"));
     }
 }
