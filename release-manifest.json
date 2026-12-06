@@ -253,7 +253,7 @@
     {
       "source": "crates/reference-host/src/policy.rs",
       "target": "crates/reference-host/src/policy.rs",
-      "sha256": "ee24e8432719aae4fd00617ea282199577891c2e5b05e6e27505d8bc0800ca91",
+      "sha256": "47290399c286d3bf644fe7e014c0438376e4354e7d9caf9847cf01082dc38153",
       "required": true
     },
     {
