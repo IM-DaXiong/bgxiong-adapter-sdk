@@ -876,7 +876,35 @@ async fn six_operations_sync_async_generic_and_second_adapter_run_through_real_w
     )
     .unwrap();
     let sync_checkpoint = store.read("sync", "sync").unwrap().unwrap();
+    let accepted_checkpoint = store.read("async", "async").unwrap().unwrap();
     drop(store);
+    let frozen: Vec<u8> = rusqlite::Connection::open(workspace.root().join("checkpoint-fixtures.sqlite"))
+        .unwrap().query_row("SELECT frozen FROM checkpoint_fixture WHERE request_id='async'", [], |row| row.get(0)).unwrap();
+    let accepted_query = bgx_adapter_v2_reference_host::imported_query::ImportedQuery {
+        original_checkpoint: accepted_checkpoint.clone(),
+        original_frozen: serde_json::from_slice(&frozen).unwrap(),
+        original_account_id: "original-account".into(),
+        current_account_id: "original-account".into(),
+        review: serde_json::from_value(json!({
+            "schemaVersion":1,"authority":"acceptedCheckpoint","reviewedBy":"fixture",
+            "originalRequestId":"async","originalRequestDigest":accepted_checkpoint["requestDigest"],
+            "accountId":"original-account","vendorTaskId":accepted_checkpoint["vendorTaskId"],
+            "resumeToken":accepted_checkpoint["resumeToken"],
+            "evidence":[{"reference":"original-inventory","sha256":accepted_checkpoint["package"]["digest"]}]
+        })).unwrap(),
+    };
+    let archived_dir = tempfile::tempdir().unwrap();
+    let archive_host = |name| {
+        let root = archived_dir.path().join(name);
+        fs::create_dir(&root).unwrap();
+        make_host(DevelopmentWorkspace::create(&root).unwrap(), &origin, f.package_a.path())
+    };
+    let mut wrong_task = accepted_query.clone();
+    wrong_task.review.vendor_task_id = "different-remote-task".into();
+    assert!(archive_host("wrong-task").with_imported_query(wrong_task).is_err());
+    let wrong_package = make_host(workspace.clone(), &origin, f.package_b.path());
+    assert!(wrong_package.with_imported_query(accepted_query.clone()).is_err());
+    assert!(archive_host("accepted").with_imported_query(accepted_query).is_ok());
     assert_eq!(
         sync_checkpoint["mediaIdentities"].as_array().unwrap().len(),
         1
