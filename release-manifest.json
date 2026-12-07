@@ -229,7 +229,7 @@
     {
       "source": "crates/reference-host/src/imported_query.rs",
       "target": "crates/reference-host/src/imported_query.rs",
-      "sha256": "f6c0f00ed6a471b7b73407051f89c348df83b0c894ae7c52f5d6214a71a669b0",
+      "sha256": "bf829226dc66aba1476f5c29052fd1441f32ed6d840033edcd927756ada5d8ff",
       "required": true
     },
     {
@@ -325,7 +325,7 @@
     {
       "source": "crates/reference-host/tests/six_operations.rs",
       "target": "crates/reference-host/tests/six_operations.rs",
-      "sha256": "dbc65e788af8605616831c9a0210bd236a6a14cfe9ae27215bcc7b7860601359",
+      "sha256": "572bd1912e74db85df2bb8713d5ba2de61dd6d7d1a76d15a7266258c6976f28d",
       "required": true
     },
     {
