@@ -115,7 +115,7 @@
     {
       "source": "SDK-CONTRACT.zh-CN.md",
       "target": "SDK-CONTRACT.zh-CN.md",
-      "sha256": "ae0b313d2f3c1a747082ea095867f033f9710cbaf5bd93705b2a74303a5ea765",
+      "sha256": "387722d855922baf1e58cf9c192e9e81cc6f2bbcb3db9529f933120f55285d00",
       "required": true
     },
     {
@@ -205,13 +205,13 @@
     {
       "source": "crates/reference-host/src/dispatch.rs",
       "target": "crates/reference-host/src/dispatch.rs",
-      "sha256": "e69ba077dc83b396382cc22e285775811a31287965b7707c5d24dddde2787e93",
+      "sha256": "d049d50915e6e3351a59636f65eff6d9f730a368d6cca9ed2a86fd85f8f08958",
       "required": true
     },
     {
       "source": "crates/reference-host/src/events.rs",
       "target": "crates/reference-host/src/events.rs",
-      "sha256": "00a9b7d7d3a69266dc6262e83fa1f23f843f22c9066ecc6247b84588e50d089e",
+      "sha256": "724657e09796e103db1d5142cd8bedb3f4bf663b1af203e7b9647964a15013fe",
       "required": true
     },
     {
@@ -265,7 +265,7 @@
     {
       "source": "crates/reference-host/src/session.rs",
       "target": "crates/reference-host/src/session.rs",
-      "sha256": "3d164b7eafdfcb31b566aca159ca13c545a42001c325037f0d33f46fce1c136a",
+      "sha256": "083fac6a08d753e36689817c81f9688948b9df1986079cba9fd3ceb2f1edf6b0",
       "required": true
     },
     {
@@ -289,7 +289,7 @@
     {
       "source": "crates/reference-host/tests/events.rs",
       "target": "crates/reference-host/tests/events.rs",
-      "sha256": "18afca6cb44a4751a256c70375bc675040cac876ab96f59539998e6672a46a16",
+      "sha256": "e08311e13f19a2bbc72dd311d808733a86a695aa54ba0d95931e09e0196a1e87",
       "required": true
     },
     {
@@ -325,7 +325,7 @@
     {
       "source": "crates/reference-host/tests/six_operations.rs",
       "target": "crates/reference-host/tests/six_operations.rs",
-      "sha256": "05a523ce5018c5a134ea42a9c50c50e36d024855baa77b9fd01412180b01c585",
+      "sha256": "dbc65e788af8605616831c9a0210bd236a6a14cfe9ae27215bcc7b7860601359",
       "required": true
     },
     {
@@ -613,7 +613,7 @@
     {
       "source": "crates/validator/src/usage.rs",
       "target": "crates/validator/src/usage.rs",
-      "sha256": "fc76f23996171e0d50111e04ddd96657157bd495ff4292c75b00ce7a31fcaa38",
+      "sha256": "a6e15e2bbab8a2c1206cc87602783b5e45d069c94d0a5545a3afb7aa38d90b10",
       "required": true
     },
     {
@@ -679,7 +679,7 @@
     {
       "source": "crates/validator/tests/results.rs",
       "target": "crates/validator/tests/results.rs",
-      "sha256": "89d1bf4846fd218843e080bb9b32ec863e642a643e4f9248111ab1aef7c9d48b",
+      "sha256": "129eb7cc2873a25c6e7c82b35fe88cc67164a9db4cabaacd62f7c424a8d5d99a",
       "required": true
     },
     {

@@ -464,7 +464,7 @@ impl Session {
         store: &mut CheckpointStore,
         request_id: &str,
         expected_revision: &str,
-        checkpoint: Value,
+        mut checkpoint: Value,
         context: &ValidatedOperationInput,
         media: Option<(&MediaBroker, &LeaseScope)>,
     ) -> Result<String> {
@@ -473,6 +473,9 @@ impl Session {
                 "PERMISSION_DENIED",
                 "Checkpoint belongs to another request",
             ));
+        }
+        if let Some(result) = checkpoint.get_mut("result").filter(|result| result.is_object()) {
+            bgx_adapter_v2_validator::usage::normalize_result_usage(result, context.operation()["id"].as_str().unwrap());
         }
         validate(&checkpoint)?;
         if self.checkpoint["revision"] != expected_revision {

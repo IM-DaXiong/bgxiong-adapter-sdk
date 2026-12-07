@@ -514,7 +514,7 @@ impl ReferenceHost {
                         return Err(native(error));
                     }
                 };
-                Ok((worker_pid,response,events))
+                Ok((worker_pid,events.response.clone(),events))
             };
             let consumer=async{
                 loop{
@@ -1212,7 +1212,15 @@ struct Kernel {
 impl ManagedHost for Kernel {
     fn call<'a>(&'a mut self, call: HostPortCallV2, control: &'a Control) -> PortFuture<'a> {
         Box::pin(async move {
-            let call = encode(&call);
+            let mut call = encode(&call);
+            if call["method"] == "host-stream.emit-event" && call["args"]["event"]["type"] == "usage" {
+                let event = &mut call["args"]["event"];
+                if serde_json::to_vec(event).map_err(|_| policy::error("INVALID_INPUT", "Invalid usage event"))?.len()
+                    > resource_policy()["limits"]["maxEventQueueBytes"].as_u64().unwrap() as usize {
+                    return Err(policy::error("BUDGET_EXCEEDED", "Usage event exceeds event budget"));
+                }
+                self.publisher.normalize_event_usage(event);
+            }
             SchemaRegistry::validate_public("host-ports", &call)
                 .map_err(cv)
                 .map_err(host_error)?;

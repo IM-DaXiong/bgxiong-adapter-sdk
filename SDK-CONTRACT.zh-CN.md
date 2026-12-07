@@ -62,6 +62,9 @@ prepare是SDK本地纯校验/平台组包阶段，不是第七个远端操作；
 
 SubmitResult沿accepted/completed判别：accepted必须真实vendorTaskId；completed的data必须符合outputSchema；outputs允许空数组，例如结构化分类、检索或校验结果。是否必须有媒体/文字输出由具体操作合同决定，公共层不强制生成媒体。QueryResult沿现有任务状态，终态失败必须TerminalFailure；不创建另一个宿主状态枚举。标准增加的data、usage和resumeToken字段一次性在v2 schema定义，禁止某个adapter先私塞字段。
 
+生成结果中的 usage 是可选的厂商用量快照。宿主接收提交、查询和适配器检查点时独立整理用量。带有 reported 来源的有效计量按原单位保存，厂商自定义名称按发布者归属。无法解释的字段、金额和重复项跳过，无可记录项时费用未知。任务状态、媒体归属和输出合同继续独立校验。
+
+
 UsageV2={measurements:[{metric,unit,amount,source:"reported"}]}；amount为非负十进制字符串，不用浮点金额；metric/unit使用公共命名或发布者namespace扩展，不能靠主程序认识厂商字段；无报告则usage=null。媒体outputs的MIME/字节/时长必须真实，多个输出按声明角色返回。appliedParams只报告写后读回或服务确认过的参数。
 
 StreamEventV1={requestId,sequence,type,payload}；sequence从1严格递增；type=progress|text_delta|media_chunk|usage；payload按对应闭集schema（见事件schema）验证。事件的requestId由host核对，不允许串任务。最终Response是唯一终态；EOF或worker退出不是成功。media_chunk的handle仍受租约和落盘规则，usage事件为累计快照，不在每次事件重复累加。背压由host控制，emit_event失败不能丢事件继续假成功。

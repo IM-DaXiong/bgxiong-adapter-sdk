@@ -316,3 +316,23 @@ fn legacy_speech_still_rejects_multi_video_without_segments_feature() {
     result["data"]=json!({"schemaVersion":1,"video":{"mediaId":"video-0"},"receipt":receipt()});
     assert!(validate_result(&context,&serde_json::from_value::<OperationResultV2>(result).unwrap()).is_err());
 }
+
+#[test]
+fn optional_fees_never_replace_task_status_or_outputs() {
+    use bgx_adapter_v2_validator::usage::normalize_result_usage;
+    let good = json!({"metric":"cost","unit":"credits","amount":"12.0000000000000000001","source":"reported"});
+    for raw in [Value::Null, json!({"vendorBill":42}), json!("pending"), json!([])] {
+        let mut result = json!({"status":"failed","terminalFailure":{"message":"vendor failure"},"usage":raw});
+        normalize_result_usage(&mut result, "example/video");
+        assert_eq!(result, json!({"status":"failed","terminalFailure":{"message":"vendor failure"},"usage":null}));
+    }
+    let mut result = json!({"status":"succeeded","outputs":["original"],"usage":{"measurements":[
+        good, good, {"metric":"fee","unit":"currency","amount":13.2,"source":"reported"},
+        {"metric":"cost","unit":"CNY","amount":"pending","source":"reported"}
+    ]}});
+    normalize_result_usage(&mut result, "example/video");
+    assert_eq!(result, json!({"status":"succeeded","outputs":["original"],"usage":{"measurements":[
+        good, {"metric":"example/fee","unit":"example/currency","amount":"13.2","source":"reported"}
+    ]}}));
+    assert!(!normalize_result_usage(&mut result, "example/video"));
+}

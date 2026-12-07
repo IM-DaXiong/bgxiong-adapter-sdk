@@ -183,7 +183,7 @@ impl Adapter for Guest{fn invoke(request:Invocation,host:&mut dyn Host)->Respons
    if p["input"]["prompt"]=="lose-response" {panic!("simulated guest crash after real remote acceptance");}
    let checkpoint:Value=host::call(host,"host-checkpoint.read",&json!({"requestId":i["requestId"]})).unwrap();
    if p["operationId"]=="local.six/async"{
-     let result=json!({"kind":"accepted","vendorTaskId":remote["job"],"appliedParams":null,"resumeToken":null,"usage":null});
+     let result=json!({"kind":"accepted","vendorTaskId":remote["job"],"appliedParams":null,"resumeToken":null,"usage":"pending"});
      let mut value:Value=serde_json::from_str(checkpoint["valueJson"].as_str().unwrap()).unwrap();let rev=value["revision"].as_str().unwrap().parse::<u64>().unwrap();value["revision"]=json!((rev+1).to_string());value["state"]=json!("accepted");value["vendorTaskId"]=remote["job"].clone();value["result"]=result.clone();
      let _:Value=host::call(host,"host-checkpoint.write",&json!({"requestId":i["requestId"],"expectedRevision":rev.to_string(),"valueJson":value.to_string()})).unwrap();result
    }else{
@@ -194,10 +194,10 @@ impl Adapter for Guest{fn invoke(request:Invocation,host:&mut dyn Host)->Respons
        let stat:Value=host::call(host,"host-media.info",&json!({"handle":h})).unwrap();outputs=json!([{"kind":"media","role":"artifact","media":{"id":stat["id"],"handle":h,"kind":stat["kind"],"mime":stat["mime"],"fileName":stat["fileName"],"byteLength":stat["byteLength"]}}]);
        let partial:String=host::call(host,"host-media.create",&json!({"kind":"file","mimeHint":"application/octet-stream"})).unwrap();let _:()=host::call(host,"host-media.release",&json!({"handle":partial})).unwrap();
      }
-     json!({"kind":"completed","vendorTaskId":null,"appliedParams":null,"outputs":outputs,"data":{"description":"ADAPTER_LABEL"},"usage":null})
+     json!({"kind":"completed","vendorTaskId":null,"appliedParams":null,"outputs":outputs,"data":{"description":"ADAPTER_LABEL"},"usage":{"vendorFee":{"currency":"unavailable"}}})
    }
   },
-  "query"=>{http(host,&p["configuration"],"/query",json!({"kind":"none"}));json!({"status":"succeeded","outputs":[],"data":{"description":"queried original task"},"usage":null,"progress":null,"terminalFailure":null,"resumeToken":null})},
+  "query"=>{http(host,&p["configuration"],"/query",json!({"kind":"none"}));json!({"status":"succeeded","outputs":[],"data":{"description":"queried original task"},"usage":{"measurements":[{"metric":"local.six/third_party_consume_money","unit":"currency","amount":"13.2","source":"reported"},{"metric":"credits","unit":"credits","amount":"not settled","source":"reported"}]},"progress":null,"terminalFailure":null,"resumeToken":null})},
   "cancel"=>{http(host,&p["configuration"],"/cancel",json!({"kind":"none"}));json!({"outcome":"remote_requested"})},
   _=>panic!("closed transport")
  };guest::completed_response(&request,&result).unwrap()
@@ -607,6 +607,9 @@ async fn lost_submit_reply_resolves_through_real_probe_worker_without_another_su
     let mut task_request = task(&reference, &origin); task_request["configuration"]["credentialRef"] = json!("none");
     let queried = resumed.invoke(invocation("query", "query-resolved", task_request, "video"), None, Some("lost-original".into()), control(), None).await.unwrap();
     assert_eq!(data(&queried.response)["status"], "succeeded");
+    assert_eq!(data(&queried.response)["usage"], json!({"measurements":[{
+        "metric":"local.six/third_party_consume_money","unit":"local.six/currency","amount":"13.2","source":"reported"
+    }]}));
     assert_eq!(calls.lock().unwrap().get("/submit"), Some(&1));
     assert_eq!(resumed_calls.lock().unwrap().get("/resolve"), Some(&1));
     assert_eq!(resumed_calls.lock().unwrap().get("/query"), Some(&1));
@@ -923,6 +926,9 @@ async fn six_operations_sync_async_generic_and_second_adapter_run_through_real_w
         .await
         .unwrap();
     assert_eq!(data(&queried.response)["status"], "succeeded");
+    assert_eq!(data(&queried.response)["usage"], json!({"measurements":[{
+        "metric":"local.six/third_party_consume_money","unit":"local.six/currency","amount":"13.2","source":"reported"
+    }]}));
     resumed.wait_idle().await.unwrap();
     let store = CheckpointStore::open(
         &workspace,

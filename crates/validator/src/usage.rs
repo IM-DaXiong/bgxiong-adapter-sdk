@@ -22,6 +22,52 @@ pub fn validate_usage(value: &Value, namespace: &str) -> Result<(), ContractErro
     Ok(())
 }
 
+/// Prepare optional telemetry before validating the rest of a submit/query receipt.
+pub fn normalize_result_usage(result: &mut Value, operation_id: &str) -> bool {
+    let Some(fields) = result.as_object_mut() else { return false };
+    let (owner, _) = operation_id.split_once('/').unwrap_or(("", ""));
+    let usage = reported_usage(fields.get("usage").unwrap_or(&Value::Null), owner, !owner.is_empty() && owner != "std");
+    if fields.get("usage") == Some(&usage) { return false; }
+    fields.insert("usage".into(), usage);
+    true
+}
+
+/// Convert vendor telemetry to a ledger snapshot without making it a delivery requirement.
+pub fn reported_usage(raw: &Value, namespace: &str, allow_extensions: bool) -> Value {
+    let Some(rows) = raw["measurements"].as_array() else { return Value::Null };
+    let names = &crate::identity::protocol()["usageNames"];
+    let mut seen = BTreeSet::new();
+    let mut accepted = Vec::new();
+    for row in rows {
+        if row["source"] != "reported" { continue; }
+        let name = |field: &str, list: &str| -> Option<String> {
+            let text = row[field].as_str()?.trim();
+            if text.is_empty() { return None; }
+            if names[list].as_array()?.iter().any(|v| v == text) {
+                return Some(text.to_owned());
+            }
+            if !allow_extensions { return None; }
+            match text.split_once('/') {
+                None => Some(format!("{namespace}/{text}")),
+                Some((owner, key)) if owner == namespace && !key.is_empty() && !key.contains('/') => Some(text.to_owned()),
+                _ => None,
+            }
+        };
+        let (Some(metric), Some(unit)) = (name("metric", "metrics"), name("unit", "units")) else { continue };
+        let amount = match &row["amount"] {
+            Value::String(s) => s.trim().to_owned(),
+            Value::Number(n) => n.to_string(),
+            _ => continue,
+        };
+        let item = serde_json::json!({"metric":metric,"unit":unit,"amount":amount,"source":"reported"});
+        let sample = serde_json::json!({"measurements":[&item]});
+        if SchemaRegistry::validate_public("usage", &sample).is_ok() && seen.insert((metric, unit)) {
+            accepted.push(item);
+        }
+    }
+    if accepted.is_empty() { Value::Null } else { serde_json::json!({"measurements":accepted}) }
+}
+
 /// Provider-reported cumulative snapshots replace each other; never sum snapshots.
 #[derive(Default)]
 pub struct UsageSnapshot { current: Option<Value> }

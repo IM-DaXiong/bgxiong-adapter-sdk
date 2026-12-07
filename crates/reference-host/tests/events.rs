@@ -128,18 +128,19 @@ async fn event_ack_order_and_usage_replacement_require_an_independent_final_resp
         .await
         .unwrap();
     assert!(!publisher.final_response_validated());
+    publisher.emit(usage(6, "unavailable"), None, &control).await.unwrap();
     let completion = publisher
         .finish(&invocation(), &response(), None, &control)
         .await
         .unwrap();
     assert!(publisher.final_response_validated());
-    assert_eq!(completion.last_sequence, 5);
+    assert_eq!(completion.last_sequence, 6);
     assert_eq!(
         completion.usage.unwrap()["measurements"][0]["amount"],
         "12.5000000000000000001"
     );
     assert!(!completion.stream_resumable);
-    assert_eq!(consumer.await.unwrap(), vec![1, 3, 4, 5]);
+    assert_eq!(consumer.await.unwrap(), vec![1, 3, 4, 5, 6]);
     assert_eq!(publisher.retained_event_bytes(), 0);
     assert!(source
         .finish(&invocation(), &response(), None, &control)
@@ -148,8 +149,8 @@ async fn event_ack_order_and_usage_replacement_require_an_independent_final_resp
     assert!(!source.final_response_validated());
 }
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn duplicate_out_of_order_foreign_bad_payload_and_unreported_usage_are_fatal() {
-    for mode in ["duplicate", "out-of-order", "foreign", "payload", "usage"] {
+async fn duplicate_out_of_order_foreign_and_bad_progress_are_fatal() {
+    for mode in ["duplicate", "out-of-order", "foreign", "payload"] {
         let (publisher, mut receiver, _) = setup();
         let control = Control::new(None);
         for sequence in [1, 3] {
@@ -175,11 +176,7 @@ async fn duplicate_out_of_order_foreign_bad_payload_and_unreported_usage_are_fat
                 serde_json::from_value(value).unwrap()
             }
             "payload" => event(4, "progress", json!({"fraction":2,"message":null})),
-            _ => event(
-                4,
-                "usage",
-                json!({"measurements":[{"metric":"invented-metric","unit":"tokens","amount":"1","source":"reported"}]}),
-            ),
+            _ => unreachable!(),
         };
         assert!(
             publisher.emit(bad, None, &control).await.is_err(),
