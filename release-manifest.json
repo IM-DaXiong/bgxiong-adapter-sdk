@@ -187,7 +187,7 @@
     {
       "source": "crates/reference-host/src/checkpoint.rs",
       "target": "crates/reference-host/src/checkpoint.rs",
-      "sha256": "384687e1dacc778fe9fe333c1d333e903fe58bdf6ea18aff3d926f87d444948e",
+      "sha256": "ddaa2da98f605107b7762226721b8eb87f656a305713c67cf9d118cc3b515b70",
       "required": true
     },
     {
