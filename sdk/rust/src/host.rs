@@ -37,6 +37,9 @@ pub fn invalid_wire(message: &str) -> HostError {
 
 /// Typed helper for authors; unknown methods/fields fail the generated decoder.
 pub fn call<A:Serialize,R:DeserializeOwned>(host:&mut dyn Host,method:&str,args:&A)->Result<R,HostError>{
+    if method == "host-media.read" || method == "host-media.write" {
+        return Err(invalid_wire("字节读写使用 Host::read_media / Host::write_media"));
+    }
     let call=serde_json::from_value(json!({"method":method,"args":args})).map_err(|_|invalid_wire("Invalid managed port request"))?;
     let output=host.call(call)?;
     serde_json::from_value(output).map_err(|_|invalid_wire("Invalid managed port result"))

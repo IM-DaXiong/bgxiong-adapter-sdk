@@ -17,7 +17,7 @@ fn native_author_entry_and_managed_ports_have_strict_wire_shapes(){
     impl Adapter for Echo{
         fn invoke(request:Invocation,host:&mut dyn Host)->Response{
             let _:()=host::call(host,"host-log.log",&json!({"level":"info","code":"native","message":"invoked"})).unwrap();
-            let bytes:Vec<u8>=host::call(host,"host-media.read",&json!({"handle":"test-lease","offset":"0","maxBytes":3})).unwrap();
+            let bytes=host.read_media("test-lease",0,3).unwrap();
             guest::completed_response(&request,&json!({"kind":"completed","vendorTaskId":null,"appliedParams":null,"outputs":[],"data":{"bytes":bytes},"usage":null})).unwrap()
         }
     }
@@ -25,6 +25,19 @@ fn native_author_entry_and_managed_ports_have_strict_wire_shapes(){
     let wire=serde_json::to_value(response).unwrap();let result:Value=serde_json::from_str(wire["dataJson"].as_str().unwrap()).unwrap();
     assert_eq!(result["data"]["bytes"],json!([0,127,255]));assert_eq!(host.calls.len(),2);
     let invalid:Result<Value,_>=host::call(&mut host,"unregistered.port",&json!({}));assert!(invalid.is_err());assert_eq!(host.calls.len(),2);
+}
+
+#[test]
+fn host_call_rejects_media_byte_methods(){
+    let mut host=FakeHost{calls:Vec::new()};
+    let read:Result<Vec<u8>,_>=host::call(&mut host,"host-media.read",&json!({"handle":"h","offset":"0","maxBytes":1}));
+    let err=serde_json::to_value(read.expect_err("byte read must be rejected")).unwrap();
+    assert_eq!(err["code"],"INVALID_INPUT");
+    assert_eq!(err["message"],"字节读写使用 Host::read_media / Host::write_media");
+    let write:Result<Value,_>=host::call(&mut host,"host-media.write",&json!({"handle":"h","bytes":[1]}));
+    let err=serde_json::to_value(write.expect_err("byte write must be rejected")).unwrap();
+    assert_eq!(err["code"],"INVALID_INPUT");
+    assert!(host.calls.is_empty());
 }
 
 #[test]
