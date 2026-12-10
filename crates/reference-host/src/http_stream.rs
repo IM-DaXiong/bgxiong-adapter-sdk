@@ -1,6 +1,6 @@
 //! Pull-only generic bytes. No SSE, NDJSON or provider payload interpretation.
 use crate::{
-    http::HttpBroker,
+    http::{format_reqwest_error, HttpBroker},
     media::LeaseScope,
     policy::{error, Result},
 };
@@ -16,6 +16,7 @@ use serde_json::{json, Value};
 use std::{
     collections::{BTreeSet, HashMap},
     sync::Arc,
+    time::Instant,
 };
 use uuid::Uuid;
 
@@ -26,6 +27,8 @@ struct Stream {
     remote_wait: bool,
     pending: Vec<u8>,
     offset: usize,
+    received: u64,
+    opened_at: Instant,
     eof: bool,
     limit: usize,
 }
@@ -133,6 +136,8 @@ impl HttpStreams {
                 remote_wait: opened.synchronous_wait,
                 pending: vec![],
                 offset: 0,
+                received: 0,
+                opened_at: Instant::now(),
                 eof: false,
                 limit: limit as usize,
             },
@@ -212,6 +217,8 @@ impl HttpStreams {
                                     ));
                                 }
                                 stream_control.received_stream_bytes();
+                                stream.received =
+                                    stream.received.saturating_add(chunk.len() as u64);
                                 stream.pending = chunk.to_vec();
                                 stream.offset = 0;
                             }
@@ -219,10 +226,15 @@ impl HttpStreams {
                                 stream.eof = true;
                                 stream.response = None;
                             }
-                            Err(_) => {
+                            Err(err) => {
                                 return Err(error(
                                     "RESOURCE_UNAVAILABLE",
-                                    "HTTP stream was interrupted; it has not been restarted",
+                                    &format_reqwest_error(
+                                        "HTTP stream was interrupted; it has not been restarted",
+                                        err,
+                                        stream.received,
+                                        stream.opened_at.elapsed(),
+                                    ),
                                 ))
                             }
                         }

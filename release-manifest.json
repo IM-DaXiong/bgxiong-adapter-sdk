@@ -109,7 +109,7 @@
     {
       "source": "README.md",
       "target": "README.md",
-      "sha256": "384cb25859d29c4aae2c93fc54b1218e0fa2431de88ae2dc79c06f09b6108aa7",
+      "sha256": "9c3330746dcb8cd241c748ead0230709d0b294a3100b573a18d736ec384364e5",
       "required": true
     },
     {
@@ -217,13 +217,13 @@
     {
       "source": "crates/reference-host/src/http.rs",
       "target": "crates/reference-host/src/http.rs",
-      "sha256": "bed591b2b6d3720c9dcc7ff67e1e07a9f187de0df0023f213d1bc09b2f7d6c81",
+      "sha256": "d43c7325efba11165e298cc67a1598bc0be7b385ce06cbf62b5949fbf6bbfb6c",
       "required": true
     },
     {
       "source": "crates/reference-host/src/http_stream.rs",
       "target": "crates/reference-host/src/http_stream.rs",
-      "sha256": "690789b564f0d754eeb8239883d62e95fb02162489c3849777bfb1626148d7bc",
+      "sha256": "e18ba3376e9ded4baa3d74e87511c3edfd7c5723a02050e2041a115c39a6de50",
       "required": true
     },
     {
@@ -295,7 +295,7 @@
     {
       "source": "crates/reference-host/tests/http_stream.rs",
       "target": "crates/reference-host/tests/http_stream.rs",
-      "sha256": "51fd4bf6967c40e25614ea2b95c5dd927afeed6380e919ef16e19f9f83de1d10",
+      "sha256": "c1806dc397f79d762d6870c069488570638245722760cd605a7f104bbb2f56ae",
       "required": true
     },
     {
@@ -1831,7 +1831,7 @@
     {
       "source": "sdk/rust/src/host.rs",
       "target": "sdk/rust/src/host.rs",
-      "sha256": "4526cad02b5530cf84e1665a72c98af53e4f46c631a7b9a21834021decce6158",
+      "sha256": "1b23f99a57a80bd0e791c1e1c6dfcd119941d1514fe4cd289362bd7d4fd05d7e",
       "required": true
     },
     {
@@ -1885,7 +1885,7 @@
     {
       "source": "sdk/rust/tests/native_host.rs",
       "target": "sdk/rust/tests/native_host.rs",
-      "sha256": "2a257f04bb6c7d3f3981bcbd4b36b1a8140ef5b65a88351c66fc78be3596bccb",
+      "sha256": "a3e97390d11d8a93c6405a8d7d5541cea257bcb8ac1f8e3924c02b451fbbab15",
       "required": true
     },
     {
@@ -1969,7 +1969,7 @@
     {
       "source": "templates/rust/template-lock.json",
       "target": "templates/rust/template-lock.json",
-      "sha256": "972fdab124fa4ddcaf92ba7182a0c0c92ac359fe69f8696293f8ec30d81ea25e",
+      "sha256": "4404badf9bda6ca4f7fa034607b75052ea37457128f2715e4e52a558e2d98e15",
       "required": true
     },
     {
@@ -1993,7 +1993,7 @@
     {
       "source": "templates/rust/vendor-sdk/sdk/rust/src/host.rs",
       "target": "templates/rust/vendor-sdk/sdk/rust/src/host.rs",
-      "sha256": "4526cad02b5530cf84e1665a72c98af53e4f46c631a7b9a21834021decce6158",
+      "sha256": "1b23f99a57a80bd0e791c1e1c6dfcd119941d1514fe4cd289362bd7d4fd05d7e",
       "required": true
     },
     {
@@ -2047,7 +2047,7 @@
     {
       "source": "templates/template-lock.json",
       "target": "templates/template-lock.json",
-      "sha256": "972fdab124fa4ddcaf92ba7182a0c0c92ac359fe69f8696293f8ec30d81ea25e",
+      "sha256": "4404badf9bda6ca4f7fa034607b75052ea37457128f2715e4e52a558e2d98e15",
       "required": true
     },
     {

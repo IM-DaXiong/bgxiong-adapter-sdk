@@ -23,6 +23,113 @@ use std::{
 
 pub const SYNCHRONOUS_WAIT_FEATURE: &str = "synchronous-http-wait-v1";
 
+fn reqwest_error_kind(err: &reqwest::Error) -> String {
+    let mut kinds = Vec::new();
+    if err.is_timeout() {
+        kinds.push("timeout");
+    }
+    if err.is_connect() {
+        kinds.push("connect");
+    }
+    if err.is_body() {
+        kinds.push("body");
+    }
+    if err.is_decode() {
+        kinds.push("decode");
+    }
+    if err.is_request() {
+        kinds.push("request");
+    }
+    if err.is_status() {
+        kinds.push("status");
+    }
+    if err.is_redirect() {
+        kinds.push("redirect");
+    }
+    if err.is_builder() {
+        kinds.push("builder");
+    }
+    if kinds.is_empty() {
+        "other".into()
+    } else {
+        kinds.join("+")
+    }
+}
+
+fn find_io_error_kind(err: &(dyn std::error::Error + 'static)) -> Option<std::io::ErrorKind> {
+    let mut current = err.source();
+    while let Some(source) = current {
+        if let Some(io_err) = source.downcast_ref::<std::io::Error>() {
+            return Some(io_err.kind());
+        }
+        current = source.source();
+    }
+    None
+}
+
+fn sanitize_transport_detail(raw: &str) -> String {
+    let mut out = String::new();
+    let mut last_space = false;
+    for ch in raw.chars() {
+        let c = if ch.is_control() { ' ' } else { ch };
+        if c == ' ' {
+            if !last_space && !out.is_empty() {
+                if out.len() + 1 > 180 {
+                    break;
+                }
+                out.push(' ');
+                last_space = true;
+            }
+        } else {
+            if out.len() + c.len_utf8() > 180 {
+                break;
+            }
+            out.push(c);
+            last_space = false;
+        }
+    }
+    let trimmed = out.trim();
+    if trimmed.contains("://") {
+        "redacted".into()
+    } else {
+        trimmed.into()
+    }
+}
+
+pub(crate) fn format_reqwest_error(
+    summary: &str,
+    err: reqwest::Error,
+    received_bytes: u64,
+    elapsed: Duration,
+) -> String {
+    let err = err.without_url();
+    let kind = reqwest_error_kind(&err);
+    let io_kind = find_io_error_kind(&err)
+        .map(|k| format!("{k:?}"))
+        .unwrap_or_else(|| "none".into());
+    let mut causes = Vec::new();
+    let mut current = std::error::Error::source(&err);
+    while let Some(source) = current {
+        let text = sanitize_transport_detail(&source.to_string());
+        if !text.is_empty() && causes.last().map(String::as_str) != Some(text.as_str()) {
+            causes.push(text);
+        }
+        if causes.len() >= 3 {
+            break;
+        }
+        current = source.source();
+    }
+    let detail = if causes.is_empty() {
+        sanitize_transport_detail(&err.to_string())
+    } else {
+        sanitize_transport_detail(&causes.join(": "))
+    };
+    format!(
+        "{summary} (kind={kind}, io={io_kind}, received_bytes={received_bytes}, elapsed_ms={}, detail={detail})",
+        elapsed.as_millis()
+    )
+}
+
 #[derive(Clone)]
 pub struct MediaAccess {
     pub broker: Arc<Mutex<MediaBroker>>,
@@ -442,10 +549,16 @@ impl HttpBroker {
                 }
                 if let Some(route) = &self.managed_recovery_route { route.check_live()?; }
                 let _waiting = if synchronous_wait { control.pause_local_budget() } else { None };
-                request.send().await.map_err(|_| {
+                let send_started_at = Instant::now();
+                request.send().await.map_err(|err| {
                     error(
                         "RESOURCE_UNAVAILABLE",
-                        "Authorized HTTP connection failed; upstream outcome may be unknown",
+                        &format_reqwest_error(
+                            "Authorized HTTP connection failed; upstream outcome may be unknown",
+                            err,
+                            0,
+                            send_started_at.elapsed(),
+                        ),
                     )
                 })
             })
@@ -498,6 +611,7 @@ impl HttpBroker {
         };
         let synchronous_wait = self.synchronous_wait && value["method"] == "POST" && value["timeoutMs"] == 0;
         let opened = self.open_transport(plan, credential, control, None, synchronous_wait).await?;
+        let opened_at = Instant::now();
         let status = opened.response.status().as_u16();
         let mut headers = vec![];
         let mut header_bytes = 0usize;
@@ -535,6 +649,7 @@ impl HttpBroker {
             .guarded(&opened.control, async {
                 let mut stream = opened.response.bytes_stream();
                 let mut bytes = Vec::new();
+                let mut received: u64 = 0;
                 loop {
                     let chunk = {
                         let _waiting = if opened.synchronous_wait { opened.control.pause_local_budget() } else { None };
@@ -542,9 +657,18 @@ impl HttpBroker {
                     };
                     let Some(chunk) = chunk else { break };
                     self.policy.check(self.policy.scope())?;
-                    let chunk = chunk.map_err(|_| {
-                        error("RESOURCE_UNAVAILABLE", "HTTP response body was interrupted")
+                    let chunk = chunk.map_err(|err| {
+                        error(
+                            "RESOURCE_UNAVAILABLE",
+                            &format_reqwest_error(
+                                "HTTP response body was interrupted",
+                                err,
+                                received,
+                                opened_at.elapsed(),
+                            ),
+                        )
                     })?;
+                    received = received.saturating_add(chunk.len() as u64);
                     if buffered {
                         if chunk.len() > max.saturating_sub(bytes.len()) {
                             return Err(error(

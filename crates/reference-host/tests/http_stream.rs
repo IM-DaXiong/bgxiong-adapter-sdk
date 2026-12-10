@@ -60,7 +60,7 @@ impl Service {
                     match path{
                         "/audio"=>{let length=text.lines().filter_map(|line| line.split_once(':')).find(|(name,_)| name.eq_ignore_ascii_case("content-length")).map(|(_,value)| value.trim().parse::<usize>().unwrap()).unwrap_or(0);let mut body=vec![0;length];if socket.read_exact(&mut body).await.is_err(){return;}let wav = test_wav();let header=format!("HTTP/1.1 200 OK\r\nContent-Type: audio/wav\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",wav.len());let _=socket.write_all(header.as_bytes()).await;let _=socket.write_all(&wav).await;},
                         "/gated"=>{let headers=format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",FIRST.len()+SECOND.len());if socket.write_all(headers.as_bytes()).await.is_err(){return;}if socket.write_all(FIRST).await.is_err(){return;}gate.notified().await;let _=socket.write_all(SECOND).await;},
-                        "/broken"=>{let _=socket.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 1000\r\nConnection: close\r\n\r\npartial").await;},
+                        p if p.starts_with("/broken")=>{let _=socket.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 1000\r\nConnection: close\r\n\r\npartial").await;},
                         "/large"=>{let headers=format!("HTTP/1.1 200 OK\r\nContent-Length: {LARGE}\r\nConnection: close\r\n\r\n");if socket.write_all(headers.as_bytes()).await.is_err(){return;}let bytes=vec![0x58;65536];for _ in 0..LARGE/bytes.len(){if socket.write_all(&bytes).await.is_err(){return;}produced.fetch_add(bytes.len(),Ordering::SeqCst);}},
                         _=>{if socket.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 10\r\nConnection: close\r\n\r\n").await.is_err(){return;}let _=socket.read(&mut byte).await;},
                     }
@@ -264,7 +264,10 @@ async fn interruptions_cancel_timeout_drop_and_foreign_handles_never_turn_into_e
     let control = Control::new(None);
     let stream = id(streams
         .open(
-            &request(&format!("{}/broken", service.origin), 2000),
+            &request(
+                &format!("{}/broken/secret-path?token=topsecret", service.origin),
+                2000,
+            ),
             None,
             &control,
         )
@@ -277,9 +280,31 @@ async fn interruptions_cancel_timeout_drop_and_foreign_handles_never_turn_into_e
                 assert!(!eof, "truncated response falsely returned EOF");
             }
             Err(error) => {
-                assert_eq!(
-                    serde_json::to_value(error).unwrap()["code"],
-                    "RESOURCE_UNAVAILABLE"
+                let value = serde_json::to_value(error).unwrap();
+                assert_eq!(value["code"], "RESOURCE_UNAVAILABLE");
+                let message = value["message"].as_str().unwrap();
+                assert!(
+                    message.contains("kind=decode") || message.contains("kind=body"),
+                    "expected reqwest category in diagnostic: {message}"
+                );
+                assert!(
+                    message.contains("received_bytes=7"),
+                    "expected received byte count in diagnostic: {message}"
+                );
+                assert!(
+                    message.contains("elapsed_ms="),
+                    "expected elapsed milliseconds in diagnostic: {message}"
+                );
+                assert!(
+                    message.contains("io=UnexpectedEof"),
+                    "expected io ErrorKind in diagnostic: {message}"
+                );
+                assert!(
+                    !message.contains("/broken")
+                        && !message.contains("secret-path")
+                        && !message.contains("token")
+                        && !message.contains("topsecret"),
+                    "URL path or query leaked into diagnostic: {message}"
                 );
                 break;
             }
