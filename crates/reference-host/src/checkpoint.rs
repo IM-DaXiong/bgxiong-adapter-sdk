@@ -38,6 +38,21 @@ fn limit() -> usize {
         .unwrap() as usize
 }
 
+fn frame_limit() -> usize {
+    resource_policy()["limits"]["maxFrameBytes"].as_u64().unwrap() as usize
+}
+
+fn checkpoint_limit(value: &Value) -> usize {
+    if value["capabilityKey"] == "text.generate"
+        && value["state"] == "terminal"
+        && value["result"]["kind"] == "completed"
+    {
+        frame_limit()
+    } else {
+        limit()
+    }
+}
+
 /// Explicit known credential material, provided by the trusted native host.
 /// No Serialize or Debug; no field-name guesses or silent redaction.
 pub struct SnapshotPolicy {
@@ -81,14 +96,14 @@ impl SnapshotPolicy {
         }
         Ok(())
     }
-    fn encode(&self, value: &Value) -> Result<Vec<u8>> {
+    fn encode(&self, value: &Value, max_bytes: usize) -> Result<Vec<u8>> {
         self.check(value)?;
         let bytes = serde_json::to_vec(value)
             .map_err(|_| fail("INVALID_INPUT", "Checkpoint cannot be serialized"))?;
-        if bytes.len() > limit() {
+        if bytes.len() > max_bytes {
             return Err(fail(
                 "BUDGET_EXCEEDED",
-                "Checkpoint exceeds public state byte budget",
+                "Checkpoint exceeds its protocol byte budget",
             ));
         }
         Ok(bytes)
@@ -274,10 +289,10 @@ impl CheckpointStore {
         Self { rows, policy }
     }
     pub(crate) fn load(&self, request_id: &str) -> Result<Option<Saved>> {
-        let Some((revision, a, b)) = self.rows.get(request_id, limit())? else {
+        let Some((revision, a, b)) = self.rows.get(request_id, frame_limit())? else {
             return Ok(None);
         };
-        if a.len() > limit() || b.len() > limit() {
+        if a.len() > frame_limit() || b.len() > limit() {
             return Err(fail(
                 "BUDGET_EXCEEDED",
                 "Stored checkpoint exceeds public state byte budget",
@@ -285,6 +300,9 @@ impl CheckpointStore {
         }
         let checkpoint: Value = serde_json::from_slice(&a)
             .map_err(|_| fail("INVALID_INPUT", "Stored checkpoint JSON is corrupt"))?;
+        if a.len() > checkpoint_limit(&checkpoint) {
+            return Err(fail("BUDGET_EXCEEDED", "Stored checkpoint exceeds its protocol byte budget"));
+        }
         let frozen: Value = serde_json::from_slice(&b)
             .map_err(|_| fail("INVALID_INPUT", "Frozen request JSON is corrupt"))?;
         self.policy.check(&checkpoint)?;
@@ -316,8 +334,8 @@ impl CheckpointStore {
                 "Initial checkpoint must be prepared at revision one",
             ));
         }
-        let a = self.policy.encode(checkpoint)?;
-        let b = self.policy.encode(frozen)?;
+        let a = self.policy.encode(checkpoint, limit())?;
+        let b = self.policy.encode(frozen, limit())?;
         if !self
             .rows
             .insert(checkpoint["requestId"].as_str().unwrap(), &a, &b)?
@@ -342,7 +360,7 @@ impl CheckpointStore {
                 "Checkpoint revision does not follow compare-and-swap",
             ));
         }
-        let a = self.policy.encode(new)?;
+        let a = self.policy.encode(new, checkpoint_limit(new))?;
         let previous = serde_json::to_vec(old).unwrap();
         if !self.rows.swap(
             old["requestId"].as_str().unwrap(),
@@ -447,11 +465,21 @@ mod tests {
     }
 
     #[test]
+    fn completed_text_uses_the_response_frame_budget() {
+        let mut value = serde_json::json!({"capabilityKey":"text.generate","state":"terminal",
+            "result":{"kind":"completed","data":{"text":"x".repeat(limit())}}});
+        let policy = SnapshotPolicy::new(vec![]).unwrap();
+        assert!(policy.encode(&value, checkpoint_limit(&value)).unwrap().len() > limit());
+        value["state"] = "prepared".into();
+        assert_eq!(policy.encode(&value, checkpoint_limit(&value)).unwrap_err().code, "BUDGET_EXCEEDED");
+    }
+
+    #[test]
     fn host_rows_get_the_same_budget_and_schema_rules() {
         let store = |bytes: Vec<u8>| {
             CheckpointStore::with_rows(Box::new(Fixed(bytes)), SnapshotPolicy::new(vec![]).unwrap())
         };
-        let big = store(vec![b' '; limit() + 10]);
+        let big = store(vec![b' '; frame_limit() + 1]);
         assert_eq!(big.read("r", "r").unwrap_err().code, "BUDGET_EXCEEDED");
         let corrupt = store(b"{not json".to_vec());
         assert_eq!(corrupt.read("r", "r").unwrap_err().code, "INVALID_INPUT");
