@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/voice-enroll-v3.output.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "asset": {
+      "$ref": "#/$defs/VoiceAsset"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "asset"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "VoiceAsset": {
+      "type": "object",
+      "properties": {
+        "voiceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "voiceUri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "active",
+            "processing",
+            "failed",
+            "unavailable"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "createdAt": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "expiresAt": {
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 9007199254740991
+        },
+        "remainingUses": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "voiceId",
+        "voiceUri",
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

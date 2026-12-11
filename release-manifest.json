@@ -631,7 +631,7 @@
     {
       "source": "crates/validator/tests/capability_registry.rs",
       "target": "crates/validator/tests/capability_registry.rs",
-      "sha256": "8c514809ed3663d22fd9e7c59ea7bb5dd8da9556070b6eb3d4e602a59fec7eca",
+      "sha256": "39188ebddae94d00f8db6e1a00acdca60b2bb2453448e15089497825ec5aa5cb",
       "required": true
     },
     {
@@ -1345,7 +1345,7 @@
     {
       "source": "profiles/speech-v1/README.md",
       "target": "profiles/speech-v1/README.md",
-      "sha256": "1e174c59d015b09d960520e4a68d72cffb9c4153bf598141e75c535b579e3e87",
+      "sha256": "6fcfe4802b1049b9592e528ceb899c4fcab74264ee230304cc223b8b4dbd336f",
       "required": true
     },
     {
@@ -1387,7 +1387,7 @@
     {
       "source": "profiles/speech-v1/fixtures/capability.json",
       "target": "profiles/speech-v1/fixtures/capability.json",
-      "sha256": "e4e9361679a71c5d863ef88ee4b097cd9ffc60bbbc33cd65dc6d151531dea85a",
+      "sha256": "381f6f070914ba70fe3e6aef673c58861ca894a6dcdde0d72b5b47a40fdc3faa",
       "required": true
     },
     {
@@ -1669,7 +1669,7 @@
     {
       "source": "protocol/vendor-adapter-protocol.json",
       "target": "protocol/vendor-adapter-protocol.json",
-      "sha256": "2a63ee8e95f84b8d04a170f68186cefeec78830713afe1836b52e25b7c84de60",
+      "sha256": "1d654f1611d839779295d7f9cc7ca8b0d592247808139cc4df5fc1738e3e081b",
       "required": true
     },
     {
@@ -1819,7 +1819,7 @@
     {
       "source": "sdk/rust/src/generated.rs",
       "target": "sdk/rust/src/generated.rs",
-      "sha256": "bb3bc8a5bef2302a5e9ec011f4f50720cddb9d2c0bf3ff5a9e87512d629fb2b2",
+      "sha256": "8435cb5601fa08b0fec01cdbfc686adff5824e26759bff92f6374a320ee933bf",
       "required": true
     },
     {
@@ -1909,7 +1909,7 @@
     {
       "source": "sdk/typescript/src/generated.ts",
       "target": "sdk/typescript/src/generated.ts",
-      "sha256": "d0fd155212bf5c8b5df2419b61d75e1f022ec2ba8e16482083789d02fc1e15f8",
+      "sha256": "ee67b506bbbefe9d714c6d0bae4f4a7227f33a3c5135993431860473e0c48eac",
       "required": true
     },
     {
@@ -1969,7 +1969,7 @@
     {
       "source": "templates/rust/template-lock.json",
       "target": "templates/rust/template-lock.json",
-      "sha256": "67cf5321121ee0e84beb8c0a2e9a514bada8cc817124b27b9f18046a4dc5b04e",
+      "sha256": "629ead33ab6a16b846f1c361b102c321e738a7d7e4f556ef3a8190e9f7859cbb",
       "required": true
     },
     {
@@ -1981,7 +1981,7 @@
     {
       "source": "templates/rust/vendor-sdk/sdk/rust/src/generated.rs",
       "target": "templates/rust/vendor-sdk/sdk/rust/src/generated.rs",
-      "sha256": "bb3bc8a5bef2302a5e9ec011f4f50720cddb9d2c0bf3ff5a9e87512d629fb2b2",
+      "sha256": "8435cb5601fa08b0fec01cdbfc686adff5824e26759bff92f6374a320ee933bf",
       "required": true
     },
     {
@@ -2047,7 +2047,7 @@
     {
       "source": "templates/template-lock.json",
       "target": "templates/template-lock.json",
-      "sha256": "67cf5321121ee0e84beb8c0a2e9a514bada8cc817124b27b9f18046a4dc5b04e",
+      "sha256": "629ead33ab6a16b846f1c361b102c321e738a7d7e4f556ef3a8190e9f7859cbb",
       "required": true
     },
     {
@@ -2065,7 +2065,7 @@
     {
       "source": "templates/tts-adapter/src/capabilities.json",
       "target": "templates/tts-adapter/src/capabilities.json",
-      "sha256": "c92fa545d30af64367aea227aededf772723b853ae5b8f61921b7ca75b5181dd",
+      "sha256": "8e60ad01fa3d6ae4ac6c0ac853d403c2a721dee0fbc26d00e4d842399a852c54",
       "required": true
     },
     {
@@ -2185,7 +2185,7 @@
     {
       "source": "tools/generate_contracts.py",
       "target": "tools/generate_contracts.py",
-      "sha256": "d3cb189a37dd8153501007250fc513da666ee1b2b78f06b73977f5200e14eedd",
+      "sha256": "b2fe6fa9eeaa690877a894604da0ab42d1843a979a1c235c1850e9ede97656b9",
       "required": true
     },
     {
@@ -2252,6 +2252,42 @@
       "source": "profiles/speech-v1/voice-enroll-v2.input.schema.json",
       "target": "profiles/speech-v1/voice-enroll-v2.input.schema.json",
       "sha256": "ae5cc56b1994de9295b94dd41a844b1f7c87da3845b21fa5f67cd10ed7683620",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/voice-enroll-v3.input.schema.json",
+      "target": "profiles/speech-v1/voice-enroll-v3.input.schema.json",
+      "sha256": "c5f2d79bd03208c6dd35ea7ca02165e644004e075c03e7634ce70da3e3d688f5",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/voice-enroll-v3.output.schema.json",
+      "target": "profiles/speech-v1/voice-enroll-v3.output.schema.json",
+      "sha256": "d7217eee85d4f21fb03d3355ccd8cf7e8f442eac16bb23017604a07fad00d085",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/voice-get.input.schema.json",
+      "target": "profiles/speech-v1/voice-get.input.schema.json",
+      "sha256": "49cd1732e78d046f7751879464bddcbfd3feea2ef0d2b50855fd42ab2f740646",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/voice-get.output.schema.json",
+      "target": "profiles/speech-v1/voice-get.output.schema.json",
+      "sha256": "461fa117779b005babdec64580717ff5e741a4a209800ab92e2e868b1dec09c2",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/voices-v2.input.schema.json",
+      "target": "profiles/speech-v1/voices-v2.input.schema.json",
+      "sha256": "447d8afa68ccbbaa13409761d9ed6643e4da903588be98773043e8e05a5b5ccd",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/voices-v2.output.schema.json",
+      "target": "profiles/speech-v1/voices-v2.output.schema.json",
+      "sha256": "f2a461fd6e43dcbb3833ed995c106384a14bb94b998675fbc1f80a9bb41ef811",
       "required": true
     }
   ]

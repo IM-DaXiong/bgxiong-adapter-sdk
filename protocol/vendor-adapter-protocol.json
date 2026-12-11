@@ -417,6 +417,54 @@
         "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/resume.schema.json",
         "digest": "98a2bc32dca85855e3ddbb0ded417b4d7947f93c7a904eeec6af879b51e7de2a"
       }
+    },
+    {
+      "operationId": "std/speech.voice.enroll",
+      "operationVersion": 3,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/voice-enroll-v3.input.schema.json",
+        "digest": "c5f2d79bd03208c6dd35ea7ca02165e644004e075c03e7634ce70da3e3d688f5"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/voice-enroll-v3.output.schema.json",
+        "digest": "d7217eee85d4f21fb03d3355ccd8cf7e8f442eac16bb23017604a07fad00d085"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/resume.schema.json",
+        "digest": "98a2bc32dca85855e3ddbb0ded417b4d7947f93c7a904eeec6af879b51e7de2a"
+      }
+    },
+    {
+      "operationId": "std/speech.voices.list",
+      "operationVersion": 2,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/voices-v2.input.schema.json",
+        "digest": "447d8afa68ccbbaa13409761d9ed6643e4da903588be98773043e8e05a5b5ccd"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/voices-v2.output.schema.json",
+        "digest": "f2a461fd6e43dcbb3833ed995c106384a14bb94b998675fbc1f80a9bb41ef811"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/resume.schema.json",
+        "digest": "98a2bc32dca85855e3ddbb0ded417b4d7947f93c7a904eeec6af879b51e7de2a"
+      }
+    },
+    {
+      "operationId": "std/speech.voice.get",
+      "operationVersion": 1,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/voice-get.input.schema.json",
+        "digest": "49cd1732e78d046f7751879464bddcbfd3feea2ef0d2b50855fd42ab2f740646"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/voice-get.output.schema.json",
+        "digest": "461fa117779b005babdec64580717ff5e741a4a209800ab92e2e868b1dec09c2"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/resume.schema.json",
+        "digest": "98a2bc32dca85855e3ddbb0ded417b4d7947f93c7a904eeec6af879b51e7de2a"
+      }
     }
   ],
   "usageNames": {

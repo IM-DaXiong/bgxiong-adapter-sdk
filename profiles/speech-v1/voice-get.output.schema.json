@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/voice-get.output.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "asset": {
+      "$ref": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/voice-enroll-v3.output.schema.json#/$defs/VoiceAsset"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "asset"
+  ],
+  "additionalProperties": false
+}

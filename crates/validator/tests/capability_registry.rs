@@ -246,6 +246,41 @@ fn speech_v3_keeps_reference_order_and_rejects_ambiguous_items() {
 }
 
 #[test]
+fn speech_voice_assets_share_status_and_expiration_across_results() {
+    use bgx_adapter_v2_validator::{validate_contract, SchemaRegistry};
+    let fixture: Value = serde_json::from_str(include_str!("../../../profiles/speech-v1/fixtures/capability.json")).unwrap();
+    let contract: CapabilityContractV2 = serde_json::from_value(fixture.clone()).unwrap();
+    validate_contract(&contract).unwrap();
+    let registry = SchemaRegistry::register(fixture["schemas"].as_array().unwrap().iter().map(|schema| (
+        schema["id"].as_str().unwrap().into(),
+        schema["schemaJson"].as_str().unwrap().into(),
+        schema["digest"].as_str().unwrap().into(),
+    )).collect()).unwrap();
+    let results = [
+        ("std/speech.voice.enroll", 3, json!({"schemaVersion":1,"asset":{
+            "voiceId":"S_abc","voiceUri":"speaker://S_abc","status":"processing","remainingUses":3
+        }})),
+        ("std/speech.voice.get", 1, json!({"schemaVersion":1,"asset":{
+            "voiceId":"file-v-abc","voiceUri":"file://file-v-abc","status":"active","expiresAt":-1
+        }})),
+        ("std/speech.voices.list", 2, json!({"schemaVersion":1,"items":[],"nextCursor":"file-v-abc"})),
+    ];
+    for (id, version, result) in results {
+        let operation = fixture["operations"].as_array().unwrap().iter()
+            .find(|operation| operation["id"] == id && operation["version"] == version).unwrap();
+        let schema = operation["outputSchema"]["id"].as_str().unwrap();
+        registry.validate(schema, &result).unwrap();
+        let mut invalid = result;
+        if invalid.get("asset").is_some() {
+            invalid["asset"]["expiresAt"] = json!(-2);
+        } else {
+            invalid["nextCursor"] = json!("");
+        }
+        assert!(registry.validate(schema, &invalid).is_err());
+    }
+}
+
+#[test]
 fn speech_diarization_profile_preserves_source_anchors_and_explicit_overlap_support() {
     use bgx_adapter_v2_validator::{SchemaRegistry,identity};
     identity::validate_capability_namespace("local.test", "speech.diarize").unwrap();
