@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/voice-enroll-v2.input.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "sourceUrl": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sampleAudio": {
+      "type": "object",
+      "properties": {
+        "mediaId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "mediaId"
+      ],
+      "additionalProperties": false
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "expiresAt": {
+      "type": "integer",
+      "minimum": -1
+    },
+    "design": {
+      "type": "object",
+      "properties": {
+        "voiceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewText": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "voiceId",
+        "previewText"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion"
+  ],
+  "additionalProperties": false
+}

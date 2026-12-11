@@ -220,6 +220,32 @@ fn standard_speech_minimum_optional_fields_and_frozen_digest() {
 }
 
 #[test]
+fn speech_v3_keeps_reference_order_and_rejects_ambiguous_items() {
+    use bgx_adapter_v2_validator::SchemaRegistry;
+    let source = include_str!("../../../profiles/speech-v1/synthesize-v3.input.schema.json");
+    let schema: Value = serde_json::from_str(source).unwrap();
+    let id = schema["$id"].as_str().unwrap();
+    let registry = SchemaRegistry::register(vec![(id.into(), source.into(), hash_bytes(source.as_bytes()))]).unwrap();
+    let mut input = json!({
+        "schemaVersion": 1,
+        "text": "明天见。",
+        "instruction": "先停一下，再开心地说。",
+        "referenceItems": [
+            {"kind":"preset_voice","voiceId":"speaker-1"},
+            {"kind":"media","media":{"mediaId":"clip-2"}},
+            {"kind":"registered_voice","voiceId":"file-3"}
+        ],
+        "outputs":["subtitle_srt","subtitle_jsonl"],
+        "contentAttribution":{"enabled":true,"productionId":"scene-1"}
+    });
+    registry.validate(id, &input).unwrap();
+    input["referenceItems"][1]["voiceId"] = json!("ambiguous");
+    assert!(registry.validate(id, &input).is_err());
+    input["referenceItems"][1] = json!({"kind":"url","url":"file:///tmp/audio.wav"});
+    assert!(registry.validate(id, &input).is_err());
+}
+
+#[test]
 fn speech_diarization_profile_preserves_source_anchors_and_explicit_overlap_support() {
     use bgx_adapter_v2_validator::{SchemaRegistry,identity};
     identity::validate_capability_namespace("local.test", "speech.diarize").unwrap();

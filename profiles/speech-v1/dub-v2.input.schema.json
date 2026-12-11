@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/dub-v2.input.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "videoUrl": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetLanguage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "customSubtitleUrl": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dialogueEnhancement": {
+      "enum": [
+        "off",
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "glossaries": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "outputPreference": {
+      "type": "object",
+      "properties": {
+        "mime": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000]+$"
+        },
+        "sampleRateHz": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "channels": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "subtitle_srt",
+          "subtitle_jsonl",
+          "source_subtitle_srt",
+          "source_subtitle_jsonl",
+          "video"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "watermark": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "videoUrl",
+    "targetLanguage"
+  ],
+  "additionalProperties": false
+}

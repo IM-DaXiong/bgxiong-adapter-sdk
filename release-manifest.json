@@ -631,7 +631,7 @@
     {
       "source": "crates/validator/tests/capability_registry.rs",
       "target": "crates/validator/tests/capability_registry.rs",
-      "sha256": "e84e83f3ef224e98a701df551148ef8bb435bebc20e7184ad229c5f4312e565e",
+      "sha256": "8c514809ed3663d22fd9e7c59ea7bb5dd8da9556070b6eb3d4e602a59fec7eca",
       "required": true
     },
     {
@@ -1345,7 +1345,7 @@
     {
       "source": "profiles/speech-v1/README.md",
       "target": "profiles/speech-v1/README.md",
-      "sha256": "02b67f2dc8b215e508cea7b99dd227a9ea1d143e31840395d0650632383bf0f1",
+      "sha256": "1e174c59d015b09d960520e4a68d72cffb9c4153bf598141e75c535b579e3e87",
       "required": true
     },
     {
@@ -1387,7 +1387,7 @@
     {
       "source": "profiles/speech-v1/fixtures/capability.json",
       "target": "profiles/speech-v1/fixtures/capability.json",
-      "sha256": "445475979645803098c8aa30f7405a15e6856105452b36c5fcfccbe598a28608",
+      "sha256": "e4e9361679a71c5d863ef88ee4b097cd9ffc60bbbc33cd65dc6d151531dea85a",
       "required": true
     },
     {
@@ -1669,7 +1669,7 @@
     {
       "source": "protocol/vendor-adapter-protocol.json",
       "target": "protocol/vendor-adapter-protocol.json",
-      "sha256": "c0952041569e74c0606d607c688d49d13fad18983a91d5a7236a3d4c19cdc9e5",
+      "sha256": "2a63ee8e95f84b8d04a170f68186cefeec78830713afe1836b52e25b7c84de60",
       "required": true
     },
     {
@@ -1819,7 +1819,7 @@
     {
       "source": "sdk/rust/src/generated.rs",
       "target": "sdk/rust/src/generated.rs",
-      "sha256": "b11d55ae9bbea9c1d88906c756087cbbc011ffaf32873c817fa6596e703bfc24",
+      "sha256": "bb3bc8a5bef2302a5e9ec011f4f50720cddb9d2c0bf3ff5a9e87512d629fb2b2",
       "required": true
     },
     {
@@ -1909,7 +1909,7 @@
     {
       "source": "sdk/typescript/src/generated.ts",
       "target": "sdk/typescript/src/generated.ts",
-      "sha256": "3d781bb923480684157050afd18669e1eb74cd4ed06e2584f337eaf07e150096",
+      "sha256": "d0fd155212bf5c8b5df2419b61d75e1f022ec2ba8e16482083789d02fc1e15f8",
       "required": true
     },
     {
@@ -1969,7 +1969,7 @@
     {
       "source": "templates/rust/template-lock.json",
       "target": "templates/rust/template-lock.json",
-      "sha256": "4404badf9bda6ca4f7fa034607b75052ea37457128f2715e4e52a558e2d98e15",
+      "sha256": "67cf5321121ee0e84beb8c0a2e9a514bada8cc817124b27b9f18046a4dc5b04e",
       "required": true
     },
     {
@@ -1981,7 +1981,7 @@
     {
       "source": "templates/rust/vendor-sdk/sdk/rust/src/generated.rs",
       "target": "templates/rust/vendor-sdk/sdk/rust/src/generated.rs",
-      "sha256": "b11d55ae9bbea9c1d88906c756087cbbc011ffaf32873c817fa6596e703bfc24",
+      "sha256": "bb3bc8a5bef2302a5e9ec011f4f50720cddb9d2c0bf3ff5a9e87512d629fb2b2",
       "required": true
     },
     {
@@ -2047,7 +2047,7 @@
     {
       "source": "templates/template-lock.json",
       "target": "templates/template-lock.json",
-      "sha256": "4404badf9bda6ca4f7fa034607b75052ea37457128f2715e4e52a558e2d98e15",
+      "sha256": "67cf5321121ee0e84beb8c0a2e9a514bada8cc817124b27b9f18046a4dc5b04e",
       "required": true
     },
     {
@@ -2065,7 +2065,7 @@
     {
       "source": "templates/tts-adapter/src/capabilities.json",
       "target": "templates/tts-adapter/src/capabilities.json",
-      "sha256": "8523c2e0d8310f7cbd044712871931c0424cbdbbaa3753fd5bd29b8529a8a478",
+      "sha256": "c92fa545d30af64367aea227aededf772723b853ae5b8f61921b7ca75b5181dd",
       "required": true
     },
     {
@@ -2185,7 +2185,7 @@
     {
       "source": "tools/generate_contracts.py",
       "target": "tools/generate_contracts.py",
-      "sha256": "d2193735c493df857f74a001e53ea4e88a2b40d34f1a15a79f798f6a603326a6",
+      "sha256": "d3cb189a37dd8153501007250fc513da666ee1b2b78f06b73977f5200e14eedd",
       "required": true
     },
     {
@@ -2228,6 +2228,30 @@
       "source": "wit/vendor-adapter.wit",
       "target": "wit/vendor-adapter.wit",
       "sha256": "e7c09cf055e83e0a64f7b7c866c8d1d5f7837146e403664e42dd81720137015d",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/synthesize-v3.input.schema.json",
+      "target": "profiles/speech-v1/synthesize-v3.input.schema.json",
+      "sha256": "98c42199c10253b2efab7c380396d5df77d7930bdb7b70307900035bf7799d95",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/separate-v2.input.schema.json",
+      "target": "profiles/speech-v1/separate-v2.input.schema.json",
+      "sha256": "342dde6b08c95317a3a52c702dfd132d07ff8848f30e4e12e78a82c3051c565f",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/dub-v2.input.schema.json",
+      "target": "profiles/speech-v1/dub-v2.input.schema.json",
+      "sha256": "e201c23b630c7ce70fa870ce4537cbbd9a11d8674fd1556e09e08c999b9366fc",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/voice-enroll-v2.input.schema.json",
+      "target": "profiles/speech-v1/voice-enroll-v2.input.schema.json",
+      "sha256": "ae5cc56b1994de9295b94dd41a844b1f7c87da3845b21fa5f67cd10ed7683620",
       "required": true
     }
   ]

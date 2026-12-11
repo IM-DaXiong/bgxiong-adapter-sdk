@@ -353,6 +353,70 @@
         "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/resume.schema.json",
         "digest": "98a2bc32dca85855e3ddbb0ded417b4d7947f93c7a904eeec6af879b51e7de2a"
       }
+    },
+    {
+      "operationId": "std/speech.synthesize",
+      "operationVersion": 3,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/synthesize-v3.input.schema.json",
+        "digest": "98c42199c10253b2efab7c380396d5df77d7930bdb7b70307900035bf7799d95"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/synthesize-v2.output.schema.json",
+        "digest": "95769463c3d375d2b930a986cc3a70ad8ba3d70b4b5ad6db30df65018eb506e3"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/resume.schema.json",
+        "digest": "98a2bc32dca85855e3ddbb0ded417b4d7947f93c7a904eeec6af879b51e7de2a"
+      }
+    },
+    {
+      "operationId": "std/speech.separate",
+      "operationVersion": 2,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/separate-v2.input.schema.json",
+        "digest": "342dde6b08c95317a3a52c702dfd132d07ff8848f30e4e12e78a82c3051c565f"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/separate.output.schema.json",
+        "digest": "3c20fb9d261f114ee65270cda86605f10c948db6898e031d48d7f66c5dc126a3"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/resume.schema.json",
+        "digest": "98a2bc32dca85855e3ddbb0ded417b4d7947f93c7a904eeec6af879b51e7de2a"
+      }
+    },
+    {
+      "operationId": "std/speech.dub",
+      "operationVersion": 2,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/dub-v2.input.schema.json",
+        "digest": "e201c23b630c7ce70fa870ce4537cbbd9a11d8674fd1556e09e08c999b9366fc"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/dub.output.schema.json",
+        "digest": "bb2814f139495afb162f5b5370eedb7cdf527cb0103c00e7a340c7cdcfee8db7"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/resume.schema.json",
+        "digest": "98a2bc32dca85855e3ddbb0ded417b4d7947f93c7a904eeec6af879b51e7de2a"
+      }
+    },
+    {
+      "operationId": "std/speech.voice.enroll",
+      "operationVersion": 2,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/voice-enroll-v2.input.schema.json",
+        "digest": "ae5cc56b1994de9295b94dd41a844b1f7c87da3845b21fa5f67cd10ed7683620"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/voice-enroll.output.schema.json",
+        "digest": "7767fb4c0ddd02860c1353c6a9dd9345e6f3736fe07b8089aaabf85dbb7f26d2"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/resume.schema.json",
+        "digest": "98a2bc32dca85855e3ddbb0ded417b4d7947f93c7a904eeec6af879b51e7de2a"
+      }
     }
   ],
   "usageNames": {
