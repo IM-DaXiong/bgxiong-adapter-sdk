@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/separate-v3.input.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "mediaId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000]+$"
+        }
+      },
+      "required": [
+        "mediaId"
+      ],
+      "additionalProperties": false
+    },
+    "quality": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "fine"
+      ]
+    },
+    "outputInstrumental": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "source",
+    "quality",
+    "outputInstrumental"
+  ],
+  "additionalProperties": false
+}

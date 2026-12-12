@@ -312,6 +312,21 @@ pub fn validate_result(
         context.transport_operation(),
         &value,
     )?;
+    if context.operation()["id"] == "std/speech.separate"
+        && context.operation()["version"] == 3
+        && (value["kind"] == "completed" || value["status"] == "succeeded")
+    {
+        let requested = context.request()["input"]["outputInstrumental"] == true;
+        let returned = value["outputs"].as_array().is_some_and(|items| {
+            items.iter().any(|item| item["role"] == "instrumental")
+        });
+        let declared = value["data"]["instrumentalRole"] == "instrumental";
+        if requested != returned || requested != declared {
+            return Err(ContractError::new(
+                "INVALID_INPUT", "/outputs", "instrumental role must match the requested stems",
+            ));
+        }
+    }
     if let Some(applied) = value.get("appliedParams").filter(|v| !v.is_null()) {
         let mut merged = context.request()["input"].clone();
         for (key, actual) in applied.as_object().unwrap() {

@@ -510,6 +510,56 @@
       ]
     },
     {
+      "id": "std/speech.separate",
+      "version": 3,
+      "label": "std/speech.separate",
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/separate-v3.input.schema.json",
+        "digest": "bd658c52014d8d30173e0facbc8c4d9ff36f76df00f317373ea85ad780f06056"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/separate-v3.output.schema.json",
+        "digest": "4aa4615bb54c384869d341ebcc9a112d29a5baa837c309464c0c0c1398dfae3f"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/resume.schema.json",
+        "digest": "98a2bc32dca85855e3ddbb0ded417b4d7947f93c7a904eeec6af879b51e7de2a"
+      },
+      "uiSchema": {
+        "controls": []
+      },
+      "mediaSlots": [
+        {
+          "role": "source",
+          "inputPointer": "/source",
+          "mediaKind": "audio",
+          "minCount": 1,
+          "maxCount": 1
+        }
+      ],
+      "execution": {
+        "mode": "synchronous",
+        "streaming": false,
+        "cancellation": "unsupported",
+        "resumable": false,
+        "remoteIdempotency": false
+      },
+      "outputSlots": [
+        {
+          "role": "vocals",
+          "kind": "audio",
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "role": "instrumental",
+          "kind": "audio",
+          "minCount": 0,
+          "maxCount": 1
+        }
+      ]
+    },
+    {
       "id": "std/speech.dub",
       "version": 2,
       "label": "std/speech.dub",
@@ -763,6 +813,16 @@
       "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/separate-v2.input.schema.json",
       "digest": "342dde6b08c95317a3a52c702dfd132d07ff8848f30e4e12e78a82c3051c565f",
       "schemaJson": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/separate-v2.input.schema.json\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"schemaVersion\": {\n      \"const\": 1\n    },\n    \"sourceUrl\": {\n      \"type\": \"string\",\n      \"minLength\": 1\n    },\n    \"instruction\": {\n      \"type\": \"string\"\n    },\n    \"outputPreference\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"mime\": {\n          \"type\": \"string\",\n          \"minLength\": 1,\n          \"pattern\": \"^[^\\\\u0000]+$\"\n        },\n        \"sampleRateHz\": {\n          \"type\": \"integer\",\n          \"minimum\": 1,\n          \"maximum\": 9007199254740991\n        },\n        \"channels\": {\n          \"type\": \"integer\",\n          \"minimum\": 1,\n          \"maximum\": 9007199254740991\n        }\n      },\n      \"required\": [],\n      \"additionalProperties\": false\n    },\n    \"watermark\": {\n      \"type\": \"boolean\"\n    }\n  },\n  \"required\": [\n    \"schemaVersion\",\n    \"sourceUrl\"\n  ],\n  \"additionalProperties\": false\n}\n"
+    },
+    {
+      "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/separate-v3.input.schema.json",
+      "digest": "bd658c52014d8d30173e0facbc8c4d9ff36f76df00f317373ea85ad780f06056",
+      "schemaJson": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/separate-v3.input.schema.json\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"schemaVersion\": {\n      \"const\": 1\n    },\n    \"source\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"mediaId\": {\n          \"type\": \"string\",\n          \"minLength\": 1,\n          \"pattern\": \"^[^\\\\u0000]+$\"\n        }\n      },\n      \"required\": [\n        \"mediaId\"\n      ],\n      \"additionalProperties\": false\n    },\n    \"quality\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"standard\",\n        \"fine\"\n      ]\n    },\n    \"outputInstrumental\": {\n      \"type\": \"boolean\"\n    }\n  },\n  \"required\": [\n    \"schemaVersion\",\n    \"source\",\n    \"quality\",\n    \"outputInstrumental\"\n  ],\n  \"additionalProperties\": false\n}\n"
+    },
+    {
+      "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/separate-v3.output.schema.json",
+      "digest": "4aa4615bb54c384869d341ebcc9a112d29a5baa837c309464c0c0c1398dfae3f",
+      "schemaJson": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/separate-v3.output.schema.json\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"schemaVersion\": {\n      \"const\": 1\n    },\n    \"vocalsRole\": {\n      \"const\": \"vocals\"\n    },\n    \"instrumentalRole\": {\n      \"const\": \"instrumental\"\n    }\n  },\n  \"required\": [\n    \"schemaVersion\",\n    \"vocalsRole\"\n  ],\n  \"additionalProperties\": false\n}\n"
     },
     {
       "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/separate.input.schema.json",

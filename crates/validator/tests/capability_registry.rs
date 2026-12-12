@@ -487,3 +487,76 @@ fn transcription_policy_uses_registered_schema() {
     valid["maxBatchSamples"] = json!(0);
     assert!(registry.validate(output, &valid).is_err());
 }
+
+// Input contracts remain versioned independently from the host lifecycle.
+#[test]
+fn local_separation_v3_round_trips_and_keeps_the_url_profile_frozen() {
+    use bgx_adapter_v2_sdk::{SpeechSeparateInputV3, SpeechSeparateOutputV3};
+    use bgx_adapter_v2_validator::{SchemaRegistry, validate_contract};
+    let raw: Value = serde_json::from_str(include_str!("../../../profiles/speech-v1/fixtures/capability.json")).unwrap();
+    let contract: CapabilityContractV2 = serde_json::from_value(raw.clone()).unwrap();
+    validate_contract(&contract).unwrap();
+    let op = |version| raw["operations"].as_array().unwrap().iter().find(|v|
+        v["id"] == "std/speech.separate" && v["version"] == json!(version)).unwrap();
+    let mut invalid = raw.clone();
+    let bad = invalid["operations"].as_array_mut().unwrap().iter_mut().find(|v|
+        v["id"] == "std/speech.separate" && v["version"] == 3).unwrap();
+    bad["outputSlots"][0]["role"]=json!("wrong");
+    assert!(validate_contract(&serde_json::from_value(invalid).unwrap()).is_err());
+    let v2 = op(2);
+    let v3 = op(3);
+    assert_eq!(v2["inputSchema"]["digest"],"342dde6b08c95317a3a52c702dfd132d07ff8848f30e4e12e78a82c3051c565f");
+    let schemas = SchemaRegistry::register(raw["schemas"].as_array().unwrap().iter().map(|s| (
+        s["id"].as_str().unwrap().to_owned(), s["schemaJson"].as_str().unwrap().to_owned(),
+        s["digest"].as_str().unwrap().to_owned())).collect()).unwrap();
+    let input_id = v3["inputSchema"]["id"].as_str().unwrap();
+    let output_id = v3["outputSchema"]["id"].as_str().unwrap();
+    let url = json!({"schemaVersion":1,"sourceUrl":"https://example.org/input.wav"});
+    schemas.validate(v2["inputSchema"]["id"].as_str().unwrap(), &url).unwrap();
+    assert!(schemas.validate(input_id, &url).is_err());
+    for quality in ["standard","fine"] {
+        for instrumental in [true,false] {
+            let mut input = json!({"schemaVersion":1,"source":{"mediaId":"track"},"quality":quality,"outputInstrumental":instrumental});
+            schemas.validate(input_id,&input).unwrap();
+            let request: SpeechSeparateInputV3 = serde_json::from_value(input.clone()).unwrap();
+            assert_eq!(serde_json::to_value(request).unwrap(),input);
+            let mut result = json!({"schemaVersion":1,"vocalsRole":"vocals"});
+            if instrumental {result["instrumentalRole"]=json!("instrumental");}
+            schemas.validate(output_id,&result).unwrap();
+            let data: SpeechSeparateOutputV3 = serde_json::from_value(result.clone()).unwrap();
+            assert_eq!(serde_json::to_value(data).unwrap(),result);
+            let audio = |id:&str| json!({"id":id,"handle":format!("lease-{id}"),
+                "kind":"audio","mime":"audio/wav","fileName":"track.wav","byteLength":"72"});
+            let submit = |media:Value| serde_json::from_value(json!({
+                "schemaVersion":2,"modelId":"test-model","capabilityKey":"audio.synthesize",
+                "operationId":"std/speech.separate","operationVersion":3,
+                "inputSchemaDigest":v3["inputSchema"]["digest"],
+                "input":input,"media":media,"uploads":[],"configuration":{
+                    "schemaVersion":1,"origin":"http://127.0.0.1:12345","instanceId":"test","credentialSlot":"test"
+                }})).unwrap();
+            use bgx_adapter_v2_validator::{validate_input,validate_result};
+            assert!(validate_input(&contract,&submit(json!([audio("foreign")]))).is_err());
+            let context = validate_input(&contract,&submit(json!([audio("track")]))).unwrap();
+            let reply = |include:bool| {
+                let mut outputs=vec![json!({"kind":"media","role":"vocals","media":audio("voice")})];
+                if include { outputs.push(json!({"kind":"media","role":"instrumental","media":audio("backing")})); }
+                serde_json::from_value(json!({"kind":"completed","vendorTaskId":null,"appliedParams":null,
+                    "outputs":outputs,"data":result,"usage":null})).unwrap()
+            };
+            validate_result(&context,&reply(instrumental)).unwrap();
+            assert!(validate_result(&context,&reply(!instrumental)).is_err());
+            let mut wrong_data=serde_json::to_value(reply(instrumental)).unwrap();
+            if instrumental {result.as_object_mut().unwrap().remove("instrumentalRole");}
+            else {result["instrumentalRole"]=json!("instrumental");}
+            wrong_data["data"]=result.clone();
+            assert!(validate_result(&context,&serde_json::from_value(wrong_data).unwrap()).is_err());
+            result["vocalsRole"]=json!("instrumental");
+            assert!(schemas.validate(output_id,&result).is_err());
+            input["quality"]=json!("unspecified");
+            assert!(schemas.validate(input_id,&input).is_err());
+            input["quality"]=json!(quality);
+            input["source"]=json!({"path":"local.wav"});
+            assert!(schemas.validate(input_id,&input).is_err());
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/separate-v3.output.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "vocalsRole": {
+      "const": "vocals"
+    },
+    "instrumentalRole": {
+      "const": "instrumental"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "vocalsRole"
+  ],
+  "additionalProperties": false
+}

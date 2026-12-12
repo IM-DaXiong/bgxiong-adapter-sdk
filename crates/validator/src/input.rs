@@ -280,6 +280,17 @@ fn validate_standard_profile(op: &Value) -> Result<(), ContractError> {
     let published = protocol["standardProfiles"].as_array().unwrap().iter()
         .find(|p| p["operationId"] == id && p["operationVersion"] == op["version"])
         .ok_or_else(|| ContractError::new("INVALID_PACKAGE", id, "standard operation version is not published"))?;
+    if id == "std/speech.separate" && op["version"] == 3 {
+        let source = serde_json::json!({"role":"source","inputPointer":"/source",
+            "mediaKind":"audio","minCount":1,"maxCount":1});
+        let vocals = serde_json::json!({"role":"vocals","kind":"audio","minCount":1,"maxCount":1});
+        let instrumental = serde_json::json!({"role":"instrumental","kind":"audio","minCount":0,"maxCount":1});
+        if op["mediaSlots"] != serde_json::json!([source]) || !op["outputSlots"].as_array()
+            .is_some_and(|slots| slots.len() == 2 && slots.contains(&vocals) && slots.contains(&instrumental))
+        {
+            return Err(ContractError::new("INVALID_PACKAGE", id, "expected one source and vocals/instrumental audio slots"));
+        }
+    }
     if id == "std/speech.transcribe.policy"
         && (op["mediaSlots"] != serde_json::json!([]) || op["outputSlots"] != serde_json::json!([])
             || op["execution"]["mode"] != "synchronous" || op["execution"]["streaming"] != false

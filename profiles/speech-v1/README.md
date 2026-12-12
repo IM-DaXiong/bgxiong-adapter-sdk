@@ -36,3 +36,12 @@ Synthesis operation 3 defines an ordered `referenceItems` list for managed media
 Separate, dub and voice enrollment operation 2 reuse the corresponding original result schemas. Separation and dubbing can declare output preferences and watermark options; dubbing can additionally request target and source captions by format. Voice enrollment adds a managed `sampleAudio` or a `design` with a reserved voice ID and preview text. `expiresAt` is Unix seconds or `-1` where supported. Package declarations and runtime validation establish which input combination is supported. Published operation 1/2 schema bytes remain frozen.
 
 Voice enrollment operation 3 adds an optional design image and returns a voice asset with its managed URI and lifecycle status. An adapter may also return a leased preview audio output. `std/speech.voices.list` version 2 pages through voice assets using a nullable cursor. `std/speech.voice.get` version 1 returns one asset for the selected account. Dates use Unix seconds. `active` assets can be referenced, including when they have no downloadable demo. Download URLs and credential identity stay in the host transport.
+
+## 本地音轨分离
+
+`std/speech.separate` 操作版本 3 使用本次调用授权的音频。输入示例为
+`{"schemaVersion":1,"source":{"mediaId":"track"},"quality":"fine","outputInstrumental":true}`。
+source 指向 media 中唯一对应的音频，引用不传本机路径。quality 仅接受 standard 和 fine。
+完成时 outputs 必须有一个 vocals 音频，且仅在请求伴奏时另有一个 instrumental 音频。
+data 示例为 `{"schemaVersion":1,"vocalsRole":"vocals","instrumentalRole":"instrumental"}`。
+只要人声时省略 instrumentalRole。调用方按角色读取，不依赖 outputs 顺序。版本 1 和 2 仍使用各自发布的输入与摘要。

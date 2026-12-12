@@ -541,7 +541,7 @@
     {
       "source": "crates/validator/src/input.rs",
       "target": "crates/validator/src/input.rs",
-      "sha256": "8df4827792d85d6b2140b9f3275e8d680af632fe2a3db57d6905db9e89d884f5",
+      "sha256": "75610c1281f78930e301a420552ae1e34828997ef4886b1325873e295856991f",
       "required": true
     },
     {
@@ -595,7 +595,7 @@
     {
       "source": "crates/validator/src/result.rs",
       "target": "crates/validator/src/result.rs",
-      "sha256": "04eb1c064341f1ab8ff50ea6ac84a2b15e80bcd5d4f960a0fc57f8379db5b3d1",
+      "sha256": "f3e6f69fc38d352cfd6f87530737242c6e36bda6cc261bd856c5426113337cc0",
       "required": true
     },
     {
@@ -631,7 +631,7 @@
     {
       "source": "crates/validator/tests/capability_registry.rs",
       "target": "crates/validator/tests/capability_registry.rs",
-      "sha256": "39188ebddae94d00f8db6e1a00acdca60b2bb2453448e15089497825ec5aa5cb",
+      "sha256": "5b856310a13f4d5db8e2fff62ca5d2ee123121257a60fbc26c3636c64fe1fc29",
       "required": true
     },
     {
@@ -1345,7 +1345,7 @@
     {
       "source": "profiles/speech-v1/README.md",
       "target": "profiles/speech-v1/README.md",
-      "sha256": "6fcfe4802b1049b9592e528ceb899c4fcab74264ee230304cc223b8b4dbd336f",
+      "sha256": "15b99367b0cb1be270826f89963a6e6a3ccf4ef2a89d26987a30557b5ca63bf0",
       "required": true
     },
     {
@@ -1387,7 +1387,7 @@
     {
       "source": "profiles/speech-v1/fixtures/capability.json",
       "target": "profiles/speech-v1/fixtures/capability.json",
-      "sha256": "381f6f070914ba70fe3e6aef673c58861ca894a6dcdde0d72b5b47a40fdc3faa",
+      "sha256": "3662e9b4bbd3292edea12a2747576b79af7a75289b2e5bf05d56db2852c291be",
       "required": true
     },
     {
@@ -1418,6 +1418,18 @@
       "source": "profiles/speech-v1/resume.schema.json",
       "target": "profiles/speech-v1/resume.schema.json",
       "sha256": "98a2bc32dca85855e3ddbb0ded417b4d7947f93c7a904eeec6af879b51e7de2a",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/separate-v3.input.schema.json",
+      "target": "profiles/speech-v1/separate-v3.input.schema.json",
+      "sha256": "bd658c52014d8d30173e0facbc8c4d9ff36f76df00f317373ea85ad780f06056",
+      "required": true
+    },
+    {
+      "source": "profiles/speech-v1/separate-v3.output.schema.json",
+      "target": "profiles/speech-v1/separate-v3.output.schema.json",
+      "sha256": "4aa4615bb54c384869d341ebcc9a112d29a5baa837c309464c0c0c1398dfae3f",
       "required": true
     },
     {
@@ -1669,7 +1681,7 @@
     {
       "source": "protocol/vendor-adapter-protocol.json",
       "target": "protocol/vendor-adapter-protocol.json",
-      "sha256": "1d654f1611d839779295d7f9cc7ca8b0d592247808139cc4df5fc1738e3e081b",
+      "sha256": "3cc0b43abdba1634e5e520d1d34348709e54ab36642cd3573e82c3209237a1e7",
       "required": true
     },
     {
@@ -1819,7 +1831,7 @@
     {
       "source": "sdk/rust/src/generated.rs",
       "target": "sdk/rust/src/generated.rs",
-      "sha256": "58ef1e7ba07a63bc5c67fd715a0969510c34d60ad0e64fa71a730dd164a9247b",
+      "sha256": "c164539d7d4c18461714abb386c1b65201095b90dacc9877bfb09c3b6370beac",
       "required": true
     },
     {
@@ -1909,7 +1921,7 @@
     {
       "source": "sdk/typescript/src/generated.ts",
       "target": "sdk/typescript/src/generated.ts",
-      "sha256": "7b8ac4d35b35091525d807249f36eed3b55c159a93bcd56ea0cb9e89175e1a38",
+      "sha256": "f6f71c358ecf1c381c78b9a10c20c2d13c6ccffd1c7384015262cd4d159dcda9",
       "required": true
     },
     {
@@ -2065,7 +2077,7 @@
     {
       "source": "templates/tts-adapter/src/capabilities.json",
       "target": "templates/tts-adapter/src/capabilities.json",
-      "sha256": "8e60ad01fa3d6ae4ac6c0ac853d403c2a721dee0fbc26d00e4d842399a852c54",
+      "sha256": "58ea9d12967160f09f82a9613ab4195ef9fdd5aac29c3aa5cc4e78548185bf00",
       "required": true
     },
     {
@@ -2185,7 +2197,7 @@
     {
       "source": "tools/generate_contracts.py",
       "target": "tools/generate_contracts.py",
-      "sha256": "d475760bc5038b5dd5e7a54eda185298a51b9f120a74d67d53f6061e8ab13124",
+      "sha256": "41d7fffc5024fb7330deac35470a1a2bf13d63788c7f72ec9de18ab6b962b756",
       "required": true
     },
     {

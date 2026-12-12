@@ -33,6 +33,7 @@ NAMES = {
     "synthesize-v3.input": "SpeechSynthesizeV3Input",
     "separate.input": "SpeechSeparateInputV1", "separate.output": "SpeechSeparateOutputV1",
     "separate-v2.input": "SpeechSeparateInputV2",
+    "separate-v3.input": "SpeechSeparateInputV3", "separate-v3.output": "SpeechSeparateOutputV3",
     "dub.input": "SpeechDubInputV1", "dub.output": "SpeechDubOutputV1",
     "dub-v2.input": "SpeechDubInputV2",
     "voice-enroll.input": "SpeechVoiceEnrollInputV1", "voice-enroll.output": "SpeechVoiceEnrollOutputV1",
