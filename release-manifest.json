@@ -37,13 +37,13 @@
     {
       "source": "AUTHORING.en.md",
       "target": "AUTHORING.en.md",
-      "sha256": "6eb4f58b0d412fbc23893cbfda7d43715f3003a2b0825cd27f3486669f9d191e",
+      "sha256": "2cfbd41c0626ee314d758430a1e1d7103efa93c8e4d6750d9928d9f3f6bf0796",
       "required": true
     },
     {
       "source": "AUTHORING.zh-CN.md",
       "target": "AUTHORING.zh-CN.md",
-      "sha256": "74a6b30891bbbec2d92b869281cdd6046064faf9961706308441b66b3ed9f22b",
+      "sha256": "d67e3919da0048cdbf60c35d9f00eebc7c13b72e6fa51f1f391df53a66b95768",
       "required": true
     },
     {
@@ -91,7 +91,7 @@
     {
       "source": "HOST-INTEGRATION.zh-CN.md",
       "target": "HOST-INTEGRATION.zh-CN.md",
-      "sha256": "7094458ec517c578bd7df0ec7a5bb5a77be2d2f773674bfe0b1ddd0094a5ebe7",
+      "sha256": "87c315d3bb3087e6fac4800c498cf012f6b0a4885c72fa614b674663f60273c3",
       "required": true
     },
     {
@@ -205,7 +205,7 @@
     {
       "source": "crates/reference-host/src/dispatch.rs",
       "target": "crates/reference-host/src/dispatch.rs",
-      "sha256": "d049d50915e6e3351a59636f65eff6d9f730a368d6cca9ed2a86fd85f8f08958",
+      "sha256": "d194f5782ae4be2185086d0c7fc20fcc0dd90ebd347391a4ebcbc0199dd91c2f",
       "required": true
     },
     {
@@ -259,7 +259,7 @@
     {
       "source": "crates/reference-host/src/profile.rs",
       "target": "crates/reference-host/src/profile.rs",
-      "sha256": "47dee0d707a948a96ac48c1504514cbd15534b94057ed974fbaf7b583a4999bc",
+      "sha256": "431f7ff1178cf06619d7d7089189e788c5b8cd90bd7a5aee76bf8e6542db104c",
       "required": true
     },
     {
@@ -343,7 +343,7 @@
     {
       "source": "crates/runtime/src/engine.rs",
       "target": "crates/runtime/src/engine.rs",
-      "sha256": "064569c39501fdcdabe5fefb28790ea49f99b53cc3ba434febbeeea0c6e69f15",
+      "sha256": "59e6b297ea6d2d1639fc0e45ef04b5f08d2a15aeb7de418f0bc57062d5f244e9",
       "required": true
     },
     {
@@ -409,7 +409,7 @@
     {
       "source": "crates/tools/src/run.rs",
       "target": "crates/tools/src/run.rs",
-      "sha256": "421a0bad2fefa2d28ef66e3eaa94f015dd24511e742391a9b75d68a2c4ce3efc",
+      "sha256": "f034946693833e066deb9694e08c47e5fe8aae15427ecfa002ff65cccc79c462",
       "required": true
     },
     {
@@ -427,7 +427,7 @@
     {
       "source": "crates/tools/src/workspace.rs",
       "target": "crates/tools/src/workspace.rs",
-      "sha256": "c569f447315e6b948882be3550b0fe6146b0927e3edce6c225676436109b837f",
+      "sha256": "33f27eb1d60f95112ce071e000cc9be47f256660f1a93785fd57ece931d419f7",
       "required": true
     },
     {
@@ -511,7 +511,7 @@
     {
       "source": "crates/validator/src/capabilities.rs",
       "target": "crates/validator/src/capabilities.rs",
-      "sha256": "f4f1ab33cce8e90d9a725672821dea7bdaf20fc47b43975eaba4d19412d3d7ff",
+      "sha256": "1051983836447052fb4f9af3e9f3761c1682d064f10606e5e6e13341b2d57611",
       "required": true
     },
     {
@@ -541,7 +541,7 @@
     {
       "source": "crates/validator/src/input.rs",
       "target": "crates/validator/src/input.rs",
-      "sha256": "4c87aabb8147933c1b3fa9ef8cd8fe3f1ea78e35b31afb00483b43f13c555374",
+      "sha256": "8df4827792d85d6b2140b9f3275e8d680af632fe2a3db57d6905db9e89d884f5",
       "required": true
     },
     {
@@ -553,7 +553,7 @@
     {
       "source": "crates/validator/src/lib.rs",
       "target": "crates/validator/src/lib.rs",
-      "sha256": "1cbc2f9d1af08ada288f7c15e52302b18b9ec10491eb4ebbc3a5fdf1798e7789",
+      "sha256": "9bd9bb2e214eff15aa7383a52aff7bfcd5d5bc9a3afcc54651aa3260d7d67a63",
       "required": true
     },
     {
@@ -595,13 +595,13 @@
     {
       "source": "crates/validator/src/result.rs",
       "target": "crates/validator/src/result.rs",
-      "sha256": "aacc9bff99d615dd5e009be7659bac9595313cc1cc8e300f7cfa3df536f0d67b",
+      "sha256": "04eb1c064341f1ab8ff50ea6ac84a2b15e80bcd5d4f960a0fc57f8379db5b3d1",
       "required": true
     },
     {
       "source": "crates/validator/src/schema_registry.rs",
       "target": "crates/validator/src/schema_registry.rs",
-      "sha256": "3c7dfd6316bae330434d388d18a561b938896552b809ed27982646bc0f955de4",
+      "sha256": "bdbe45ed9176250cc2f45cd35d08ec71cc0be6a1bb53868dc121ad85ac17aaa6",
       "required": true
     },
     {
@@ -1651,7 +1651,7 @@
     {
       "source": "protocol/host-feature-catalog.json",
       "target": "protocol/host-feature-catalog.json",
-      "sha256": "d295ff7e22fa8b10dfa835c8ee18f0935d1989c8855f7c3d2f17bbbcd54a803b",
+      "sha256": "02e8ba7f62d819b1417c565d78a28fd47f152384aaf4ea5536e215549c865109",
       "required": true
     },
     {
@@ -1687,7 +1687,7 @@
     {
       "source": "schemas/capability-contract.schema.json",
       "target": "schemas/capability-contract.schema.json",
-      "sha256": "d13213d188a67f1878930e363f7d1a854cbb064938eaa50129b68c0625e7996d",
+      "sha256": "79cafdaa42615eebe0f3dfd7f7f305f28794bb72ff445ba087933d2efd351bb3",
       "required": true
     },
     {
@@ -1699,7 +1699,7 @@
     {
       "source": "schemas/control-operations.schema.json",
       "target": "schemas/control-operations.schema.json",
-      "sha256": "1ef048382f8130900c44e994e00075a30686fa7e31117fb500dc49665609475c",
+      "sha256": "46613a44e0c37228981602f5ffa144137fc64782968a9ef1ee8226f655a20a8e",
       "required": true
     },
     {
@@ -1819,7 +1819,7 @@
     {
       "source": "sdk/rust/src/generated.rs",
       "target": "sdk/rust/src/generated.rs",
-      "sha256": "8435cb5601fa08b0fec01cdbfc686adff5824e26759bff92f6374a320ee933bf",
+      "sha256": "58ef1e7ba07a63bc5c67fd715a0969510c34d60ad0e64fa71a730dd164a9247b",
       "required": true
     },
     {
@@ -1837,7 +1837,7 @@
     {
       "source": "sdk/rust/src/lib.rs",
       "target": "sdk/rust/src/lib.rs",
-      "sha256": "39b786bdf4f1367504df323088118060cff7337835c45b601a1ff5b6772c4817",
+      "sha256": "4e26f027691c3d64bfe69006f2a877fe721919fa0332597bcb6e176a06dd29df",
       "required": true
     },
     {
@@ -1909,7 +1909,7 @@
     {
       "source": "sdk/typescript/src/generated.ts",
       "target": "sdk/typescript/src/generated.ts",
-      "sha256": "ee67b506bbbefe9d714c6d0bae4f4a7227f33a3c5135993431860473e0c48eac",
+      "sha256": "7b8ac4d35b35091525d807249f36eed3b55c159a93bcd56ea0cb9e89175e1a38",
       "required": true
     },
     {
@@ -2119,7 +2119,7 @@
     {
       "source": "tools/form-reference/dist/tools/form-reference/src/index.js",
       "target": "tools/form-reference/dist/tools/form-reference/src/index.js",
-      "sha256": "365e8524005edd2f5c333bcad8b44202082fe49d83bee98f4387b3a89594a98d",
+      "sha256": "c984943770f6a3b9e43788b0d05e00f5031f6dacfb7c11fefbb94f4e7ec4afcb",
       "required": true
     },
     {
@@ -2131,7 +2131,7 @@
     {
       "source": "tools/form-reference/dist/tools/form-reference/src/renderer.js",
       "target": "tools/form-reference/dist/tools/form-reference/src/renderer.js",
-      "sha256": "07e15ed2678a40eac344459c2f67d1b54d5ae358af01ce2b1780783bcc1e61b3",
+      "sha256": "e919e3a783ecbca947d9abeeee13b991949d3cf6b751ac7e362298efe53621c8",
       "required": true
     },
     {
@@ -2155,7 +2155,7 @@
     {
       "source": "tools/form-reference/src/index.ts",
       "target": "tools/form-reference/src/index.ts",
-      "sha256": "8c032c600ba52ba4fdbf96ab6dd8d3800aa60884aaf1ea0b450ae176f1851363",
+      "sha256": "04c823f9a64e4eec8e9e2e969187bd94f1b0087e1409744b49f5445c8a6f0ff0",
       "required": true
     },
     {
@@ -2167,7 +2167,7 @@
     {
       "source": "tools/form-reference/src/renderer.ts",
       "target": "tools/form-reference/src/renderer.ts",
-      "sha256": "de04c7bfaefee8441d44cb2f3ef3f1403a2094ef13946065471655ab4c1794da",
+      "sha256": "1bda0eef14b7416cd80b15eb34617a657b67bdcc05bd05f809d8457595d3a4df",
       "required": true
     },
     {
@@ -2185,7 +2185,7 @@
     {
       "source": "tools/generate_contracts.py",
       "target": "tools/generate_contracts.py",
-      "sha256": "b2fe6fa9eeaa690877a894604da0ab42d1843a979a1c235c1850e9ede97656b9",
+      "sha256": "d475760bc5038b5dd5e7a54eda185298a51b9f120a74d67d53f6061e8ab13124",
       "required": true
     },
     {
@@ -2288,6 +2288,72 @@
       "source": "profiles/speech-v1/voices-v2.output.schema.json",
       "target": "profiles/speech-v1/voices-v2.output.schema.json",
       "sha256": "f2a461fd6e43dcbb3833ed995c106384a14bb94b998675fbc1f80a9bb41ef811",
+      "required": true
+    },
+    {
+      "source": "crates/validator/src/model_catalog.rs",
+      "target": "crates/validator/src/model_catalog.rs",
+      "sha256": "f1a26a86537cf36f5885b21abab29e7cc0c66e8de06219b15f6d67944030a298",
+      "required": true
+    },
+    {
+      "source": "crates/validator/tests/dynamic_model_catalog.rs",
+      "target": "crates/validator/tests/dynamic_model_catalog.rs",
+      "sha256": "7c300bbadd31cd86faf723188926134107abf99b434e7de46d1a12c34efe7aa2",
+      "required": true
+    },
+    {
+      "source": "examples/dynamic-text-catalog/Cargo.lock",
+      "target": "examples/dynamic-text-catalog/Cargo.lock",
+      "sha256": "6d2ae2c0488f280699f9fae900bb1af9fe64166e7995612d7be4103c08f3516b",
+      "required": true
+    },
+    {
+      "source": "examples/dynamic-text-catalog/Cargo.toml",
+      "target": "examples/dynamic-text-catalog/Cargo.toml",
+      "sha256": "07b171b6cb93beb5000554670075f6a03cea52db11dde9245f1cc9b432d3ca6b",
+      "required": true
+    },
+    {
+      "source": "examples/dynamic-text-catalog/adapter.wasm",
+      "target": "examples/dynamic-text-catalog/adapter.wasm",
+      "sha256": "6e6b67d6a69338b393e5329250be5b23c9657d6907f66a12a6d804ced6303bac",
+      "required": true
+    },
+    {
+      "source": "examples/dynamic-text-catalog/manifest.json",
+      "target": "examples/dynamic-text-catalog/manifest.json",
+      "sha256": "d05888c7cd7c38c57064509d381952867f5d6974f1e1e00d5ebe97d461991d2a",
+      "required": true
+    },
+    {
+      "source": "examples/dynamic-text-catalog/manifest.sha256",
+      "target": "examples/dynamic-text-catalog/manifest.sha256",
+      "sha256": "44943577ae04141f649929f9c74e987c46ece7979a2b23b51ab34f91dde5efbb",
+      "required": true
+    },
+    {
+      "source": "examples/dynamic-text-catalog/src/capabilities.json",
+      "target": "examples/dynamic-text-catalog/src/capabilities.json",
+      "sha256": "cef116d508691e13dd252adddf79afbb82dbb39962fc9113b236e719343fd210",
+      "required": true
+    },
+    {
+      "source": "examples/dynamic-text-catalog/src/lib.rs",
+      "target": "examples/dynamic-text-catalog/src/lib.rs",
+      "sha256": "a63513e74e85190656e7fb1ecdfa1cea91f73180198065edaf9b19ea4e1f0ed4",
+      "required": true
+    },
+    {
+      "source": "schemas/model-catalog-snapshot.schema.json",
+      "target": "schemas/model-catalog-snapshot.schema.json",
+      "sha256": "28e784793af88d035d04c33dbf49803023a8640086ef80243b3bf5c1d8cacdb4",
+      "required": true
+    },
+    {
+      "source": "tests/mock_service.py",
+      "target": "tests/mock_service.py",
+      "sha256": "05bdec56daa832535f4772920156754a1337ca5d574aa18316ffac91f03b63ce",
       "required": true
     }
   ]
