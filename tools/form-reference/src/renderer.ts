@@ -99,7 +99,7 @@ export function buildFieldPlan(contract: CapabilityContractV2, operation: Capabi
 
 export function assembleInvocation(seed: Invocation, contract: CapabilityContractV2, operation: CapabilityContractV2OperationsItem, modelId: string, input: Record<string, unknown>, configuration: Record<string, unknown>, unsupported: readonly string[] = []): Invocation {
   if (unsupported.length) throw new Error(unsupported.join('\n'));
-  if (!contract.modelIds.includes(modelId) || !contract.operations.includes(operation)) throw new Error('Choose a model and operation from the imported capability.');
+  if (!contract.modelIds?.includes(modelId) || !contract.operations.includes(operation)) throw new Error('Choose a model and operation from the imported capability.');
   const payload = JSON.parse(seed.payloadJson) as OperationSubmitV2;
   const changed: OperationSubmitV2 = { ...payload, modelId, capabilityKey: contract.capabilityKey, operationId: operation.id, operationVersion: operation.version, inputSchemaDigest: operation.inputSchema.digest, input: clone(input), configuration: clone(configuration) };
   return { ...clone(seed), capabilitySlot: contract.transportSlot, payloadJson: JSON.stringify(changed) };

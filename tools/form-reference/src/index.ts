@@ -51,17 +51,17 @@ function paintForms(): void {
 function populateOperations(): void {
   const contract = caps?.capabilityContracts[Number(capability.value)]; model.replaceChildren(); operation.replaceChildren();
   if (contract) {
-    for (const id of contract.modelIds) model.append(new Option(id, id));
+    for (const id of contract.modelIds ?? []) model.append(new Option(id, id));
     for (const [index, item] of contract.operations.entries()) operation.append(new Option(`${item.label} · ${item.id} v${item.version}`, String(index)));
-    if (seed) { const payload = JSON.parse(seed.payloadJson) as OperationSubmitV2; if (contract.modelIds.includes(payload.modelId)) model.value = payload.modelId; const index = contract.operations.findIndex(item => item.id === payload.operationId && item.version === payload.operationVersion); if (index >= 0) operation.value = String(index); }
+    if (seed) { const payload = JSON.parse(seed.payloadJson) as OperationSubmitV2; if (contract.modelIds?.includes(payload.modelId)) model.value = payload.modelId; const index = contract.operations.findIndex(item => item.id === payload.operationId && item.version === payload.operationVersion); if (index >= 0) operation.value = String(index); }
   }
-  model.disabled = operation.disabled = !contract; paintForms();
+  model.disabled = operation.disabled = !contract?.modelIds?.length; paintForms();
 }
 function populateCapabilities(): void {
   saveDraft(); capability.replaceChildren();
   for (const [index, item] of (caps?.capabilityContracts ?? []).entries()) capability.append(new Option(`${item.capabilityKey} · ${item.localId}`, String(index)));
   capability.disabled = !caps?.capabilityContracts.length;
-  if (seed && caps) { const payload = JSON.parse(seed.payloadJson) as OperationSubmitV2; const index = caps.capabilityContracts.findIndex(item => item.capabilityKey === payload.capabilityKey && item.modelIds.includes(payload.modelId)); if (index >= 0) capability.value = String(index); }
+  if (seed && caps) { const payload = JSON.parse(seed.payloadJson) as OperationSubmitV2; const index = caps.capabilityContracts.findIndex(item => item.capabilityKey === payload.capabilityKey && item.modelIds?.includes(payload.modelId)); if (index >= 0) capability.value = String(index); }
   populateOperations();
 }
 function releaseFixtures(): void {
