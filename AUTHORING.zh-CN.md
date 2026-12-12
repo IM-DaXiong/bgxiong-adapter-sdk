@@ -257,3 +257,23 @@ command/exitCode 是证据声明，conform 不代替你执行所写命令；EVID
 Rust 适配包在 manifest.requiredFeatures 声明 stream-events-v1，并在同步 text.generate 操作声明 execution.streaming=true。按上游格式在包内选一个 bgx_adapter_v2_sdk::text_tools::Wire 常量（OpenAi 或 Anthropic），同格式模型共享它。构建厂商请求后调用 text_stream::configure，prepare、measure 与 invoke 使用同一请求正文。把现有鉴权和媒体租约组成的 HTTP plan 交给 text_stream::receive。返回的 status、headers 和 body 可进入原包的 HTTP 错误、模型身份、用量、工具与输出校验器。新的模型操作复用这条提交路径。
 
 宿主调用 CLI submit 时可传 --stream-events。每个 streamEvent 行包含 requestId、连续 sequence、type 和 payload。answer 增量可作草稿预览。最终 Response 仍由标准输出和 receipt 交付。普通 CLI 调用继续只消费最终结果。中途断开应保留错误并停止，避免另起付费调用。声明式 buffered JSON profile 仍只描述完整 JSON 回包；上述两种协议绑定使用 Rust 作者模板。
+
+## 动态模型目录（dynamic-model-catalog-v1）
+
+官方与第三方文本包共用同一目录发现入口。能力合同声明 `modelSource.kind=adapterProbe`，**不要**同时声明静态 `modelIds`。
+
+### 探测与提交
+
+1. 宿主对已安装包发起 `probe`，`payload.kind = "model_catalog"`，`configuration` 必须与当前 binding 一致。
+2. 包将作者服务（例如 `GET /engines`）映射为标准目录响应：`kind/model_catalog`、`catalogRevision`、`expiresAt`、`models[{id,displayName,parameters}]`。
+3. 宿主校验快照后按 binding 冻结；`submit` 只使用冻结成员，**不得**在 submit 前再发目录 HTTP。
+4. 示例工程：`examples/dynamic-text-catalog`；本地假服务：`tests/mock_service.py`（默认 `http://127.0.0.1:8765`）。
+
+### 打包步骤摘要
+
+```
+bgx-adapter-v2 build --sdk <SDK> --project examples/dynamic-text-catalog
+bgx-adapter-v2 pack  --sdk <SDK> --project examples/dynamic-text-catalog --out <空目录>
+```
+
+凭据使用安装 binding 自己的 `credentialRef`（Bearer 或匿名）；不得冒用官方短票引用名。

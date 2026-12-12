@@ -118,6 +118,48 @@
             "configuration"
           ],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "const": 2
+            },
+            "kind": {
+              "const": "model_catalog"
+            },
+            "capabilityKey": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "operationId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "operationVersion": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "inputSchemaDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "configuration": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "kind",
+            "capabilityKey",
+            "operationId",
+            "operationVersion",
+            "inputSchemaDigest",
+            "configuration"
+          ],
+          "additionalProperties": false
         }
       ]
     },
@@ -239,6 +281,70 @@
           "required": [
             "kind",
             "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "model_catalog"
+            },
+            "sourceRevision": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 128
+            },
+            "sourceExpiresAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 64
+            },
+            "models": {
+              "type": "array",
+              "maxItems": 512,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "displayName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "order": {
+                    "type": "integer"
+                  },
+                  "revision": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 128
+                  },
+                  "parameters": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "id",
+                  "displayName"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "models"
           ],
           "additionalProperties": false
         }

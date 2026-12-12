@@ -26,6 +26,8 @@ pub struct Config {
     pub imported_query: Option<bgx_adapter_v2_reference_host::imported_query::ImportedQuery>,
     #[serde(default)]
     pub managed_recovery_route: Option<bgx_adapter_v2_reference_host::managed_route::ManagedRecoveryRoute>,
+    #[serde(default)]
+    pub model_catalog_snapshot: Option<Value>,
     pub binding_id: String,
     pub binding_revision: u64,
     pub configuration_ref: String,

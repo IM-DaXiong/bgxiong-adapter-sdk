@@ -521,7 +521,7 @@ impl Profile {
                 if op["execution"]["streaming"] == true {
                     return Err(unsupported("/execution/streaming","Declarative JSON profiles do not express streaming events; explicitly use the Rust author runtime"));
                 }
-                for model in raw["modelIds"].as_array().unwrap() {
+                for model in raw["modelIds"].as_array().into_iter().flatten() {
                     if !routes.insert((
                         model.to_string(),
                         raw["capabilityKey"].to_string(),
@@ -767,8 +767,7 @@ impl Profile {
                 c.raw["capabilityKey"] == payload["capabilityKey"]
                     && c.raw["modelIds"]
                         .as_array()
-                        .unwrap()
-                        .contains(&payload["modelId"])
+                        .is_some_and(|m| m.contains(&payload["modelId"]))
                     && operation(c, &owned_key.1, owned_key.2).is_some()
             })
         }

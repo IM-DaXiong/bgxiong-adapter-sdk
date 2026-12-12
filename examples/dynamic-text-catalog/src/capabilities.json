@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "pluginId": "local.example.dynamic-text-catalog",
+  "pluginVersion": "0.1.0",
+  "capabilityContracts": [
+    {
+      "schemaVersion": 2,
+      "localId": "dyn-text",
+      "capabilityKey": "text.generate",
+      "transportSlot": "text",
+      "modelSource": {
+        "kind": "adapterProbe",
+        "probeMethod": "GET",
+        "probePath": "/engines",
+        "credentialRef": "author-key"
+      },
+      "configurationSchema": {
+        "id": "https://example.local/dynamic-text/config.schema.json",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "operations": [
+        {
+          "id": "local.example.dynamic-text-catalog/reply",
+          "version": 1,
+          "label": "Dynamic Reply",
+          "inputSchema": {
+            "id": "https://example.local/dynamic-text/reply.input.schema.json",
+            "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          "outputSchema": {
+            "id": "https://example.local/dynamic-text/reply.output.schema.json",
+            "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          "resumeSchema": null,
+          "uiSchema": { "controls": [] },
+          "mediaSlots": [],
+          "outputSlots": [{ "role": "answer", "kind": "text", "minCount": 1, "maxCount": 1 }],
+          "execution": {
+            "mode": "synchronous",
+            "streaming": false,
+            "cancellation": "best_effort",
+            "resumable": false,
+            "remoteIdempotency": true
+          }
+        }
+      ],
+      "schemas": []
+    }
+  ]
+}

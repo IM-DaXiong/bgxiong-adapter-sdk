@@ -9,3 +9,5 @@ target/
 /examples/sync-api/.bgx-sdk/
 /examples/cloud-task/.bgx-sdk/
 /examples/workflow/.bgx-sdk/
+/examples/dynamic-text-catalog/.bgx-sdk/
+/examples/dynamic-text-catalog/target-bgx666/

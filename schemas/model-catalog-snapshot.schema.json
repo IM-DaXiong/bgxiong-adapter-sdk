@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgxiong.local/vendor-adapter/v2/model-catalog-snapshot.schema.json",
+  "title": "ModelCatalogSnapshotV1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "bindingId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "bindingRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pluginId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "pluginVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "capabilityKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "operationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "operationVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "inputSchemaDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "snapshotDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "expiresAt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "sourceRevision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 128
+    },
+    "models": {
+      "type": "array",
+      "maxItems": 512,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "order": {
+            "type": "integer"
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 128
+          },
+          "parameters": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "displayName"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "bindingId",
+    "bindingRevision",
+    "pluginId",
+    "pluginVersion",
+    "capabilityKey",
+    "operationId",
+    "operationVersion",
+    "inputSchemaDigest",
+    "snapshotDigest",
+    "expiresAt",
+    "models"
+  ],
+  "additionalProperties": false
+}

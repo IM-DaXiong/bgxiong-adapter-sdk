@@ -39,6 +39,34 @@
         "minLength": 1
       }
     },
+    "modelSource": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "adapterProbe"
+        },
+        "probeMethod": {
+          "const": "GET"
+        },
+        "probePath": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "credentialRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
     "configurationSchema": {
       "type": "object",
       "properties": {
@@ -328,10 +356,35 @@
     "localId",
     "capabilityKey",
     "transportSlot",
-    "modelIds",
     "configurationSchema",
     "operations",
     "schemas"
+  ],
+  "allOf": [
+    {
+      "oneOf": [
+        {
+          "required": [
+            "modelIds"
+          ],
+          "not": {
+            "required": [
+              "modelSource"
+            ]
+          }
+        },
+        {
+          "required": [
+            "modelSource"
+          ],
+          "not": {
+            "required": [
+              "modelIds"
+            ]
+          }
+        }
+      ]
+    }
   ],
   "additionalProperties": false,
   "$schema": "https://json-schema.org/draft/2020-12/schema",

@@ -27,6 +27,7 @@ NAMES = {
     "submission-resolution": "SubmissionResolutionV1",
     "profile": "ProfileV2", "policy": "SchemaPolicyV2",
     "host-channel-v1": "HostChannelV1",
+    "model-catalog-snapshot": "ModelCatalogSnapshotV1",
     "synthesize.input": "SpeechInputV1", "synthesize.output": "SpeechOutputV1",
     "synthesize-v2.input": "SpeechSynthesizeV2Input", "synthesize-v2.output": "SpeechSynthesizeV2Output",
     "synthesize-v3.input": "SpeechSynthesizeV3Input",

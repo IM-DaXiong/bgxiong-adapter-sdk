@@ -100,6 +100,12 @@
       "requiredImports": ["host-credential"],
       "invocationFeature": false,
       "semantics": "Read host UTC seconds and sign a canonical request with a derived HMAC-SHA256 key. The package specifies the derivation messages and authorization presentation. Intermediate keys stay in the credential host."
+    },
+    {
+      "id": "dynamic-model-catalog-v1",
+      "requiredImports": [],
+      "invocationFeature": false,
+      "semantics": "Discover runtime model members for a declared operation via bounded read-only probe(kind=model_catalog) and validate submit modelId membership against a host-verified immutable catalog snapshot bound to the binding."
     }
   ],
   "baseImports": [

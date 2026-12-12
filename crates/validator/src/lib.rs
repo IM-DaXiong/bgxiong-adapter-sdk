@@ -18,6 +18,7 @@ pub mod video_target_keyframes;
 pub mod operation_preflight;
 pub mod operation_input;
 pub mod form_options;
+pub mod model_catalog;
 pub mod submission_resolution;
 pub mod video_speech;
 

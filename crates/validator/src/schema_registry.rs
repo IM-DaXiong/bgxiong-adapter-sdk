@@ -43,7 +43,8 @@ pub(crate) fn public_documents() -> Vec<Value> {
         "submission-resolution",
         "profile",
         "policy",
-        "host-channel-v1"
+        "host-channel-v1",
+        "model-catalog-snapshot"
     ];
     for source in [
         include_str!("../../../profiles/video-speech-v1/input.schema.json"),

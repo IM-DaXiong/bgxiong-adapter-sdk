@@ -103,6 +103,7 @@ fn required_controls(
 pub fn validate_contract(contract: &CapabilityContractV2) -> Result<(), ContractError> {
     let c = as_value(contract)?;
     SchemaRegistry::validate_public("capability-contract", &c)?;
+    crate::model_catalog::validate_contract_shape(&c)?;
     let r = registry(&c)?;
     check_ref(&r, &c, &c["configurationSchema"])?;
     let mut operations = std::collections::BTreeSet::new();
@@ -149,12 +150,14 @@ pub fn validate_input(
     let input = as_value(request)?;
     let r = registry(&c)?;
     r.validate_dispatch("submit", "input", &input)?;
-    if input["capabilityKey"] != c["capabilityKey"]
-        || !c["modelIds"]
+    let model_allowed = if crate::model_catalog::is_dynamic_contract(&c) {
+        input["modelId"].as_str().is_some_and(|s| !s.is_empty())
+    } else {
+        c["modelIds"]
             .as_array()
-            .unwrap()
-            .contains(&input["modelId"])
-    {
+            .is_some_and(|models| models.contains(&input["modelId"]))
+    };
+    if input["capabilityKey"] != c["capabilityKey"] || !model_allowed {
         return Err(ContractError::new(
             "INVALID_INPUT",
             "/modelId",

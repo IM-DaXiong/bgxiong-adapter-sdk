@@ -456,7 +456,7 @@ async fn dispatch(
         && bgx_adapter_v2_validator::operation_input::is_probe(&payload);
     let imported_query = args.operation == "query" && config.imported_query.is_some();
     let discover = matches!(args.operation.as_str(), "submit" | "upload")
-        || (args.operation == "probe" && matches!(payload["kind"].as_str(), Some("connectivity" | "operation_preflight" | "operation_form_options")))
+        || (args.operation == "probe" && matches!(payload["kind"].as_str(), Some("connectivity" | "operation_preflight" | "operation_form_options" | "model_catalog")))
         || input_preflight || imported_query;
     let mut reference: Option<CapabilityRef> = None;
     if discover {
@@ -770,6 +770,7 @@ async fn execute_inner(
         config.binding_revision,
         config.configuration.clone(),
     )
+    .map(|b| b.with_model_catalog_snapshot(config.model_catalog_snapshot.clone()))
     .map_err(|_| {
         workspace::invalid(
             "binding",

@@ -149,6 +149,7 @@ struct Inner {
     package: LoadedPackage,
     binding: Binding,
     catalog: Mutex<CapabilityRegistry>,
+    contracts: Mutex<Vec<CapabilityContractV2>>,
     profile: Option<crate::profile::Profile>,
     media: Arc<Mutex<MediaBroker>>,
     checkpoints: Arc<Mutex<CheckpointStore>>,
@@ -225,6 +226,7 @@ impl ReferenceHost {
                 profile,
                 binding,
                 catalog: Mutex::new(CapabilityRegistry::default()),
+                contracts: Mutex::new(Vec::new()),
                 media: Arc::new(Mutex::new(media)),
                 checkpoints: Arc::new(Mutex::new(checkpoints)),
                 snapshot: Arc::new(snapshot),
@@ -487,7 +489,8 @@ impl ReferenceHost {
             let features = self.inner.package.verified().enabled_features();
             let sockets = crate::websocket::WebSockets::new(http.clone(), features.contains(crate::websocket::FEATURE));
             let form_options = probe_payload.as_ref().is_some_and(|p| p["kind"] == bgx_adapter_v2_validator::form_options::KIND);
-            let kernel=Kernel{form_options,metadata_only,inner:self.inner.clone(),scope:scope.clone(),http:http.clone(),streams:HttpStreams::new(http,features.clone()),sockets,publisher:publisher.clone(),context:prepared.context.clone(),session:prepared.session.clone(),root_id:prepared.root_id.clone(),trace:trace.clone()};
+            let model_catalog = probe_payload.as_ref().is_some_and(|p| p["kind"] == bgx_adapter_v2_validator::model_catalog::KIND);
+            let kernel=Kernel{form_options,model_catalog,metadata_only,inner:self.inner.clone(),scope:scope.clone(),http:http.clone(),streams:HttpStreams::new(http,features.clone()),sockets,publisher:publisher.clone(),context:prepared.context.clone(),session:prepared.session.clone(),root_id:prepared.root_id.clone(),trace:trace.clone()};
             let identity=serde_json::from_value(encode(self.inner.package.verified().identity())).map_err(|_|fail("INTERNAL_ERROR","Cannot encode verified package identity"))?;
             let worker=async{
                 let local_cancel=if i["operation"]=="cancel"{prepared.context.as_ref().map(|c|c.operation()["execution"]["cancellation"].clone()).filter(|v|v!="remote")}else{None};
@@ -628,6 +631,10 @@ impl Inner {
                 if payload["kind"] == bgx_adapter_v2_validator::form_options::KIND {
                     let selected = reference.ok_or_else(|| fail("INVALID_INPUT","Form options require a selected operation"))?;
                     bgx_adapter_v2_validator::form_options::selected_operation(&*lock(&self.catalog)?, selected, &self.binding, self.package.verified(), &payload).map_err(cv)?;
+                } else if payload["kind"] == bgx_adapter_v2_validator::model_catalog::KIND {
+                    bgx_adapter_v2_validator::model_catalog::validate_probe_request(
+                        &*lock(&self.contracts)?, &self.binding, self.package.verified(), &payload,
+                    ).map_err(cv)?;
                 } else if bgx_adapter_v2_validator::operation_input::is_probe(&payload) {
                     let selected = reference.ok_or_else(|| fail("INVALID_INPUT", "Preflight requires an explicit capability reference"))?;
                     bgx_adapter_v2_validator::operation_input::validate_request(
@@ -868,6 +875,7 @@ impl Inner {
                 lock(&self.catalog)?
                     .refresh(self.package.verified(), &self.binding, &contracts)
                     .map_err(cv)?;
+                *lock(&self.contracts)? = contracts;
             }
             "probe" => {
                 let payload: Value = serde_json::from_str(i["payloadJson"].as_str().unwrap())
@@ -876,6 +884,13 @@ impl Inner {
                     let selected = reference.ok_or_else(|| fail("INVALID_INPUT","Form options require a selected operation"))?;
                     let op = bgx_adapter_v2_validator::form_options::selected_operation(&*lock(&self.catalog)?, selected, &self.binding, self.package.verified(), &payload).map_err(cv)?;
                     bgx_adapter_v2_validator::form_options::validate_fields(&op, &data).map_err(cv)?;
+                    return Ok(None);
+                }
+                if payload["kind"] == bgx_adapter_v2_validator::model_catalog::KIND {
+                    let (_, op, reg) = bgx_adapter_v2_validator::model_catalog::validate_probe_request(
+                        &*lock(&self.contracts)?, &self.binding, self.package.verified(), &payload,
+                    ).map_err(cv)?;
+                    bgx_adapter_v2_validator::model_catalog::validate_probe_result(&op, &reg, &data).map_err(cv)?;
                     return Ok(None);
                 }
                 if bgx_adapter_v2_validator::operation_input::is_probe(&payload) {
@@ -1197,6 +1212,7 @@ impl ManagedHost for ObservedKernel {
 }
 struct Kernel {
     form_options: bool,
+    model_catalog: bool,
     metadata_only: bool,
     inner: Arc<Inner>,
     scope: LeaseScope,
@@ -1231,6 +1247,9 @@ impl ManagedHost for Kernel {
             // separate explicit operation. Only diagnostic logging is allowed.
             if self.form_options && !bgx_adapter_v2_ports::wire::form_options_port_allowed(&call) {
                 return Err(policy::error("UNSUPPORTED_FEATURE", "Form options may only read buffered HTTP metadata"));
+            }
+            if self.model_catalog && !bgx_adapter_v2_ports::wire::model_catalog_port_allowed(&call) {
+                return Err(policy::error("UNSUPPORTED_FEATURE", "Model catalog probe may only perform bounded read-only HTTP GET"));
             }
             if self.metadata_only && method != "host-log.log" {
                 return Err(policy::error("UNSUPPORTED_FEATURE", "Metadata-only preflight cannot access execution ports"));

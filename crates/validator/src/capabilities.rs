@@ -13,17 +13,23 @@ pub struct Binding {
     revision: u64,
     configuration: Value,
     configuration_digest: String,
+    model_catalog_snapshot: Option<Value>,
 }
 impl Binding {
     pub fn new(id: String, package: &VerifiedPackage, revision: u64, configuration: Value) -> Result<Self, ContractError> {
         if id.is_empty() || !configuration.is_object() { return Err(ContractError::new("INVALID_INPUT", "/binding", "explicit binding and nonsecret configuration required")); }
         let configuration_digest = hash_bytes(&serde_json::to_vec(&configuration).unwrap());
-        Ok(Self { id, package: package.identity().clone(), revision, configuration, configuration_digest })
+        Ok(Self { id, package: package.identity().clone(), revision, configuration, configuration_digest, model_catalog_snapshot: None })
+    }
+    pub fn with_model_catalog_snapshot(mut self, snapshot: Option<Value>) -> Self {
+        self.model_catalog_snapshot = snapshot;
+        self
     }
     pub fn id(&self) -> &str { &self.id }
     pub fn configuration(&self) -> &Value { &self.configuration }
     pub fn revision(&self) -> u64 { self.revision }
     pub fn package(&self) -> &PackageIdentity { &self.package }
+    pub fn model_catalog_snapshot(&self) -> Option<&Value> { self.model_catalog_snapshot.as_ref() }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -105,12 +111,33 @@ impl CapabilityRegistry {
                     return Err(ContractError::new("INVALID_PACKAGE", id, "operation version already has different schema digests"));
                 }
                 candidate_schemas.insert(key, signature);
-                for model in c["modelIds"].as_array().unwrap() {
+                let resolved_models: Vec<String> = if crate::model_catalog::is_dynamic_contract(&c) {
+                    if !package.enabled_features().contains(crate::model_catalog::FEATURE) {
+                        return Err(ContractError::new(
+                            "UNSUPPORTED_FEATURE",
+                            "/modelSource",
+                            "dynamic-model-catalog-v1 feature was not negotiated",
+                        ));
+                    }
+                    if let Some(snapshot) = binding.model_catalog_snapshot() {
+                        crate::model_catalog::validate_snapshot(snapshot, package, binding, &c, operation, &registry)?
+                    } else {
+                        Vec::new()
+                    }
+                } else {
+                    c["modelIds"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .map(|m| m.as_str().unwrap().to_owned())
+                        .collect()
+                };
+                for model in resolved_models {
                     let identity = json!([package.identity(), binding.id, c["localId"], model, c["capabilityKey"], id, version]);
                     let capability_id = hash_bytes(&serde_json::to_vec(&identity).unwrap());
                     let reference = CapabilityRef { capability_id: capability_id.clone(), package: package.identity().clone(),
                         binding_id: binding.id.clone(), binding_revision: binding.revision,
-                        configuration_digest: binding.configuration_digest.clone(), model_id: model.as_str().unwrap().into(),
+                        configuration_digest: binding.configuration_digest.clone(), model_id: model,
                         capability_key: c["capabilityKey"].as_str().unwrap().into(), operation_id: id.into(), operation_version: version,
                         input_schema_digest: operation["inputSchema"]["digest"].as_str().unwrap().into(),
                         contract_digest: hash_bytes(&serde_json::to_vec(&c).unwrap()) };

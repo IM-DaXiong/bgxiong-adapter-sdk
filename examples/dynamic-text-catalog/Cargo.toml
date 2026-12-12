@@ -1,0 +1,17 @@
+[workspace]
+
+[package]
+name = "dynamic-text-catalog-example"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+bgx-adapter-v2-sdk = { path = "../../sdk/rust" }
+serde_json = { version = "=1.0.149", default-features = false, features = ["alloc"] }
+
+[profile.release]
+panic = "abort"

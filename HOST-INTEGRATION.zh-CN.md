@@ -188,3 +188,12 @@ SDK 2.1.4 的 before-send 审计保留查询键及其顺序，查询值统一写
 已识别图片、音频、视频及其它已识别文件仍严格匹配测量扩展名；客户端不能伪造 MIME、路径、其它请求的租约，网络范围也不因别名扩大。未协商或旧任务继续保持原限制，不能用改历史身份启用新能力。原 WIT、协议版本和媒体 DTO 不变。
 
 SDK 2.5.0 新增 `operation-form-options-v1`。将其加入受信宿主 `supportedFeatures` 后，由已核验的包声明协商。沿用 `invocation_features` 投影生成 WIT `enabledFeatures`。参考宿主通过 `probe` 按冻结操作引用及绑定查询选项，完成后核对全部字段，不写连通性就绪回执。宿主应异步读取选项，并按当前选择、配置和请求代次接收结果。字段不可用时允许关闭工作台，提交时由适配包再次校验。
+
+## 动态文本目录宿主集成
+
+桌面主程序以 `adapter_host/v2/model_catalog.rs` 为唯一目录协调器（T3）：
+
+- 命令：`list_dynamic_text_sources`、`refresh_dynamic_text_source`、`get_frozen_dynamic_text_catalog`
+- `SUPPORTED_FEATURES` 含 `dynamic-model-catalog-v1`
+- 官方产品模块（如 `cloud/text_relay`）只负责短票，**不另取目录、不投影模型列表**
+- 空目录合法；设置登记「动态文本操作来源」，不因零成员误判缺口

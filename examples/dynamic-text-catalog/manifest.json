@@ -1,0 +1,39 @@
+{
+  "artifactSha256": "6e6b67d6a69338b393e5329250be5b23c9657d6907f66a12a6d804ced6303bac",
+  "displayName": "Dynamic Text Catalog Example",
+  "entry": "adapter.wasm",
+  "language": "rust",
+  "limits": {
+    "fuel": 1000000000,
+    "memoryBytes": 67108864,
+    "outputBytes": 1048576,
+    "wallMs": 60000
+  },
+  "optionalFeatures": [],
+  "pluginId": "local.example.dynamic-text-catalog",
+  "protocolRange": {
+    "max": 2,
+    "min": 2
+  },
+  "publisherId": null,
+  "publisherKeyId": null,
+  "requestedCapabilities": {
+    "allowPrivateNetwork": true,
+    "auth": [
+      "bearer",
+      "none"
+    ],
+    "embeddedHeaders": [],
+    "endpointPolicy": [
+      "userConfigurable"
+    ],
+    "mediaSlots": [],
+    "networkHosts": [],
+    "stateBytes": 0
+  },
+  "requiredFeatures": [
+    "dynamic-model-catalog-v1"
+  ],
+  "schemaVersion": 2,
+  "version": "0.1.0"
+}

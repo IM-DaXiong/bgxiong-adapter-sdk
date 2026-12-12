@@ -25,3 +25,17 @@ Declare configurable thinking mode and depth per `text.generate` operation using
 - `displayRole: "thinkingEffort"` identifies depth. Use an ordered string enum and a `select`, such as `/parameters/effort`. List levels from least to most effort. The lowest level still permits thinking. Use the mode to turn thinking off. An operation with adjustable depth and no mode choice declares only the depth control.
 
 Declare each role at most once per operation. A field's `default` must be a valid value and represent the adapter's behavior when that field is omitted. Allow omission when the provider determines a variable default. If depth is inapplicable when thinking is off, the host may retain the selection in the draft and omit it from that submission. Declare other restrictions between mode and depth in the operation schema and revalidate them in the package before sending the provider request.
+
+## Dynamic model catalog (dynamic-model-catalog-v1)
+
+Official and third-party text packages share one discovery entry. Declare `modelSource.kind=adapterProbe` and **do not** also declare static `modelIds`.
+
+1. Host issues `probe` with `kind=model_catalog` using the selected binding configuration.
+2. Map your author service (e.g. `GET /engines`) into the standard catalog response.
+3. Host freezes a per-binding snapshot; `submit` must not perform another catalog HTTP call.
+4. Example: `examples/dynamic-text-catalog`; mock server: `tests/mock_service.py`.
+
+```
+bgx-adapter-v2 build --sdk <SDK> --project examples/dynamic-text-catalog
+bgx-adapter-v2 pack  --sdk <SDK> --project examples/dynamic-text-catalog --out <empty-dir>
+```

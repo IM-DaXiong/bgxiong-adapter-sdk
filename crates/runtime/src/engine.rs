@@ -212,6 +212,7 @@ struct State {
     offline: bool,
     metadata_only: bool,
     form_options: bool,
+    model_catalog: bool,
 }
 pub struct Runtime {
     engine: Engine,
@@ -386,6 +387,8 @@ impl Runtime {
                     .collect(),
                 form_options: wire["operation"] == "probe" && serde_json::from_str::<Value>(&request.r#payload_json)
                     .is_ok_and(|payload| payload["kind"] == "operation_form_options"),
+                model_catalog: wire["operation"] == "probe" && serde_json::from_str::<Value>(&request.r#payload_json)
+                    .is_ok_and(|payload| payload["kind"] == bgx_adapter_v2_ports::wire::MODEL_CATALOG_PROBE_KIND),
                 metadata_only: wire["operation"] == "probe"
                     && bgx_adapter_v2_ports::wire::is_metadata_only_probe(
                         &serde_json::from_str::<Value>(&request.r#payload_json)
@@ -661,6 +664,10 @@ impl Runtime {
                                 &serde_json::to_value(&call).expect("validated port call serializes"),
                             ) {
                                 Err(bgx_adapter_v2_ports::wire::host::invalid_wire("Form options may only read buffered HTTP metadata"))
+                            } else if store.data().model_catalog && !bgx_adapter_v2_ports::wire::model_catalog_port_allowed(
+                                &serde_json::to_value(&call).expect("validated port call serializes"),
+                            ) {
+                                Err(bgx_adapter_v2_ports::wire::host::invalid_wire("Model catalog probe may only perform bounded read-only HTTP GET"))
                             } else if store.data().metadata_only && method != "host-log.log" {
                                 Err(bgx_adapter_v2_ports::wire::host::invalid_wire(
                                     "Metadata-only preflight cannot access execution ports",

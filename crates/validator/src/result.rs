@@ -396,6 +396,12 @@ pub fn validate_response(
             }
             return Ok(());
         }
+        if request["kind"] == crate::model_catalog::KIND || data["kind"] == crate::model_catalog::KIND {
+            if request["kind"] != data["kind"] {
+                return Err(ContractError::new("INVALID_INPUT", "/kind", "Model catalog response kind differs from request"));
+            }
+            return Ok(());
+        }
         if crate::operation_input::is_probe(&request) {
             return crate::operation_input::validate_result(&request, &data);
         }
