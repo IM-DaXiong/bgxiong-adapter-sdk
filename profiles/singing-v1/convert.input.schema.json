@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgxiong.local/vendor-adapter/v2/profiles/singing-v1/convert.input.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "sourceAudio": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\\\/\\u0000\\s]+$"
+    },
+    "voiceReference": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "localAudio",
+            "platformVoice",
+            "source"
+          ]
+        },
+        "audio": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\\\/\\u0000\\s]+$"
+        },
+        "voiceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accountScope": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "pitchPolicy": {
+      "enum": [
+        "preserve_original",
+        "manual_shift",
+        "auto_shift"
+      ]
+    },
+    "pitchShiftSemitones": {
+      "type": "integer",
+      "minimum": -24,
+      "maximum": 24
+    },
+    "autoShift": {
+      "type": "boolean"
+    },
+    "conversionStrength": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "modelVolumeMix": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "outputFormat": {
+      "enum": [
+        "wav",
+        "mp3",
+        "flac"
+      ]
+    },
+    "sampleRateHz": {
+      "type": "integer",
+      "minimum": 8000,
+      "maximum": 192000
+    },
+    "bitrateKbps": {
+      "type": "integer",
+      "minimum": 64,
+      "maximum": 320
+    },
+    "candidates": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {}
+        },
+        "required": [
+          "namespace",
+          "key",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "sourceAudio",
+    "voiceReference",
+    "pitchPolicy"
+  ],
+  "additionalProperties": false
+}

@@ -20,6 +20,7 @@ pub mod operation_input;
 pub mod form_options;
 pub mod model_catalog;
 pub mod submission_resolution;
+pub mod singing;
 pub mod video_speech;
 
 pub use context::{ContractError, ValidatedOperationInput};
@@ -54,6 +55,7 @@ pub fn validate_input(contract: &bgx_adapter_v2_sdk::CapabilityContractV2,
     media::validate_slots(context.contract())?;
     media::validate_references(&context)?;
     interaction::validate_shapes(&context)?;
+    singing::validate_input(&context)?;
     Ok(context)
 }
 

@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgxiong.local/vendor-adapter/v2/profiles/singing-v1/descriptor.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "modes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "enum": [
+              "convert",
+              "relyrics",
+              "cover",
+              "align"
+            ]
+          },
+          "support": {
+            "enum": [
+              "supported",
+              "unsupported",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "mode",
+          "support"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "inputRoles": {
+      "type": "object",
+      "properties": {
+        "sourceKind": {
+          "enum": [
+            "vocals",
+            "fullMix",
+            "either"
+          ]
+        },
+        "lyricsRequirement": {
+          "enum": [
+            "none",
+            "optional",
+            "newRequired",
+            "originalAndNewRequired"
+          ]
+        },
+        "referenceTranscriptRequired": {
+          "type": "boolean"
+        },
+        "voiceReferenceKinds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "localAudio",
+              "platformVoice",
+              "source"
+            ]
+          }
+        }
+      },
+      "required": [
+        "sourceKind",
+        "lyricsRequirement",
+        "referenceTranscriptRequired",
+        "voiceReferenceKinds"
+      ],
+      "additionalProperties": false
+    },
+    "pitchCapability": {
+      "type": "object",
+      "properties": {
+        "strictOriginalSupported": {
+          "type": "boolean"
+        },
+        "autoShiftDisableable": {
+          "type": "boolean"
+        },
+        "manualSemitoneRange": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "integer"
+            },
+            "max": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "strictOriginalSupported",
+        "autoShiftDisableable"
+      ],
+      "additionalProperties": false
+    },
+    "granularity": {
+      "enum": [
+        "fullSong",
+        "lineTimed",
+        "both"
+      ]
+    },
+    "outputs": {
+      "type": "object",
+      "properties": {
+        "guaranteed": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "vocals",
+              "accompaniment",
+              "fullMix",
+              "preview",
+              "alignment"
+            ]
+          }
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "vocals",
+              "accompaniment",
+              "fullMix",
+              "preview",
+              "alignment"
+            ]
+          }
+        }
+      },
+      "required": [
+        "guaranteed",
+        "optional"
+      ],
+      "additionalProperties": false
+    },
+    "transfer": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "localFile",
+            "multipartUpload",
+            "ephemeralUrl",
+            "accountReference"
+          ]
+        },
+        "maxBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "allowedMimes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "costStages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "enum": [
+              "prepare",
+              "preprocess",
+              "enroll",
+              "submit",
+              "retry"
+            ]
+          },
+          "billable": {
+            "type": "boolean"
+          },
+          "unknown": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "stage",
+          "billable"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "modes",
+    "inputRoles",
+    "pitchCapability",
+    "granularity",
+    "outputs",
+    "transfer"
+  ],
+  "additionalProperties": false
+}

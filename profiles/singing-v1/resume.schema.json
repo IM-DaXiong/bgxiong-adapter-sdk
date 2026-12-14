@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgxiong.local/vendor-adapter/v2/profiles/singing-v1/resume.schema.json",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "stage": {
+          "enum": [
+            "pending_verification",
+            "accepted",
+            "fetching_result",
+            "completed"
+          ]
+        },
+        "vendorTaskId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "token": {}
+      },
+      "required": [
+        "schemaVersion",
+        "stage",
+        "token"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "null"
+    }
+  ]
+}

@@ -47,6 +47,13 @@ NAMES = {
     "resume": "SpeechResumeV1", "descriptor": "SpeechDescriptorV1",
     "configuration": "SpeechRuntimeConfigurationV1", "host": "SpeechHostV1",
     "bundle": "LocalRuntimeBundleV1", "runtime": "LocalRuntimeV1", "control": "LocalRuntimeControlV1",
+    "singing.convert.input": "SingingConvertInputV1",
+    "singing.relyrics.input": "SingingRelyricsInputV1",
+    "singing.align.input": "SingingAlignInputV1",
+    "singing.align.output": "SingingAlignOutputV1",
+    "singing.descriptor": "SingingDescriptorV1",
+    "singing.output": "SingingOutputV1",
+    "singing.resume": "SingingResumeV1",
 }
 DEFS = {("operation-payload", "submit"): "OperationSubmitV2",
         ("operation-payload", "taskRef"): "OperationTaskRefV2",
@@ -60,12 +67,17 @@ NON_WIRE_SCHEMAS = {"adoption-evidence"}
 
 def wire_stem(path):
     stem = path.stem.removesuffix(".schema")
-    return "video-speech." + stem if path.parent.name == "video-speech-v1" else stem
+    if path.parent.name == "video-speech-v1":
+        return "video-speech." + stem
+    if path.parent.name == "singing-v1":
+        return "singing." + stem
+    return stem
 
 
 def wire_schema_paths():
     paths = sorted((ROOT / "schemas").glob("*.json"))
     paths += sorted((ROOT / "profiles/speech-v1").glob("*.schema.json"))
+    paths += sorted((ROOT / "profiles/singing-v1").glob("*.schema.json"))
     paths += sorted((ROOT / "profiles/local-runtime-v1").glob("*.schema.json"))
     paths += [ROOT / "profiles/video-speech-v1/input.schema.json", ROOT / "profiles/video-speech-v1/output.schema.json"]
     stems = {wire_stem(p) for p in paths}

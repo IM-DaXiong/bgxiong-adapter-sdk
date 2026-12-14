@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgxiong.local/vendor-adapter/v2/profiles/singing-v1/relyrics.input.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "mode": {
+      "enum": [
+        "fullSong",
+        "lineTimed"
+      ]
+    },
+    "sourceAudio": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\\\/\\u0000\\s]+$"
+    },
+    "sampleRateHz": {
+      "type": "integer",
+      "minimum": 8000,
+      "maximum": 192000
+    },
+    "originalLyrics": {
+      "type": "string",
+      "minLength": 1
+    },
+    "newLyrics": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "lineId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "originalText": {
+            "type": "string"
+          },
+          "startSample": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "endSample": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "windowStartSample": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "windowEndSample": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "lineId",
+          "text",
+          "startSample",
+          "endSample"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "voiceReference": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "localAudio",
+            "platformVoice",
+            "source"
+          ]
+        },
+        "audio": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\\\/\\u0000\\s]+$"
+        },
+        "transcript": {
+          "type": "string",
+          "minLength": 1
+        },
+        "voiceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accountScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "referenceLineIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "referenceIdentity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outputFormat": {
+      "enum": [
+        "wav",
+        "mp3",
+        "flac"
+      ]
+    },
+    "candidates": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {}
+        },
+        "required": [
+          "namespace",
+          "key",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "mode",
+    "sourceAudio"
+  ],
+  "additionalProperties": false
+}

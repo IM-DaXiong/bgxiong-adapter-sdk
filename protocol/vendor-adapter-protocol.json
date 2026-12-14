@@ -50,7 +50,10 @@
     "speech.diarize",
     "speech.transcribe",
     "speech.subtitle",
-    "speech.transcribe.policy"
+    "speech.transcribe.policy",
+    "singing.convert",
+    "singing.relyrics",
+    "singing.align"
   ],
   "standardProfiles": [
     {
@@ -480,6 +483,54 @@
       "resumeSchema": {
         "id": "https://bgxiong.local/vendor-adapter/v2/profiles/speech-v1/resume.schema.json",
         "digest": "98a2bc32dca85855e3ddbb0ded417b4d7947f93c7a904eeec6af879b51e7de2a"
+      }
+    },
+    {
+      "operationId": "std/singing.convert",
+      "operationVersion": 1,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/singing-v1/convert.input.schema.json",
+        "digest": "9f3fe7815dab98d26552f3501ffa8ab16326891127e9457d7d408e62849f54b9"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/singing-v1/output.schema.json",
+        "digest": "b9a4a6cb804170c172158d2be47f6bc27643ab7710dde07b218e88c68f36358a"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/singing-v1/resume.schema.json",
+        "digest": "3ff2544f5ae2264e42cb118572139f406975960587c27e27bafdab91ce7c2107"
+      }
+    },
+    {
+      "operationId": "std/singing.relyrics",
+      "operationVersion": 1,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/singing-v1/relyrics.input.schema.json",
+        "digest": "511f511299d3e43a27065a3361e0f3ffc121f9d3a28028b4013cd55807a736b5"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/singing-v1/output.schema.json",
+        "digest": "b9a4a6cb804170c172158d2be47f6bc27643ab7710dde07b218e88c68f36358a"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/singing-v1/resume.schema.json",
+        "digest": "3ff2544f5ae2264e42cb118572139f406975960587c27e27bafdab91ce7c2107"
+      }
+    },
+    {
+      "operationId": "std/singing.align",
+      "operationVersion": 1,
+      "inputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/singing-v1/align.input.schema.json",
+        "digest": "0f6b9b13a4638a9f74a9b9d801406a49f384efeb3cd5acd396000c121f09b8ee"
+      },
+      "outputSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/singing-v1/align.output.schema.json",
+        "digest": "a01744dab5afa817c59ec10675b8164fd75955573683fb40146f2d2b099c0c76"
+      },
+      "resumeSchema": {
+        "id": "https://bgxiong.local/vendor-adapter/v2/profiles/singing-v1/resume.schema.json",
+        "digest": "3ff2544f5ae2264e42cb118572139f406975960587c27e27bafdab91ce7c2107"
       }
     }
   ],

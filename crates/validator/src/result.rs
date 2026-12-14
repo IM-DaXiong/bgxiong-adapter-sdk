@@ -270,6 +270,7 @@ fn declared_result(
             "the primary music output must identify a delivered audio item",
         ));
     }
+    crate::singing::validate_result(operation, value)?;
     let namespace = operation["id"]
         .as_str()
         .unwrap()

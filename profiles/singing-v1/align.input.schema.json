@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bgxiong.local/vendor-adapter/v2/profiles/singing-v1/align.input.schema.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "sourceAudio": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\\\/\\u0000\\s]+$"
+    },
+    "sampleRateHz": {
+      "type": "integer",
+      "minimum": 8000,
+      "maximum": 192000
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "lineId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "lineId",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "sourceAudio",
+    "sampleRateHz",
+    "lines"
+  ],
+  "additionalProperties": false
+}
