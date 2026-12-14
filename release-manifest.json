@@ -553,7 +553,7 @@
     {
       "source": "crates/validator/src/lib.rs",
       "target": "crates/validator/src/lib.rs",
-      "sha256": "9bd9bb2e214eff15aa7383a52aff7bfcd5d5bc9a3afcc54651aa3260d7d67a63",
+      "sha256": "5da0f78be6a4549d5cf6bfdd97c7c1bd1d117672accb1f75a0731a4d00d7add6",
       "required": true
     },
     {
@@ -595,7 +595,7 @@
     {
       "source": "crates/validator/src/result.rs",
       "target": "crates/validator/src/result.rs",
-      "sha256": "f3e6f69fc38d352cfd6f87530737242c6e36bda6cc261bd856c5426113337cc0",
+      "sha256": "d089bdb3e85410175965f6c7029c9d4bd11295e8b380835c8d82f3e7b44ee9f0",
       "required": true
     },
     {
@@ -1681,7 +1681,7 @@
     {
       "source": "protocol/vendor-adapter-protocol.json",
       "target": "protocol/vendor-adapter-protocol.json",
-      "sha256": "3cc0b43abdba1634e5e520d1d34348709e54ab36642cd3573e82c3209237a1e7",
+      "sha256": "7fe24bc3dff90355ecf86b92fc1c5f8a59337ad952f9ee7f95e869364281f2c8",
       "required": true
     },
     {
@@ -1831,7 +1831,7 @@
     {
       "source": "sdk/rust/src/generated.rs",
       "target": "sdk/rust/src/generated.rs",
-      "sha256": "c164539d7d4c18461714abb386c1b65201095b90dacc9877bfb09c3b6370beac",
+      "sha256": "507cc996a892ab6d059965b45cefd3dbb4c8ea14cab39a8122890204c8b2b9da",
       "required": true
     },
     {
@@ -1921,7 +1921,7 @@
     {
       "source": "sdk/typescript/src/generated.ts",
       "target": "sdk/typescript/src/generated.ts",
-      "sha256": "f6f71c358ecf1c381c78b9a10c20c2d13c6ccffd1c7384015262cd4d159dcda9",
+      "sha256": "cfbfb27518d7585adf61499a5a4193247e88fc7a2cafcc49c496a0661a2012fc",
       "required": true
     },
     {
@@ -2197,7 +2197,7 @@
     {
       "source": "tools/generate_contracts.py",
       "target": "tools/generate_contracts.py",
-      "sha256": "41d7fffc5024fb7330deac35470a1a2bf13d63788c7f72ec9de18ab6b962b756",
+      "sha256": "b16d32e8d20a606bf17ac69fd0da15b8db997c03000f86ad9363ad15d5d0450d",
       "required": true
     },
     {
@@ -2366,6 +2366,72 @@
       "source": "tests/mock_service.py",
       "target": "tests/mock_service.py",
       "sha256": "05bdec56daa832535f4772920156754a1337ca5d574aa18316ffac91f03b63ce",
+      "required": true
+    },
+    {
+      "source": "crates/validator/src/singing.rs",
+      "target": "crates/validator/src/singing.rs",
+      "sha256": "dbee0da4b9957e2ca691ae62c0f279de11e15ca7e29abbf875dd5b9e7749c983",
+      "required": true
+    },
+    {
+      "source": "crates/validator/tests/singing_contract.rs",
+      "target": "crates/validator/tests/singing_contract.rs",
+      "sha256": "fef2f4b2909a8874feff927c6636dc0113d5e98e5d865f8f01800e78583d63e8",
+      "required": true
+    },
+    {
+      "source": "crates/reference-host/tests/singing.rs",
+      "target": "crates/reference-host/tests/singing.rs",
+      "sha256": "5227b3c9018d90dfcb811acea3de72a5b47ac2bccdf8a5f9055fcd0d1f7407ec",
+      "required": true
+    },
+    {
+      "source": "profiles/singing-v1/README.md",
+      "target": "profiles/singing-v1/README.md",
+      "sha256": "dc5efc95ef690e4f0aeea13b2fbea448cabb900fe5862d287d9a10d667392ae7",
+      "required": true
+    },
+    {
+      "source": "profiles/singing-v1/align.input.schema.json",
+      "target": "profiles/singing-v1/align.input.schema.json",
+      "sha256": "0f6b9b13a4638a9f74a9b9d801406a49f384efeb3cd5acd396000c121f09b8ee",
+      "required": true
+    },
+    {
+      "source": "profiles/singing-v1/align.output.schema.json",
+      "target": "profiles/singing-v1/align.output.schema.json",
+      "sha256": "a01744dab5afa817c59ec10675b8164fd75955573683fb40146f2d2b099c0c76",
+      "required": true
+    },
+    {
+      "source": "profiles/singing-v1/convert.input.schema.json",
+      "target": "profiles/singing-v1/convert.input.schema.json",
+      "sha256": "9f3fe7815dab98d26552f3501ffa8ab16326891127e9457d7d408e62849f54b9",
+      "required": true
+    },
+    {
+      "source": "profiles/singing-v1/descriptor.schema.json",
+      "target": "profiles/singing-v1/descriptor.schema.json",
+      "sha256": "dc1725fdd6121075ea6bb86e52655bcbe9a0b91fd75c98b6659ab28f6fd413de",
+      "required": true
+    },
+    {
+      "source": "profiles/singing-v1/output.schema.json",
+      "target": "profiles/singing-v1/output.schema.json",
+      "sha256": "b9a4a6cb804170c172158d2be47f6bc27643ab7710dde07b218e88c68f36358a",
+      "required": true
+    },
+    {
+      "source": "profiles/singing-v1/relyrics.input.schema.json",
+      "target": "profiles/singing-v1/relyrics.input.schema.json",
+      "sha256": "511f511299d3e43a27065a3361e0f3ffc121f9d3a28028b4013cd55807a736b5",
+      "required": true
+    },
+    {
+      "source": "profiles/singing-v1/resume.schema.json",
+      "target": "profiles/singing-v1/resume.schema.json",
+      "sha256": "3ff2544f5ae2264e42cb118572139f406975960587c27e27bafdab91ce7c2107",
       "required": true
     }
   ]
