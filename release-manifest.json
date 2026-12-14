@@ -1981,7 +1981,7 @@
     {
       "source": "templates/rust/template-lock.json",
       "target": "templates/rust/template-lock.json",
-      "sha256": "07ad55f023f311df74ef7ae00a090c6f23243b8779563e062417685cc36fc037",
+      "sha256": "2e089af24784bf1629d3edf615bb76333a1aed1f8ee0e512f443f63a36d10ed4",
       "required": true
     },
     {
@@ -1993,7 +1993,7 @@
     {
       "source": "templates/rust/vendor-sdk/sdk/rust/src/generated.rs",
       "target": "templates/rust/vendor-sdk/sdk/rust/src/generated.rs",
-      "sha256": "c164539d7d4c18461714abb386c1b65201095b90dacc9877bfb09c3b6370beac",
+      "sha256": "507cc996a892ab6d059965b45cefd3dbb4c8ea14cab39a8122890204c8b2b9da",
       "required": true
     },
     {
@@ -2059,7 +2059,7 @@
     {
       "source": "templates/template-lock.json",
       "target": "templates/template-lock.json",
-      "sha256": "07ad55f023f311df74ef7ae00a090c6f23243b8779563e062417685cc36fc037",
+      "sha256": "2e089af24784bf1629d3edf615bb76333a1aed1f8ee0e512f443f63a36d10ed4",
       "required": true
     },
     {
