@@ -136,7 +136,7 @@
       "sources": [
         {
           "path": "Cargo.toml",
-          "sha256": "f361ba98f97c6f245087133b5f1a399157709636998b2ac702f59df1b44c882c"
+          "sha256": "f05b897939d8da28f39eee9da37c789945a2ac32d4172718b39be8a5581aa1b7"
         },
         {
           "path": "sdk/rust/Cargo.toml",
