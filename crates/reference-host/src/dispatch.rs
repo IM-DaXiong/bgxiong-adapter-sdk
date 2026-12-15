@@ -490,7 +490,10 @@ impl ReferenceHost {
             let sockets = crate::websocket::WebSockets::new(http.clone(), features.contains(crate::websocket::FEATURE));
             let form_options = probe_payload.as_ref().is_some_and(|p| p["kind"] == bgx_adapter_v2_validator::form_options::KIND);
             let model_catalog = probe_payload.as_ref().is_some_and(|p| p["kind"] == bgx_adapter_v2_validator::model_catalog::KIND);
-            let kernel=Kernel{form_options,model_catalog,metadata_only,inner:self.inner.clone(),scope:scope.clone(),http:http.clone(),streams:HttpStreams::new(http,features.clone()),sockets,publisher:publisher.clone(),context:prepared.context.clone(),session:prepared.session.clone(),root_id:prepared.root_id.clone(),trace:trace.clone()};
+            let network_entered = Arc::new(AtomicBool::new(false));
+            let synchronous_submit = i["operation"] == "submit"
+                && prepared.context.as_ref().is_some_and(|c| c.operation()["execution"]["mode"] == "synchronous");
+            let kernel=Kernel{network_entered:network_entered.clone(),form_options,model_catalog,metadata_only,inner:self.inner.clone(),scope:scope.clone(),http:http.clone(),streams:HttpStreams::new(http,features.clone()),sockets,publisher:publisher.clone(),context:prepared.context.clone(),session:prepared.session.clone(),root_id:prepared.root_id.clone(),trace:trace.clone()};
             let identity=serde_json::from_value(encode(self.inner.package.verified().identity())).map_err(|_|fail("INTERNAL_ERROR","Cannot encode verified package identity"))?;
             let worker=async{
                 let local_cancel=if i["operation"]=="cancel"{prepared.context.as_ref().map(|c|c.operation()["execution"]["cancellation"].clone()).filter(|v|v!="remote")}else{None};
@@ -507,7 +510,10 @@ impl ReferenceHost {
                     (None,response)
                 }else{let observed=ObservedKernel{kernel,invocation:invocation.clone(),observer:observer.clone()};match self.client.invoke(self.inner.package.root.clone(),identity,invocation.clone(),Box::new(observed),control.clone()).await{
                     Ok(receipt)=>(Some(receipt.worker_pid),receipt.response),
-                    Err(fault)=>{publisher.abort(policy::error("RESOURCE_UNAVAILABLE","SDK worker did not return a valid response"));trace.emit(json!({"stage":"worker_error","kind":format!("{:?}",fault.kind),"dispatched":fault.invocation_dispatched}),self.inner.snapshot.clone()).await?;
+                    Err(fault)=>{publisher.abort(policy::error("RESOURCE_UNAVAILABLE","SDK worker did not return a valid response"));trace.emit(json!({"stage":"worker_error","kind":format!("{:?}",fault.kind),"dispatched":fault.invocation_dispatched,"networkEntered":network_entered.load(Ordering::Acquire)}),self.inner.snapshot.clone()).await?;
+                        if local_prepare_timeout(synchronous_submit, &fault.kind, network_entered.load(Ordering::Acquire)) {
+                            return Err(fail("TIMEOUT", "����׼������ʱ����δ������̷�������������زĺ����ԡ�"));
+                        }
                         return Err(fail(if i["operation"]=="submit" {"ACCEPTANCE_UNKNOWN"} else {match fault.kind{FaultKind::Deadline=>"TIMEOUT",FaultKind::Cancelled=>"CANCELLED",_=>"RESOURCE_UNAVAILABLE"}},"Worker execution failed; no remote resubmission was attempted"));}
                 }};
                 let events=match publisher.finish(&invocation,&response,prepared.context.as_deref(),&control).await {
@@ -1210,7 +1216,21 @@ impl ManagedHost for ObservedKernel {
         })
     }
 }
+fn local_prepare_timeout(synchronous_submit: bool, kind: &FaultKind, network_entered: bool) -> bool {
+    synchronous_submit && *kind == FaultKind::Deadline && !network_entered
+}
+
+#[test]
+fn local_timeout_requires_a_synchronous_submit_without_network() {
+    assert!(local_prepare_timeout(true, &FaultKind::Deadline, false));
+    assert!(!local_prepare_timeout(true, &FaultKind::Deadline, true));
+    assert!(!local_prepare_timeout(false, &FaultKind::Deadline, false));
+    assert!(!local_prepare_timeout(true, &FaultKind::Cancelled, false));
+    assert!(!local_prepare_timeout(true, &FaultKind::Exited, false));
+}
+
 struct Kernel {
+    network_entered: Arc<AtomicBool>,
     form_options: bool,
     model_catalog: bool,
     metadata_only: bool,
@@ -1258,6 +1278,12 @@ impl ManagedHost for Kernel {
             let access = self.http.media.clone();
             let a = args.clone();
             let c = control.clone();
+            // Record managed network entry before awaiting any IO, including failed calls.
+            if method.starts_with("host-http.") || method.starts_with("host-http-stream.")
+                || method.starts_with("host-websocket.")
+            {
+                self.network_entered.store(true, Ordering::Release);
+            }
             let result = match method {
                 "host-http.execute" => encode(
                     &self

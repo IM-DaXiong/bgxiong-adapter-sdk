@@ -47,3 +47,32 @@ opt-level = 2
 
 [profile.dev.package.regalloc2]
 opt-level = 2
+
+# Media chunks cross the typed WIT and worker JSON boundaries as lists of u8.
+# Keep validation and conversions within the normal local budget in debug tools.
+[profile.dev.package.bgx-adapter-v2-runtime]
+opt-level = 2
+
+[profile.dev.package.bgx-adapter-v2-sdk]
+opt-level = 2
+
+[profile.dev.package.bgx-adapter-v2-ports]
+opt-level = 2
+
+[profile.dev.package.bgx-adapter-v2-transport]
+opt-level = 2
+
+[profile.dev.package.bgx-adapter-v2-reference-host]
+opt-level = 2
+
+[profile.dev.package.bgx-adapter-v2-validator]
+opt-level = 2
+
+[profile.dev.package.serde_json]
+opt-level = 2
+
+[profile.dev.package.serde_core]
+opt-level = 2
+
+[profile.dev.package.jsonschema]
+opt-level = 2
