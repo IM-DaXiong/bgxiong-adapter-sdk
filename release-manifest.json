@@ -73,7 +73,7 @@
     {
       "source": "Cargo.toml",
       "target": "Cargo.toml",
-      "sha256": "f361ba98f97c6f245087133b5f1a399157709636998b2ac702f59df1b44c882c",
+      "sha256": "f05b897939d8da28f39eee9da37c789945a2ac32d4172718b39be8a5581aa1b7",
       "required": true
     },
     {
@@ -205,7 +205,7 @@
     {
       "source": "crates/reference-host/src/dispatch.rs",
       "target": "crates/reference-host/src/dispatch.rs",
-      "sha256": "d194f5782ae4be2185086d0c7fc20fcc0dd90ebd347391a4ebcbc0199dd91c2f",
+      "sha256": "0de9280bd78c284b0edb833b136df6129ccbbaab0f10d00bfac4b0a5c3a6e470",
       "required": true
     },
     {
