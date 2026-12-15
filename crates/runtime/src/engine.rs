@@ -22,6 +22,49 @@ use wasmtime::component::{
 };
 use wasmtime::{Config, Engine, ResourceLimiter, Store};
 
+// Generate the two bulk signatures from the same WIT as the guest. Dynamic
+// Val::List would allocate a Val per byte even with a binary transport.
+mod media_bindings {
+    wasmtime::component::bindgen!({ path: "../../wit", world: "vendor-adapter" });
+}
+use media_bindings::bgxiong::vendor_adapter::types as media_wit;
+use bgx_adapter_v2_ports::wire::host::HostError;
+
+fn media_error(error: HostError) -> media_wit::HostPortCallV2HostError {
+    use bgx_adapter_v2_ports::wire::HostPortCallV2HostErrorCode as Wire;
+    use media_wit::HostPortCallV2HostErrorCode as Wit;
+    media_wit::HostPortCallV2HostError {
+        message: error.message,
+        code: match error.code {
+            Wire::V0 => Wit::V0,
+            Wire::V1 => Wit::V1,
+            Wire::V2 => Wit::V2,
+            Wire::V3 => Wit::V3,
+            Wire::V4 => Wit::V4,
+            Wire::V5 => Wit::V5,
+            Wire::V6 => Wit::V6,
+        },
+    }
+}
+
+fn media_call<T>(
+    state: &mut State,
+    feature: Option<&String>,
+    operation: impl FnOnce(&mut dyn Host) -> Result<T, HostError>,
+) -> Result<T, media_wit::HostPortCallV2HostError> {
+    if state.form_options || state.model_catalog || state.metadata_only
+        || feature.is_some_and(|f| !state.features.contains(f))
+    {
+        return Err(media_error(bgx_adapter_v2_ports::wire::host::invalid_wire(
+            "Media access is unavailable in this context",
+        )));
+    }
+    state.clock.pause();
+    let result = operation(state.host.as_mut());
+    state.clock.resume();
+    result.map_err(media_error)
+}
+
 #[derive(Debug, Clone)]
 pub struct RuntimeFault {
     pub code: &'static str,
@@ -648,6 +691,31 @@ impl Runtime {
                 let model = self.model.clone();
                 let feature = self.required_features.get(&interface_name).cloned();
                 let network = matches!(interface_name.as_str(), "host-http" | "host-http-stream" | "host-websocket");
+                if method == "host-media.read" {
+                    instance.func_wrap(&function, move |mut store, (args,): (media_wit::HostPortCallV2HostMediaReadArgs,)| {
+                        let result = media_call(store.data_mut(), feature.as_ref(), |host| {
+                            let invalid = || bgx_adapter_v2_ports::wire::host::invalid_wire("Invalid media read");
+                            let offset = bgx_adapter_v2_ports::decimal_u64(&args.offset).map_err(|_| invalid())?;
+                            let bytes = host.read_media(&args.handle, offset, args.max_bytes)?;
+                            if bytes.len() > args.max_bytes as usize { return Err(invalid()); }
+                            Ok(bytes)
+                        });
+                        Ok((result,))
+                    }).map_err(|e| RuntimeFault::new("INVALID_PACKAGE", e.to_string()))?;
+                    continue;
+                }
+                if method == "host-media.write" {
+                    instance.func_wrap(&function, move |mut store, (args,): (media_wit::HostPortCallV2HostMediaWriteArgs,)| {
+                        let result = media_call(store.data_mut(), feature.as_ref(), |host| {
+                            if args.bytes.len() as u64 > resource_policy()["limits"]["maxMediaChunkBytes"].as_u64().unwrap() {
+                                return Err(bgx_adapter_v2_ports::wire::host::invalid_wire("Oversized media chunk"));
+                            }
+                            host.write_media(&args.handle, &args.bytes)
+                        });
+                        Ok((result,))
+                    }).map_err(|e| RuntimeFault::new("INVALID_PACKAGE", e.to_string()))?;
+                    continue;
+                }
                 instance
                     .func_new(&function, move |mut store, _signature, params, results| {
                         let clock = store.data().clock.clone();

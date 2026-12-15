@@ -171,6 +171,16 @@ pub type PortFuture<'a> = Pin<Box<dyn Future<Output = Result<Value, HostError>> 
 /// The future owns the managed effect's cancellation cleanup. Dropping it must
 /// release its stream/connection/temporary writes; no blocking work in poll.
 pub trait ManagedHost: Send {
+    // Recording and mock hosts expose schema values. Live hosts override this
+    // method so bytes never enter the generic result representation.
+    fn read_media<'a>(&'a mut self, read: bgx_adapter_v2_ports::wire::HostPortCallV2Branch5, control: &'a Control)
+        -> Pin<Box<dyn Future<Output = Result<Vec<u8>, HostError>> + Send + 'a>>
+    {
+        Box::pin(async move {
+            let result = self.call(HostPortCallV2::V5(read), control).await?;
+            serde_json::from_value(result).map_err(|_| bgx_adapter_v2_ports::wire::host::invalid_wire("Invalid media result"))
+        })
+    }
     fn call<'a>(&'a mut self, call: HostPortCallV2, control: &'a Control) -> PortFuture<'a>;
 }
 #[derive(Debug)]
@@ -305,7 +315,7 @@ impl WorkerClient {
         let (sender, mut frames) = mpsc::channel(1);
         let mut reader = tokio::spawn(async move {
             loop {
-                let frame = framing::read(&mut stdout).await;
+                let frame = framing::read_packet(&mut stdout).await;
                 let done = !matches!(&frame, Ok(Some(_)));
                 if sender.send(frame).await.is_err() || done {
                     break;
@@ -323,7 +333,8 @@ impl WorkerClient {
                 framing::write(&mut stdin, &hello)
                     .await
                     .map_err(|_| Fault::new(FaultKind::Io, "Cannot write worker handshake"))?;
-                let received = next_frame(&mut frames).await?;
+                let received = next_frame(&mut frames).await?.control()
+                    .map_err(|_| Fault::new(FaultKind::Handshake, "Unexpected handshake attachment"))?;
                 if serde_json::to_value(received).ok().as_ref() != Some(&expected) {
                     return Err(Fault::new(
                         FaultKind::Handshake,
@@ -355,7 +366,8 @@ impl WorkerClient {
             let mut next_call = 1u64;
             let response = loop {
                 let frame = next_frame(&mut frames).await?;
-                let value = serde_json::to_value(frame)
+                let chunk = frame.chunk;
+                let value = serde_json::to_value(frame.frame)
                     .map_err(|_| Fault::new(FaultKind::Protocol, "Invalid worker frame"))?;
                 if value["requestId"] != request_id {
                     return Err(Fault::new(
@@ -397,14 +409,34 @@ impl WorkerClient {
                         next_call = next_call.checked_add(1).ok_or_else(|| {
                             Fault::new(FaultKind::Protocol, "Port call identity exhausted")
                         })?;
-                        let call: HostPortCallV2 = serde_json::from_value(value["call"].clone())
+                        let mut call: HostPortCallV2 = serde_json::from_value(value["call"].clone())
                             .map_err(|_| {
                                 Fault::new(FaultKind::Protocol, "Invalid managed port call")
                             })?;
+                        match (&mut call, chunk) {
+                            (HostPortCallV2::V7(write), Some(bytes)) => write.args.bytes = bytes,
+                            (HostPortCallV2::V7(_), None) | (_, Some(_)) =>
+                                return Err(Fault::new(FaultKind::Protocol, "Missing or unexpected media chunk")),
+                            (_, None) => (),
+                        }
+                        let mut attachment = None;
+                        let effect = async {
+                            if let HostPortCallV2::V5(read) = call {
+                                let max = read.args.max_bytes;
+                                let bytes = host.read_media(read, &control).await?;
+                                if bytes.len() > max as usize {
+                                    return Err(bgx_adapter_v2_ports::wire::host::invalid_wire("Invalid read size"));
+                                }
+                                attachment = Some(bytes);
+                                Ok(json!([]))
+                            } else {
+                                host.call(call, &control).await
+                            }
+                        };
                         let port_result = tokio::select! {
                             biased;
                             _=frames.recv()=>return Err(Fault::new(FaultKind::Protocol,"Worker sent another frame or exited before its managed port returned")),
-                            result=host.call(call,&control)=>result,
+                            result=effect=>result,
                         };
                         let result = match port_result {
                             Ok(value) => json!({"ok":value}),
@@ -415,7 +447,7 @@ impl WorkerClient {
                         )?;
                         timeout(
                             self.options.write_timeout,
-                            framing::write(&mut stdin, &frame),
+                            framing::write_packet(&mut stdin, &frame, attachment.as_deref()),
                         )
                         .await
                         .map_err(|_| {
@@ -569,8 +601,8 @@ impl WorkerClient {
 }
 use tokio::io::AsyncWriteExt;
 async fn next_frame(
-    frames: &mut mpsc::Receiver<std::io::Result<Option<WorkerEnvelopeV2>>>,
-) -> Result<WorkerEnvelopeV2, Fault> {
+    frames: &mut mpsc::Receiver<std::io::Result<Option<bgx_adapter_v2_ports::Transfer>>>,
+) -> Result<bgx_adapter_v2_ports::Transfer, Fault> {
     match frames.recv().await {
         Some(Ok(Some(frame))) => Ok(frame),
         Some(Ok(None)) | None => Err(Fault::new(

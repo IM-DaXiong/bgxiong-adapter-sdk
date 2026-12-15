@@ -157,7 +157,7 @@
     {
       "source": "crates/ports/src/lib.rs",
       "target": "crates/ports/src/lib.rs",
-      "sha256": "5f5a47c4e8a55746142c76c2ac9f4344a23e55470ce54a8cc1b7da6630245d6c",
+      "sha256": "3dcc217df52a1d0252b0bcaca2891f5e629438929e50638164a03f9de9a42122",
       "required": true
     },
     {
@@ -205,7 +205,7 @@
     {
       "source": "crates/reference-host/src/dispatch.rs",
       "target": "crates/reference-host/src/dispatch.rs",
-      "sha256": "0de9280bd78c284b0edb833b136df6129ccbbaab0f10d00bfac4b0a5c3a6e470",
+      "sha256": "dac5cb39843ccfa0c8af5ff81fff3c081823164f6b8dca4e19e9b44c473b1eb8",
       "required": true
     },
     {
@@ -343,7 +343,7 @@
     {
       "source": "crates/runtime/src/engine.rs",
       "target": "crates/runtime/src/engine.rs",
-      "sha256": "59e6b297ea6d2d1639fc0e45ef04b5f08d2a15aeb7de418f0bc57062d5f244e9",
+      "sha256": "743455bf4b0019ca7c25b8fe3b55c2f7604361af19963606e160a30612ce7dc5",
       "required": true
     },
     {
@@ -361,7 +361,7 @@
     {
       "source": "crates/runtime/src/server.rs",
       "target": "crates/runtime/src/server.rs",
-      "sha256": "b75b14073bd2cb5b0778ace7188be1cd8c0ca1c4b1e88e8c1aa58cd17bd6a4cd",
+      "sha256": "6e1d9e83985fe6a621f9852043bdc28e824a500380a57fc382c36d51be8902f9",
       "required": true
     },
     {
@@ -469,13 +469,13 @@
     {
       "source": "crates/transport/src/client.rs",
       "target": "crates/transport/src/client.rs",
-      "sha256": "24dcc4e096cfb32fbfa49ff8f51313609a60ca4892aeddc5479a31814d44d6dc",
+      "sha256": "767592896b2cb30361acbfc42984e53868183ad909a037a5494a8cc2f878ec95",
       "required": true
     },
     {
       "source": "crates/transport/src/framing.rs",
       "target": "crates/transport/src/framing.rs",
-      "sha256": "afcc7e719d583d0904c9f691e0f32dec3c41dd2ddaba31ebea66e741e0271925",
+      "sha256": "24419221f6c89838c1b0fd28e9682129a89df77285186dfb1ef0db3787845db5",
       "required": true
     },
     {

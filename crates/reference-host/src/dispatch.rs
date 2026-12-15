@@ -89,7 +89,7 @@ fn check_control(control: &Control) -> Result<()> {
         .effective_deadline()
         .is_some_and(|at| std::time::Instant::now() >= at)
     {
-        return Err(fail("TIMEOUT", "Local request deadline exhausted"));
+        return Err(fail("TIMEOUT", "Local preparation timed out before any network operation"));
     }
     Ok(())
 }
@@ -512,7 +512,7 @@ impl ReferenceHost {
                     Ok(receipt)=>(Some(receipt.worker_pid),receipt.response),
                     Err(fault)=>{publisher.abort(policy::error("RESOURCE_UNAVAILABLE","SDK worker did not return a valid response"));trace.emit(json!({"stage":"worker_error","kind":format!("{:?}",fault.kind),"dispatched":fault.invocation_dispatched,"networkEntered":network_entered.load(Ordering::Acquire)}),self.inner.snapshot.clone()).await?;
                         if local_prepare_timeout(synchronous_submit, &fault.kind, network_entered.load(Ordering::Acquire)) {
-                            return Err(fail("TIMEOUT", "����׼������ʱ����δ������̷�������������زĺ����ԡ�"));
+                            return Err(fail("TIMEOUT", "Local preparation timed out before any network operation"));
                         }
                         return Err(fail(if i["operation"]=="submit" {"ACCEPTANCE_UNKNOWN"} else {match fault.kind{FaultKind::Deadline=>"TIMEOUT",FaultKind::Cancelled=>"CANCELLED",_=>"RESOURCE_UNAVAILABLE"}},"Worker execution failed; no remote resubmission was attempted"));}
                 }};
@@ -1199,6 +1199,23 @@ struct ObservedKernel {
     observer: Option<Arc<dyn PortObserver>>,
 }
 impl ManagedHost for ObservedKernel {
+    fn read_media<'a>(&'a mut self, read: bgx_adapter_v2_ports::wire::HostPortCallV2Branch5, control: &'a Control)
+        -> Pin<Box<dyn Future<Output = std::result::Result<Vec<u8>, HostError>> + Send + 'a>>
+    {
+        Box::pin(async move {
+            let call = HostPortCallV2::V5(read);
+            if self.observer.is_some() {
+                // Only explicit recording needs the complete schema value.
+                let value = self.call(call, control).await?;
+                return serde_json::from_value(value)
+                    .map_err(|_| policy::error("INVALID_INPUT", "Invalid recorded media"));
+            }
+            let mut bytes = Vec::new();
+            self.kernel.dispatch_port(call, control, Some(&mut bytes)).await?;
+            Ok(bytes)
+        })
+    }
+
     fn call<'a>(&'a mut self, call: HostPortCallV2, control: &'a Control) -> PortFuture<'a> {
         Box::pin(async move {
             match &self.observer {
@@ -1247,7 +1264,16 @@ struct Kernel {
 }
 impl ManagedHost for Kernel {
     fn call<'a>(&'a mut self, call: HostPortCallV2, control: &'a Control) -> PortFuture<'a> {
+        self.dispatch_port(call, control, None)
+    }
+}
+impl Kernel {
+    fn dispatch_port<'a>(&'a mut self, mut call: HostPortCallV2, control: &'a Control, read: Option<&'a mut Vec<u8>>) -> PortFuture<'a> {
         Box::pin(async move {
+            let chunk = match &mut call {
+                HostPortCallV2::V7(write) => Some(std::mem::take(&mut write.args.bytes)),
+                _ => None,
+            };
             let mut call = encode(&call);
             if call["method"] == "host-stream.emit-event" && call["args"]["event"]["type"] == "usage" {
                 let event = &mut call["args"]["event"];
@@ -1342,9 +1368,9 @@ impl ManagedHost for Kernel {
                         .await?
                 }
                 "host-media.read" => {
-                    access
+                    let bytes = access
                         .run(move |b, s| {
-                            Ok(encode(&b.read(
+                            b.read(
                                 s,
                                 a["handle"].as_str().unwrap(),
                                 decimal_u64(a["offset"].as_str().unwrap()).map_err(|_| {
@@ -1352,9 +1378,15 @@ impl ManagedHost for Kernel {
                                 })?,
                                 a["maxBytes"].as_u64().unwrap() as usize,
                                 &c,
-                            )?))
+                            )
                         })
-                        .await?
+                        .await?;
+                    if let Some(dest) = read {
+                        *dest = bytes;
+                        json!([])
+                    } else {
+                        encode(&bytes)
+                    }
                 }
                 "host-media.create" => {
                     access
@@ -1371,10 +1403,7 @@ impl ManagedHost for Kernel {
                 "host-media.write" => {
                     access
                         .run(move |b, s| {
-                            let bytes: Vec<u8> = serde_json::from_value(a["bytes"].clone())
-                                .map_err(|_| {
-                                    policy::error("INVALID_INPUT", "Invalid media bytes")
-                                })?;
+                            let bytes = chunk.ok_or_else(|| policy::error("INVALID_INPUT", "Missing media bytes"))?;
                             b.write(s, a["handle"].as_str().unwrap(), &bytes, &c)?;
                             Ok(Value::Null)
                         })

@@ -124,7 +124,7 @@ struct Proxy {
     request_id: String,
     next: u64,
     writer: Arc<Mutex<io::Stdout>>,
-    incoming: mpsc::Receiver<anyhow::Result<WorkerEnvelopeV2>>,
+    incoming: mpsc::Receiver<anyhow::Result<bgx_adapter_v2_ports::Transfer>>,
     cancel: Cancellation,
     fault: Arc<Mutex<Option<String>>>,
 }
@@ -137,12 +137,30 @@ impl Proxy {
 }
 impl Host for Proxy {
     fn call(&mut self, call: HostPortCallV2) -> Result<Value, wire::host::HostError> {
+        self.exchange(call, None)
+    }
+    fn read_media(&mut self, handle: &str, offset: u64, max_bytes: u32) -> Result<Vec<u8>, wire::host::HostError> {
+        let call = serde_json::from_value(json!({"method":"host-media.read",
+            "args":{"handle":handle,"offset":offset.to_string(),"maxBytes":max_bytes}}))
+            .map_err(|_| self.fail("Invalid media read arguments"))?;
+        let mut bytes = Vec::new();
+        self.exchange(call, Some(&mut bytes))?;
+        if bytes.len() > max_bytes as usize { return Err(self.fail("Oversized media read")); }
+        Ok(bytes)
+    }
+}
+impl Proxy {
+    fn exchange(&mut self, mut call: HostPortCallV2, read: Option<&mut Vec<u8>>) -> Result<Value, wire::host::HostError> {
+        let chunk = match &mut call {
+            HostPortCallV2::V7(write) => Some(std::mem::take(&mut write.args.bytes)),
+            _ => None,
+        };
         self.next = self
             .next
             .checked_add(1)
             .ok_or_else(|| self.fail("Worker call identity exhausted"))?;
         let outgoing=packet(json!({"schemaVersion":2,"kind":"port_call","requestId":self.request_id,"callId":self.next.to_string(),"call":call})).map_err(|_|self.fail("Cannot encode port frame"))?;
-        write_frame(&mut *self.writer.lock().expect("stdout mutex"), &outgoing)
+        bgx_adapter_v2_ports::write_transfer(&mut *self.writer.lock().expect("stdout mutex"), &outgoing, chunk.as_deref())
             .map_err(|_| self.fail("Parent transport is unavailable"))?;
         loop {
             if self.cancel.is_cancelled() {
@@ -150,7 +168,8 @@ impl Host for Proxy {
             }
             match self.incoming.recv_timeout(Duration::from_millis(5)) {
                 Ok(Ok(frame)) => {
-                    let frame = serde_json::to_value(frame).expect("typed worker frame");
+                    let chunk = frame.chunk;
+                    let frame = serde_json::to_value(frame.frame).expect("typed worker frame");
                     if frame["kind"] != "port_result"
                         || frame["requestId"] != self.request_id
                         || decimal_u64(frame["callId"].as_str().unwrap()).ok() != Some(self.next)
@@ -158,6 +177,11 @@ impl Host for Proxy {
                         return Err(self.fail("Port result belongs to a different request or call"));
                     }
                     if let Some(value) = frame["result"].get("ok") {
+                        match (read, chunk) {
+                            (Some(dest), Some(bytes)) => *dest = bytes,
+                            (None, None) => (),
+                            _ => return Err(self.fail("Unexpected or missing media bytes")),
+                        }
                         return Ok(value.clone());
                     }
                     return Err(serde_json::from_value(frame["result"]["error"].clone())
@@ -225,9 +249,9 @@ pub fn run_stdio_with_trusted_compilation_cache(
     thread::Builder::new()
         .name("sdk-v2-parent-frames".into())
         .spawn(move || loop {
-            match read_frame(&mut reader) {
+            match bgx_adapter_v2_ports::read_transfer(&mut reader) {
                 Ok(Some(frame)) => {
-                    let value = serde_json::to_value(&frame).expect("typed worker frame");
+                    let value = serde_json::to_value(&frame.frame).expect("typed worker frame");
                     if value["requestId"] != expected_id {
                         *reader_fault.lock().expect("fault mutex") =
                             Some("Cross-request worker frame".into());
