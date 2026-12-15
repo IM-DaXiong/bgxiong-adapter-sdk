@@ -583,7 +583,7 @@
     {
       "source": "crates/validator/src/operation_preflight.rs",
       "target": "crates/validator/src/operation_preflight.rs",
-      "sha256": "06cee6a22e4c112d3b46258405a16d5926753035f0f1fd6d1537a83df33bc471",
+      "sha256": "e9b5dd81856c889b40c4f19957c029a82960e4ec7eee4436ec0142ebd42ce183",
       "required": true
     },
     {
@@ -661,7 +661,7 @@
     {
       "source": "crates/validator/tests/operation_preflight.rs",
       "target": "crates/validator/tests/operation_preflight.rs",
-      "sha256": "8cbd8ac7badefb8e617e0471164477e6ab365ce912ba2af5203d22cfdb520130",
+      "sha256": "098a0fdbc2f30b2a469c009aa88ca2fd86f402cfe001cd8ad6b7eb11151869a2",
       "required": true
     },
     {
@@ -1567,13 +1567,13 @@
     {
       "source": "profiles/video-speech-v1/README.en.md",
       "target": "profiles/video-speech-v1/README.en.md",
-      "sha256": "2dae34cb7d7f585320bdce9a1057a1cfa8e3243c51a530434cf60ebde6b75ebe",
+      "sha256": "20a423f8f8c6dadf72fd3edd8c870e00dee22e1f30d773f34fa731cb7399fb62",
       "required": true
     },
     {
       "source": "profiles/video-speech-v1/README.zh-CN.md",
       "target": "profiles/video-speech-v1/README.zh-CN.md",
-      "sha256": "2fec017156c2e9a110df6a3e8c621595153713a889f84eb9b9c786bee24ed40d",
+      "sha256": "106d993b310c5a6eff268dd733ece42987f821644a6e70d9cc29080515c0ca1e",
       "required": true
     },
     {
@@ -1765,7 +1765,7 @@
     {
       "source": "schemas/operation-preflight.schema.json",
       "target": "schemas/operation-preflight.schema.json",
-      "sha256": "e71fdb4bc936611b78594ede6f55a74e7173a76bbb239f0ba164adca352b9be4",
+      "sha256": "fb494ab32f9abff55c314ca7543442ab17e169eb17230800f25b2aea78fbd6ed",
       "required": true
     },
     {
@@ -1831,7 +1831,7 @@
     {
       "source": "sdk/rust/src/generated.rs",
       "target": "sdk/rust/src/generated.rs",
-      "sha256": "507cc996a892ab6d059965b45cefd3dbb4c8ea14cab39a8122890204c8b2b9da",
+      "sha256": "53a62b70f12ac5b550f927f26c3665b872fc7452f3675a2c6bdfb1bd4bedd62c",
       "required": true
     },
     {
@@ -1921,7 +1921,7 @@
     {
       "source": "sdk/typescript/src/generated.ts",
       "target": "sdk/typescript/src/generated.ts",
-      "sha256": "cfbfb27518d7585adf61499a5a4193247e88fc7a2cafcc49c496a0661a2012fc",
+      "sha256": "17d5b7499457fe1505b33be18b04c529e1c5dc5b79f5d4439a966c92559ccbe6",
       "required": true
     },
     {
@@ -1981,7 +1981,7 @@
     {
       "source": "templates/rust/template-lock.json",
       "target": "templates/rust/template-lock.json",
-      "sha256": "737a66ab7efdd670178782c406dc03f83f3d62ed7ae202c0d6d97d6ea3232048",
+      "sha256": "3d255ecb11c150d36b0ad2b1097f25b48243405a643cfdcbb992ec3a446e0717",
       "required": true
     },
     {
@@ -1993,7 +1993,7 @@
     {
       "source": "templates/rust/vendor-sdk/sdk/rust/src/generated.rs",
       "target": "templates/rust/vendor-sdk/sdk/rust/src/generated.rs",
-      "sha256": "507cc996a892ab6d059965b45cefd3dbb4c8ea14cab39a8122890204c8b2b9da",
+      "sha256": "53a62b70f12ac5b550f927f26c3665b872fc7452f3675a2c6bdfb1bd4bedd62c",
       "required": true
     },
     {
@@ -2059,7 +2059,7 @@
     {
       "source": "templates/template-lock.json",
       "target": "templates/template-lock.json",
-      "sha256": "737a66ab7efdd670178782c406dc03f83f3d62ed7ae202c0d6d97d6ea3232048",
+      "sha256": "3d255ecb11c150d36b0ad2b1097f25b48243405a643cfdcbb992ec3a446e0717",
       "required": true
     },
     {
