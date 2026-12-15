@@ -107,6 +107,9 @@ pub fn validate_result(request: &Value, result: &Value) -> Result<(), ContractEr
     if result["status"] == "ready" && request["environmentReady"] != true {
         return Err(invalid("/status", "unknown or unavailable dependencies cannot produce ready preflight"));
     }
+    if result["specification"]["videoSpecMode"] == "measured" && request["capabilityKey"] != "video.speech" {
+        return Err(invalid("/specification/videoSpecMode", "measured video is only available for video.speech"));
+    }
     if request["capabilityKey"] == "video.speech" {
         crate::video_speech::validate_preflight(request)?;
         let source = request["mediaMetadata"].as_array().unwrap().iter()

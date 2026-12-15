@@ -1,4 +1,3 @@
-//! Source-only coverage added during the packaging freeze. NOT_RUN.
 use bgx_adapter_v2_validator::{operation_preflight, SchemaRegistry};
 use serde_json::{json, Value};
 
@@ -112,4 +111,31 @@ fn generic_wire_examples_round_trip_and_bind_results() {
     let mut changed = example["request"].clone();
     changed["input"]["motion"]["keepAudio"] = json!(true);
     assert_eq!(operation_input::validate_result(&changed, &example["ready"]).unwrap_err().code, "PREPARATION_STALE");
+}
+
+#[test]
+fn measured_video_requires_explicit_mode_and_preserves_audio_contract() {
+    let input = request();
+    let mut result = ready();
+    for key in ["width", "height", "fps", "frameCount"] {
+        result["specification"].as_object_mut().unwrap().remove(key);
+        assert!(operation_preflight::validate_result(&input, &result).is_err());
+    }
+    result["specification"]["videoSpecMode"] = json!("measured");
+    operation_preflight::validate_result(&input, &result).unwrap();
+    let typed: bgx_adapter_v2_sdk::OperationPreflightV1Result =
+        serde_json::from_value(result.clone()).unwrap();
+    assert_eq!(serde_json::to_value(typed).unwrap(), result);
+    let mut other = input.clone();
+    other["capabilityKey"] = json!("video.generate");
+    assert!(operation_preflight::validate_result(&other, &result).is_err());
+    for (key, value) in [
+        ("width", json!(512)), ("fps", json!(0)), ("videoSpecMode", json!("unknown")),
+        ("audioDurationMs", json!(1000)), ("videoDurationMs", json!(1000)),
+        ("audioPolicy", json!("discard")),
+    ] {
+        let mut wrong = result.clone();
+        wrong["specification"][key] = value;
+        assert!(operation_preflight::validate_result(&input, &wrong).is_err(), "{key}");
+    }
 }

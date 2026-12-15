@@ -17,3 +17,5 @@ capabilityKey 为 `video.speech`，transportSlot 为 `video`，与 TTS `speech-v
 摘要边界：包回显 requestDigest 只用于关联，不是授权令牌。应用服务自行产生 preflightDigest，绑定包/操作/schema/configurationRevision、媒体身份与内容摘要、选段和参数；submit 重新校验。Schema 无法表达 startMs < endMs、区间落在原时长内、候选不得超原音频、输出回执与请求一致等关系，须在唯一 Rust owner 实现，前端不得另写权威规则。
 
 环境回执：请求 environmentReady 由原生目录的所选配置连通性回执核对，不能由UI自行声明。未知环境不能返回ready。CLI在明确的operation_preflight调用内先运行既有connectivity probe，保存其回执，再注入实测目录状态；预检guest仍仅允许日志，不上传原始素材。
+
+仅对单段 `video.speech`，服务无法预知输出尺寸与帧率时，`ready.specification` 可声明 `"videoSpecMode":"measured"` 并省略全部四项 `width`、`height`、`fps`、`frameCount`。固定模式不传此标记，四项仍为正数且必填。两种模式都必须提供 `audioDurationMs`、`videoDurationMs`、`maxTailDifferenceMs` 和 `audioPolicy:"preserve_driving_audio"`。宿主实测并解码输出，核对帧时序、音频完整性和尾差。长任务拼接仍需固定规格。
