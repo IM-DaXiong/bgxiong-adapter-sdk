@@ -264,6 +264,19 @@ impl NetworkPolicy {
                 .collect(),
         })
     }
+    // Only the broker may use this after matching the entire URL in this lease.
+    // Never extend the original policy, including when resolution fails.
+    pub(crate) async fn resolve_result_link(&self, raw: &str) -> Result<Destination> {
+        let url = parse_url(raw)?;
+        if url.scheme() != "https" || url.port_or_known_default() != Some(443) {
+            return Err(error("PERMISSION_DENIED", "Invalid media destination"));
+        }
+        let mut restricted = self.clone();
+        restricted.allow_private = false;
+        restricted.origins = vec![url.origin().ascii_serialization()];
+        restricted.resolve(self.scope(), raw).await
+    }
+
     pub async fn resolve(&self, scope: &LeaseScope, raw: &str) -> Result<Destination> {
         self.check(scope)?;
         let url = parse_url(raw)?;
@@ -379,6 +392,49 @@ impl HttpAudit {
 mod tests {
     use super::*;
     use std::sync::atomic::{AtomicUsize, Ordering};
+
+    #[tokio::test]
+    async fn result_links_are_public_only_and_do_not_extend_the_lease() {
+        let mut policy = NetworkPolicy {
+            scope: LeaseScope {
+                package: bgx_adapter_v2_validator::identity::PackageIdentity {
+                    plugin_id: "local.media".into(),
+                    version: "1.0.0".into(),
+                    digest: "a".repeat(64),
+                },
+                binding_id: "binding".into(),
+                request_id: "query".into(),
+            },
+            origins: vec!["https://api.example".into()],
+            allow_private: true,
+            embedded_authorization: false,
+            active: CancellationToken::new(),
+            enabled: true,
+            denied_hosts: vec![],
+            denied_networks: vec![],
+            auth_modes: vec![],
+            opaque_file_upload_names: false,
+            jwt_host_time: false,
+            derived_hmac_credential: false,
+        };
+        // Literal addresses exercise resolution without sending a network request.
+        let public = "https://1.1.1.1/result";
+        assert!(policy.resolve_result_link(public).await.is_ok());
+        assert!(policy.resolve(policy.scope(), public).await.is_err());
+        for blocked in [
+            "https://127.0.0.1/result", "https://10.0.0.1/result",
+            "https://[::1]/result", "https://169.254.169.254/result",
+            "http://1.1.1.1/result", "https://1.1.1.1:8443/result",
+            "https://key@1.1.1.1/result",
+        ] {
+            assert!(policy.resolve_result_link(blocked).await.is_err(), "{blocked}");
+        }
+        policy.denied_hosts.push("1.1.1.1".into());
+        assert!(policy.resolve_result_link(public).await.is_err());
+        policy.denied_hosts.clear();
+        policy.active.cancel();
+        assert!(policy.resolve_result_link(public).await.is_err());
+    }
 
     #[test]
     fn transient_dns_classifier_matches_wsatry_again_and_timeout_only() {

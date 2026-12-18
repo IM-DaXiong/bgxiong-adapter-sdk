@@ -240,7 +240,11 @@ impl Drop for OutputGuard {
         }
     }
 }
+#[path = "result_links.rs"]
+mod result_links;
+
 pub struct HttpBroker {
+    result_links: result_links::ResultLinks,
     pub policy: NetworkPolicy,
     pub credentials: Arc<Mutex<CredentialVault>>,
     pub media: MediaAccess,
@@ -269,6 +273,7 @@ impl HttpBroker {
             media,
             schema: SchemaRegistry::public()
                 .map_err(|_| error("INTERNAL_ERROR", "Public HTTP schema unavailable"))?,
+            result_links: Default::default(),
             audit: Mutex::new(VecDeque::new()),
             before_send: None,
             call_index: AtomicU64::new(0),
@@ -402,7 +407,15 @@ impl HttpBroker {
         audit.managed_recovery_route = self.managed_recovery_route.as_ref().map(|r| r.audit());
         let result = self
             .guarded(&control, async {
-                let original = self.policy.resolve(self.policy.scope(), raw).await?;
+                let origin = parsed.origin().ascii_serialization();
+                let original = if !self.policy.origins().contains(&origin)
+                    && websocket_key.is_none() && routed.is_none()
+                    && self.result_links.permits(&plan, credential)
+                {
+                    self.policy.resolve_result_link(raw).await?
+                } else {
+                    self.policy.resolve(self.policy.scope(), raw).await?
+                };
                 let destination = if let Some(routed) = &routed {
                     self.policy.resolve(self.policy.scope(), routed).await?
                 } else { original };
@@ -698,6 +711,12 @@ impl HttpBroker {
                     self.media.run(move |b, s| b.finish(s, &h, &c)).await?;
                     json!({"kind":"media","handle":handle})
                 } else {
+                    if (200..300).contains(&status) && credential.is_some()
+                        && self.managed_recovery_route.is_none()
+                        && value["url"].as_str().is_some_and(|url| url.starts_with("https://"))
+                    {
+                        self.result_links.remember(&bytes);
+                    }
                     json!({"kind":"buffered","bytes":bytes})
                 };
                 serde_json::from_value(json!({"status":status,"headers":headers,"payload":payload}))
