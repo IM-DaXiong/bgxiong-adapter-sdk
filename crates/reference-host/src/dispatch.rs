@@ -1,7 +1,7 @@
 //! Six-operation development host using the SAME validator/ports/transport.
 //! Runtime execution remains in the explicit SDK worker process.
 use crate::{
-    cancel::CancellationReceipt,
+    cancel::{local_cancel_outcome, CancellationReceipt},
     checkpoint::{
         fail, CheckpointError, CheckpointRows, CheckpointStore, Result, SnapshotPolicy,
         SqliteFixtureRows,
@@ -528,7 +528,14 @@ impl ReferenceHost {
             let kernel=Kernel{network_entered:network_entered.clone(),form_options,model_catalog,metadata_only,inner:self.inner.clone(),scope:scope.clone(),http:http.clone(),streams:HttpStreams::new(http,features.clone()),sockets,publisher:publisher.clone(),context:prepared.context.clone(),session:prepared.session.clone(),root_id:prepared.root_id.clone(),trace:trace.clone()};
             let identity=serde_json::from_value(encode(self.inner.package.verified().identity())).map_err(|_|fail("INTERNAL_ERROR","Cannot encode verified package identity"))?;
             let worker=async{
-                let local_cancel=if i["operation"]=="cancel"{prepared.context.as_ref().map(|c|c.operation()["execution"]["cancellation"].clone()).filter(|v|v!="remote")}else{None};
+                let local_cancel = if i["operation"] == "cancel" {
+                    let declaration = prepared.context.as_ref()
+                        .and_then(|c| c.operation()["execution"]["cancellation"].as_str())
+                        .ok_or_else(|| fail("INVALID_INPUT", "Missing frozen cancellation declaration"))?;
+                    local_cancel_outcome(declaration)?
+                } else {
+                    None
+                };
                 if local_cancel.is_none(){if let Some(observer)=&observer{if let Err(error)=observe(observer.started(&invocation),&control).await{publisher.abort(error.clone());return Err(native(error));}}}
                 if i["operation"]=="submit"{let s=prepared.session.as_ref().unwrap().clone();let store=self.inner.checkpoints.clone();let c=control.clone();blocking(move||{check_control(&c)?;lock(&s)?.begin_submit(&mut *lock(&store)?)}).await?;}
                 let (worker_pid,response)=if let Some(outcome)=local_cancel{
@@ -1110,11 +1117,11 @@ impl Inner {
                     .ok_or_else(|| fail("INTERNAL_ERROR", "Frozen cancellation context missing"))?
                     .operation()["execution"]["cancellation"];
                 let outcome = &data["outcome"];
-                if !((declaration == "remote"
-                    && (outcome == "remote_requested" || outcome == "remote_confirmed"))
-                    || (declaration == "local_only" && outcome == "local_only")
-                    || (declaration == "unsupported" && outcome == "unsupported"))
-                {
+                let valid = match local_cancel_outcome(declaration.as_str().unwrap_or_default())? {
+                    Some(expected) => outcome == expected,
+                    None => outcome == "remote_requested" || outcome == "remote_confirmed",
+                };
+                if !valid {
                     return Err(fail(
                         "INVALID_INPUT",
                         "Cancel outcome contradicts the frozen declaration",

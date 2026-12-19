@@ -135,11 +135,17 @@ async fn unsupported_and_invalid_context_never_dispatch_remote_effects() {
     let i = invocation(&request, "one");
     let owner = scope("one");
     let calls = AtomicUsize::new(0);
-    for declaration in ["unsupported", "local_only"] {
+    for (declaration, expected) in [
+        ("unsupported", "unsupported"),
+        ("local_only", "local_only"),
+        ("best_effort", "local_only"),
+    ] {
         let ctx = context(declaration);
         let cancel = RequestCancellation::new(owner.clone(), &ctx, Control::new(None)).unwrap();
         let outcome = cancel.local_outcome(&owner).unwrap().unwrap();
-        assert_eq!(outcome.value()["outcome"], declaration);
+        assert_eq!(outcome.value()["outcome"], expected);
+        assert_eq!(cancel.control().is_cancelled(), expected == "local_only");
+        assert!(!outcome.remote_confirmed() && !outcome.query_required());
         assert!(cancel
             .request_remote(
                 &owner,

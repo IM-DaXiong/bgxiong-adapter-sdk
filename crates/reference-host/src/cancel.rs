@@ -13,6 +13,17 @@ use bgx_adapter_v2_validator::{
 use serde_json::{json, Value};
 use std::future::Future;
 
+/// A best-effort declaration authorizes local interruption only. It is not
+/// itself a wire outcome. Only remote cancellation may dispatch to the guest.
+pub(crate) fn local_cancel_outcome(declaration: &str) -> Result<Option<&'static str>> {
+    match declaration {
+        "remote" => Ok(None),
+        "best_effort" | "local_only" => Ok(Some("local_only")),
+        "unsupported" => Ok(Some("unsupported")),
+        _ => Err(fail("INVALID_INPUT", "Cancellation declaration is unsupported")),
+    }
+}
+
 /// The receipt is exactly the public cancelResult value. Query scheduling is a
 /// native presentation decision derived from it, not another task state enum.
 #[derive(Debug)]
@@ -79,15 +90,7 @@ impl RequestCancellation {
         let declaration = context.operation()["execution"]["cancellation"]
             .as_str()
             .ok_or_else(|| fail("INVALID_INPUT", "Cancellation declaration is missing"))?;
-        if !matches!(
-            declaration,
-            "remote" | "local_only" | "unsupported" | "best_effort"
-        ) {
-            return Err(fail(
-                "INVALID_INPUT",
-                "Cancellation declaration is unsupported",
-            ));
-        }
+        local_cancel_outcome(declaration)?;
         let r = context.request();
         Ok(Self {
             scope,
@@ -126,12 +129,14 @@ impl RequestCancellation {
     /// declared remote operation must run through request_remote instead.
     pub fn local_outcome(&self, scope: &LeaseScope) -> Result<Option<CancellationReceipt>> {
         self.authorize(scope)?;
-        match self.declaration.as_str() {
-            "local_only" | "best_effort" => self.stop_local(scope).map(Some),
-            "unsupported" => {
-                CancellationReceipt::from_public(json!({"outcome":"unsupported"})).map(Some)
+        match local_cancel_outcome(&self.declaration)? {
+            Some(outcome) => {
+                if outcome == "local_only" {
+                    self.control.cancel();
+                }
+                CancellationReceipt::from_public(json!({"outcome":outcome})).map(Some)
             }
-            _ => Ok(None),
+            None => Ok(None),
         }
     }
     /// A fresh control budgets the cancellation RPC independently from a local
