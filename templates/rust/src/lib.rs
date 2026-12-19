@@ -8,9 +8,13 @@ use sha2::{Digest, Sha256};
 // Replace this LOCAL publisher identity in both source and manifest when authoring.
 const PLUGIN_ID: &str = "local.sdk.echo";
 const TEXT_SCHEMA: &str = r#"{"type":"object","properties":{"text":{"type":"string"}},"required":["text"],"additionalProperties":false}"#;
-const CONFIG_SCHEMA: &str = r#"{"type":"object","properties":{},"required":[],"additionalProperties":false}"#;
+const CONFIG_SCHEMA: &str =
+    r#"{"type":"object","properties":{},"required":[],"additionalProperties":false}"#;
 fn schema(id: &str, source: &str) -> Value {
-    let digest: String = Sha256::digest(source.as_bytes()).iter().map(|b| format!("{b:02x}")).collect();
+    let digest: String = Sha256::digest(source.as_bytes())
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect();
     json!({"id":id,"digest":digest,"schemaJson":source})
 }
 fn capabilities() -> Value {
@@ -38,19 +42,37 @@ impl Adapter for Echo {
         let operation = serde_json::to_value(&request.r#operation).expect("closed operation");
         let result = match operation.as_str().expect("operation string") {
             "capabilities" => capabilities(),
-            "probe" => json!({"packageValid":true,"connection":"not_checked","authentication":"not_checked","resources":"not_checked","issues":[]}),
+            "probe" => {
+                json!({"packageValid":true,"connection":"not_checked","authentication":"not_checked","resources":"not_checked","issues":[]})
+            }
             "submit" => {
                 let input: OperationSubmitV2 = match serde_json::from_str(&request.r#payload_json) {
                     Ok(input) => input,
-                    Err(_) => return failure(&request, "INVALID_INPUT", "Submit does not match the public request contract"),
+                    Err(_) => {
+                        return failure(
+                            &request,
+                            "INVALID_INPUT",
+                            "Submit does not match the public request contract",
+                        )
+                    }
                 };
                 let Some(text) = input.r#input.get("text").and_then(Value::as_str) else {
-                    return failure(&request, "INVALID_INPUT", "Echo requires its declared text input");
+                    return failure(
+                        &request,
+                        "INVALID_INPUT",
+                        "Echo requires its declared text input",
+                    );
                 };
                 json!({"kind":"completed","vendorTaskId":null,"appliedParams":null,
                     "outputs":[{"kind":"text","role":"answer","text":text}],"data":{"text":text},"usage":null})
             }
-            _ => return failure(&request, "UNSUPPORTED_FEATURE", "This synchronous example does not implement the selected operation"),
+            _ => {
+                return failure(
+                    &request,
+                    "UNSUPPORTED_FEATURE",
+                    "This synchronous example does not implement the selected operation",
+                )
+            }
         };
         guest::completed_response(&request, &result).expect("serializable public result")
     }
@@ -62,7 +84,10 @@ mod tests {
     use super::*;
     struct NoEffects;
     impl Host for NoEffects {
-        fn call(&mut self, _: bgx_adapter_v2_sdk::HostPortCallV2) -> Result<Value,bgx_adapter_v2_sdk::host::HostError> {
+        fn call(
+            &mut self,
+            _: bgx_adapter_v2_sdk::HostPortCallV2,
+        ) -> Result<Value, bgx_adapter_v2_sdk::host::HostError> {
             panic!("The local echo must not invoke filesystem/network/credential ports")
         }
     }
@@ -72,9 +97,18 @@ mod tests {
     }
     #[test]
     fn native_echo_uses_the_same_public_request_and_keeps_unicode() {
-        let caps=capabilities();let digest=&caps["capabilityContracts"][0]["operations"][0]["inputSchema"]["digest"];
-        let reply=Echo::invoke(request("submit",json!({"schemaVersion":2,"modelId":"example-model","capabilityKey":format!("{PLUGIN_ID}/echo"),"operationId":format!("{PLUGIN_ID}/echo"),
-            "operationVersion":1,"inputSchemaDigest":digest,"input":{"text":"Hello，世界"},"media":[],"uploads":[],"configuration":{}})),&mut NoEffects);
-        let response=serde_json::to_value(reply).unwrap();let data:Value=serde_json::from_str(response["dataJson"].as_str().unwrap()).unwrap();assert_eq!(data["data"]["text"],"Hello，世界");
+        let caps = capabilities();
+        let digest = &caps["capabilityContracts"][0]["operations"][0]["inputSchema"]["digest"];
+        let reply = Echo::invoke(
+            request(
+                "submit",
+                json!({"schemaVersion":2,"modelId":"example-model","capabilityKey":format!("{PLUGIN_ID}/echo"),"operationId":format!("{PLUGIN_ID}/echo"),
+            "operationVersion":1,"inputSchemaDigest":digest,"input":{"text":"Hello，世界"},"media":[],"uploads":[],"configuration":{}}),
+            ),
+            &mut NoEffects,
+        );
+        let response = serde_json::to_value(reply).unwrap();
+        let data: Value = serde_json::from_str(response["dataJson"].as_str().unwrap()).unwrap();
+        assert_eq!(data["data"]["text"], "Hello，世界");
     }
 }

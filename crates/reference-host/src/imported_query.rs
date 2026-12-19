@@ -93,12 +93,16 @@ impl ImportedQuery {
         validate(checkpoint)?;
         crate::session::validate_frozen_checkpoint(checkpoint, frozen)?;
         let authority_matches = match review.authority {
-            ReviewAuthority::OperatorReviewed => checkpoint["state"] == "acceptance_unknown"
-                && checkpoint["vendorTaskId"].is_null(),
-            ReviewAuthority::AcceptedCheckpoint => checkpoint["state"] == "accepted"
-                && checkpoint["vendorTaskId"] == review.vendor_task_id
-                && checkpoint["resumeToken"] == review.resume_token
-                && checkpoint["package"] == serde_json::to_value(package).map_err(|_| denied())?,
+            ReviewAuthority::OperatorReviewed => {
+                checkpoint["state"] == "acceptance_unknown" && checkpoint["vendorTaskId"].is_null()
+            }
+            ReviewAuthority::AcceptedCheckpoint => {
+                checkpoint["state"] == "accepted"
+                    && checkpoint["vendorTaskId"] == review.vendor_task_id
+                    && checkpoint["resumeToken"] == review.resume_token
+                    && checkpoint["package"]
+                        == serde_json::to_value(package).map_err(|_| denied())?
+            }
         };
         if review.schema_version != 1
             || review.reviewed_by.trim().is_empty()

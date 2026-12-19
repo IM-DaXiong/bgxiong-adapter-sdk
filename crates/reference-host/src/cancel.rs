@@ -79,7 +79,10 @@ impl RequestCancellation {
         let declaration = context.operation()["execution"]["cancellation"]
             .as_str()
             .ok_or_else(|| fail("INVALID_INPUT", "Cancellation declaration is missing"))?;
-        if !matches!(declaration, "remote" | "local_only" | "unsupported" | "best_effort") {
+        if !matches!(
+            declaration,
+            "remote" | "local_only" | "unsupported" | "best_effort"
+        ) {
             return Err(fail(
                 "INVALID_INPUT",
                 "Cancellation declaration is unsupported",

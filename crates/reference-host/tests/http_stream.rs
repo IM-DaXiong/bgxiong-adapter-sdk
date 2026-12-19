@@ -425,43 +425,106 @@ async fn explicit_stream_budget_and_live_permission_revocation_release_owned_han
 
 fn test_wav() -> Vec<u8> {
     // Actual PCM WAV bytes; an SDK transport fixture, not model-generated speech.
-    let mut bytes = b"RIFF".to_vec(); bytes.extend(52u32.to_le_bytes()); bytes.extend(b"WAVEfmt ");
-    bytes.extend(16u32.to_le_bytes());bytes.extend(1u16.to_le_bytes());bytes.extend(1u16.to_le_bytes());
-    bytes.extend(8000u32.to_le_bytes());bytes.extend(16000u32.to_le_bytes());bytes.extend(2u16.to_le_bytes());bytes.extend(16u16.to_le_bytes());
-    bytes.extend(b"data");bytes.extend(16u32.to_le_bytes());bytes.extend([0u8;16]);bytes
+    let mut bytes = b"RIFF".to_vec();
+    bytes.extend(52u32.to_le_bytes());
+    bytes.extend(b"WAVEfmt ");
+    bytes.extend(16u32.to_le_bytes());
+    bytes.extend(1u16.to_le_bytes());
+    bytes.extend(1u16.to_le_bytes());
+    bytes.extend(8000u32.to_le_bytes());
+    bytes.extend(16000u32.to_le_bytes());
+    bytes.extend(2u16.to_le_bytes());
+    bytes.extend(16u16.to_le_bytes());
+    bytes.extend(b"data");
+    bytes.extend(16u32.to_le_bytes());
+    bytes.extend([0u8; 16]);
+    bytes
 }
-struct AuditGate { ready: Arc<Notify>, allow: Arc<Notify>, reject: bool, records: Arc<Mutex<Vec<serde_json::Value>>> }
+struct AuditGate {
+    ready: Arc<Notify>,
+    allow: Arc<Notify>,
+    reject: bool,
+    records: Arc<Mutex<Vec<serde_json::Value>>>,
+}
 impl bgx_adapter_v2_reference_host::before_send::BeforeSendSink for AuditGate {
-    fn persist<'a>(&'a self, record: &'a serde_json::Value) -> bgx_adapter_v2_reference_host::before_send::PersistFuture<'a> {
+    fn persist<'a>(
+        &'a self,
+        record: &'a serde_json::Value,
+    ) -> bgx_adapter_v2_reference_host::before_send::PersistFuture<'a> {
         Box::pin(async move {
-            self.records.lock().unwrap().push(record.clone());self.ready.notify_one();self.allow.notified().await;
-            if self.reject { Err(serde_json::from_value(json!({"code":"RESOURCE_UNAVAILABLE","message":"fixture persistence refused"})).unwrap()) } else { Ok(()) }
+            self.records.lock().unwrap().push(record.clone());
+            self.ready.notify_one();
+            self.allow.notified().await;
+            if self.reject {
+                Err(serde_json::from_value(
+                    json!({"code":"RESOURCE_UNAVAILABLE","message":"fixture persistence refused"}),
+                )
+                .unwrap())
+            } else {
+                Ok(())
+            }
         })
     }
 }
 #[tokio::test]
 async fn before_send_ack_precedes_audio_http_and_rejection_sends_nothing() {
-    let service=Service::start().await;
-    for reject in [false,true] {
-        let (_workspace,http)=broker(&service.origin);
-        let ready=Arc::new(Notify::new());let allow=Arc::new(Notify::new());let records=Arc::new(Mutex::new(vec![]));
-        let sink=Arc::new(AuditGate{ready:ready.clone(),allow:allow.clone(),reject,records:records.clone()});
-        let http=Arc::new(Arc::try_unwrap(http).ok().unwrap().with_before_send(sink,"std/speech.synthesize".into()));
-        let mut plan=serde_json::to_value(request(&format!("{}/audio",service.origin),3000)).unwrap();
-        plan["method"]=json!("POST");plan["body"]=json!({"kind":"bytes","bytes":json!({"text":"原文，不截断"}).to_string().into_bytes()});
-        plan["sink"]=json!({"kind":"media"});
-        let plan=serde_json::from_value(plan).unwrap();let cloned=http.clone();let before=service.requests.load(Ordering::SeqCst);
-        let job=tokio::spawn(async move {cloned.execute(&plan,None,&Control::new(Some(std::time::Instant::now()+Duration::from_secs(5)))).await});
-        timeout(Duration::from_secs(3),ready.notified()).await.unwrap();
-        assert_eq!(service.requests.load(Ordering::SeqCst),before);
-        assert_eq!(records.lock().unwrap()[0]["text"],json!(["原文，不截断"]));
-        allow.notify_one();let result=job.await.unwrap();
-        if reject {assert!(result.is_err());assert_eq!(service.requests.load(Ordering::SeqCst),before);} else {
-            let value=serde_json::to_value(result.unwrap()).unwrap();
-            assert_eq!(value["status"],200);
-            let handle=value["payload"]["handle"].as_str().unwrap().to_owned();
-            let actual=http.media.run(move |b,s| b.read(s,&handle,0,1024,&Control::new(None))).await.unwrap();
-            assert_eq!(actual,test_wav());assert_eq!(service.requests.load(Ordering::SeqCst),before+1);
+    let service = Service::start().await;
+    for reject in [false, true] {
+        let (_workspace, http) = broker(&service.origin);
+        let ready = Arc::new(Notify::new());
+        let allow = Arc::new(Notify::new());
+        let records = Arc::new(Mutex::new(vec![]));
+        let sink = Arc::new(AuditGate {
+            ready: ready.clone(),
+            allow: allow.clone(),
+            reject,
+            records: records.clone(),
+        });
+        let http = Arc::new(
+            Arc::try_unwrap(http)
+                .ok()
+                .unwrap()
+                .with_before_send(sink, "std/speech.synthesize".into()),
+        );
+        let mut plan =
+            serde_json::to_value(request(&format!("{}/audio", service.origin), 3000)).unwrap();
+        plan["method"] = json!("POST");
+        plan["body"] =
+            json!({"kind":"bytes","bytes":json!({"text":"原文，不截断"}).to_string().into_bytes()});
+        plan["sink"] = json!({"kind":"media"});
+        let plan = serde_json::from_value(plan).unwrap();
+        let cloned = http.clone();
+        let before = service.requests.load(Ordering::SeqCst);
+        let job = tokio::spawn(async move {
+            cloned
+                .execute(
+                    &plan,
+                    None,
+                    &Control::new(Some(std::time::Instant::now() + Duration::from_secs(5))),
+                )
+                .await
+        });
+        timeout(Duration::from_secs(3), ready.notified())
+            .await
+            .unwrap();
+        assert_eq!(service.requests.load(Ordering::SeqCst), before);
+        assert_eq!(records.lock().unwrap()[0]["text"], json!(["原文，不截断"]));
+        allow.notify_one();
+        let result = job.await.unwrap();
+        if reject {
+            assert!(result.is_err());
+            assert_eq!(service.requests.load(Ordering::SeqCst), before);
+        } else {
+            let value = serde_json::to_value(result.unwrap()).unwrap();
+            assert_eq!(value["status"], 200);
+            let handle = value["payload"]["handle"].as_str().unwrap().to_owned();
+            let actual = http
+                .media
+                .run(move |b, s| b.read(s, &handle, 0, 1024, &Control::new(None)))
+                .await
+                .unwrap();
+            assert_eq!(actual, test_wav());
+            assert_eq!(service.requests.load(Ordering::SeqCst), before + 1);
         }
     }
     service.stop().await;
@@ -479,7 +542,10 @@ async fn before_send_redacts_unregistered_query_values_without_changing_request(
             assert!(headers.len() < 8192);
             headers.push(socket.read_u8().await.unwrap());
         }
-        socket.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n").await.unwrap();
+        socket
+            .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n")
+            .await
+            .unwrap();
         String::from_utf8(headers).unwrap()
     });
     let (_workspace, http) = broker(&origin);
@@ -492,17 +558,30 @@ async fn before_send_redacts_unregistered_query_values_without_changing_request(
         reject: false,
         records: records.clone(),
     });
-    let http = Arc::new(Arc::try_unwrap(http).ok().unwrap().with_before_send(sink, "test/download".into()));
+    let http = Arc::new(
+        Arc::try_unwrap(http)
+            .ok()
+            .unwrap()
+            .with_before_send(sink, "test/download".into()),
+    );
     let plan = request(&format!("{origin}{target}"), 5000);
     let job = {
         let http = http.clone();
         tokio::spawn(async move { http.execute(&plan, None, &Control::new(None)).await })
     };
-    timeout(Duration::from_secs(3), ready.notified()).await.unwrap();
+    timeout(Duration::from_secs(3), ready.notified())
+        .await
+        .unwrap();
     allow.notify_one();
     job.await.unwrap().unwrap();
-    let headers = timeout(Duration::from_secs(3), server).await.unwrap().unwrap();
-    assert_eq!(headers.lines().next(), Some(format!("GET {target} HTTP/1.1").as_str()));
+    let headers = timeout(Duration::from_secs(3), server)
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(
+        headers.lines().next(),
+        Some(format!("GET {target} HTTP/1.1").as_str())
+    );
 
     let records = records.lock().unwrap();
     assert_eq!(records.len(), 1);
@@ -512,17 +591,22 @@ async fn before_send_redacts_unregistered_query_values_without_changing_request(
         audit_url.query_pairs().into_owned().collect::<Vec<_>>(),
         ["signature", "expires", "signature"].map(|key| (key.to_owned(), "[REDACTED]".to_owned()))
     );
-    assert!(!serde_json::to_string(&http.audit().unwrap()).unwrap().contains("unregistered"));
+    assert!(!serde_json::to_string(&http.audit().unwrap())
+        .unwrap()
+        .contains("unregistered"));
 }
 
 #[tokio::test]
 async fn before_send_redacts_json_source_url_without_changing_request_bytes() {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let origin = format!("http://{}", listener.local_addr().unwrap());
-    let source = "https://user:pw@example.invalid/a%20b?k%2Bey=synthetic%2Bsecret&k%2Bey=&flag#private";
+    let source =
+        "https://user:pw@example.invalid/a%20b?k%2Bey=synthetic%2Bsecret&k%2Bey=&flag#private";
     let prompt = "https://example.invalid/ is the subject of this sentence";
     let plain = "https://example.invalid/a%20b";
-    let body = format!(r#"{{"zPrompt":"{prompt}","contents":[{{"type":"base_video","url":"{source}"}}],"aPlain":"{plain}"}}"#);
+    let body = format!(
+        r#"{{"zPrompt":"{prompt}","contents":[{{"type":"base_video","url":"{source}"}}],"aPlain":"{plain}"}}"#
+    );
     let expected = body.clone();
     let server = tokio::spawn(async move {
         let (mut socket, _) = listener.accept().await.unwrap();
@@ -537,12 +621,19 @@ async fn before_send_redacts_json_source_url_without_changing_request_bytes() {
             .lines()
             .filter_map(|line| line.split_once(':'))
             .find(|(key, _)| key.eq_ignore_ascii_case("content-length"))
-            .unwrap().1.trim().parse::<usize>().unwrap();
+            .unwrap()
+            .1
+            .trim()
+            .parse::<usize>()
+            .unwrap();
         assert_eq!(content_length, expected.len());
         let mut received = vec![0; content_length];
         socket.read_exact(&mut received).await.unwrap();
         assert_eq!(received, expected.as_bytes());
-        socket.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").await.unwrap();
+        socket
+            .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+            .await
+            .unwrap();
     });
     let (_workspace, http) = broker(&origin);
     let ready = Arc::new(Notify::new());
@@ -554,32 +645,48 @@ async fn before_send_redacts_json_source_url_without_changing_request_bytes() {
         reject: false,
         records: records.clone(),
     });
-    let http = Arc::try_unwrap(http).ok().unwrap().with_before_send(sink, "test/edit".into());
+    let http = Arc::try_unwrap(http)
+        .ok()
+        .unwrap()
+        .with_before_send(sink, "test/edit".into());
     let mut plan = serde_json::to_value(request(&format!("{origin}/create"), 5000)).unwrap();
     plan["method"] = json!("POST");
     plan["headers"] = json!([{"name":"Content-Type","value":"application/json"}]);
     plan["body"] = json!({"kind":"bytes","bytes":body.into_bytes()});
     let plan = serde_json::from_value(plan).unwrap();
     let job = tokio::spawn(async move { http.execute(&plan, None, &Control::new(None)).await });
-    timeout(Duration::from_secs(3), ready.notified()).await.unwrap();
+    timeout(Duration::from_secs(3), ready.notified())
+        .await
+        .unwrap();
     allow.notify_one();
     job.await.unwrap().unwrap();
-    timeout(Duration::from_secs(3), server).await.unwrap().unwrap();
+    timeout(Duration::from_secs(3), server)
+        .await
+        .unwrap()
+        .unwrap();
 
     let records = records.lock().unwrap();
     assert_eq!(records.len(), 1);
     let record = &records[0];
-    assert!(!record.to_string().contains("synthetic"), "signed source leaked into before-send");
+    assert!(
+        !record.to_string().contains("synthetic"),
+        "signed source leaked into before-send"
+    );
     let redacted = record["body"]["contents"][0]["url"].as_str().unwrap();
     let url = url::Url::parse(redacted).unwrap();
     assert_eq!(url.path(), "/a%20b");
-    assert_eq!(url.query_pairs().into_owned().collect::<Vec<_>>(),
-        ["k+ey", "k+ey", "flag"].map(|key| (key.to_owned(), "[REDACTED]".to_owned())));
+    assert_eq!(
+        url.query_pairs().into_owned().collect::<Vec<_>>(),
+        ["k+ey", "k+ey", "flag"].map(|key| (key.to_owned(), "[REDACTED]".to_owned()))
+    );
     assert!(url.fragment().is_none());
     assert!(url.username().is_empty());
     assert!(url.password().is_none());
     assert_eq!(record["body"]["zPrompt"], prompt);
-    assert_eq!(record["text"], json!([prompt, "base_video", redacted, plain]));
+    assert_eq!(
+        record["text"],
+        json!([prompt, "base_video", redacted, plain])
+    );
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -588,8 +695,10 @@ async fn caller_remote_wait_outlives_guest_http_hint_and_respects_absolute_deadl
         let service = Service::start().await;
         let (_directory, http) = broker(&service.origin);
         let now = std::time::Instant::now();
-        let control = Control::with_remote_wait(now + Duration::from_millis(300),
-            now + Duration::from_millis(if complete { 3000 } else { 650 }));
+        let control = Control::with_remote_wait(
+            now + Duration::from_millis(300),
+            now + Duration::from_millis(if complete { 3000 } else { 650 }),
+        );
         let plan = request(&format!("{}/gated", service.origin), 100);
         let call = http.execute(&plan, None, &control);
         if complete {
@@ -631,12 +740,18 @@ async fn only_fresh_stream_bytes_renew_the_text_processing_window() {
     assert!(refreshed > local);
 
     sleep(Duration::from_millis(350)).await;
-    let buffered = streams.read(&scope, &stream, FIRST.len(), &control).await.unwrap();
+    let buffered = streams
+        .read(&scope, &stream, FIRST.len(), &control)
+        .await
+        .unwrap();
     assert_eq!(chunk(buffered).0, FIRST[1..]);
     assert_eq!(control.effective_deadline(), Some(refreshed));
 
     service.gate.notify_one();
-    let second = streams.read(&scope, &stream, SECOND.len(), &control).await.unwrap();
+    let second = streams
+        .read(&scope, &stream, SECOND.len(), &control)
+        .await
+        .unwrap();
     assert_eq!(chunk(second).0, SECOND);
     assert!(control.effective_deadline().unwrap() > refreshed);
     assert_eq!(control.deadline, Some(absolute));

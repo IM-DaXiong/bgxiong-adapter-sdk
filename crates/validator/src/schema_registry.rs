@@ -358,7 +358,9 @@ pub struct SchemaRegistry {
 
 impl Clone for SchemaRegistry {
     fn clone(&self) -> Self {
-        Self { body: Arc::clone(&self.body) }
+        Self {
+            body: Arc::clone(&self.body),
+        }
     }
 }
 
@@ -478,7 +480,11 @@ impl SchemaRegistry {
             compiled.insert(id.clone(), validator);
         }
         Ok(Self {
-            body: Arc::new(RegistryBody { documents: docs, compiled, prepared }),
+            body: Arc::new(RegistryBody {
+                documents: docs,
+                compiled,
+                prepared,
+            }),
         })
     }
 
@@ -496,13 +502,26 @@ impl SchemaRegistry {
     }
 
     /// Compile the resolved field with the same offline references and format rules as the operation.
-    pub(crate) fn input_field_validator(&self, id: &str, pointer: &str) -> Result<jsonschema::Validator, ContractError> {
+    pub(crate) fn input_field_validator(
+        &self,
+        id: &str,
+        pointer: &str,
+    ) -> Result<jsonschema::Validator, ContractError> {
         let (schema, base) = self.resolved_field(id, pointer)?;
         jsonschema::draft202012::options()
-            .with_registry(&self.body.prepared).offline().with_base_uri(base)
-            .should_validate_formats(true).should_ignore_unknown_formats(false)
+            .with_registry(&self.body.prepared)
+            .offline()
+            .with_base_uri(base)
+            .should_validate_formats(true)
+            .should_ignore_unknown_formats(false)
             .build(&schema)
-            .map_err(|_| ContractError::new("INVALID_PACKAGE", pointer, "Cannot compile dynamic field schema"))
+            .map_err(|_| {
+                ContractError::new(
+                    "INVALID_PACKAGE",
+                    pointer,
+                    "Cannot compile dynamic field schema",
+                )
+            })
     }
 
     fn resolved_field(&self, id: &str, pointer: &str) -> Result<(Value, String), ContractError> {
@@ -533,25 +552,36 @@ impl SchemaRegistry {
             .flat_map(|path| path.split('/'))
         {
             (node, scoped) = resolve_node(node, scoped, pointer)?;
-            if segment.split('~').skip(1).any(|escape| !escape.starts_with(['0', '1'])) {
-                return Err(ContractError::new("INVALID_PACKAGE", pointer, "invalid JSON Pointer escape"));
+            if segment
+                .split('~')
+                .skip(1)
+                .any(|escape| !escape.starts_with(['0', '1']))
+            {
+                return Err(ContractError::new(
+                    "INVALID_PACKAGE",
+                    pointer,
+                    "invalid JSON Pointer escape",
+                ));
             }
             let key = segment.replace("~1", "/").replace("~0", "~");
             let property = node.get("properties").and_then(|p| p.get(&key));
-            let index = key.parse::<usize>().ok().filter(|index| index.to_string() == key);
+            let index = key
+                .parse::<usize>()
+                .ok()
+                .filter(|index| index.to_string() == key);
             let has_items = node.get("items").is_some() || node.get("prefixItems").is_some();
             let item = index.filter(|_| has_items).and_then(|index| {
-                node.get("prefixItems").and_then(|prefix| prefix.get(index))
+                node.get("prefixItems")
+                    .and_then(|prefix| prefix.get(index))
                     .or_else(|| node.get("items"))
             });
-            node = property.or(item)
-                .ok_or_else(|| {
-                    ContractError::new(
-                        "UNSUPPORTED_FEATURE",
-                        pointer,
-                        "field path cannot be rendered from this schema structure",
-                    )
-                })?;
+            node = property.or(item).ok_or_else(|| {
+                ContractError::new(
+                    "UNSUPPORTED_FEATURE",
+                    pointer,
+                    "field path cannot be rendered from this schema structure",
+                )
+            })?;
             scoped = scoped
                 .in_subresource(ResourceRef::new(node, Draft::Draft202012))
                 .map_err(|_| {
@@ -562,7 +592,8 @@ impl SchemaRegistry {
         Ok((node.clone(), resolver.base_uri().to_string()))
     }
     pub fn validate(&self, id: &str, input: &Value) -> Result<(), ContractError> {
-        self.body.compiled
+        self.body
+            .compiled
             .get(id)
             .ok_or_else(|| ContractError::new("INVALID_PACKAGE", id, "schema not registered"))?
             .validate(input)
@@ -636,7 +667,11 @@ impl SchemaRegistry {
             ContractError::new("INTERNAL_ERROR", method, "Public port signature missing")
         })?;
         let mut cache = shared.fragments.lock().map_err(|_| {
-            ContractError::new("INTERNAL_ERROR", method, "Public port validator lock failed")
+            ContractError::new(
+                "INTERNAL_ERROR",
+                method,
+                "Public port validator lock failed",
+            )
         })?;
         if !cache.contains_key(pointer) {
             let target = format!(
@@ -647,13 +682,17 @@ impl SchemaRegistry {
             let validator = compile_fragment(&shared.registry.body.prepared, &target, pointer)?;
             cache.insert(pointer.clone(), validator);
         }
-        cache.get(pointer).expect("just inserted").validate(input).map_err(|error| {
-            ContractError::new(
-                "INVALID_INPUT",
-                error.instance_path().to_string(),
-                "value does not satisfy schema fragment",
-            )
-        })
+        cache
+            .get(pointer)
+            .expect("just inserted")
+            .validate(input)
+            .map_err(|error| {
+                ContractError::new(
+                    "INVALID_INPUT",
+                    error.instance_path().to_string(),
+                    "value does not satisfy schema fragment",
+                )
+            })
     }
 }
 
@@ -685,7 +724,11 @@ fn shared_public() -> Result<&'static SharedPublic, ContractError> {
     // One compiler for the immutable builtin protocol, including the first parallel callers.
     static INIT: Mutex<()> = Mutex::new(());
     let _guard = INIT.lock().map_err(|_| {
-        ContractError::new("INTERNAL_ERROR", HOST_PORTS_ID, "Public protocol init lock failed")
+        ContractError::new(
+            "INTERNAL_ERROR",
+            HOST_PORTS_ID,
+            "Public protocol init lock failed",
+        )
     })?;
     if let Some(shared) = SHARED_PUBLIC.get() {
         return Ok(shared);
@@ -694,29 +737,52 @@ fn shared_public() -> Result<&'static SharedPublic, ContractError> {
     PUBLIC_REGISTRY_COMPILES.fetch_add(1, Ordering::Relaxed);
     let _ = SHARED_PUBLIC.set(built);
     SHARED_PUBLIC.get().ok_or_else(|| {
-        ContractError::new("INTERNAL_ERROR", HOST_PORTS_ID, "Public protocol cache missing")
+        ContractError::new(
+            "INTERNAL_ERROR",
+            HOST_PORTS_ID,
+            "Public protocol cache missing",
+        )
     })
 }
 
 fn build_shared_public() -> Result<SharedPublic, ContractError> {
     let registry = SchemaRegistry::register(Vec::new())?;
     let document = registry.schema(HOST_PORTS_ID).ok_or_else(|| {
-        ContractError::new("INTERNAL_ERROR", HOST_PORTS_ID, "Published port schema missing")
+        ContractError::new(
+            "INTERNAL_ERROR",
+            HOST_PORTS_ID,
+            "Published port schema missing",
+        )
     })?;
     let mut returns = BTreeMap::new();
     let functions = document["x-wit-functions"].as_array().ok_or_else(|| {
-        ContractError::new("INTERNAL_ERROR", "/x-wit-functions", "Published port table missing")
+        ContractError::new(
+            "INTERNAL_ERROR",
+            "/x-wit-functions",
+            "Published port table missing",
+        )
     })?;
     for function in functions {
         let interface = function["interface"].as_str().unwrap_or("");
         let name = function["name"].as_str().unwrap_or("");
         let method = format!("{interface}.{name}");
         let reference = function["returns"]["$ref"].as_str().ok_or_else(|| {
-            ContractError::new("INTERNAL_ERROR", &method, "Published port return is not a fixed pointer")
+            ContractError::new(
+                "INTERNAL_ERROR",
+                &method,
+                "Published port return is not a fixed pointer",
+            )
         })?;
-        let pointer = reference.split_once('#').map(|(_, pointer)| pointer).ok_or_else(|| {
-            ContractError::new("INTERNAL_ERROR", &method, "Published port return has no pointer")
-        })?;
+        let pointer = reference
+            .split_once('#')
+            .map(|(_, pointer)| pointer)
+            .ok_or_else(|| {
+                ContractError::new(
+                    "INTERNAL_ERROR",
+                    &method,
+                    "Published port return has no pointer",
+                )
+            })?;
         if pointer.is_empty() || returns.insert(method.clone(), pointer.to_owned()).is_some() {
             return Err(ContractError::new(
                 "INTERNAL_ERROR",
@@ -732,7 +798,11 @@ fn build_shared_public() -> Result<SharedPublic, ContractError> {
     })
 }
 
-fn compile_fragment(prepared: &Registry<'static>, target: &str, pointer: &str) -> Result<Validator, ContractError> {
+fn compile_fragment(
+    prepared: &Registry<'static>,
+    target: &str,
+    pointer: &str,
+) -> Result<Validator, ContractError> {
     jsonschema::draft202012::options()
         .with_registry(prepared)
         .offline()

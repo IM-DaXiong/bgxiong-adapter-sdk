@@ -1,12 +1,12 @@
 //! Explicit standalone development commands, without application discovery.
 mod author;
 mod conform;
-mod host_rows;
 mod host_channel;
+mod host_rows;
 mod package;
-mod run;
-mod retained;
 mod resolution;
+mod retained;
+mod run;
 mod session_inspect;
 mod transcript;
 mod workspace;
@@ -196,8 +196,12 @@ struct PackageCheckBudget {
 impl PackageCheckBudget {
     fn standard() -> Self {
         use std::time::Duration;
-        Self { preparation: Duration::from_secs(120), guest: Duration::from_secs(5),
-            transport: Duration::from_secs(5), cleanup: Duration::from_secs(5) }
+        Self {
+            preparation: Duration::from_secs(120),
+            guest: Duration::from_secs(5),
+            transport: Duration::from_secs(5),
+            cleanup: Duration::from_secs(5),
+        }
     }
     fn invocation_wall_limit(&self) -> std::time::Duration {
         self.preparation + self.guest + self.transport * 3 + self.cleanup
@@ -222,7 +226,9 @@ async fn check(sdk: &Path, worker: &Path, project: &Path, trust: &TrustContext) 
     let budget = PackageCheckBudget::standard();
     let runtime = package::stage_runtime(project, trust)?;
     let loaded = package::load_checked(runtime.path(), trust)?;
-    let features = bgx_adapter_v2_validator::package::invocation_features(loaded.verified().enabled_features());
+    let features = bgx_adapter_v2_validator::package::invocation_features(
+        loaded.verified().enabled_features(),
+    );
     let runtime_language = if loaded.verified().manifest()["language"] == "profile" {
         "profile"
     } else {
@@ -411,7 +417,14 @@ async fn record_command(args: &[String]) -> Result<Value> {
             continue;
         }
         forwarded.push(args[i].clone());
-        if !["--create-workspace", "--host-checkpoints", "--host-channel-v1", "--stream-events"].contains(&args[i].as_str()) {
+        if ![
+            "--create-workspace",
+            "--host-checkpoints",
+            "--host-channel-v1",
+            "--stream-events",
+        ]
+        .contains(&args[i].as_str())
+        {
             forwarded.push(args[i + 1].clone());
             i += 1;
         }

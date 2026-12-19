@@ -90,9 +90,10 @@ impl CredentialVault {
         let limit = resource_policy()["limits"]["maxStateBytes"]
             .as_u64()
             .unwrap() as usize;
-        let used = self.entries.iter().fold(0usize, |n, (reference,e)| {
+        let used = self.entries.iter().fold(0usize, |n, (reference, e)| {
             n.saturating_add(
-                reference.len()+e.secret.bytes.len()
+                reference.len()
+                    + e.secret.bytes.len()
                     + e.secret.public_id.as_ref().map_or(0, String::len)
                     + e.secret.custom_header.as_ref().map_or(0, String::len),
             )
@@ -219,7 +220,11 @@ impl CredentialVault {
             })?;
         let entry = self.entry(policy, handle)?;
         let kind = spec["kind"].as_str().unwrap();
-        let mode = if kind == "credential-utc-seconds" { "hmac-sha256-credential" } else { kind };
+        let mode = if kind == "credential-utc-seconds" {
+            "hmac-sha256-credential"
+        } else {
+            kind
+        };
         if !entry.modes.contains(mode) {
             return Err(error(
                 "PERMISSION_DENIED",
@@ -270,7 +275,13 @@ impl CredentialVault {
                         ("date", spec["date"].as_str().unwrap()),
                         ("hexHmacOfCanonical", &signature),
                     ],
-                ).map_err(|_| error("INVALID_INPUT", "Credential authorization template is invalid"))?
+                )
+                .map_err(|_| {
+                    error(
+                        "INVALID_INPUT",
+                        "Credential authorization template is invalid",
+                    )
+                })?
             }
             _ => return Err(error("PERMISSION_DENIED", "Unsupported signing primitive")),
         };
@@ -442,25 +453,52 @@ fn compute_hmac(key: &[u8], message: &[u8]) -> Result<Vec<u8>> {
 
 fn require_derived_hmac(policy: &NetworkPolicy) -> Result<()> {
     if !policy.permits_derived_hmac_credential() {
-        return Err(error("PERMISSION_DENIED", "Derived HMAC credential feature was not negotiated"));
+        return Err(error(
+            "PERMISSION_DENIED",
+            "Derived HMAC credential feature was not negotiated",
+        ));
     }
     Ok(())
 }
 
-fn credential_hmac<'a>(spec: &'a Value, entry: &Entry, policy: &NetworkPolicy) -> Result<(&'a str, String)> {
-    let canonical = spec["canonical"].as_str().expect("validated canonical request").as_bytes();
+fn credential_hmac<'a>(
+    spec: &'a Value,
+    entry: &Entry,
+    policy: &NetworkPolicy,
+) -> Result<(&'a str, String)> {
+    let canonical = spec["canonical"]
+        .as_str()
+        .expect("validated canonical request")
+        .as_bytes();
     let Some(derivation) = spec.get("derivation") else {
         let template = policy::protocol()["security"]["hmacCredentialPresentation"]
-            .as_str().expect("public default credential presentation");
-        return Ok((template, hex::encode(compute_hmac(&entry.secret.bytes, canonical)?)));
+            .as_str()
+            .expect("public default credential presentation");
+        return Ok((
+            template,
+            hex::encode(compute_hmac(&entry.secret.bytes, canonical)?),
+        ));
     };
     require_derived_hmac(policy)?;
-    let template = derivation["authorizationTemplate"].as_str().expect("validated template");
+    let template = derivation["authorizationTemplate"]
+        .as_str()
+        .expect("validated template");
     if !template.contains("{hexHmacOfCanonical}") {
-        return Err(error("INVALID_INPUT", "Credential authorization must include the signature"));
+        return Err(error(
+            "INVALID_INPUT",
+            "Credential authorization must include the signature",
+        ));
     }
-    let mut messages = derivation["messages"].as_array().expect("validated derivation").iter()
-        .map(|message| message.as_str().expect("validated derivation message").as_bytes());
+    let mut messages = derivation["messages"]
+        .as_array()
+        .expect("validated derivation")
+        .iter()
+        .map(|message| {
+            message
+                .as_str()
+                .expect("validated derivation message")
+                .as_bytes()
+        });
     let first = messages.next().expect("nonempty derivation");
     let mut key = Zeroizing::new(compute_hmac(&entry.secret.bytes, first)?);
     for message in messages {
@@ -470,32 +508,64 @@ fn credential_hmac<'a>(spec: &'a Value, entry: &Entry, policy: &NetworkPolicy) -
 }
 
 fn host_utc_seconds() -> Result<u64> {
-    SystemTime::now().duration_since(UNIX_EPOCH)
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_secs())
-        .map_err(|_| error("RESOURCE_UNAVAILABLE", "UTC clock is outside the supported range"))
+        .map_err(|_| {
+            error(
+                "RESOURCE_UNAVAILABLE",
+                "UTC clock is outside the supported range",
+            )
+        })
 }
 
 fn jwt_claims(spec: &Value, entry: &Entry, policy: &NetworkPolicy) -> Result<String> {
-    let original = spec["claimsJson"].as_str().expect("validated JWT signing specification");
+    let original = spec["claimsJson"]
+        .as_str()
+        .expect("validated JWT signing specification");
     let mut claims: Value = serde_json::from_str(original)
         .map_err(|_| error("INVALID_INPUT", "JWT claims are not JSON"))?;
-    let claims = claims.as_object_mut()
+    let claims = claims
+        .as_object_mut()
         .ok_or_else(|| error("INVALID_INPUT", "JWT claims must be a JSON object"))?;
     let Some(timing) = spec.get("hostTime") else {
         return Ok(original.to_owned());
     };
     if !policy.permits_jwt_host_time() {
-        return Err(error("PERMISSION_DENIED", "Host-timed JWT feature was not negotiated"));
+        return Err(error(
+            "PERMISSION_DENIED",
+            "Host-timed JWT feature was not negotiated",
+        ));
     }
-    if ["iss", "nbf", "exp"].iter().any(|claim| claims.contains_key(*claim)) {
-        return Err(error("INVALID_INPUT", "Host-timed JWT claims must come from the credential host"));
+    if ["iss", "nbf", "exp"]
+        .iter()
+        .any(|claim| claims.contains_key(*claim))
+    {
+        return Err(error(
+            "INVALID_INPUT",
+            "Host-timed JWT claims must come from the credential host",
+        ));
     }
-    let issuer = entry.secret.public_id.as_deref().filter(|issuer| !issuer.is_empty())
-        .ok_or_else(|| error("INVALID_INPUT", "Host-timed JWT requires a public credential identity"))?;
+    let issuer = entry
+        .secret
+        .public_id
+        .as_deref()
+        .filter(|issuer| !issuer.is_empty())
+        .ok_or_else(|| {
+            error(
+                "INVALID_INPUT",
+                "Host-timed JWT requires a public credential identity",
+            )
+        })?;
     let now = host_utc_seconds()?;
-    let lifetime = timing["lifetimeSeconds"].as_u64().expect("validated lifetime");
-    let leeway = timing["notBeforeLeewaySeconds"].as_u64().expect("validated leeway");
-    let expiration = now.checked_add(lifetime)
+    let lifetime = timing["lifetimeSeconds"]
+        .as_u64()
+        .expect("validated lifetime");
+    let leeway = timing["notBeforeLeewaySeconds"]
+        .as_u64()
+        .expect("validated leeway");
+    let expiration = now
+        .checked_add(lifetime)
         .ok_or_else(|| error("INVALID_INPUT", "JWT expiration exceeds the time range"))?;
     claims.insert("iss".to_owned(), json!(issuer));
     claims.insert("nbf".to_owned(), json!(now.saturating_sub(leeway)));

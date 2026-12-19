@@ -17,7 +17,10 @@ use serde_json::json;
 use std::{
     collections::VecDeque,
     future::Future,
-    sync::{Arc, Mutex, atomic::{AtomicU64, Ordering}},
+    sync::{
+        atomic::{AtomicU64, Ordering},
+        Arc, Mutex,
+    },
     time::{Duration, Instant},
 };
 
@@ -206,7 +209,10 @@ impl MediaAccess {
             length,
             stat.r#mime,
             file_name,
-            matches!(stat.r#kind, bgx_adapter_v2_ports::wire::HostPortCallV2MediaStatKind::V3), // wire: file
+            matches!(
+                stat.r#kind,
+                bgx_adapter_v2_ports::wire::HostPortCallV2MediaStatKind::V3
+            ), // wire: file
         ))
     }
 }
@@ -285,11 +291,18 @@ impl HttpBroker {
         self.synchronous_wait = true;
         self
     }
-    pub fn with_before_send(mut self, sink: Arc<dyn crate::before_send::BeforeSendSink>, operation_id: String) -> Self {
+    pub fn with_before_send(
+        mut self,
+        sink: Arc<dyn crate::before_send::BeforeSendSink>,
+        operation_id: String,
+    ) -> Self {
         self.before_send = Some((sink, operation_id));
         self
     }
-    pub(crate) fn with_managed_recovery_route(mut self, route: crate::managed_route::ManagedRecoveryRoute) -> Self {
+    pub(crate) fn with_managed_recovery_route(
+        mut self,
+        route: crate::managed_route::ManagedRecoveryRoute,
+    ) -> Self {
         self.managed_recovery_route = Some(route);
         self
     }
@@ -339,7 +352,8 @@ impl HttpBroker {
         credential: Option<&str>,
         control: &Control,
     ) -> Result<OpenedHttp> {
-        self.open_transport(plan, credential, control, None, false).await
+        self.open_transport(plan, credential, control, None, false)
+            .await
     }
 
     pub(crate) async fn open_websocket_upgrade(
@@ -350,9 +364,13 @@ impl HttpBroker {
         key: &str,
     ) -> Result<OpenedHttp> {
         if self.managed_recovery_route.is_some() {
-            return Err(error("PERMISSION_DENIED", "A managed HTTP recovery route cannot open a WebSocket"));
+            return Err(error(
+                "PERMISSION_DENIED",
+                "A managed HTTP recovery route cannot open a WebSocket",
+            ));
         }
-        self.open_transport(plan, credential, control, Some(key), false).await
+        self.open_transport(plan, credential, control, Some(key), false)
+            .await
     }
 
     async fn open_transport(
@@ -380,7 +398,8 @@ impl HttpBroker {
         let mut control = control.clone();
         let timeout = plan["timeoutMs"].as_u64().unwrap();
         // Older adapters copy the local worker budget into each HTTP plan.
-        let remote_wait = control.has_remote_wait() && websocket_key.is_none()
+        let remote_wait = control.has_remote_wait()
+            && websocket_key.is_none()
             && matches!(plan["method"].as_str(), Some("POST" | "GET"));
         let synchronous_wait = synchronous_wait || remote_wait;
         if timeout > 0 && !remote_wait {
@@ -403,7 +422,11 @@ impl HttpBroker {
         let method = plan["method"].as_str().unwrap();
         let parsed = crate::policy::parse_url(raw)?;
         let mut audit = HttpAudit::new(method, &parsed);
-        let routed = self.managed_recovery_route.as_ref().map(|r| r.destination(&plan, credential)).transpose()?;
+        let routed = self
+            .managed_recovery_route
+            .as_ref()
+            .map(|r| r.destination(&plan, credential))
+            .transpose()?;
         audit.managed_recovery_route = self.managed_recovery_route.as_ref().map(|r| r.audit());
         let result = self
             .guarded(&control, async {
@@ -622,8 +645,11 @@ impl HttpBroker {
         } else {
             0
         };
-        let synchronous_wait = self.synchronous_wait && value["method"] == "POST" && value["timeoutMs"] == 0;
-        let opened = self.open_transport(plan, credential, control, None, synchronous_wait).await?;
+        let synchronous_wait =
+            self.synchronous_wait && value["method"] == "POST" && value["timeoutMs"] == 0;
+        let opened = self
+            .open_transport(plan, credential, control, None, synchronous_wait)
+            .await?;
         let opened_at = Instant::now();
         let status = opened.response.status().as_u16();
         let mut headers = vec![];
@@ -665,7 +691,11 @@ impl HttpBroker {
                 let mut received: u64 = 0;
                 loop {
                     let chunk = {
-                        let _waiting = if opened.synchronous_wait { opened.control.pause_local_budget() } else { None };
+                        let _waiting = if opened.synchronous_wait {
+                            opened.control.pause_local_budget()
+                        } else {
+                            None
+                        };
                         stream.next().await
                     };
                     let Some(chunk) = chunk else { break };
@@ -711,9 +741,12 @@ impl HttpBroker {
                     self.media.run(move |b, s| b.finish(s, &h, &c)).await?;
                     json!({"kind":"media","handle":handle})
                 } else {
-                    if (200..300).contains(&status) && credential.is_some()
+                    if (200..300).contains(&status)
+                        && credential.is_some()
                         && self.managed_recovery_route.is_none()
-                        && value["url"].as_str().is_some_and(|url| url.starts_with("https://"))
+                        && value["url"]
+                            .as_str()
+                            .is_some_and(|url| url.starts_with("https://"))
                     {
                         self.result_links.remember(&bytes);
                     }

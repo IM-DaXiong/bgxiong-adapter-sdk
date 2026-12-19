@@ -136,9 +136,13 @@ impl NetworkPolicy {
                 .any(|v| v == "authorization");
         Ok(Self {
             scope,
-            opaque_file_upload_names: package.enabled_features().contains("opaque-file-upload-name-v1"),
+            opaque_file_upload_names: package
+                .enabled_features()
+                .contains("opaque-file-upload-name-v1"),
             jwt_host_time: package.enabled_features().contains("jwt-host-time-v1"),
-            derived_hmac_credential: package.enabled_features().contains("derived-hmac-credential-v1"),
+            derived_hmac_credential: package
+                .enabled_features()
+                .contains("derived-hmac-credential-v1"),
             origins,
             allow_private,
             embedded_authorization,
@@ -343,8 +347,9 @@ where
         match lookup().await {
             Ok(addrs) => return Ok(addrs.into_iter().map(|a| a.ip()).collect()),
             Err(cause) => {
-                if let Some(&delay_ms) =
-                    is_transient_dns_error(&cause).then(|| DNS_RETRY_BACKOFFS_MS.get(attempt)).flatten()
+                if let Some(&delay_ms) = is_transient_dns_error(&cause)
+                    .then(|| DNS_RETRY_BACKOFFS_MS.get(attempt))
+                    .flatten()
                 {
                     attempt += 1;
                     tokio::time::sleep(std::time::Duration::from_millis(delay_ms)).await;
@@ -422,12 +427,18 @@ mod tests {
         assert!(policy.resolve_result_link(public).await.is_ok());
         assert!(policy.resolve(policy.scope(), public).await.is_err());
         for blocked in [
-            "https://127.0.0.1/result", "https://10.0.0.1/result",
-            "https://[::1]/result", "https://169.254.169.254/result",
-            "http://1.1.1.1/result", "https://1.1.1.1:8443/result",
+            "https://127.0.0.1/result",
+            "https://10.0.0.1/result",
+            "https://[::1]/result",
+            "https://169.254.169.254/result",
+            "http://1.1.1.1/result",
+            "https://1.1.1.1:8443/result",
             "https://key@1.1.1.1/result",
         ] {
-            assert!(policy.resolve_result_link(blocked).await.is_err(), "{blocked}");
+            assert!(
+                policy.resolve_result_link(blocked).await.is_err(),
+                "{blocked}"
+            );
         }
         policy.denied_hosts.push("1.1.1.1".into());
         assert!(policy.resolve_result_link(public).await.is_err());
@@ -438,7 +449,9 @@ mod tests {
 
     #[test]
     fn transient_dns_classifier_matches_wsatry_again_and_timeout_only() {
-        assert!(is_transient_dns_error(&std::io::Error::from_raw_os_error(11002)));
+        assert!(is_transient_dns_error(&std::io::Error::from_raw_os_error(
+            11002
+        )));
         assert!(is_transient_dns_error(&std::io::Error::new(
             std::io::ErrorKind::TimedOut,
             "timed out",
@@ -485,15 +498,15 @@ mod tests {
             || Ok(()),
             || {
                 attempts.fetch_add(1, Ordering::SeqCst);
-                async {
-                    Err::<Vec<SocketAddr>, _>(std::io::Error::other("no such host is known"))
-                }
+                async { Err::<Vec<SocketAddr>, _>(std::io::Error::other("no such host is known")) }
             },
             "https://nonexistent.invalid",
         )
         .await
         .unwrap_err();
         assert_eq!(attempts.load(Ordering::SeqCst), 1);
-        assert!(err.r#message.contains("Outbound DNS resolution failed; test address: https://nonexistent.invalid/;"));
+        assert!(err.r#message.contains(
+            "Outbound DNS resolution failed; test address: https://nonexistent.invalid/;"
+        ));
     }
 }

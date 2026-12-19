@@ -25,7 +25,8 @@ pub struct Config {
     #[serde(default)]
     pub imported_query: Option<bgx_adapter_v2_reference_host::imported_query::ImportedQuery>,
     #[serde(default)]
-    pub managed_recovery_route: Option<bgx_adapter_v2_reference_host::managed_route::ManagedRecoveryRoute>,
+    pub managed_recovery_route:
+        Option<bgx_adapter_v2_reference_host::managed_route::ManagedRecoveryRoute>,
     #[serde(default)]
     pub model_catalog_snapshot: Option<Value>,
     pub binding_id: String,
@@ -205,8 +206,7 @@ impl Config {
         Ok(value)
     }
     pub fn probe_tool(&self) -> crate::Result<Option<ProbeTool>> {
-        self
-            .probe
+        self.probe
             .as_ref()
             .map(|p| {
                 absolute(&p.executable, "config.probe.executable")?;
@@ -417,8 +417,9 @@ pub fn atomic_json(
     value: &Value,
 ) -> crate::Result<()> {
     let target = contained_file(workspace, path)?;
-    let mut staged = tempfile::NamedTempFile::new_in(target.parent().expect("validated output directory"))
-        .map_err(|_| invalid("output", "Cannot stage the development receipt"))?;
+    let mut staged =
+        tempfile::NamedTempFile::new_in(target.parent().expect("validated output directory"))
+            .map_err(|_| invalid("output", "Cannot stage the development receipt"))?;
     serde_json::to_writer(staged.as_file_mut(), value)
         .map_err(|_| invalid("output", "Cannot encode the development receipt"))?;
     staged
@@ -438,10 +439,15 @@ mod tests {
     #[test]
     fn commits_receipt_to_long_unprefixed_workspace_path() {
         let fixture = tempfile::tempdir().unwrap();
-        let root = fixture.path().join("workspace".repeat(9)).join("session".repeat(10));
+        let root = fixture
+            .path()
+            .join("workspace".repeat(9))
+            .join("session".repeat(10));
         fs::create_dir_all(&root).unwrap();
         let workspace = DevelopmentWorkspace::create(&root).unwrap();
-        let target = root.join("receipts").join(format!("{}.json", "original-query-".repeat(8)));
+        let target = root
+            .join("receipts")
+            .join(format!("{}.json", "original-query-".repeat(8)));
         assert!(target.as_os_str().len() >= 260);
         contained_output(&workspace, &target).unwrap();
         atomic_json(&workspace, &target, &serde_json::json!({"query":true})).unwrap();

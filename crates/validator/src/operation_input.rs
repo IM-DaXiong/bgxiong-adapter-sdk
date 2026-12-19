@@ -25,12 +25,23 @@ pub fn uses_profile(operation: &Value) -> bool {
     operation["inputProfile"] == PROFILE
 }
 
-pub(crate) fn validate_declaration(package: &VerifiedPackage, operation: &Value) -> Result<(), ContractError> {
+pub(crate) fn validate_declaration(
+    package: &VerifiedPackage,
+    operation: &Value,
+) -> Result<(), ContractError> {
     if uses_profile(operation)
         && !(package.enabled_features().contains(FEATURE)
-            && package.manifest()["requiredFeatures"].as_array().unwrap().iter().any(|feature| feature == FEATURE))
+            && package.manifest()["requiredFeatures"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|feature| feature == FEATURE))
     {
-        return Err(ContractError::new("UNSUPPORTED_FEATURE", "/inputProfile", "operation input profile requires negotiated preflight"));
+        return Err(ContractError::new(
+            "UNSUPPORTED_FEATURE",
+            "/inputProfile",
+            "operation input profile requires negotiated preflight",
+        ));
     }
     Ok(())
 }
@@ -47,7 +58,13 @@ pub fn validate_value_budget(value: &Value, path: &str) -> Result<(), ContractEr
     let max_bytes = limits["maxOperationInputBytes"].as_u64().unwrap() as usize;
     let mut queue = vec![(0, value)];
     let mut visited = 0;
-    let error = || ContractError::new("INVALID_INPUT", path, "operation value exceeds transport budget");
+    let error = || {
+        ContractError::new(
+            "INVALID_INPUT",
+            path,
+            "operation value exceeds transport budget",
+        )
+    };
     while let Some((depth, item)) = queue.pop() {
         visited += 1;
         if depth > max_depth || visited + queue.len() > max_nodes {
@@ -73,7 +90,10 @@ pub fn request_digest(request: &Value) -> Result<String, ContractError> {
     identity.remove("requestDigest");
     // Media ordering belongs to the pointers in input. Normalize only the facts
     // table, whose uniqueness is checked by validate_request.
-    if let Some(items) = identity.get_mut("mediaMetadata").and_then(Value::as_array_mut) {
+    if let Some(items) = identity
+        .get_mut("mediaMetadata")
+        .and_then(Value::as_array_mut)
+    {
         items.sort_by(|a, b| a["mediaId"].as_str().cmp(&b["mediaId"].as_str()));
     }
     Ok(digest(&Value::Object(identity)))
@@ -93,32 +113,75 @@ pub fn validate_request(
         || request["configuration"] != *binding.configuration()
         || request["requestDigest"] != request_digest(request)?
     {
-        return Err(ContractError::new("PREPARATION_STALE", "/requestDigest", "preflight request does not match the frozen selection and input"));
+        return Err(ContractError::new(
+            "PREPARATION_STALE",
+            "/requestDigest",
+            "preflight request does not match the frozen selection and input",
+        ));
     }
     let contract_json = crate::input::as_value(contract)?;
-    let operation = contract_json["operations"].as_array().unwrap().iter()
-        .find(|op| op["id"] == selected.operation_id && op["version"] == selected.operation_version && uses_profile(op))
-        .ok_or_else(|| ContractError::new("UNSUPPORTED_FEATURE", "/operationId", "selected operation has no generic input profile"))?;
+    let operation = contract_json["operations"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|op| {
+            op["id"] == selected.operation_id
+                && op["version"] == selected.operation_version
+                && uses_profile(op)
+        })
+        .ok_or_else(|| {
+            ContractError::new(
+                "UNSUPPORTED_FEATURE",
+                "/operationId",
+                "selected operation has no generic input profile",
+            )
+        })?;
     let registry = crate::input::registry(&contract_json)?;
-    registry.validate(operation["inputSchema"]["id"].as_str().unwrap(), &request["input"])?;
+    registry.validate(
+        operation["inputSchema"]["id"].as_str().unwrap(),
+        &request["input"],
+    )?;
     crate::validate_configuration(contract, binding.configuration())?;
     let mut facts = BTreeMap::new();
     for media in request["mediaMetadata"].as_array().unwrap() {
-        if facts.insert(media["mediaId"].as_str().unwrap(), media).is_some() {
-            return Err(ContractError::new("INVALID_INPUT", "/mediaMetadata", "duplicate media identity"));
+        if facts
+            .insert(media["mediaId"].as_str().unwrap(), media)
+            .is_some()
+        {
+            return Err(ContractError::new(
+                "INVALID_INPUT",
+                "/mediaMetadata",
+                "duplicate media identity",
+            ));
         }
         if let Some(interval) = media.get("sourceInterval") {
             let duration = media["sourceDurationMs"].as_u64().ok_or_else(|| {
-                ContractError::new("INVALID_INPUT", "/sourceDurationMs", "selected interval requires measured source duration")
+                ContractError::new(
+                    "INVALID_INPUT",
+                    "/sourceDurationMs",
+                    "selected interval requires measured source duration",
+                )
             })?;
             crate::operation_preflight::validate_interval(interval, duration)?;
         } else if media.get("sourceDurationMs").is_some() {
-            return Err(ContractError::new("INVALID_INPUT", "/sourceInterval", "source duration requires a selected interval"));
+            return Err(ContractError::new(
+                "INVALID_INPUT",
+                "/sourceInterval",
+                "source duration requires a selected interval",
+            ));
         }
     }
-    let used = crate::media::validate_slot_references(&request["input"], &operation["mediaSlots"], &facts)?;
+    let used = crate::media::validate_slot_references(
+        &request["input"],
+        &operation["mediaSlots"],
+        &facts,
+    )?;
     if used.len() != facts.len() {
-        return Err(ContractError::new("INVALID_INPUT", "/mediaMetadata", "preflight facts must cover exactly the declared media references"));
+        return Err(ContractError::new(
+            "INVALID_INPUT",
+            "/mediaMetadata",
+            "preflight facts must cover exactly the declared media references",
+        ));
     }
     Ok(())
 }
@@ -127,24 +190,36 @@ pub fn validate_result(request: &Value, result: &Value) -> Result<(), ContractEr
     let registry = SchemaRegistry::public()?;
     registry.validate_at(SCHEMA, "/$defs/request", request)?;
     registry.validate_at(SCHEMA, "/$defs/result", result)?;
-    if request["requestDigest"] != request_digest(request)? || request["requestDigest"] != result["requestDigest"] {
-        return Err(ContractError::new("PREPARATION_STALE", "/requestDigest", "preflight result belongs to different input"));
+    if request["requestDigest"] != request_digest(request)?
+        || request["requestDigest"] != result["requestDigest"]
+    {
+        return Err(ContractError::new(
+            "PREPARATION_STALE",
+            "/requestDigest",
+            "preflight result belongs to different input",
+        ));
     }
     if result["status"] == "ready" {
         validate_value_budget(&result["material"], "/material")?;
     }
     if result["status"] == "ready" && request["environment"]["ready"] != true {
-        return Err(ContractError::new("INVALID_INPUT", "/status", "unavailable environment cannot produce ready preflight"));
+        return Err(ContractError::new(
+            "INVALID_INPUT",
+            "/status",
+            "unavailable environment cannot produce ready preflight",
+        ));
     }
     Ok(())
 }
 
 pub fn seal_result(request: &Value, result: &Value) -> Result<Option<Value>, ContractError> {
     validate_result(request, result)?;
-    Ok((result["status"] == "ready").then(|| json!({
-        "requestDigest": result["requestDigest"],
-        "materialDigest": digest(&result["material"]),
-        "material": result["material"],
-        "environmentRevisionDigest": request["environment"]["revisionDigest"],
-    })))
+    Ok((result["status"] == "ready").then(|| {
+        json!({
+            "requestDigest": result["requestDigest"],
+            "materialDigest": digest(&result["material"]),
+            "material": result["material"],
+            "environmentRevisionDigest": request["environment"]["revisionDigest"],
+        })
+    }))
 }

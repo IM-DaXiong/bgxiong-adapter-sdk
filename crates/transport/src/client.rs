@@ -44,7 +44,9 @@ impl Drop for RemoteWait {
     fn drop(&mut self) {
         let mut remaining = self.0.remaining.lock().expect("local budget");
         if let Some(duration) = remaining.take() {
-            self.0.deadline.send_replace(Some(Instant::now() + duration));
+            self.0
+                .deadline
+                .send_replace(Some(Instant::now() + duration));
         }
     }
 }
@@ -84,7 +86,9 @@ impl Control {
     /// For remote text streams, real input starts a new local processing window.
     pub fn track_text_stream_progress(&mut self) {
         if self.remote_wait {
-            self.stream_progress_window = self.local_budget.as_ref()
+            self.stream_progress_window = self
+                .local_budget
+                .as_ref()
                 .and_then(|budget| *budget.deadline.borrow())
                 .map(|at| at.saturating_duration_since(Instant::now()));
         }
@@ -109,7 +113,9 @@ impl Control {
             *window = (*window).min(deadline.saturating_duration_since(Instant::now()));
         }
         if let Some(budget) = &self.local_budget {
-            budget.deadline.send_modify(|at| *at = Some(at.unwrap_or(deadline).min(deadline)));
+            budget
+                .deadline
+                .send_modify(|at| *at = Some(at.unwrap_or(deadline).min(deadline)));
         } else {
             self.deadline = Some(self.deadline.unwrap_or(deadline).min(deadline));
         }
@@ -128,8 +134,13 @@ impl Control {
         Some(RemoteWait(budget.clone()))
     }
     pub fn effective_deadline(&self) -> Option<Instant> {
-        self.deadline.into_iter()
-            .chain(self.local_budget.as_ref().and_then(|budget| *budget.deadline.borrow()))
+        self.deadline
+            .into_iter()
+            .chain(
+                self.local_budget
+                    .as_ref()
+                    .and_then(|budget| *budget.deadline.borrow()),
+            )
             .min()
     }
     pub fn cancel(&self) {
@@ -138,7 +149,10 @@ impl Control {
     /// Nested probes inherit cancellation/deadline, but their cleanup cannot
     /// cancel the owning submission after a successful preflight.
     pub fn child(&self) -> Self {
-        Self { cancel: self.cancel.child_token(), ..self.clone() }
+        Self {
+            cancel: self.cancel.child_token(),
+            ..self.clone()
+        }
     }
     pub fn is_cancelled(&self) -> bool {
         self.cancel.is_cancelled()
@@ -156,7 +170,11 @@ impl Control {
         if let Some(budget) = &self.local_budget {
             let mut changes = budget.deadline.subscribe();
             loop {
-                let deadline = self.deadline.into_iter().chain(*changes.borrow_and_update()).min();
+                let deadline = self
+                    .deadline
+                    .into_iter()
+                    .chain(*changes.borrow_and_update())
+                    .min();
                 tokio::select! {
                     biased;
                     _ = changes.changed() => {},
@@ -173,12 +191,15 @@ pub type PortFuture<'a> = Pin<Box<dyn Future<Output = Result<Value, HostError>> 
 pub trait ManagedHost: Send {
     // Recording and mock hosts expose schema values. Live hosts override this
     // method so bytes never enter the generic result representation.
-    fn read_media<'a>(&'a mut self, read: bgx_adapter_v2_ports::wire::HostPortCallV2Branch5, control: &'a Control)
-        -> Pin<Box<dyn Future<Output = Result<Vec<u8>, HostError>> + Send + 'a>>
-    {
+    fn read_media<'a>(
+        &'a mut self,
+        read: bgx_adapter_v2_ports::wire::HostPortCallV2Branch5,
+        control: &'a Control,
+    ) -> Pin<Box<dyn Future<Output = Result<Vec<u8>, HostError>> + Send + 'a>> {
         Box::pin(async move {
             let result = self.call(HostPortCallV2::V5(read), control).await?;
-            serde_json::from_value(result).map_err(|_| bgx_adapter_v2_ports::wire::host::invalid_wire("Invalid media result"))
+            serde_json::from_value(result)
+                .map_err(|_| bgx_adapter_v2_ports::wire::host::invalid_wire("Invalid media result"))
         })
     }
     fn call<'a>(&'a mut self, call: HostPortCallV2, control: &'a Control) -> PortFuture<'a>;
@@ -289,7 +310,10 @@ impl WorkerClient {
                 "Local invocation cancelled before start",
             ));
         }
-        if control.effective_deadline().is_some_and(|d| Instant::now() >= d) {
+        if control
+            .effective_deadline()
+            .is_some_and(|d| Instant::now() >= d)
+        {
             return Err(Fault::new(
                 FaultKind::Deadline,
                 "Host request deadline expired before start",
@@ -333,8 +357,9 @@ impl WorkerClient {
                 framing::write(&mut stdin, &hello)
                     .await
                     .map_err(|_| Fault::new(FaultKind::Io, "Cannot write worker handshake"))?;
-                let received = next_frame(&mut frames).await?.control()
-                    .map_err(|_| Fault::new(FaultKind::Handshake, "Unexpected handshake attachment"))?;
+                let received = next_frame(&mut frames).await?.control().map_err(|_| {
+                    Fault::new(FaultKind::Handshake, "Unexpected handshake attachment")
+                })?;
                 if serde_json::to_value(received).ok().as_ref() != Some(&expected) {
                     return Err(Fault::new(
                         FaultKind::Handshake,
@@ -409,14 +434,18 @@ impl WorkerClient {
                         next_call = next_call.checked_add(1).ok_or_else(|| {
                             Fault::new(FaultKind::Protocol, "Port call identity exhausted")
                         })?;
-                        let mut call: HostPortCallV2 = serde_json::from_value(value["call"].clone())
-                            .map_err(|_| {
+                        let mut call: HostPortCallV2 =
+                            serde_json::from_value(value["call"].clone()).map_err(|_| {
                                 Fault::new(FaultKind::Protocol, "Invalid managed port call")
                             })?;
                         match (&mut call, chunk) {
                             (HostPortCallV2::V7(write), Some(bytes)) => write.args.bytes = bytes,
-                            (HostPortCallV2::V7(_), None) | (_, Some(_)) =>
-                                return Err(Fault::new(FaultKind::Protocol, "Missing or unexpected media chunk")),
+                            (HostPortCallV2::V7(_), None) | (_, Some(_)) => {
+                                return Err(Fault::new(
+                                    FaultKind::Protocol,
+                                    "Missing or unexpected media chunk",
+                                ))
+                            }
                             (_, None) => (),
                         }
                         let mut attachment = None;
@@ -425,7 +454,9 @@ impl WorkerClient {
                                 let max = read.args.max_bytes;
                                 let bytes = host.read_media(read, &control).await?;
                                 if bytes.len() > max as usize {
-                                    return Err(bgx_adapter_v2_ports::wire::host::invalid_wire("Invalid read size"));
+                                    return Err(bgx_adapter_v2_ports::wire::host::invalid_wire(
+                                        "Invalid read size",
+                                    ));
                                 }
                                 attachment = Some(bytes);
                                 Ok(json!([]))

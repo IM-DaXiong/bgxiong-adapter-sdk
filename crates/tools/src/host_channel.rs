@@ -133,14 +133,22 @@ impl BeforeSendSink for AuditChannel {
                     let mut stream_request = stream_request
                         .lock()
                         .map_err(|_| error("INTERNAL_ERROR", "Stream dispatch lock failed"))?;
-                    if let Some(request_id) = stream_request.as_ref()
-                        .filter(|request_id| record["requestId"].as_str() == Some(request_id.as_str()))
-                    {
+                    if let Some(request_id) = stream_request.as_ref().filter(|request_id| {
+                        record["requestId"].as_str() == Some(request_id.as_str())
+                    }) {
                         let mut output = io::stdout().lock();
                         let notice = json!({"streamDispatched": {"requestId": request_id}});
-                        let unavailable = || error("RESOURCE_UNAVAILABLE", "Cannot write stream dispatch notice");
+                        let unavailable = || {
+                            error(
+                                "RESOURCE_UNAVAILABLE",
+                                "Cannot write stream dispatch notice",
+                            )
+                        };
                         serde_json::to_writer(&mut output, &notice).map_err(|_| unavailable())?;
-                        output.write_all(b"\n").and_then(|_| output.flush()).map_err(|_| unavailable())?;
+                        output
+                            .write_all(b"\n")
+                            .and_then(|_| output.flush())
+                            .map_err(|_| unavailable())?;
                         *stream_request = None;
                     }
                     Ok(())

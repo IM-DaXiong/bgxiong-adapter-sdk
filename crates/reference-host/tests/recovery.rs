@@ -24,12 +24,22 @@ fn reviewed_resolution_is_request_bound_atomic_and_never_replays_media_or_docume
         let mut c = serde_json::to_value(contract()).unwrap();
         c["capabilityKey"] = json!(capability);
         let c: CapabilityContractV2 = serde_json::from_value(c).unwrap();
-        let mut r = serde_json::to_value(request(&c, json!([]), binding.configuration().clone())).unwrap();
+        let mut r =
+            serde_json::to_value(request(&c, json!([]), binding.configuration().clone())).unwrap();
         r["capabilityKey"] = json!(capability);
         let r: OperationSubmitV2 = serde_json::from_value(r).unwrap();
         let ctx = validate_input(&c, &r).unwrap();
-        let mut session = Session::prepare(&mut store, &package, &binding, &scope, &ctx,
-            &media.validation_context(&scope), &media, "configuration-one").unwrap();
+        let mut session = Session::prepare(
+            &mut store,
+            &package,
+            &binding,
+            &scope,
+            &ctx,
+            &media.validation_context(&scope),
+            &media,
+            "configuration-one",
+        )
+        .unwrap();
         session.begin_submit(&mut store).unwrap();
         let original = store.read("original", "original").unwrap().unwrap();
         let mut evidence = json!({"schemaVersion":1,"requestId":"original",
@@ -46,20 +56,37 @@ fn reviewed_resolution_is_request_bound_atomic_and_never_replays_media_or_docume
         let unknown = apply_operator_reviewed(&mut store, "original", "2", &evidence).unwrap();
         assert_eq!(unknown["state"], "acceptance_unknown");
         assert_eq!(unknown["revision"], "3");
-        assert_eq!(apply_operator_reviewed(&mut store, "original", "2", &evidence).unwrap_err().code, "CHECKPOINT_CONFLICT");
+        assert_eq!(
+            apply_operator_reviewed(&mut store, "original", "2", &evidence)
+                .unwrap_err()
+                .code,
+            "CHECKPOINT_CONFLICT"
+        );
         evidence["outcome"] = json!("rejected");
         evidence["reason"] = json!("Operator verified original request was not accepted");
         let rejected = apply_operator_reviewed(&mut store, "original", "3", &evidence).unwrap();
         assert_eq!(rejected["state"], "rejected");
         assert!(rejected["result"].is_null());
         assert!(rejected["vendorTaskId"].is_null());
-        assert_eq!(session.record_result(&mut store, &ctx, &accepted(1)).unwrap_err().code, "CHECKPOINT_CONFLICT");
+        assert_eq!(
+            session
+                .record_result(&mut store, &ctx, &accepted(1))
+                .unwrap_err()
+                .code,
+            "CHECKPOINT_CONFLICT"
+        );
         drop(store);
         let mut store = CheckpointStore::open(&workspace, policy()).unwrap();
-        assert_eq!(store.read("original", "original").unwrap().unwrap(), rejected);
-        let mut recovered = Session::recover(&store, "original", &package, &binding, "configuration-one").unwrap();
+        assert_eq!(
+            store.read("original", "original").unwrap().unwrap(),
+            rejected
+        );
+        let mut recovered =
+            Session::recover(&store, "original", &package, &binding, "configuration-one").unwrap();
         assert!(recovered.begin_submit(&mut store).is_err());
-        assert!(recovered.query_context(&mut media, &scope, &Control::new(None)).is_err());
+        assert!(recovered
+            .query_context(&mut media, &scope, &Control::new(None))
+            .is_err());
         assert!(apply_operator_reviewed(&mut store, "original", "4", &evidence).is_err());
     }
 }
@@ -76,13 +103,23 @@ fn unresolved_review_does_not_prevent_a_later_valid_original_receipt() {
         "authority":"operator_reviewed","reviewedBy":"maintenance-operator",
         "evidence":[{"reference":"evidence/original.json","sha256":hash_bytes(b"review")}],
         "reason":"Not enough evidence at review time"});
-    bgx_adapter_v2_reference_host::resolution::apply_operator_reviewed(&mut store, "original", "2", &evidence).unwrap();
+    bgx_adapter_v2_reference_host::resolution::apply_operator_reviewed(
+        &mut store, "original", "2", &evidence,
+    )
+    .unwrap();
     let package = package("1.0.0");
     let binding = binding(&package);
-    let mut recovered = Session::recover(&store, "original", &package, &binding, "configuration-one").unwrap();
-    recovered.record_result(&mut store, &ctx, &accepted(1)).unwrap();
-    let query = recovered.query_context(&mut media, &scope(&package, "query"), &Control::new(None)).unwrap();
-    recovered.record_result(&mut store, &query.context, &queried("succeeded", 2)).unwrap();
+    let mut recovered =
+        Session::recover(&store, "original", &package, &binding, "configuration-one").unwrap();
+    recovered
+        .record_result(&mut store, &ctx, &accepted(1))
+        .unwrap();
+    let query = recovered
+        .query_context(&mut media, &scope(&package, "query"), &Control::new(None))
+        .unwrap();
+    recovered
+        .record_result(&mut store, &query.context, &queried("succeeded", 2))
+        .unwrap();
     assert_eq!(recovered.checkpoint()["state"], "terminal");
     assert_eq!(recovered.checkpoint()["resolution"], evidence);
 }
@@ -100,46 +137,119 @@ fn submission_rejection_requires_negotiation_original_context_and_exact_cas() {
         let c = contract();
         let r = request(&c, json!([]), binding.configuration().clone());
         let ctx = validate_input(&c, &r).unwrap();
-        let mut session = Session::prepare(&mut store, &package, &binding, &scope, &ctx,
-            &media.validation_context(&scope), &media, "configuration-one").unwrap();
+        let mut session = Session::prepare(
+            &mut store,
+            &package,
+            &binding,
+            &scope,
+            &ctx,
+            &media.validation_context(&scope),
+            &media,
+            "configuration-one",
+        )
+        .unwrap();
         session.begin_submit(&mut store).unwrap();
         let evidence = json!({"phase":"input_validation","detail":"required reference invalid"});
-        let candidate = checkpoint_candidate(session.checkpoint(), "before_submission", "No submission was made", &evidence).unwrap();
+        let candidate = checkpoint_candidate(
+            session.checkpoint(),
+            "before_submission",
+            "No submission was made",
+            &evidence,
+        )
+        .unwrap();
         if !negotiated {
-            assert_eq!(session.write(&mut store,"original","2",candidate,&ctx).unwrap_err().code,"PERMISSION_DENIED");
-            assert_eq!(store.read("original","original").unwrap().unwrap()["state"],"acceptance_unknown");
+            assert_eq!(
+                session
+                    .write(&mut store, "original", "2", candidate, &ctx)
+                    .unwrap_err()
+                    .code,
+                "PERMISSION_DENIED"
+            );
+            assert_eq!(
+                store.read("original", "original").unwrap().unwrap()["state"],
+                "acceptance_unknown"
+            );
             continue;
         }
         let mut wrong = candidate.clone();
         wrong["submissionRejection"]["requestDigest"] = json!(hash_bytes(b"wrong"));
-        assert!(session.write(&mut store,"original","2",wrong,&ctx).is_err());
+        assert!(session
+            .write(&mut store, "original", "2", wrong, &ctx)
+            .is_err());
         let mut changed = r.clone();
         let mut changed_value = serde_json::to_value(&changed).unwrap();
         changed_value["input"]["prompt"] = json!("different request");
         changed = serde_json::from_value(changed_value).unwrap();
-        let wrong_ctx = validate_input(&c,&changed).unwrap();
-        assert!(session.write(&mut store,"original","2",candidate.clone(),&wrong_ctx).is_err());
-        assert_eq!(session.write(&mut store,"original","1",candidate.clone(),&ctx).unwrap_err().code,"CHECKPOINT_CONFLICT");
-        assert_eq!(session.write(&mut store,"original","2",candidate.clone(),&ctx).unwrap(),"3");
-        assert_eq!(store.read("original","original").unwrap().unwrap(),candidate);
-        assert!(session.record_result(&mut store,&ctx,&accepted(1)).is_err());
+        let wrong_ctx = validate_input(&c, &changed).unwrap();
+        assert!(session
+            .write(&mut store, "original", "2", candidate.clone(), &wrong_ctx)
+            .is_err());
+        assert_eq!(
+            session
+                .write(&mut store, "original", "1", candidate.clone(), &ctx)
+                .unwrap_err()
+                .code,
+            "CHECKPOINT_CONFLICT"
+        );
+        assert_eq!(
+            session
+                .write(&mut store, "original", "2", candidate.clone(), &ctx)
+                .unwrap(),
+            "3"
+        );
+        assert_eq!(
+            store.read("original", "original").unwrap().unwrap(),
+            candidate
+        );
+        assert!(session
+            .record_result(&mut store, &ctx, &accepted(1))
+            .is_err());
         assert!(session.begin_submit(&mut store).is_err());
         let accepted_scope = self::scope(&package, "accepted-original");
-        let mut accepted_session = Session::prepare(&mut store, &package, &binding, &accepted_scope, &ctx,
-            &media.validation_context(&accepted_scope), &media, "configuration-one").unwrap();
+        let mut accepted_session = Session::prepare(
+            &mut store,
+            &package,
+            &binding,
+            &accepted_scope,
+            &ctx,
+            &media.validation_context(&accepted_scope),
+            &media,
+            "configuration-one",
+        )
+        .unwrap();
         accepted_session.begin_submit(&mut store).unwrap();
-        let mut stale_rejection = checkpoint_candidate(accepted_session.checkpoint(), "service_rejected", "Explicit service rejection", &evidence).unwrap();
-        accepted_session.record_result(&mut store, &ctx, &accepted(1)).unwrap();
+        let mut stale_rejection = checkpoint_candidate(
+            accepted_session.checkpoint(),
+            "service_rejected",
+            "Explicit service rejection",
+            &evidence,
+        )
+        .unwrap();
+        accepted_session
+            .record_result(&mut store, &ctx, &accepted(1))
+            .unwrap();
         stale_rejection["revision"] = json!("4");
-        assert!(accepted_session.write(&mut store,"accepted-original","3",stale_rejection,&ctx).is_err());
-        assert_eq!(store.read("accepted-original","accepted-original").unwrap().unwrap()["state"],"accepted");
+        assert!(accepted_session
+            .write(&mut store, "accepted-original", "3", stale_rejection, &ctx)
+            .is_err());
+        assert_eq!(
+            store
+                .read("accepted-original", "accepted-original")
+                .unwrap()
+                .unwrap()["state"],
+            "accepted"
+        );
     }
 }
 fn package(version: &str) -> VerifiedPackage {
     package_with_rejection(version, false)
 }
 fn package_with_rejection(version: &str, rejection: bool) -> VerifiedPackage {
-    let features = if rejection { vec!["submission-rejection-v1"] } else { vec![] };
+    let features = if rejection {
+        vec!["submission-rejection-v1"]
+    } else {
+        vec![]
+    };
     package_with_features(version, features)
 }
 fn package_with_features(version: &str, features: Vec<&str>) -> VerifiedPackage {
@@ -160,7 +270,10 @@ fn package_with_features(version: &str, features: Vec<&str>) -> VerifiedPackage 
             signature: None,
             measured_file_hashes: &hashes,
         },
-        &TrustContext { supported_features: features.into_iter().map(str::to_owned).collect(), ..TrustContext::default() },
+        &TrustContext {
+            supported_features: features.into_iter().map(str::to_owned).collect(),
+            ..TrustContext::default()
+        },
     )
     .unwrap()
 }
@@ -221,52 +334,148 @@ fn online_resolution_restores_only_the_original_durable_scope_and_exact_cas() {
         let c = contract();
         let input = request(&c, json!([]), binding.configuration().clone());
         let ctx = validate_input(&c, &input).unwrap();
-        let mut session = Session::prepare(&mut store, &package, &binding, &owner, &ctx,
-            &media.validation_context(&owner), &media, "configuration-one").unwrap();
+        let mut session = Session::prepare(
+            &mut store,
+            &package,
+            &binding,
+            &owner,
+            &ctx,
+            &media.validation_context(&owner),
+            &media,
+            "configuration-one",
+        )
+        .unwrap();
         assert!(session.begin_submit(&mut store).is_err());
-        let identity = session.submission_probe_request("submission_identity").unwrap();
+        let identity = session
+            .submission_probe_request("submission_identity")
+            .unwrap();
         let domain = json!({"storeId":"durable-store-A","instanceId":"original-process"});
         let ready = json!({"kind":"submission_identity","requestId":"original","requestDigest":identity["requestDigest"],
             "expectedRevision":identity["expectedRevision"],"status":"ready","submissionScope":domain});
-        session.bind_submission_scope(&mut store, &identity, &ready).unwrap();
-        assert!(session.bind_submission_scope(&mut store, &identity, &ready).is_err());
+        session
+            .bind_submission_scope(&mut store, &identity, &ready)
+            .unwrap();
+        assert!(session
+            .bind_submission_scope(&mut store, &identity, &ready)
+            .is_err());
         session.begin_submit(&mut store).unwrap();
         drop(session);
-        let mut recovered = Session::recover(&store, "original", &package, &binding, "configuration-one").unwrap();
-        let mut racing = Session::recover(&store, "original", &package, &binding, "configuration-one").unwrap();
-        let request = recovered.submission_probe_request("submission_resolution").unwrap();
+        let mut recovered =
+            Session::recover(&store, "original", &package, &binding, "configuration-one").unwrap();
+        let mut racing =
+            Session::recover(&store, "original", &package, &binding, "configuration-one").unwrap();
+        let request = recovered
+            .submission_probe_request("submission_resolution")
+            .unwrap();
         let mut receipt = json!({"kind":"submission_resolution","requestId":"original","requestDigest":request["requestDigest"],
             "expectedRevision":request["expectedRevision"],"submissionScope":domain,"status":outcome});
         match outcome {
             "accepted" => receipt["accepted"] = serde_json::to_value(accepted(1)).unwrap(),
-            "rejected" => receipt["rejection"] = json!({"tombstoneId":"atomic-fence-1","fencesLateSubmit":true}),
+            "rejected" => {
+                receipt["rejection"] =
+                    json!({"tombstoneId":"atomic-fence-1","fencesLateSubmit":true})
+            }
             _ => receipt["reason"] = json!("remote response unavailable"),
         }
         let control = Control::new(None);
         let query_scope = scope(&package, "fresh-query");
         for field in ["requestDigest", "expectedRevision"] {
-            let mut bad = receipt.clone(); bad[field] = json!("wrong");
-            assert!(recovered.apply_submission_resolution(&mut store, &request, &bad, &mut media, &query_scope, &control).is_err());
+            let mut bad = receipt.clone();
+            bad[field] = json!("wrong");
+            assert!(recovered
+                .apply_submission_resolution(
+                    &mut store,
+                    &request,
+                    &bad,
+                    &mut media,
+                    &query_scope,
+                    &control
+                )
+                .is_err());
         }
-        let mut wrong_store = receipt.clone(); wrong_store["submissionScope"]["storeId"] = json!("new-empty-store");
-        assert!(recovered.apply_submission_resolution(&mut store, &request, &wrong_store, &mut media, &query_scope, &control).is_err());
+        let mut wrong_store = receipt.clone();
+        wrong_store["submissionScope"]["storeId"] = json!("new-empty-store");
+        assert!(recovered
+            .apply_submission_resolution(
+                &mut store,
+                &request,
+                &wrong_store,
+                &mut media,
+                &query_scope,
+                &control
+            )
+            .is_err());
         if outcome == "accepted" {
-            let mut bad_token = receipt.clone(); bad_token["accepted"]["resumeToken"] = json!({"cursor":0});
-            assert!(recovered.apply_submission_resolution(&mut store, &request, &bad_token, &mut media, &query_scope, &control).is_err());
+            let mut bad_token = receipt.clone();
+            bad_token["accepted"]["resumeToken"] = json!({"cursor":0});
+            assert!(recovered
+                .apply_submission_resolution(
+                    &mut store,
+                    &request,
+                    &bad_token,
+                    &mut media,
+                    &query_scope,
+                    &control
+                )
+                .is_err());
         }
         if outcome == "rejected" {
-            let mut missing_fence = receipt.clone(); missing_fence["rejection"]["fencesLateSubmit"] = json!(false);
-            assert!(recovered.apply_submission_resolution(&mut store, &request, &missing_fence, &mut media, &query_scope, &control).is_err());
+            let mut missing_fence = receipt.clone();
+            missing_fence["rejection"]["fencesLateSubmit"] = json!(false);
+            assert!(recovered
+                .apply_submission_resolution(
+                    &mut store,
+                    &request,
+                    &missing_fence,
+                    &mut media,
+                    &query_scope,
+                    &control
+                )
+                .is_err());
         }
-        recovered.apply_submission_resolution(&mut store, &request, &receipt, &mut media, &query_scope, &control).unwrap();
-        assert_eq!(recovered.checkpoint()["state"], if outcome == "unknown" {"acceptance_unknown"} else {outcome});
+        recovered
+            .apply_submission_resolution(
+                &mut store,
+                &request,
+                &receipt,
+                &mut media,
+                &query_scope,
+                &control,
+            )
+            .unwrap();
+        assert_eq!(
+            recovered.checkpoint()["state"],
+            if outcome == "unknown" {
+                "acceptance_unknown"
+            } else {
+                outcome
+            }
+        );
         assert!(recovered.begin_submit(&mut store).is_err());
         if outcome != "unknown" {
-            assert_eq!(racing.apply_submission_resolution(&mut store, &request, &receipt, &mut media, &query_scope, &control).unwrap_err().code, "CHECKPOINT_CONFLICT");
+            assert_eq!(
+                racing
+                    .apply_submission_resolution(
+                        &mut store,
+                        &request,
+                        &receipt,
+                        &mut media,
+                        &query_scope,
+                        &control
+                    )
+                    .unwrap_err()
+                    .code,
+                "CHECKPOINT_CONFLICT"
+            );
         }
         if outcome == "accepted" {
-            let query = recovered.query_context(&mut media, &query_scope, &control).unwrap();
-            assert_eq!(serde_json::to_value(query.input).unwrap()["vendorTaskId"], "real-task-731");
+            let query = recovered
+                .query_context(&mut media, &query_scope, &control)
+                .unwrap();
+            assert_eq!(
+                serde_json::to_value(query.input).unwrap()["vendorTaskId"],
+                "real-task-731"
+            );
         }
     }
 }
@@ -750,43 +959,164 @@ fn reviewed_completion_preserves_frozen_contract_and_requires_real_media() {
     let binding = binding(&package);
     let owner = scope(&package, "completed-original");
     let mut declaration = serde_json::to_value(contract()).unwrap();
-    declaration["operations"][0]["outputSlots"] = json!([{"role":"mask","kind":"image","minCount":1,"maxCount":1}]);
+    declaration["operations"][0]["outputSlots"] =
+        json!([{"role":"mask","kind":"image","minCount":1,"maxCount":1}]);
     let declaration: CapabilityContractV2 = serde_json::from_value(declaration).unwrap();
     let request = request(&declaration, json!([]), binding.configuration().clone());
     let ctx = validate_input(&declaration, &request).unwrap();
-    let mut session = Session::prepare(&mut store, &package, &binding, &owner, &ctx,
-        &media.validation_context(&owner), &media, "configuration-one").unwrap();
+    let mut session = Session::prepare(
+        &mut store,
+        &package,
+        &binding,
+        &owner,
+        &ctx,
+        &media.validation_context(&owner),
+        &media,
+        "configuration-one",
+    )
+    .unwrap();
     session.begin_submit(&mut store).unwrap();
-    let original = store.read("completed-original","completed-original").unwrap().unwrap();
-    let frozen = || -> Vec<u8> { rusqlite::Connection::open(workspace.root().join("checkpoint-fixtures.sqlite")).unwrap()
-        .query_row("SELECT frozen FROM checkpoint_fixture WHERE request_id='completed-original'",[],|r|r.get(0)).unwrap() };
+    let original = store
+        .read("completed-original", "completed-original")
+        .unwrap()
+        .unwrap();
+    let frozen = || -> Vec<u8> {
+        rusqlite::Connection::open(workspace.root().join("checkpoint-fixtures.sqlite"))
+            .unwrap()
+            .query_row(
+                "SELECT frozen FROM checkpoint_fixture WHERE request_id='completed-original'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap()
+    };
     let original_frozen = frozen();
     let evidence = json!({"schemaVersion":1,"requestId":"completed-original","requestDigest":original["requestDigest"],
         "outcome":"completed","authority":"operator_reviewed","reviewedBy":"maintenance",
         "evidence":[{"reference":"original-history.json","sha256":hash_bytes(b"original history")}],"reason":"Original task completed"});
-    assert!(bgx_adapter_v2_reference_host::resolution::prepare_operator_reviewed(&original,&serde_json::from_slice::<Value>(&original_frozen).unwrap(),"2",&evidence).is_err());
+    assert!(
+        bgx_adapter_v2_reference_host::resolution::prepare_operator_reviewed(
+            &original,
+            &serde_json::from_slice::<Value>(&original_frozen).unwrap(),
+            "2",
+            &evidence
+        )
+        .is_err()
+    );
     let path = workspace.root().join("mask.png");
-    image::RgbImage::from_pixel(3,2,image::Rgb([20u8,30,40])).save(&path).unwrap();
-    let lease = media.import_file(&owner,"mask-0",&path,"image",&Control::new(None)).unwrap();
+    image::RgbImage::from_pixel(3, 2, image::Rgb([20u8, 30, 40]))
+        .save(&path)
+        .unwrap();
+    let lease = media
+        .import_file(&owner, "mask-0", &path, "image", &Control::new(None))
+        .unwrap();
     let result = json!({"kind":"completed","vendorTaskId":"real-task-731","appliedParams":null,"data":{"description":"Done"},"usage":null,
         "outputs":[{"kind":"media","role":"mask","media":{"id":"mask-0","kind":"image","handle":lease.handle,"mime":lease.stat.r#mime,"fileName":lease.file_name,"byteLength":lease.stat.r#byte_length}}]});
-    let mut forged = result.clone(); forged["outputs"][0]["media"]["handle"] = json!("not-a-lease");
-    assert!(session.prepare_reviewed_completion("2",&evidence,&serde_json::from_value(forged).unwrap(),&mut media,&owner,&Control::new(None)).is_err());
+    let mut forged = result.clone();
+    forged["outputs"][0]["media"]["handle"] = json!("not-a-lease");
+    assert!(session
+        .prepare_reviewed_completion(
+            "2",
+            &evidence,
+            &serde_json::from_value(forged).unwrap(),
+            &mut media,
+            &owner,
+            &Control::new(None)
+        )
+        .is_err());
     let typed = serde_json::from_value(result).unwrap();
-    assert!(session.prepare_reviewed_completion("1",&evidence,&typed,&mut media,&owner,&Control::new(None)).is_err());
-    let mut foreign = evidence.clone(); foreign["requestId"] = json!("other");
-    assert!(session.prepare_reviewed_completion("2",&foreign,&typed,&mut media,&owner,&Control::new(None)).is_err());
-    let next = session.prepare_reviewed_completion("2",&evidence,&typed,&mut media,&owner,&Control::new(None)).unwrap();
-    assert_eq!(next["state"],"terminal"); assert!(next["resumeToken"].is_null());
-    assert_eq!(store.read("completed-original","completed-original").unwrap().unwrap(),original);
-    let mut stale = Session::recover(&store,"completed-original",&package,&binding,"configuration-one").unwrap();
-    session.apply_reviewed_completion(&mut store,"2",&evidence,&typed,&mut media,&Control::new(None)).unwrap();
-    assert!(stale.apply_reviewed_completion(&mut store,"2",&evidence,&typed,&mut media,&Control::new(None)).is_err());
-    assert_eq!(frozen(),original_frozen);
+    assert!(session
+        .prepare_reviewed_completion(
+            "1",
+            &evidence,
+            &typed,
+            &mut media,
+            &owner,
+            &Control::new(None)
+        )
+        .is_err());
+    let mut foreign = evidence.clone();
+    foreign["requestId"] = json!("other");
+    assert!(session
+        .prepare_reviewed_completion(
+            "2",
+            &foreign,
+            &typed,
+            &mut media,
+            &owner,
+            &Control::new(None)
+        )
+        .is_err());
+    let next = session
+        .prepare_reviewed_completion(
+            "2",
+            &evidence,
+            &typed,
+            &mut media,
+            &owner,
+            &Control::new(None),
+        )
+        .unwrap();
+    assert_eq!(next["state"], "terminal");
+    assert!(next["resumeToken"].is_null());
+    assert_eq!(
+        store
+            .read("completed-original", "completed-original")
+            .unwrap()
+            .unwrap(),
+        original
+    );
+    let mut stale = Session::recover(
+        &store,
+        "completed-original",
+        &package,
+        &binding,
+        "configuration-one",
+    )
+    .unwrap();
+    session
+        .apply_reviewed_completion(
+            &mut store,
+            "2",
+            &evidence,
+            &typed,
+            &mut media,
+            &Control::new(None),
+        )
+        .unwrap();
+    assert!(stale
+        .apply_reviewed_completion(
+            &mut store,
+            "2",
+            &evidence,
+            &typed,
+            &mut media,
+            &Control::new(None)
+        )
+        .is_err());
+    assert_eq!(frozen(), original_frozen);
     drop(store);
-    let store = CheckpointStore::open(&workspace,policy()).unwrap();
-    let recovered = Session::recover(&store,"completed-original",&package,&binding,"configuration-one").unwrap();
-    assert_eq!(recovered.checkpoint(),&next);
-    assert!(recovered.query_context(&mut media,&owner,&Control::new(None)).is_err());
-    assert!(recovered.prepare_reviewed_completion("3",&evidence,&typed,&mut media,&owner,&Control::new(None)).is_err());
+    let store = CheckpointStore::open(&workspace, policy()).unwrap();
+    let recovered = Session::recover(
+        &store,
+        "completed-original",
+        &package,
+        &binding,
+        "configuration-one",
+    )
+    .unwrap();
+    assert_eq!(recovered.checkpoint(), &next);
+    assert!(recovered
+        .query_context(&mut media, &owner, &Control::new(None))
+        .is_err());
+    assert!(recovered
+        .prepare_reviewed_completion(
+            "3",
+            &evidence,
+            &typed,
+            &mut media,
+            &owner,
+            &Control::new(None)
+        )
+        .is_err());
 }

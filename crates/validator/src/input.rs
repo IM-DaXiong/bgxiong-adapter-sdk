@@ -182,8 +182,13 @@ pub fn validate_input(
     }
     if crate::operation_input::uses_profile(&op) {
         crate::operation_input::validate_value_budget(&input["input"], "/input")?;
-    } else if input.get("preparation").is_some() || input.get("environmentRevisionDigest").is_some() {
-        return Err(ContractError::new("INVALID_INPUT", "/preparation", "selected operation does not declare the operation input profile"));
+    } else if input.get("preparation").is_some() || input.get("environmentRevisionDigest").is_some()
+    {
+        return Err(ContractError::new(
+            "INVALID_INPUT",
+            "/preparation",
+            "selected operation does not declare the operation input profile",
+        ));
     }
     r.validate(op["inputSchema"]["id"].as_str().unwrap(), &input["input"])?;
     r.validate(
@@ -207,101 +212,146 @@ pub fn validate_input(
 
 /// Presentation diagnostics never determine whether a legal operation can run.
 pub fn ui_diagnostics(contract: &CapabilityContractV2) -> Vec<ContractError> {
-    if let Err(error) = validate_contract(contract) { return vec![error]; }
-    let c = match as_value(contract) { Ok(v) => v, Err(e) => return vec![e] };
-    let r = match registry(&c) { Ok(v) => v, Err(e) => return vec![e] };
-    c["operations"].as_array().into_iter().flatten()
-        .filter_map(|op| validate_controls(&r, op).err()).collect()
+    if let Err(error) = validate_contract(contract) {
+        return vec![error];
+    }
+    let c = match as_value(contract) {
+        Ok(v) => v,
+        Err(e) => return vec![e],
+    };
+    let r = match registry(&c) {
+        Ok(v) => v,
+        Err(e) => return vec![e],
+    };
+    c["operations"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|op| validate_controls(&r, op).err())
+        .collect()
 }
 fn validate_controls(r: &SchemaRegistry, op: &Value) -> Result<(), ContractError> {
     let id = op["inputSchema"]["id"].as_str().unwrap();
     let schema = r.schema(id).unwrap();
-        let mut pointers = std::collections::BTreeSet::new();
-        for control in op["uiSchema"]["controls"].as_array().unwrap() {
-            let pointer = control["fieldPointer"].as_str().unwrap();
-            let field = r.input_field_schema(id, pointer)?;
-            let mut read_only = field["readOnly"] == true;
-            for (end, _) in pointer.match_indices('/').skip(1) {
-                read_only |= r.input_field_schema(id, &pointer[..end])?["readOnly"] == true;
-            }
-            if read_only {
-                return Err(ContractError::new(
-                    "INVALID_PACKAGE",
-                    pointer,
-                    "read-only input cannot be supplied by an editable control",
-                ));
-            }
-            if !pointers.insert(pointer.to_owned()) {
-                return Err(ContractError::new(
-                    "INVALID_PACKAGE",
-                    pointer,
-                    "duplicate or unresolved UI field pointer",
-                ));
-            }
-            let compatible = match control["widget"].as_str().unwrap() {
-                "text" | "multiline" => accepts_type(&field, "string"),
-                "number" => accepts_type(&field, "number") || accepts_type(&field, "integer"),
-                "integer" => accepts_type(&field, "integer"),
-                "toggle" | "checkbox" => accepts_type(&field, "boolean"),
-                "select" => field.get("enum").is_some_and(Value::is_array) || op["uiSchema"]["dynamicOptions"].as_array().is_some_and(|fields| fields.iter().any(|f| f["fieldPointer"] == pointer)),
-                "object" => accepts_type(&field, "object"),
-                "repeat" => accepts_type(&field, "array")
-                    && (field.get("items").is_some() || field.get("prefixItems").is_some()),
-                "media" => op["mediaSlots"].as_array().unwrap().iter()
-                    .any(|slot| slot["inputPointer"] == pointer),
-                "time_span" | "point" | "box" | "mask" => accepts_type(&field, "object"),
-                _ => false,
-            };
-            if !compatible {
-                return Err(ContractError::new(
-                    "UNSUPPORTED_FEATURE",
-                    pointer,
-                    "declared control cannot render the field type",
-                ));
-            }
+    let mut pointers = std::collections::BTreeSet::new();
+    for control in op["uiSchema"]["controls"].as_array().unwrap() {
+        let pointer = control["fieldPointer"].as_str().unwrap();
+        let field = r.input_field_schema(id, pointer)?;
+        let mut read_only = field["readOnly"] == true;
+        for (end, _) in pointer.match_indices('/').skip(1) {
+            read_only |= r.input_field_schema(id, &pointer[..end])?["readOnly"] == true;
         }
-        for slot in op["mediaSlots"].as_array().unwrap() {
-            let pointer = slot["inputPointer"].as_str().unwrap();
-            r.input_field_schema(id, pointer)?;
-            pointers.insert(pointer.to_owned());
+        if read_only {
+            return Err(ContractError::new(
+                "INVALID_PACKAGE",
+                pointer,
+                "read-only input cannot be supplied by an editable control",
+            ));
         }
-        required_controls(
-            r,
-            id,
-            schema,
-            "",
-            &pointers,
-        )?;
+        if !pointers.insert(pointer.to_owned()) {
+            return Err(ContractError::new(
+                "INVALID_PACKAGE",
+                pointer,
+                "duplicate or unresolved UI field pointer",
+            ));
+        }
+        let compatible = match control["widget"].as_str().unwrap() {
+            "text" | "multiline" => accepts_type(&field, "string"),
+            "number" => accepts_type(&field, "number") || accepts_type(&field, "integer"),
+            "integer" => accepts_type(&field, "integer"),
+            "toggle" | "checkbox" => accepts_type(&field, "boolean"),
+            "select" => {
+                field.get("enum").is_some_and(Value::is_array)
+                    || op["uiSchema"]["dynamicOptions"]
+                        .as_array()
+                        .is_some_and(|fields| fields.iter().any(|f| f["fieldPointer"] == pointer))
+            }
+            "object" => accepts_type(&field, "object"),
+            "repeat" => {
+                accepts_type(&field, "array")
+                    && (field.get("items").is_some() || field.get("prefixItems").is_some())
+            }
+            "media" => op["mediaSlots"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|slot| slot["inputPointer"] == pointer),
+            "time_span" | "point" | "box" | "mask" => accepts_type(&field, "object"),
+            _ => false,
+        };
+        if !compatible {
+            return Err(ContractError::new(
+                "UNSUPPORTED_FEATURE",
+                pointer,
+                "declared control cannot render the field type",
+            ));
+        }
+    }
+    for slot in op["mediaSlots"].as_array().unwrap() {
+        let pointer = slot["inputPointer"].as_str().unwrap();
+        r.input_field_schema(id, pointer)?;
+        pointers.insert(pointer.to_owned());
+    }
+    required_controls(r, id, schema, "", &pointers)?;
     Ok(())
 }
 fn validate_standard_profile(op: &Value) -> Result<(), ContractError> {
-    let Some(id) = op["id"].as_str().filter(|id| id.starts_with("std/")) else { return Ok(()); };
+    let Some(id) = op["id"].as_str().filter(|id| id.starts_with("std/")) else {
+        return Ok(());
+    };
     let protocol = crate::identity::protocol();
-    let published = protocol["standardProfiles"].as_array().unwrap().iter()
+    let published = protocol["standardProfiles"]
+        .as_array()
+        .unwrap()
+        .iter()
         .find(|p| p["operationId"] == id && p["operationVersion"] == op["version"])
-        .ok_or_else(|| ContractError::new("INVALID_PACKAGE", id, "standard operation version is not published"))?;
+        .ok_or_else(|| {
+            ContractError::new(
+                "INVALID_PACKAGE",
+                id,
+                "standard operation version is not published",
+            )
+        })?;
     if id == "std/speech.separate" && op["version"] == 3 {
         let source = serde_json::json!({"role":"source","inputPointer":"/source",
             "mediaKind":"audio","minCount":1,"maxCount":1});
         let vocals = serde_json::json!({"role":"vocals","kind":"audio","minCount":1,"maxCount":1});
-        let instrumental = serde_json::json!({"role":"instrumental","kind":"audio","minCount":0,"maxCount":1});
-        if op["mediaSlots"] != serde_json::json!([source]) || !op["outputSlots"].as_array()
-            .is_some_and(|slots| slots.len() == 2 && slots.contains(&vocals) && slots.contains(&instrumental))
+        let instrumental =
+            serde_json::json!({"role":"instrumental","kind":"audio","minCount":0,"maxCount":1});
+        if op["mediaSlots"] != serde_json::json!([source])
+            || !op["outputSlots"].as_array().is_some_and(|slots| {
+                slots.len() == 2 && slots.contains(&vocals) && slots.contains(&instrumental)
+            })
         {
-            return Err(ContractError::new("INVALID_PACKAGE", id, "expected one source and vocals/instrumental audio slots"));
+            return Err(ContractError::new(
+                "INVALID_PACKAGE",
+                id,
+                "expected one source and vocals/instrumental audio slots",
+            ));
         }
     }
     if id == "std/speech.transcribe.policy"
-        && (op["mediaSlots"] != serde_json::json!([]) || op["outputSlots"] != serde_json::json!([])
-            || op["execution"]["mode"] != "synchronous" || op["execution"]["streaming"] != false
-            || op["execution"]["resumable"] != false || op["execution"]["remoteIdempotency"] != false
+        && (op["mediaSlots"] != serde_json::json!([])
+            || op["outputSlots"] != serde_json::json!([])
+            || op["execution"]["mode"] != "synchronous"
+            || op["execution"]["streaming"] != false
+            || op["execution"]["resumable"] != false
+            || op["execution"]["remoteIdempotency"] != false
             || op["execution"]["cancellation"] != "unsupported")
     {
-        return Err(ContractError::new("INVALID_PACKAGE", id, "transcription policy must be local, synchronous and media-free"));
+        return Err(ContractError::new(
+            "INVALID_PACKAGE",
+            id,
+            "transcription policy must be local, synchronous and media-free",
+        ));
     }
     for field in ["inputSchema", "outputSchema", "resumeSchema"] {
         if op[field] != published[field] {
-            return Err(ContractError::new("INVALID_PACKAGE", id, "standard operation schema differs from the published identity"));
+            return Err(ContractError::new(
+                "INVALID_PACKAGE",
+                id,
+                "standard operation schema differs from the published identity",
+            ));
         }
     }
     Ok(())

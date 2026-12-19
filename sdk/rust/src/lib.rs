@@ -4,13 +4,13 @@ extern crate alloc;
 #[cfg(feature = "std")]
 extern crate std;
 
-pub mod host;
 pub mod guest;
+pub mod host;
 pub mod submission_rejection;
-pub mod text_tools;
 pub mod text_stream;
-pub use host::Host;
+pub mod text_tools;
 pub use guest::Adapter;
+pub use host::Host;
 
 #[cfg(feature = "component-guest")]
 #[doc(hidden)]
@@ -42,19 +42,33 @@ pub fn is_metadata_only_probe(payload: &serde_json::Value) -> bool {
 /// A form lookup has no task, media or state authority. Credentials can be attached
 /// by the HTTP broker under normal binding and origin restrictions.
 pub fn form_options_port_allowed(call: &serde_json::Value) -> bool {
-    if call["method"] == "host-log.log" { return true; }
+    if call["method"] == "host-log.log" {
+        return true;
+    }
     let plan = &call["args"]["plan"];
-    call["method"] == "host-http.execute" && plan["method"] == "GET" && plan["body"]["kind"] == "none"
-        && plan["sink"]["kind"] == "buffer" && plan["sink"]["maxBytes"].as_u64().is_some_and(|n| n <= 4_194_304)
+    call["method"] == "host-http.execute"
+        && plan["method"] == "GET"
+        && plan["body"]["kind"] == "none"
+        && plan["sink"]["kind"] == "buffer"
+        && plan["sink"]["maxBytes"]
+            .as_u64()
+            .is_some_and(|n| n <= 4_194_304)
 }
 
 /// Dynamic model catalog discovery is strictly read-only: bounded buffered GET
 /// (<= 256 KiB) or diagnostic logging; no POST, upload, state or checkpoint ports.
 pub fn model_catalog_port_allowed(call: &serde_json::Value) -> bool {
-    if call["method"] == "host-log.log" { return true; }
+    if call["method"] == "host-log.log" {
+        return true;
+    }
     let plan = &call["args"]["plan"];
-    call["method"] == "host-http.execute" && plan["method"] == "GET" && plan["body"]["kind"] == "none"
-        && plan["sink"]["kind"] == "buffer" && plan["sink"]["maxBytes"].as_u64().is_some_and(|n| n <= 262_144)
+    call["method"] == "host-http.execute"
+        && plan["method"] == "GET"
+        && plan["body"]["kind"] == "none"
+        && plan["sink"]["kind"] == "buffer"
+        && plan["sink"]["maxBytes"]
+            .as_u64()
+            .is_some_and(|n| n <= 262_144)
 }
 
 /// Required nullable fields must be present even when their value is null.
@@ -73,7 +87,8 @@ mod tests {
 
     #[test]
     fn frontend_payload_roundtrip_and_strict_shapes() {
-        let fixtures: Value = serde_json::from_str(include_str!("../../../examples/payloads.json")).unwrap();
+        let fixtures: Value =
+            serde_json::from_str(include_str!("../../../examples/payloads.json")).unwrap();
         let request = fixtures["validSubmit"].clone();
         let typed: OperationSubmitV2 = serde_json::from_value(request.clone()).unwrap();
         assert_eq!(serde_json::to_value(typed).unwrap(), request);
@@ -106,7 +121,10 @@ mod tests {
         let mut wrong = error;
         wrong["error"].as_object_mut().unwrap().remove("vendorCode");
         assert!(serde_json::from_value::<Response>(wrong).is_err());
-        assert!(serde_json::from_value::<SubmitResult>(json!({"status":"running","outputs":[],
-            "data":null,"usage":null,"progress":null,"terminalFailure":null,"resumeToken":null})).is_err());
+        assert!(
+            serde_json::from_value::<SubmitResult>(json!({"status":"running","outputs":[],
+            "data":null,"usage":null,"progress":null,"terminalFailure":null,"resumeToken":null}))
+            .is_err()
+        );
     }
 }

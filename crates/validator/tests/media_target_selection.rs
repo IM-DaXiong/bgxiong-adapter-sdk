@@ -11,8 +11,10 @@ fn fixtures() -> Value {
 fn valid_receipts_pass() {
     let f = fixtures();
     let v = &f["valid"];
-    bgx_adapter_v2_validator::media_target_selection::validate_source(&v["sourceIdentity"]).unwrap();
-    bgx_adapter_v2_validator::media_target_selection::validate_analysis(&v["analysisReceipt"]).unwrap();
+    bgx_adapter_v2_validator::media_target_selection::validate_source(&v["sourceIdentity"])
+        .unwrap();
+    bgx_adapter_v2_validator::media_target_selection::validate_analysis(&v["analysisReceipt"])
+        .unwrap();
     bgx_adapter_v2_validator::media_target_selection::validate_selection(
         &v["selection"],
         Some(&v["analysisReceipt"]),
@@ -23,27 +25,41 @@ fn valid_receipts_pass() {
         Some(&v["analysisReceipt"]),
     )
     .unwrap();
-    bgx_adapter_v2_validator::media_target_selection::validate_tracking(&v["trackingReceipt"]).unwrap();
+    bgx_adapter_v2_validator::media_target_selection::validate_tracking(&v["trackingReceipt"])
+        .unwrap();
     bgx_adapter_v2_validator::media_target_selection::validate_freeze(&v["freeze"]).unwrap();
-    bgx_adapter_v2_validator::media_target_selection::validate_refine_output(&v["refineOutput"]).unwrap();
+    bgx_adapter_v2_validator::media_target_selection::validate_refine_output(&v["refineOutput"])
+        .unwrap();
 }
 
 #[test]
 fn invalid_receipts_fail() {
     let f = fixtures();
     let inv = &f["invalid"];
-    assert!(bgx_adapter_v2_validator::media_target_selection::validate_source(&inv["sourceWithPath"]).is_err());
-    assert!(bgx_adapter_v2_validator::media_target_selection::validate_selection(
-        &inv["selectionMissingShotChoice"],
-        None
-    )
-    .is_err());
-    assert!(bgx_adapter_v2_validator::media_target_selection::validate_selection(
-        &inv["selectionEmptyShots"],
-        None
-    )
-    .is_err());
-    assert!(bgx_adapter_v2_validator::media_target_selection::validate_tracking(&inv["trackingNoReady"]).is_err());
+    assert!(
+        bgx_adapter_v2_validator::media_target_selection::validate_source(&inv["sourceWithPath"])
+            .is_err()
+    );
+    assert!(
+        bgx_adapter_v2_validator::media_target_selection::validate_selection(
+            &inv["selectionMissingShotChoice"],
+            None
+        )
+        .is_err()
+    );
+    assert!(
+        bgx_adapter_v2_validator::media_target_selection::validate_selection(
+            &inv["selectionEmptyShots"],
+            None
+        )
+        .is_err()
+    );
+    assert!(
+        bgx_adapter_v2_validator::media_target_selection::validate_tracking(
+            &inv["trackingNoReady"]
+        )
+        .is_err()
+    );
 }
 
 #[test]

@@ -1,9 +1,7 @@
 use bgx_adapter_v2_sdk::{CapabilityContractV2, OperationSubmitV2};
 use bgx_adapter_v2_validator::{
-    hash_bytes,
-    result::validate_declared_result,
-    singing::validate_descriptor,
-    validate_contract, validate_input,
+    hash_bytes, result::validate_declared_result, singing::validate_descriptor, validate_contract,
+    validate_input,
 };
 use serde_json::{json, Value};
 
@@ -123,7 +121,12 @@ fn singing_contract(require_vocals: bool) -> CapabilityContractV2 {
     .unwrap()
 }
 
-fn submit_req(contract: &CapabilityContractV2, operation_id: &str, input: Value, media: Value) -> OperationSubmitV2 {
+fn submit_req(
+    contract: &CapabilityContractV2,
+    operation_id: &str,
+    input: Value,
+    media: Value,
+) -> OperationSubmitV2 {
     let c = serde_json::to_value(contract).unwrap();
     let digest = c["operations"]
         .as_array()
@@ -166,7 +169,10 @@ fn singing_protocol_registers_all_three_operations_with_matching_digests() {
     .unwrap();
     let keys = protocol["standardCapabilityKeys"].as_array().unwrap();
     for key in ["singing.convert", "singing.relyrics", "singing.align"] {
-        assert!(keys.iter().any(|k| k == key), "missing capability key {key}");
+        assert!(
+            keys.iter().any(|k| k == key),
+            "missing capability key {key}"
+        );
     }
     let profiles = protocol["standardProfiles"].as_array().unwrap();
     for (op_id, raw_in) in [

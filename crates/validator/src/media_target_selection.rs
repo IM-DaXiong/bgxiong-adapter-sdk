@@ -9,7 +9,8 @@ const SOURCE: &str = "https://bgxiong.local/vendor-adapter/v2/profiles/media-tar
 const ANALYSIS: &str = "https://bgxiong.local/vendor-adapter/v2/profiles/media-target-selection-v1/analysis-receipt.schema.json";
 const SELECTION: &str = "https://bgxiong.local/vendor-adapter/v2/profiles/media-target-selection-v1/selection.schema.json";
 const TRACKING: &str = "https://bgxiong.local/vendor-adapter/v2/profiles/media-target-selection-v1/tracking-receipt.schema.json";
-const FREEZE: &str = "https://bgxiong.local/vendor-adapter/v2/profiles/media-target-selection-v1/freeze.schema.json";
+const FREEZE: &str =
+    "https://bgxiong.local/vendor-adapter/v2/profiles/media-target-selection-v1/freeze.schema.json";
 const REFINE_OUT: &str = "https://bgxiong.local/vendor-adapter/v2/profiles/media-target-selection-v1/refine.output.schema.json";
 
 fn invalid(path: &str, reason: &str) -> ContractError {
@@ -28,10 +29,17 @@ pub fn validate_analysis(value: &Value) -> Result<(), ContractError> {
     public()?.validate(ANALYSIS, value)?;
     let page = &value["page"];
     if page["complete"] == false && page["nextCursor"].is_null() {
-        return Err(invalid("/page/nextCursor", "incomplete page requires nextCursor"));
+        return Err(invalid(
+            "/page/nextCursor",
+            "incomplete page requires nextCursor",
+        ));
     }
-    let w = value["source"]["displayGeometry"]["widthPx"].as_u64().unwrap_or(0);
-    let h = value["source"]["displayGeometry"]["heightPx"].as_u64().unwrap_or(0);
+    let w = value["source"]["displayGeometry"]["widthPx"]
+        .as_u64()
+        .unwrap_or(0);
+    let h = value["source"]["displayGeometry"]["heightPx"]
+        .as_u64()
+        .unwrap_or(0);
     for (si, shot) in value["shots"].as_array().unwrap().iter().enumerate() {
         for (ci, cand) in shot["candidates"].as_array().unwrap().iter().enumerate() {
             let boxv = &cand["box"];
@@ -57,7 +65,10 @@ pub fn validate_selection(value: &Value, analysis: Option<&Value>) -> Result<(),
             || value["analysisRevision"] != analysis["revision"]
             || value["analysisDigest"] != analysis["digest"]
         {
-            return Err(invalid("/selection", "selection must bind current analysis revision"));
+            return Err(invalid(
+                "/selection",
+                "selection must bind current analysis revision",
+            ));
         }
         let known: BTreeSet<(String, String)> = analysis["shots"]
             .as_array()
@@ -65,9 +76,11 @@ pub fn validate_selection(value: &Value, analysis: Option<&Value>) -> Result<(),
             .iter()
             .flat_map(|s| {
                 let shot = s["shotId"].as_str().unwrap().to_owned();
-                s["candidates"].as_array().unwrap().iter().map(move |c| {
-                    (shot.clone(), c["candidateId"].as_str().unwrap().to_owned())
-                })
+                s["candidates"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .map(move |c| (shot.clone(), c["candidateId"].as_str().unwrap().to_owned()))
             })
             .collect();
         for (i, shot) in value["shots"].as_array().unwrap().iter().enumerate() {

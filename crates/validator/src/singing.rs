@@ -46,7 +46,10 @@ fn validate_voice_reference(vr: &Value) -> Result<(), ContractError> {
         }
         Some("platformVoice") => {
             if vr["voiceId"].as_str().map(str::is_empty).unwrap_or(true)
-                || vr["accountScope"].as_str().map(str::is_empty).unwrap_or(true)
+                || vr["accountScope"]
+                    .as_str()
+                    .map(str::is_empty)
+                    .unwrap_or(true)
             {
                 return Err(ContractError::new(
                     "INVALID_INPUT",

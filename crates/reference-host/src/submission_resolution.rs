@@ -5,7 +5,10 @@ use bgx_adapter_v2_validator::submission_resolution::{validate_result, FEATURE};
 impl Session {
     pub fn submission_probe_request(&self, kind: &str) -> Result<Value> {
         if !self.features.contains(FEATURE) {
-            return Err(fail("UNSUPPORTED_FEATURE", "Pinned package has no online submission resolution contract"));
+            return Err(fail(
+                "UNSUPPORTED_FEATURE",
+                "Pinned package has no online submission resolution contract",
+            ));
         }
         let expected_state = match kind {
             "submission_identity" => "prepared",
@@ -13,7 +16,10 @@ impl Session {
             _ => return Err(invalid()),
         };
         if self.checkpoint["state"] != expected_state {
-            return Err(fail("CHECKPOINT_CONFLICT", "Submission probe requires its original checkpoint state"));
+            return Err(fail(
+                "CHECKPOINT_CONFLICT",
+                "Submission probe requires its original checkpoint state",
+            ));
         }
         let mut request = json!({"schemaVersion":2,"kind":kind,
             "requestId":self.checkpoint["requestId"],"requestDigest":self.checkpoint["requestDigest"],
@@ -28,9 +34,19 @@ impl Session {
         Ok(request)
     }
 
-    pub fn bind_submission_scope(&mut self, store: &mut CheckpointStore, request: &Value, result: &Value) -> Result<()> {
-        if request != &self.submission_probe_request("submission_identity")? || self.checkpoint.get("submissionScope").is_some() {
-            return Err(fail("CHECKPOINT_CONFLICT", "Submission scope is already frozen or request changed"));
+    pub fn bind_submission_scope(
+        &mut self,
+        store: &mut CheckpointStore,
+        request: &Value,
+        result: &Value,
+    ) -> Result<()> {
+        if request != &self.submission_probe_request("submission_identity")?
+            || self.checkpoint.get("submissionScope").is_some()
+        {
+            return Err(fail(
+                "CHECKPOINT_CONFLICT",
+                "Submission scope is already frozen or request changed",
+            ));
         }
         validate_result(request, result).map_err(|_| invalid())?;
         let mut next = self.next()?;
@@ -38,18 +54,32 @@ impl Session {
         self.commit(store, next)
     }
 
-    pub fn apply_submission_resolution(&mut self, store: &mut CheckpointStore, request: &Value, result: &Value,
-        media: &mut MediaBroker, scope: &LeaseScope, control: &Control) -> Result<()> {
+    pub fn apply_submission_resolution(
+        &mut self,
+        store: &mut CheckpointStore,
+        request: &Value,
+        result: &Value,
+        media: &mut MediaBroker,
+        scope: &LeaseScope,
+        control: &Control,
+    ) -> Result<()> {
         if request != &self.submission_probe_request("submission_resolution")? {
-            return Err(fail("CHECKPOINT_CONFLICT", "Resolution request no longer matches the frozen checkpoint"));
+            return Err(fail(
+                "CHECKPOINT_CONFLICT",
+                "Resolution request no longer matches the frozen checkpoint",
+            ));
         }
         validate_result(request, result).map_err(|_| invalid())?;
         match result["status"].as_str() {
             Some("unknown") => Ok(()),
             Some("rejected") => {
                 let next = bgx_adapter_v2_ports::wire::submission_rejection::checkpoint_candidate(
-                    &self.checkpoint, "service_rejected", "Original request durably fenced by its original service store", result,
-                ).map_err(|_| invalid())?;
+                    &self.checkpoint,
+                    "service_rejected",
+                    "Original request durably fenced by its original service store",
+                    result,
+                )
+                .map_err(|_| invalid())?;
                 self.commit(store, next)
             }
             Some("accepted") => {

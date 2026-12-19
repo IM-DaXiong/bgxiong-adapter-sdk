@@ -8,13 +8,13 @@ pub mod dispatch;
 pub mod events;
 pub mod http;
 pub mod http_stream;
-mod websocket;
 pub mod imported_query;
-pub mod media;
 pub mod managed_route;
+pub mod media;
 pub mod policy;
 pub mod resolution;
 pub mod session;
+mod websocket;
 pub use dispatch::ReferenceHost;
 
 pub mod profile;

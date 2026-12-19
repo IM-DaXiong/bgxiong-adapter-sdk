@@ -1,5 +1,5 @@
-use serde_json::Value;
 use crate::schema_registry::SchemaRegistry;
+use serde_json::Value;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ContractError {
@@ -10,7 +10,11 @@ pub struct ContractError {
 
 impl ContractError {
     pub fn new(code: &'static str, path: impl Into<String>, reason: impl Into<String>) -> Self {
-        Self { code, path: path.into(), reason: reason.into() }
+        Self {
+            code,
+            path: path.into(),
+            reason: reason.into(),
+        }
     }
 }
 
@@ -36,9 +40,19 @@ pub struct ValidatedOperationInput {
 }
 
 impl ValidatedOperationInput {
-    pub fn request(&self) -> &Value { &self.request }
-    pub fn contract(&self) -> &Value { &self.contract }
-    pub fn operation(&self) -> &Value { &self.operation }
-    pub fn contract_digest(&self) -> &str { &self.contract_digest }
-    pub fn transport_operation(&self) -> &str { &self.transport_operation }
+    pub fn request(&self) -> &Value {
+        &self.request
+    }
+    pub fn contract(&self) -> &Value {
+        &self.contract
+    }
+    pub fn operation(&self) -> &Value {
+        &self.operation
+    }
+    pub fn contract_digest(&self) -> &str {
+        &self.contract_digest
+    }
+    pub fn transport_operation(&self) -> &str {
+        &self.transport_operation
+    }
 }

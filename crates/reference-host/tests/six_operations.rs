@@ -218,8 +218,14 @@ fn config(workspace: DevelopmentWorkspace, origin: &str, fixture: &Fixture) -> R
     ReferenceConfig {
         workspace,
         sdk_root: fixture.sdk.clone(),
-        worker: std::env::var_os("CARGO_TARGET_DIR").map(PathBuf::from).unwrap_or_else(||fixture.sdk.join("target"))
-            .join("debug").join(format!("bgx-adapter-v2-worker{}", std::env::consts::EXE_SUFFIX)),
+        worker: std::env::var_os("CARGO_TARGET_DIR")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| fixture.sdk.join("target"))
+            .join("debug")
+            .join(format!(
+                "bgx-adapter-v2-worker{}",
+                std::env::consts::EXE_SUFFIX
+            )),
         transport: Options {
             handshake_timeout: Duration::from_secs(5),
             write_timeout: Duration::from_secs(5),
@@ -253,9 +259,15 @@ fn fixture_trust() -> TrustContext {
     let mut trust = TrustContext::default();
     trust.supported_features.insert("stream-events-v1".into());
     trust.supported_features.insert("websocket-v1".into());
-    trust.supported_features.insert("operation-preflight-v1".into());
-    trust.supported_features.insert("operation-input-preflight-v2".into());
-    trust.supported_features.insert("submission-resolution-v1".into());
+    trust
+        .supported_features
+        .insert("operation-preflight-v1".into());
+    trust
+        .supported_features
+        .insert("operation-input-preflight-v2".into());
+    trust
+        .supported_features
+        .insert("submission-resolution-v1".into());
     trust
 }
 
@@ -292,7 +304,13 @@ fn task(reference: &CapabilityRef, origin: &str) -> Value {
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn websocket_round_trip_uses_scoped_credentials_and_releases_failed_connections() {
     use futures_util::{SinkExt, StreamExt};
-    use tokio_tungstenite::{accept_hdr_async, tungstenite::{handshake::server::{Request, Response}, Message}};
+    use tokio_tungstenite::{
+        accept_hdr_async,
+        tungstenite::{
+            handshake::server::{Request, Response},
+            Message,
+        },
+    };
 
     let f = fixture();
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -303,12 +321,20 @@ async fn websocket_round_trip_uses_scoped_credentials_and_releases_failed_connec
             let (connection, _) = listener.accept().await.unwrap();
             accept_hdr_async(connection, |request: &Request, response: Response| {
                 assert_eq!(request.uri().path(), "/socket");
-                assert_eq!(request.headers()["authorization"].to_str().unwrap(), format!("Bearer {KEY}"));
+                assert_eq!(
+                    request.headers()["authorization"].to_str().unwrap(),
+                    format!("Bearer {KEY}")
+                );
                 Ok(response)
-            }).await.unwrap()
+            })
+            .await
+            .unwrap()
         };
         let mut echo = accept().await;
-        for expected in [Message::Text("hello".into()), Message::Binary(vec![0, 255, 73].into())] {
+        for expected in [
+            Message::Text("hello".into()),
+            Message::Binary(vec![0, 255, 73].into()),
+        ] {
             let frame = echo.next().await.unwrap().unwrap();
             assert_eq!(frame, expected);
             echo.send(frame).await.unwrap();
@@ -318,27 +344,79 @@ async fn websocket_round_trip_uses_scoped_credentials_and_releases_failed_connec
         drop(accept().await);
         let mut interrupted = accept().await;
         cancel_ready.send(()).unwrap();
-        let disconnect = timeout(Duration::from_secs(5), interrupted.next()).await.unwrap();
-        assert!(matches!(disconnect, None | Some(Err(_)) | Some(Ok(Message::Close(_)))));
+        let disconnect = timeout(Duration::from_secs(5), interrupted.next())
+            .await
+            .unwrap();
+        assert!(matches!(
+            disconnect,
+            None | Some(Err(_)) | Some(Ok(Message::Close(_)))
+        ));
     });
     let directory = tempfile::tempdir().unwrap();
     let workspace = DevelopmentWorkspace::create(directory.path()).unwrap();
     let host = make_host(workspace, &origin, f.package_a.path());
-    host.invoke(invocation("capabilities", "ws-caps", json!({}), "generic"), None, None, control(), None).await.unwrap();
-    let reference = host.catalog().unwrap().into_iter().find(|row| row.reference.operation_id == "local.six/async").unwrap().reference;
+    host.invoke(
+        invocation("capabilities", "ws-caps", json!({}), "generic"),
+        None,
+        None,
+        control(),
+        None,
+    )
+    .await
+    .unwrap();
+    let reference = host
+        .catalog()
+        .unwrap()
+        .into_iter()
+        .find(|row| row.reference.operation_id == "local.six/async")
+        .unwrap()
+        .reference;
     let probe = json!({"schemaVersion":2,"kind":"connectivity","configuration":{"endpointBaseUrl":origin,"credentialRef":"stable-credential"}});
 
     let restricted_directory = tempfile::tempdir().unwrap();
     let restricted_workspace = DevelopmentWorkspace::create(restricted_directory.path()).unwrap();
     let restricted = make_host(restricted_workspace, &origin, f.package_b.path());
-    restricted.invoke(invocation("capabilities", "ws-caps-denied", json!({}), "generic"), None, None, control(), None).await.unwrap();
-    let restricted_reference = restricted.catalog().unwrap().into_iter().find(|row| row.reference.operation_id == "local.six/async").unwrap().reference;
-    let denied = restricted.invoke(invocation("probe", "ws-feature-denied", probe.clone(), "video"), Some(restricted_reference), None, control(), None).await.unwrap();
+    restricted
+        .invoke(
+            invocation("capabilities", "ws-caps-denied", json!({}), "generic"),
+            None,
+            None,
+            control(),
+            None,
+        )
+        .await
+        .unwrap();
+    let restricted_reference = restricted
+        .catalog()
+        .unwrap()
+        .into_iter()
+        .find(|row| row.reference.operation_id == "local.six/async")
+        .unwrap()
+        .reference;
+    let denied = restricted
+        .invoke(
+            invocation("probe", "ws-feature-denied", probe.clone(), "video"),
+            Some(restricted_reference),
+            None,
+            control(),
+            None,
+        )
+        .await
+        .unwrap();
     assert_eq!(data(&denied.response)["connection"], "not_checked");
     restricted.wait_idle().await.unwrap();
 
     for request in ["ws-roundtrip", "ws-disconnect"] {
-        let receipt = host.invoke(invocation("probe", request, probe.clone(), "video"), Some(reference.clone()), None, control(), None).await.unwrap();
+        let receipt = host
+            .invoke(
+                invocation("probe", request, probe.clone(), "video"),
+                Some(reference.clone()),
+                None,
+                control(),
+                None,
+            )
+            .await
+            .unwrap();
         assert_eq!(data(&receipt.response)["connection"], "ready");
     }
     let lifetime = control();
@@ -346,7 +424,14 @@ async fn websocket_round_trip_uses_scoped_credentials_and_releases_failed_connec
         let host = host.clone();
         let lifetime = lifetime.clone();
         tokio::spawn(async move {
-            host.invoke(invocation("probe", "ws-cancel", probe, "video"), Some(reference), None, lifetime, None).await
+            host.invoke(
+                invocation("probe", "ws-cancel", probe, "video"),
+                Some(reference),
+                None,
+                lifetime,
+                None,
+            )
+            .await
         })
     };
     tokio::select! {
@@ -357,7 +442,10 @@ async fn websocket_round_trip_uses_scoped_credentials_and_releases_failed_connec
         },
     }
     lifetime.cancel();
-    let cancelled = timeout(Duration::from_secs(10), probe_task).await.unwrap().unwrap();
+    let cancelled = timeout(Duration::from_secs(10), probe_task)
+        .await
+        .unwrap()
+        .unwrap();
     match cancelled {
         Ok(receipt) => assert!(receipt.cancellation.is_some()),
         Err(error) => assert_eq!(error.code, "CANCELLED"),
@@ -373,22 +461,57 @@ async fn operation_preflight_runs_through_worker_without_network_or_media_side_e
     let directory = tempfile::tempdir().unwrap();
     let workspace = DevelopmentWorkspace::create(directory.path()).unwrap();
     let host = make_host(workspace, &origin, f.package_a.path());
-    host.invoke(invocation("capabilities", "preflight-caps", json!({}), "generic"), None, None, control(), None).await.unwrap();
-    let reference = host.catalog().unwrap().into_iter().find(|v| v.reference.operation_id == "local.six/async").unwrap().reference;
+    host.invoke(
+        invocation("capabilities", "preflight-caps", json!({}), "generic"),
+        None,
+        None,
+        control(),
+        None,
+    )
+    .await
+    .unwrap();
+    let reference = host
+        .catalog()
+        .unwrap()
+        .into_iter()
+        .find(|v| v.reference.operation_id == "local.six/async")
+        .unwrap()
+        .reference;
     let configuration = json!({"endpointBaseUrl":origin,"credentialRef":"stable-credential"});
-    host.invoke(invocation("probe", "preflight-connect", json!({"schemaVersion":2,"kind":"connectivity","configuration":configuration}), "video"), Some(reference.clone()), None, control(), None).await.unwrap();
+    host.invoke(
+        invocation(
+            "probe",
+            "preflight-connect",
+            json!({"schemaVersion":2,"kind":"connectivity","configuration":configuration}),
+            "video",
+        ),
+        Some(reference.clone()),
+        None,
+        control(),
+        None,
+    )
+    .await
+    .unwrap();
     let before = calls.lock().unwrap().clone();
     let request = json!({"schemaVersion":2,"kind":"operation_preflight","environmentReady":true,
         "modelId":reference.model_id,"capabilityKey":reference.capability_key,"operationId":reference.operation_id,
         "operationVersion":reference.operation_version,"inputSchemaDigest":reference.input_schema_digest,
         "requestDigest":"a".repeat(64),"configuration":configuration,"input":{"prompt":"preflight","strength":0.5},"mediaMetadata":[]});
-    let result = host.invoke(invocation("probe", "operation-preflight", request, "video"), Some(reference), None, control(), None).await.unwrap();
+    let result = host
+        .invoke(
+            invocation("probe", "operation-preflight", request, "video"),
+            Some(reference),
+            None,
+            control(),
+            None,
+        )
+        .await
+        .unwrap();
     assert_eq!(data(&result.response)["status"], "ready");
     assert_eq!(*calls.lock().unwrap(), before);
     host.wait_idle().await.unwrap();
     server.abort();
 }
-
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn generic_preflight_freezes_input_and_material_before_any_submit() {
@@ -399,9 +522,22 @@ async fn generic_preflight_freezes_input_and_material_before_any_submit() {
     let directory = tempfile::tempdir().unwrap();
     let workspace = DevelopmentWorkspace::create(directory.path()).unwrap();
     let host = make_host(workspace.clone(), &origin, f.package_a.path());
-    host.invoke(invocation("capabilities", "generic-caps", json!({}), "generic"), None, None, control(), None).await.unwrap();
-    let selected = host.catalog().unwrap().into_iter()
-        .find(|entry| entry.reference.operation_id == "local.six/prepared").unwrap().reference;
+    host.invoke(
+        invocation("capabilities", "generic-caps", json!({}), "generic"),
+        None,
+        None,
+        control(),
+        None,
+    )
+    .await
+    .unwrap();
+    let selected = host
+        .catalog()
+        .unwrap()
+        .into_iter()
+        .find(|entry| entry.reference.operation_id == "local.six/prepared")
+        .unwrap()
+        .reference;
     let mut payload = submit(&selected, &origin);
     payload["input"]["strength"] = json!(0.375);
     let mut prepare = json!({
@@ -410,10 +546,16 @@ async fn generic_preflight_freezes_input_and_material_before_any_submit() {
         "input":payload["input"],"mediaMetadata":[]
     });
     prepare["requestDigest"] = json!(request_digest(&prepare).unwrap());
-    let result = host.invoke(
-        invocation("probe", "generic-prepare", prepare.clone(), "generic"),
-        Some(selected.clone()), None, control(), None,
-    ).await.unwrap();
+    let result = host
+        .invoke(
+            invocation("probe", "generic-prepare", prepare.clone(), "generic"),
+            Some(selected.clone()),
+            None,
+            control(),
+            None,
+        )
+        .await
+        .unwrap();
     let ready = data(&result.response);
     assert_eq!(ready["material"]["observed"], payload["input"]);
     assert!(calls.lock().unwrap().is_empty());
@@ -423,28 +565,67 @@ async fn generic_preflight_freezes_input_and_material_before_any_submit() {
     drop(host);
 
     let host = make_host(workspace, &origin, f.package_a.path());
-    host.invoke(invocation("capabilities", "generic-caps-reopen", json!({}), "generic"), None, None, control(), None).await.unwrap();
+    host.invoke(
+        invocation("capabilities", "generic-caps-reopen", json!({}), "generic"),
+        None,
+        None,
+        control(),
+        None,
+    )
+    .await
+    .unwrap();
     for (name, invalid) in [
         ("missing", payload.clone()),
-        ("stale-input", { let mut value = payload.clone(); value["preparation"] = preparation.clone(); value["input"]["strength"] = json!(0.5); value }),
-        ("stale-material", { let mut value = payload.clone(); value["preparation"] = preparation.clone(); value["preparation"]["material"]["effectiveSeed"] = json!("0"); value }),
-        ("stale-environment", { let mut value = payload.clone(); value["preparation"] = preparation.clone(); value["environmentRevisionDigest"] = json!("f".repeat(64)); value }),
+        ("stale-input", {
+            let mut value = payload.clone();
+            value["preparation"] = preparation.clone();
+            value["input"]["strength"] = json!(0.5);
+            value
+        }),
+        ("stale-material", {
+            let mut value = payload.clone();
+            value["preparation"] = preparation.clone();
+            value["preparation"]["material"]["effectiveSeed"] = json!("0");
+            value
+        }),
+        ("stale-environment", {
+            let mut value = payload.clone();
+            value["preparation"] = preparation.clone();
+            value["environmentRevisionDigest"] = json!("f".repeat(64));
+            value
+        }),
     ] {
-        let error = host.invoke(
-            invocation("submit", name, invalid, "generic"),
-            Some(selected.clone()), None, control(), None,
-        ).await.err().expect("stale preparation");
+        let error = host
+            .invoke(
+                invocation("submit", name, invalid, "generic"),
+                Some(selected.clone()),
+                None,
+                control(),
+                None,
+            )
+            .await
+            .err()
+            .expect("stale preparation");
         assert_eq!(error.code, "PREPARATION_STALE");
     }
     assert!(calls.lock().unwrap().is_empty());
 
     payload["preparation"] = preparation;
-    let response = host.invoke(
-        invocation("submit", "generic-submit", payload, "generic"),
-        Some(selected), None, control(), None,
-    ).await.unwrap();
+    let response = host
+        .invoke(
+            invocation("submit", "generic-submit", payload, "generic"),
+            Some(selected),
+            None,
+            control(),
+            None,
+        )
+        .await
+        .unwrap();
     assert_eq!(data(&response.response)["kind"], "completed");
-    assert_eq!(*calls.lock().unwrap(), BTreeMap::from([("/submit".into(), 1)]));
+    assert_eq!(
+        *calls.lock().unwrap(),
+        BTreeMap::from([("/submit".into(), 1)])
+    );
     host.wait_idle().await.unwrap();
     server.abort();
 }
@@ -454,7 +635,10 @@ async fn lost_submit_reply_resolves_through_real_probe_worker_without_another_su
     #[derive(Default)]
     struct ContractAudit(Mutex<Vec<Value>>);
     impl bgx_adapter_v2_reference_host::before_send::BeforeSendSink for ContractAudit {
-        fn persist<'a>(&'a self, record: &'a Value) -> bgx_adapter_v2_reference_host::before_send::PersistFuture<'a> {
+        fn persist<'a>(
+            &'a self,
+            record: &'a Value,
+        ) -> bgx_adapter_v2_reference_host::before_send::PersistFuture<'a> {
             Box::pin(async move {
                 bgx_adapter_v2_validator::SchemaRegistry::validate_public("host-channel-v1", record)
                     .map_err(|_|serde_json::from_value(json!({"code":"INVALID_INPUT","message":"Audit schema rejected before-send record"})).unwrap())?;
@@ -468,49 +652,125 @@ async fn lost_submit_reply_resolves_through_real_probe_worker_without_another_su
     let resolution_package = tempfile::tempdir().unwrap();
     let artifact = fs::read(f.package_a.path().join("adapter.wasm")).unwrap();
     fs::write(resolution_package.path().join("adapter.wasm"), &artifact).unwrap();
-    let mut manifest: Value = serde_json::from_slice(&fs::read(f.package_a.path().join("manifest.json")).unwrap()).unwrap();
-    manifest["requiredFeatures"].as_array_mut().unwrap().push(json!("submission-resolution-v1"));
+    let mut manifest: Value =
+        serde_json::from_slice(&fs::read(f.package_a.path().join("manifest.json")).unwrap())
+            .unwrap();
+    manifest["requiredFeatures"]
+        .as_array_mut()
+        .unwrap()
+        .push(json!("submission-resolution-v1"));
     let bytes = serde_json::to_vec(&manifest).unwrap();
     fs::write(resolution_package.path().join("manifest.json"), &bytes).unwrap();
-    fs::write(resolution_package.path().join("manifest.sha256"), format!("{} adapter.wasm\n{} manifest.json\n",hash_bytes(&artifact),hash_bytes(&bytes))).unwrap();
+    fs::write(
+        resolution_package.path().join("manifest.sha256"),
+        format!(
+            "{} adapter.wasm\n{} manifest.json\n",
+            hash_bytes(&artifact),
+            hash_bytes(&bytes)
+        ),
+    )
+    .unwrap();
     let (origin, calls, server) = server_with_auth(false).await;
     let make_local = |workspace: DevelopmentWorkspace, logical: &str, physical: Option<&str>| {
         let package = LoadedPackage::load(resolution_package.path(), &fixture_trust()).unwrap();
-        let binding = Binding::new("binding".into(), package.verified(), 1,
-            json!({"endpointBaseUrl":logical,"credentialRef":"none"})).unwrap();
+        let binding = Binding::new(
+            "binding".into(),
+            package.verified(),
+            1,
+            json!({"endpointBaseUrl":logical,"credentialRef":"none"}),
+        )
+        .unwrap();
         let mut config = config(workspace, logical, f);
         config.credentials.clear();
-        if let Some(physical) = physical { config.network.origins.push(physical.into()); }
-        ReferenceHost::new(config, package, binding).unwrap().with_before_send(audit.clone())
+        if let Some(physical) = physical {
+            config.network.origins.push(physical.into());
+        }
+        ReferenceHost::new(config, package, binding)
+            .unwrap()
+            .with_before_send(audit.clone())
     };
     let directory = tempfile::tempdir().unwrap();
     let workspace = DevelopmentWorkspace::create(directory.path()).unwrap();
     let host = make_local(workspace.clone(), &origin, None);
-    host.invoke(invocation("capabilities", "resolution-caps", json!({}), "generic"), None, None, control(), None).await.unwrap();
-    let reference = host.catalog().unwrap().into_iter().find(|v| v.reference.operation_id == "local.six/async").unwrap().reference;
+    host.invoke(
+        invocation("capabilities", "resolution-caps", json!({}), "generic"),
+        None,
+        None,
+        control(),
+        None,
+    )
+    .await
+    .unwrap();
+    let reference = host
+        .catalog()
+        .unwrap()
+        .into_iter()
+        .find(|v| v.reference.operation_id == "local.six/async")
+        .unwrap()
+        .reference;
     let mut input = submit(&reference, &origin);
     input["input"]["prompt"] = json!("lose-response");
     input["configuration"]["credentialRef"] = json!("none");
     // Two cold worker compilations (identity + submit) share this one deadline.
-    let failure = host.invoke(invocation("submit", "lost-original", input, "video"), Some(reference.clone()), None,
-        Control::new(Some(Instant::now()+Duration::from_secs(90))), None).await;
-    assert!(failure.as_ref().map_or(true, |receipt|serde_json::to_value(&receipt.response).unwrap().get("error").is_some()));
-    if let Err(error) = &failure { eprintln!("lost reply error: {error:?}"); }
+    let failure = host
+        .invoke(
+            invocation("submit", "lost-original", input, "video"),
+            Some(reference.clone()),
+            None,
+            Control::new(Some(Instant::now() + Duration::from_secs(90))),
+            None,
+        )
+        .await;
+    assert!(failure
+        .as_ref()
+        .map_or(true, |receipt| serde_json::to_value(&receipt.response)
+            .unwrap()
+            .get("error")
+            .is_some()));
+    if let Err(error) = &failure {
+        eprintln!("lost reply error: {error:?}");
+    }
     if calls.lock().unwrap().get("/submit").is_none() {
         for entry in fs::read_dir(workspace.root().join("traces")).unwrap() {
-            eprintln!("dispatch trace {}", fs::read_to_string(entry.unwrap().path()).unwrap());
+            eprintln!(
+                "dispatch trace {}",
+                fs::read_to_string(entry.unwrap().path()).unwrap()
+            );
         }
     }
-    assert_eq!(calls.lock().unwrap().get("/submit"), Some(&1), "The fixture must actually accept the original POST before testing recovery");
+    assert_eq!(
+        calls.lock().unwrap().get("/submit"),
+        Some(&1),
+        "The fixture must actually accept the original POST before testing recovery"
+    );
     host.wait_idle().await.unwrap();
     drop(host);
-    let store = CheckpointStore::open(&workspace, SnapshotPolicy::new(vec![KEY.as_bytes().to_vec().into()]).unwrap()).unwrap();
-    let checkpoint = store.read("lost-original", "lost-original").unwrap().unwrap();
+    let store = CheckpointStore::open(
+        &workspace,
+        SnapshotPolicy::new(vec![KEY.as_bytes().to_vec().into()]).unwrap(),
+    )
+    .unwrap();
+    let checkpoint = store
+        .read("lost-original", "lost-original")
+        .unwrap()
+        .unwrap();
     assert_eq!(checkpoint["state"], "acceptance_unknown");
-    assert_eq!(checkpoint["submissionScope"]["storeId"], "fixture-durable-store");
+    assert_eq!(
+        checkpoint["submissionScope"]["storeId"],
+        "fixture-durable-store"
+    );
     let frozen_bytes = || -> Vec<u8> {
-        rusqlite::Connection::open_with_flags(workspace.root().join("checkpoint-fixtures.sqlite"), rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY).unwrap()
-            .query_row("SELECT frozen FROM checkpoint_fixture WHERE request_id='lost-original'", [], |r| r.get(0)).unwrap()
+        rusqlite::Connection::open_with_flags(
+            workspace.root().join("checkpoint-fixtures.sqlite"),
+            rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY,
+        )
+        .unwrap()
+        .query_row(
+            "SELECT frozen FROM checkpoint_fixture WHERE request_id='lost-original'",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap()
     };
     let frozen_before = frozen_bytes();
     drop(store);
@@ -530,94 +790,221 @@ async fn lost_submit_reply_resolves_through_real_probe_worker_without_another_su
     };
     let make_review_host = || {
         let package = LoadedPackage::load(f.package_b.path(), &fixture_trust()).unwrap();
-        assert_ne!(serde_json::to_value(package.verified().identity()).unwrap(), checkpoint["package"]);
-        let binding = Binding::new("binding".into(), package.verified(), 1,
-            json!({"endpointBaseUrl":origin,"credentialRef":"none"})).unwrap();
+        assert_ne!(
+            serde_json::to_value(package.verified().identity()).unwrap(),
+            checkpoint["package"]
+        );
+        let binding = Binding::new(
+            "binding".into(),
+            package.verified(),
+            1,
+            json!({"endpointBaseUrl":origin,"credentialRef":"none"}),
+        )
+        .unwrap();
         ReferenceHost::new(config(workspace.clone(), &origin, f), package, binding).unwrap()
     };
     let mut wrong_account = imported.clone();
     wrong_account.current_account_id = "other-account".into();
-    assert!(make_review_host().with_imported_query(wrong_account).is_err());
+    assert!(make_review_host()
+        .with_imported_query(wrong_account)
+        .is_err());
     let review_host = make_review_host().with_imported_query(imported).unwrap();
-    review_host.invoke(invocation("capabilities", "review-caps", json!({}), "generic"),
-        None, None, control(), None).await.unwrap();
-    let review_reference = review_host.catalog().unwrap().into_iter()
-        .find(|c| c.reference.operation_id == "local.six/async").unwrap().reference;
+    review_host
+        .invoke(
+            invocation("capabilities", "review-caps", json!({}), "generic"),
+            None,
+            None,
+            control(),
+            None,
+        )
+        .await
+        .unwrap();
+    let review_reference = review_host
+        .catalog()
+        .unwrap()
+        .into_iter()
+        .find(|c| c.reference.operation_id == "local.six/async")
+        .unwrap()
+        .reference;
     let mut reviewed_task = task(&review_reference, &origin);
     reviewed_task["configuration"]["credentialRef"] = json!("none");
     let mut wrong_task = reviewed_task.clone();
     wrong_task["vendorTaskId"] = json!("not-the-reviewed-vendor-id");
     for (op, req, payload, root) in [
         ("query", "wrong-vendor", wrong_task, "lost-original"),
-        ("query", "wrong-original", reviewed_task.clone(), "different-original"),
-        ("cancel", "forbidden-cancel", reviewed_task.clone(), "lost-original"),
-        ("submit", "forbidden-submit", submit(&review_reference,&origin), "lost-original"),
+        (
+            "query",
+            "wrong-original",
+            reviewed_task.clone(),
+            "different-original",
+        ),
+        (
+            "cancel",
+            "forbidden-cancel",
+            reviewed_task.clone(),
+            "lost-original",
+        ),
+        (
+            "submit",
+            "forbidden-submit",
+            submit(&review_reference, &origin),
+            "lost-original",
+        ),
     ] {
-        let result = review_host.invoke(invocation(op, req, payload, "video"),
-            None, Some(root.into()), control(), None).await;
+        let result = review_host
+            .invoke(
+                invocation(op, req, payload, "video"),
+                None,
+                Some(root.into()),
+                control(),
+                None,
+            )
+            .await;
         assert_eq!(result.err().unwrap().code, "PERMISSION_DENIED", "{req}");
     }
-    assert_eq!(*calls.lock().unwrap(), BTreeMap::from([("/submit".into(), 1)]));
-    let receipt = review_host.invoke(invocation("query", "review-original", reviewed_task, "video"),
-        None, Some("lost-original".into()), control(), None).await.unwrap();
+    assert_eq!(
+        *calls.lock().unwrap(),
+        BTreeMap::from([("/submit".into(), 1)])
+    );
+    let receipt = review_host
+        .invoke(
+            invocation("query", "review-original", reviewed_task, "video"),
+            None,
+            Some("lost-original".into()),
+            control(),
+            None,
+        )
+        .await
+        .unwrap();
     assert_eq!(data(&receipt.response)["status"], "succeeded");
     review_host.wait_idle().await.unwrap();
     drop(review_host);
     assert_eq!(calls.lock().unwrap().get("/query"), Some(&1));
     let store = CheckpointStore::open(&workspace, SnapshotPolicy::new(vec![]).unwrap()).unwrap();
-    assert_eq!(store.read("lost-original", "lost-original").unwrap().unwrap(), checkpoint);
+    assert_eq!(
+        store
+            .read("lost-original", "lost-original")
+            .unwrap()
+            .unwrap(),
+        checkpoint
+    );
     assert_eq!(frozen_bytes(), frozen_before);
     drop(store);
     server.abort();
     server.await.unwrap_err();
     let (physical, resumed_calls, second_server) = server_with_auth(false).await;
     assert_ne!(origin, physical);
-    let route = |checkpoint: &Value| serde_json::from_value::<bgx_adapter_v2_reference_host::managed_route::ManagedRecoveryRoute>(json!({
+    let route = |checkpoint: &Value| {
+        serde_json::from_value::<bgx_adapter_v2_reference_host::managed_route::ManagedRecoveryRoute>(json!({
         "schemaVersion":1,"package":checkpoint["package"],"bindingId":checkpoint["bindingId"],
         "requestId":checkpoint["requestId"],"requestDigest":checkpoint["requestDigest"],"expectedRevision":checkpoint["revision"],
         "submissionScope":checkpoint["submissionScope"],"logicalOrigin":origin,"physicalOrigin":physical,
         "configurationOriginPointer":"/endpointBaseUrl",
         "physicalInstanceId":"restarted-owned-process","expiresAtUnixMs":
-            std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as u64+120_000})).unwrap();
-    let resumed = make_local(workspace.clone(), &origin, Some(&physical)).with_managed_recovery_route(route(&checkpoint));
+            std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as u64+120_000})).unwrap()
+    };
+    let resumed = make_local(workspace.clone(), &origin, Some(&physical))
+        .with_managed_recovery_route(route(&checkpoint));
     let request = json!({"schemaVersion":2,"kind":"submission_resolution","requestId":"lost-original",
         "requestDigest":checkpoint["requestDigest"],"expectedRevision":checkpoint["revision"],"package":checkpoint["package"],
         "bindingId":checkpoint["bindingId"],"configuration":{"endpointBaseUrl":origin,"credentialRef":"none"},
         "submissionScope":checkpoint["submissionScope"]});
     let mut wrong_store = route(&checkpoint);
     wrong_store.submission_scope["storeId"] = json!("replacement-store");
-    let rejected = make_local(workspace.clone(), &origin, Some(&physical)).with_managed_recovery_route(wrong_store);
-    assert!(rejected.invoke(invocation("probe", "reject-replacement-store", request.clone(), "video"), None,
-        Some("lost-original".into()), control(), None).await.is_err());
+    let rejected = make_local(workspace.clone(), &origin, Some(&physical))
+        .with_managed_recovery_route(wrong_store);
+    assert!(rejected
+        .invoke(
+            invocation(
+                "probe",
+                "reject-replacement-store",
+                request.clone(),
+                "video"
+            ),
+            None,
+            Some("lost-original".into()),
+            control(),
+            None
+        )
+        .await
+        .is_err());
     rejected.wait_idle().await.unwrap();
     assert!(resumed_calls.lock().unwrap().is_empty());
-    assert!(resumed.invoke(invocation("submit", "forbidden-new-submit", submit(&reference,&origin), "video"),
-        Some(reference.clone()), None, control(), None).await.is_err());
+    assert!(resumed
+        .invoke(
+            invocation(
+                "submit",
+                "forbidden-new-submit",
+                submit(&reference, &origin),
+                "video"
+            ),
+            Some(reference.clone()),
+            None,
+            control(),
+            None
+        )
+        .await
+        .is_err());
     assert!(resumed_calls.lock().unwrap().is_empty());
-    let resolved = resumed.invoke(invocation("probe", "resolve-original", request, "video"), None, Some("lost-original".into()), control(), None).await.unwrap();
+    let resolved = resumed
+        .invoke(
+            invocation("probe", "resolve-original", request, "video"),
+            None,
+            Some("lost-original".into()),
+            control(),
+            None,
+        )
+        .await
+        .unwrap();
     assert_eq!(data(&resolved.response)["status"], "accepted");
     resumed.wait_idle().await.unwrap();
     let store = CheckpointStore::open(&workspace, SnapshotPolicy::new(vec![]).unwrap()).unwrap();
-    let accepted = store.read("lost-original", "lost-original").unwrap().unwrap();
-    assert_eq!(accepted["configurationDigest"], checkpoint["configurationDigest"]);
+    let accepted = store
+        .read("lost-original", "lost-original")
+        .unwrap()
+        .unwrap();
+    assert_eq!(
+        accepted["configurationDigest"],
+        checkpoint["configurationDigest"]
+    );
     assert_eq!(accepted["requestDigest"], checkpoint["requestDigest"]);
     assert_eq!(accepted["submissionScope"], checkpoint["submissionScope"]);
     drop(store);
-    let resumed = make_local(workspace.clone(), &origin, Some(&physical)).with_managed_recovery_route(route(&accepted));
-    let mut task_request = task(&reference, &origin); task_request["configuration"]["credentialRef"] = json!("none");
-    let queried = resumed.invoke(invocation("query", "query-resolved", task_request, "video"), None, Some("lost-original".into()), control(), None).await.unwrap();
+    let resumed = make_local(workspace.clone(), &origin, Some(&physical))
+        .with_managed_recovery_route(route(&accepted));
+    let mut task_request = task(&reference, &origin);
+    task_request["configuration"]["credentialRef"] = json!("none");
+    let queried = resumed
+        .invoke(
+            invocation("query", "query-resolved", task_request, "video"),
+            None,
+            Some("lost-original".into()),
+            control(),
+            None,
+        )
+        .await
+        .unwrap();
     assert_eq!(data(&queried.response)["status"], "succeeded");
-    assert_eq!(data(&queried.response)["usage"], json!({"measurements":[{
-        "metric":"local.six/third_party_consume_money","unit":"local.six/currency","amount":"13.2","source":"reported"
-    }]}));
+    assert_eq!(
+        data(&queried.response)["usage"],
+        json!({"measurements":[{
+            "metric":"local.six/third_party_consume_money","unit":"local.six/currency","amount":"13.2","source":"reported"
+        }]})
+    );
     assert_eq!(calls.lock().unwrap().get("/submit"), Some(&1));
     assert_eq!(resumed_calls.lock().unwrap().get("/resolve"), Some(&1));
     assert_eq!(resumed_calls.lock().unwrap().get("/query"), Some(&1));
     assert_eq!(resumed_calls.lock().unwrap().get("/submit"), None);
     assert_eq!(frozen_bytes(), frozen_before);
     let records = audit.0.lock().unwrap();
-    assert_eq!(records.len(), 3, "one original submit, resolution and query, each persisted before actual HTTP");
-    assert!(records.iter().all(|r| r["url"].as_str().unwrap().starts_with(&origin)));
+    assert_eq!(
+        records.len(),
+        3,
+        "one original submit, resolution and query, each persisted before actual HTTP"
+    );
+    assert!(records
+        .iter()
+        .all(|r| r["url"].as_str().unwrap().starts_with(&origin)));
     drop(records);
     resumed.wait_idle().await.unwrap();
     second_server.abort();
@@ -645,7 +1032,9 @@ async fn server() -> (
 ) {
     server_with_auth(true).await
 }
-async fn server_with_auth(require_auth: bool) -> (
+async fn server_with_auth(
+    require_auth: bool,
+) -> (
     String,
     Arc<Mutex<BTreeMap<String, usize>>>,
     tokio::task::JoinHandle<()>,
@@ -678,7 +1067,9 @@ async fn server_with_auth(require_auth: bool) -> (
                     .unwrap()
                     .to_owned();
                 if require_auth {
-                    assert!(text.to_ascii_lowercase().contains(&format!("authorization: bearer {KEY}")));
+                    assert!(text
+                        .to_ascii_lowercase()
+                        .contains(&format!("authorization: bearer {KEY}")));
                 } else {
                     assert!(!text.to_ascii_lowercase().contains("authorization:"));
                 }
@@ -878,8 +1269,15 @@ async fn six_operations_sync_async_generic_and_second_adapter_run_through_real_w
     let sync_checkpoint = store.read("sync", "sync").unwrap().unwrap();
     let accepted_checkpoint = store.read("async", "async").unwrap().unwrap();
     drop(store);
-    let frozen: Vec<u8> = rusqlite::Connection::open(workspace.root().join("checkpoint-fixtures.sqlite"))
-        .unwrap().query_row("SELECT frozen FROM checkpoint_fixture WHERE request_id='async'", [], |row| row.get(0)).unwrap();
+    let frozen: Vec<u8> =
+        rusqlite::Connection::open(workspace.root().join("checkpoint-fixtures.sqlite"))
+            .unwrap()
+            .query_row(
+                "SELECT frozen FROM checkpoint_fixture WHERE request_id='async'",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
     let accepted_query = bgx_adapter_v2_reference_host::imported_query::ImportedQuery {
         original_checkpoint: accepted_checkpoint.clone(),
         original_frozen: serde_json::from_slice(&frozen).unwrap(),
@@ -897,14 +1295,24 @@ async fn six_operations_sync_async_generic_and_second_adapter_run_through_real_w
     let archive_host = |name| {
         let root = archived_dir.path().join(name);
         fs::create_dir(&root).unwrap();
-        make_host(DevelopmentWorkspace::create(&root).unwrap(), &origin, f.package_a.path())
+        make_host(
+            DevelopmentWorkspace::create(&root).unwrap(),
+            &origin,
+            f.package_a.path(),
+        )
     };
     let mut wrong_task = accepted_query.clone();
     wrong_task.review.vendor_task_id = "different-remote-task".into();
-    assert!(archive_host("wrong-task").with_imported_query(wrong_task).is_err());
+    assert!(archive_host("wrong-task")
+        .with_imported_query(wrong_task)
+        .is_err());
     let wrong_package = make_host(workspace.clone(), &origin, f.package_b.path());
-    assert!(wrong_package.with_imported_query(accepted_query.clone()).is_err());
-    assert!(archive_host("accepted").with_imported_query(accepted_query).is_ok());
+    assert!(wrong_package
+        .with_imported_query(accepted_query.clone())
+        .is_err());
+    assert!(archive_host("accepted")
+        .with_imported_query(accepted_query)
+        .is_ok());
     assert_eq!(
         sync_checkpoint["mediaIdentities"].as_array().unwrap().len(),
         1
@@ -954,9 +1362,12 @@ async fn six_operations_sync_async_generic_and_second_adapter_run_through_real_w
         .await
         .unwrap();
     assert_eq!(data(&queried.response)["status"], "succeeded");
-    assert_eq!(data(&queried.response)["usage"], json!({"measurements":[{
-        "metric":"local.six/third_party_consume_money","unit":"local.six/currency","amount":"13.2","source":"reported"
-    }]}));
+    assert_eq!(
+        data(&queried.response)["usage"],
+        json!({"measurements":[{
+            "metric":"local.six/third_party_consume_money","unit":"local.six/currency","amount":"13.2","source":"reported"
+        }]})
+    );
     resumed.wait_idle().await.unwrap();
     let store = CheckpointStore::open(
         &workspace,
@@ -1020,7 +1431,10 @@ async fn six_operations_sync_async_generic_and_second_adapter_run_through_real_w
             }
         }
     }
-    assert!(denied_http, "Denied HTTP must remain diagnosable even when the guest handles it");
+    assert!(
+        denied_http,
+        "Denied HTTP must remain diagnosable even when the guest handles it"
+    );
     server.abort();
 }
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]

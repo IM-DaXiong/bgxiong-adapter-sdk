@@ -27,8 +27,8 @@ use wasmtime::{Config, Engine, ResourceLimiter, Store};
 mod media_bindings {
     wasmtime::component::bindgen!({ path: "../../wit", world: "vendor-adapter" });
 }
-use media_bindings::bgxiong::vendor_adapter::types as media_wit;
 use bgx_adapter_v2_ports::wire::host::HostError;
+use media_bindings::bgxiong::vendor_adapter::types as media_wit;
 
 fn media_error(error: HostError) -> media_wit::HostPortCallV2HostError {
     use bgx_adapter_v2_ports::wire::HostPortCallV2HostErrorCode as Wire;
@@ -52,7 +52,9 @@ fn media_call<T>(
     feature: Option<&String>,
     operation: impl FnOnce(&mut dyn Host) -> Result<T, HostError>,
 ) -> Result<T, media_wit::HostPortCallV2HostError> {
-    if state.form_options || state.model_catalog || state.metadata_only
+    if state.form_options
+        || state.model_catalog
+        || state.metadata_only
         || feature.is_some_and(|f| !state.features.contains(f))
     {
         return Err(media_error(bgx_adapter_v2_ports::wire::host::invalid_wire(
@@ -428,14 +430,20 @@ impl Runtime {
                     .iter()
                     .map(|v| v.as_str().unwrap().to_owned())
                     .collect(),
-                form_options: wire["operation"] == "probe" && serde_json::from_str::<Value>(&request.r#payload_json)
-                    .is_ok_and(|payload| payload["kind"] == "operation_form_options"),
-                model_catalog: wire["operation"] == "probe" && serde_json::from_str::<Value>(&request.r#payload_json)
-                    .is_ok_and(|payload| payload["kind"] == bgx_adapter_v2_ports::wire::MODEL_CATALOG_PROBE_KIND),
+                form_options: wire["operation"] == "probe"
+                    && serde_json::from_str::<Value>(&request.r#payload_json)
+                        .is_ok_and(|payload| payload["kind"] == "operation_form_options"),
+                model_catalog: wire["operation"] == "probe"
+                    && serde_json::from_str::<Value>(&request.r#payload_json).is_ok_and(
+                        |payload| {
+                            payload["kind"] == bgx_adapter_v2_ports::wire::MODEL_CATALOG_PROBE_KIND
+                        },
+                    ),
                 metadata_only: wire["operation"] == "probe"
                     && bgx_adapter_v2_ports::wire::is_metadata_only_probe(
-                        &serde_json::from_str::<Value>(&request.r#payload_json)
-                            .map_err(|_| RuntimeFault::new("INVALID_INPUT", "Invalid probe JSON"))?,
+                        &serde_json::from_str::<Value>(&request.r#payload_json).map_err(|_| {
+                            RuntimeFault::new("INVALID_INPUT", "Invalid probe JSON")
+                        })?,
                     ),
                 offline,
             },
@@ -523,7 +531,10 @@ impl Runtime {
                 e.downcast_ref::<wasmtime::Trap>(),
                 Some(wasmtime::Trap::OutOfFuel)
             ) {
-                return RuntimeFault::new("RESOURCE_UNAVAILABLE", "Guest instruction budget exhausted");
+                return RuntimeFault::new(
+                    "RESOURCE_UNAVAILABLE",
+                    "Guest instruction budget exhausted",
+                );
             }
             RuntimeFault::new("INVALID_PACKAGE", e.to_string())
         })
@@ -690,7 +701,10 @@ impl Runtime {
             for (function, method, result_type) in functions {
                 let model = self.model.clone();
                 let feature = self.required_features.get(&interface_name).cloned();
-                let network = matches!(interface_name.as_str(), "host-http" | "host-http-stream" | "host-websocket");
+                let network = matches!(
+                    interface_name.as_str(),
+                    "host-http" | "host-http-stream" | "host-websocket"
+                );
                 if method == "host-media.read" {
                     instance.func_wrap(&function, move |mut store, (args,): (media_wit::HostPortCallV2HostMediaReadArgs,)| {
                         let result = media_call(store.data_mut(), feature.as_ref(), |host| {

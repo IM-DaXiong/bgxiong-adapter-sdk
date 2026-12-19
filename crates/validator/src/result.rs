@@ -14,9 +14,22 @@ pub fn validate_retained_query(
 ) -> Result<ValidatedOperationInput, ContractError> {
     crate::validate_contract(contract)?;
     let contract = crate::input::as_value(contract)?;
-    let operation = contract["operations"].as_array().into_iter().flatten()
-        .find(|op| op["id"] == frozen_request["operationId"] && op["version"] == frozen_request["operationVersion"])
-        .cloned().ok_or_else(|| ContractError::new("INVALID_INPUT", "/operationId", "retained operation is missing"))?;
+    let operation = contract["operations"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .find(|op| {
+            op["id"] == frozen_request["operationId"]
+                && op["version"] == frozen_request["operationVersion"]
+        })
+        .cloned()
+        .ok_or_else(|| {
+            ContractError::new(
+                "INVALID_INPUT",
+                "/operationId",
+                "retained operation is missing",
+            )
+        })?;
     let registry = crate::input::registry(&contract)?;
     let original = ValidatedOperationInput {
         video_speech: false,
@@ -256,13 +269,19 @@ fn declared_result(
         ));
     }
     declared_output_slots(operation, value)?;
-    if operation["id"].as_str().is_some_and(|id| id.starts_with("std/music."))
+    if operation["id"]
+        .as_str()
+        .is_some_and(|id| id.starts_with("std/music."))
         && (value["kind"] == "completed" || value["status"] == "succeeded")
-        && !value["outputs"].as_array().into_iter().flatten().any(|output| {
-            output["kind"] == "media"
-                && output["media"]["kind"] == "audio"
-                && output["media"]["id"] == value["data"]["primaryOutputId"]
-        })
+        && !value["outputs"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .any(|output| {
+                output["kind"] == "media"
+                    && output["media"]["kind"] == "audio"
+                    && output["media"]["id"] == value["data"]["primaryOutputId"]
+            })
     {
         return Err(ContractError::new(
             "INVALID_INPUT",
@@ -318,13 +337,15 @@ pub fn validate_result(
         && (value["kind"] == "completed" || value["status"] == "succeeded")
     {
         let requested = context.request()["input"]["outputInstrumental"] == true;
-        let returned = value["outputs"].as_array().is_some_and(|items| {
-            items.iter().any(|item| item["role"] == "instrumental")
-        });
+        let returned = value["outputs"]
+            .as_array()
+            .is_some_and(|items| items.iter().any(|item| item["role"] == "instrumental"));
         let declared = value["data"]["instrumentalRole"] == "instrumental";
         if requested != returned || requested != declared {
             return Err(ContractError::new(
-                "INVALID_INPUT", "/outputs", "instrumental role must match the requested stems",
+                "INVALID_INPUT",
+                "/outputs",
+                "instrumental role must match the requested stems",
             ));
         }
     }
@@ -406,15 +427,26 @@ pub fn validate_response(
             serde_json::from_str(i["payloadJson"].as_str().unwrap()).map_err(|_| {
                 ContractError::new("INVALID_INPUT", "/payloadJson", "invalid probe payload")
             })?;
-        if request["kind"] == crate::form_options::KIND || data["kind"] == crate::form_options::KIND {
+        if request["kind"] == crate::form_options::KIND || data["kind"] == crate::form_options::KIND
+        {
             if request["kind"] != data["kind"] {
-                return Err(ContractError::new("INVALID_INPUT", "/kind", "Form options response kind differs from request"));
+                return Err(ContractError::new(
+                    "INVALID_INPUT",
+                    "/kind",
+                    "Form options response kind differs from request",
+                ));
             }
             return Ok(());
         }
-        if request["kind"] == crate::model_catalog::KIND || data["kind"] == crate::model_catalog::KIND {
+        if request["kind"] == crate::model_catalog::KIND
+            || data["kind"] == crate::model_catalog::KIND
+        {
             if request["kind"] != data["kind"] {
-                return Err(ContractError::new("INVALID_INPUT", "/kind", "Model catalog response kind differs from request"));
+                return Err(ContractError::new(
+                    "INVALID_INPUT",
+                    "/kind",
+                    "Model catalog response kind differs from request",
+                ));
             }
             return Ok(());
         }
@@ -428,10 +460,18 @@ pub fn validate_response(
             return crate::submission_resolution::validate_result(&request, &data);
         }
         if crate::submission_resolution::is_kind(&data) {
-            return Err(ContractError::new("INVALID_INPUT", "/kind", "Unrequested submission resolution"));
+            return Err(ContractError::new(
+                "INVALID_INPUT",
+                "/kind",
+                "Unrequested submission resolution",
+            ));
         }
         if crate::operation_input::metadata_only_probe(&data) {
-            return Err(ContractError::new("INVALID_INPUT", "/kind", "legacy probe cannot return operation preflight"));
+            return Err(ContractError::new(
+                "INVALID_INPUT",
+                "/kind",
+                "legacy probe cannot return operation preflight",
+            ));
         }
         if request["kind"] == "package_validation"
             && ["connection", "authentication", "resources"]

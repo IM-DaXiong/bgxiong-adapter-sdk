@@ -139,18 +139,29 @@ impl Host for Proxy {
     fn call(&mut self, call: HostPortCallV2) -> Result<Value, wire::host::HostError> {
         self.exchange(call, None)
     }
-    fn read_media(&mut self, handle: &str, offset: u64, max_bytes: u32) -> Result<Vec<u8>, wire::host::HostError> {
+    fn read_media(
+        &mut self,
+        handle: &str,
+        offset: u64,
+        max_bytes: u32,
+    ) -> Result<Vec<u8>, wire::host::HostError> {
         let call = serde_json::from_value(json!({"method":"host-media.read",
             "args":{"handle":handle,"offset":offset.to_string(),"maxBytes":max_bytes}}))
-            .map_err(|_| self.fail("Invalid media read arguments"))?;
+        .map_err(|_| self.fail("Invalid media read arguments"))?;
         let mut bytes = Vec::new();
         self.exchange(call, Some(&mut bytes))?;
-        if bytes.len() > max_bytes as usize { return Err(self.fail("Oversized media read")); }
+        if bytes.len() > max_bytes as usize {
+            return Err(self.fail("Oversized media read"));
+        }
         Ok(bytes)
     }
 }
 impl Proxy {
-    fn exchange(&mut self, mut call: HostPortCallV2, read: Option<&mut Vec<u8>>) -> Result<Value, wire::host::HostError> {
+    fn exchange(
+        &mut self,
+        mut call: HostPortCallV2,
+        read: Option<&mut Vec<u8>>,
+    ) -> Result<Value, wire::host::HostError> {
         let chunk = match &mut call {
             HostPortCallV2::V7(write) => Some(std::mem::take(&mut write.args.bytes)),
             _ => None,
@@ -160,8 +171,12 @@ impl Proxy {
             .checked_add(1)
             .ok_or_else(|| self.fail("Worker call identity exhausted"))?;
         let outgoing=packet(json!({"schemaVersion":2,"kind":"port_call","requestId":self.request_id,"callId":self.next.to_string(),"call":call})).map_err(|_|self.fail("Cannot encode port frame"))?;
-        bgx_adapter_v2_ports::write_transfer(&mut *self.writer.lock().expect("stdout mutex"), &outgoing, chunk.as_deref())
-            .map_err(|_| self.fail("Parent transport is unavailable"))?;
+        bgx_adapter_v2_ports::write_transfer(
+            &mut *self.writer.lock().expect("stdout mutex"),
+            &outgoing,
+            chunk.as_deref(),
+        )
+        .map_err(|_| self.fail("Parent transport is unavailable"))?;
         loop {
             if self.cancel.is_cancelled() {
                 return Err(wire::host::invalid_wire("Local execution was interrupted"));
@@ -191,7 +206,7 @@ impl Proxy {
                     if self.cancel.is_cancelled() {
                         return Err(wire::host::invalid_wire("Local execution was interrupted"));
                     }
-                    return Err(self.fail("Parent ended before returning the managed port result"))
+                    return Err(self.fail("Parent ended before returning the managed port result"));
                 }
                 Err(mpsc::RecvTimeoutError::Timeout) => continue,
             }

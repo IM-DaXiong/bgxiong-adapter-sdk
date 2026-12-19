@@ -33,11 +33,22 @@ fn setup() -> (tempfile::TempDir, DevelopmentWorkspace, MediaBroker) {
 #[ignore = "requires BGX_AUDIO_FIXTURES, BGX_REAL_FFPROBE and BGX_AUDIO_FACTS_OUT"]
 fn real_common_audio_formats_import_and_rehydrate() {
     use serde_json::{json, Value};
-    let fixtures: Value = serde_json::from_slice(&fs::read(std::env::var("BGX_AUDIO_FIXTURES").unwrap()).unwrap()).unwrap();
-    let tool = ProbeTool { executable: std::env::var("BGX_REAL_FFPROBE").unwrap().into(), timeout: Duration::from_secs(30), frame_timestamps: false };
+    let fixtures: Value =
+        serde_json::from_slice(&fs::read(std::env::var("BGX_AUDIO_FIXTURES").unwrap()).unwrap())
+            .unwrap();
+    let tool = ProbeTool {
+        executable: std::env::var("BGX_REAL_FFPROBE").unwrap().into(),
+        timeout: Duration::from_secs(30),
+        frame_timestamps: false,
+    };
     let (directory, workspace, broker) = setup();
     broker.close().unwrap();
-    let mut broker = MediaBroker::new(workspace.clone(), Duration::from_secs(300), Some(tool.clone())).unwrap();
+    let mut broker = MediaBroker::new(
+        workspace.clone(),
+        Duration::from_secs(300),
+        Some(tool.clone()),
+    )
+    .unwrap();
     let owner = scope();
     let control = Control::new(None);
     let mut rows = vec![];
@@ -66,15 +77,35 @@ fn real_common_audio_formats_import_and_rehydrate() {
         }
     }
     broker.close().unwrap();
-    let mut reopened = MediaBroker::new(DevelopmentWorkspace::open(workspace.root()).unwrap(), Duration::from_secs(300), Some(tool)).unwrap();
+    let mut reopened = MediaBroker::new(
+        DevelopmentWorkspace::open(workspace.root()).unwrap(),
+        Duration::from_secs(300),
+        Some(tool),
+    )
+    .unwrap();
     for lease in &leases {
-        let restored = reopened.rehydrate(&owner, &lease.identity, &control).unwrap();
-        assert_eq!(serde_json::to_value(&restored.stat).unwrap(), serde_json::to_value(&lease.stat).unwrap());
+        let restored = reopened
+            .rehydrate(&owner, &lease.identity, &control)
+            .unwrap();
+        assert_eq!(
+            serde_json::to_value(&restored.stat).unwrap(),
+            serde_json::to_value(&lease.stat).unwrap()
+        );
         assert_ne!(restored.handle, lease.handle);
     }
     let output = std::env::var("BGX_AUDIO_FACTS_OUT").unwrap();
-    File::options().write(true).create_new(true).open(output).unwrap().write_all(&serde_json::to_vec_pretty(&rows).unwrap()).unwrap();
-    assert!(rows.iter().all(|row| row["imported"] == true || row["expectedRejection"] == true), "Some real audio formats failed; inspect the retained facts");
+    File::options()
+        .write(true)
+        .create_new(true)
+        .open(output)
+        .unwrap()
+        .write_all(&serde_json::to_vec_pretty(&rows).unwrap())
+        .unwrap();
+    assert!(
+        rows.iter()
+            .all(|row| row["imported"] == true || row["expectedRejection"] == true),
+        "Some real audio formats failed; inspect the retained facts"
+    );
 }
 fn image(path: &Path, format: image::ImageFormat) {
     let pixels = image::RgbImage::from_pixel(3, 2, image::Rgb([40, 50, 60]));
@@ -98,11 +129,15 @@ fn content_identity_survives_restart_but_handles_and_scope_do_not() {
     assert!(stat_json.get("handle").is_none());
     assert_eq!(stat_json["durationMs"], serde_json::Value::Null);
     assert!(stat_json.get("timestampsMs").is_some());
-    let _: bgx_adapter_v2_ports::wire::HostPortCallV2MediaStat = serde_json::from_value(stat_json.clone()).unwrap();
+    let _: bgx_adapter_v2_ports::wire::HostPortCallV2MediaStat =
+        serde_json::from_value(stat_json.clone()).unwrap();
     for field in ["width", "height", "durationMs", "timestampsMs"] {
         let mut missing = stat_json.clone();
         missing.as_object_mut().unwrap().remove(field);
-        assert!(serde_json::from_value::<bgx_adapter_v2_ports::wire::HostPortCallV2MediaStat>(missing).is_err());
+        assert!(
+            serde_json::from_value::<bgx_adapter_v2_ports::wire::HostPortCallV2MediaStat>(missing)
+                .is_err()
+        );
     }
     assert!(lease.file_name.ends_with(".jpg"));
     let actual = fs::read(&source).unwrap();
@@ -142,16 +177,27 @@ fn content_identity_survives_restart_but_handles_and_scope_do_not() {
     assert!(broker.info(&owner, &lease.handle).is_err());
     let mut resumed = owner.clone();
     resumed.request_id = "resume-process".into();
-    let restored = broker.rehydrate_descriptor(&resumed, &descriptor, &control).unwrap();
+    let restored = broker
+        .rehydrate_descriptor(&resumed, &descriptor, &control)
+        .unwrap();
     assert_ne!(restored.handle, descriptor.r#handle);
-    assert_eq!(broker.read(&resumed, &restored.handle, 0, actual.len(), &control).unwrap(), actual);
+    assert_eq!(
+        broker
+            .read(&resumed, &restored.handle, 0, actual.len(), &control)
+            .unwrap(),
+        actual
+    );
     broker.release(&resumed, &restored.handle).unwrap();
     let mut mismatched = descriptor.clone();
     mismatched.r#byte_length = "1".into();
-    assert!(broker.rehydrate_descriptor(&resumed, &mismatched, &control).is_err());
+    assert!(broker
+        .rehydrate_descriptor(&resumed, &mismatched, &control)
+        .is_err());
     let mut foreign = resumed.clone();
     foreign.binding_id = "foreign".into();
-    assert!(broker.rehydrate_descriptor(&foreign, &descriptor, &control).is_err());
+    assert!(broker
+        .rehydrate_descriptor(&foreign, &descriptor, &control)
+        .is_err());
 
     let new = broker
         .rehydrate(&resumed, &lease.identity, &control)
@@ -252,10 +298,18 @@ fn staged_output_finalizes_real_extension_and_failure_release_cleans_partial_fil
     let jpeg = fs::read(jpeg_path).unwrap();
     let scan = jpeg.windows(2).position(|v| v == [0xff, 0xda]).unwrap();
     let truncated = &jpeg[..scan + 14];
-    assert_eq!(image::ImageReader::new(std::io::Cursor::new(truncated))
-        .with_guessed_format().unwrap().into_dimensions().unwrap(), (3, 2));
+    assert_eq!(
+        image::ImageReader::new(std::io::Cursor::new(truncated))
+            .with_guessed_format()
+            .unwrap()
+            .into_dimensions()
+            .unwrap(),
+        (3, 2)
+    );
     let header_only = broker.create(&owner, "image", "image/jpeg").unwrap();
-    broker.write(&owner, &header_only, truncated, &control).unwrap();
+    broker
+        .write(&owner, &header_only, truncated, &control)
+        .unwrap();
     assert!(broker.finish(&owner, &header_only, &control).is_err());
     assert!(broker.info(&owner, &header_only).is_err());
     let cancelled = broker
@@ -389,40 +443,80 @@ fn explicit_probe_protocol_reports_actual_timestamps_and_reaps_faulting_tools() 
         lease.stat.r#timestamps_ms,
         Some(vec!["0".into(), "40".into(), "120".into()])
     );
-    let mut lean = MediaBroker::new(workspace.clone(), Duration::from_secs(60), Some(ProbeTool {
-        executable: tool.clone(), timeout: Duration::from_millis(200), frame_timestamps: false,
-    })).unwrap();
+    let mut lean = MediaBroker::new(
+        workspace.clone(),
+        Duration::from_secs(60),
+        Some(ProbeTool {
+            executable: tool.clone(),
+            timeout: Duration::from_millis(200),
+            frame_timestamps: false,
+        }),
+    )
+    .unwrap();
     for entry in fs::read_dir(directory.path().join("staging")).unwrap() {
         fs::write(entry.unwrap().path().join("probe-mode"), "good").unwrap();
     }
     fs::write(directory.path().join("objects/probe-mode"), "good").unwrap();
     // Same identity across tracking (PTS requested) and generation (not requested).
-    let without_pts = lean.import_file(&scope(), "vfr", &video, "video", &control).unwrap();
+    let without_pts = lean
+        .import_file(&scope(), "vfr", &video, "video", &control)
+        .unwrap();
     assert_eq!(without_pts.identity, lease.identity);
     assert!(without_pts.stat.timestamps_ms.is_none());
-    assert!(lean.rehydrate(&scope(), &lease.identity, &control).unwrap().stat.timestamps_ms.is_none());
-    let first_lean = lean.import_file(&scope(), "lean-first", &video, "video", &control).unwrap();
-    let later_rich = broker.import_file(&scope(), "lean-first", &video, "video", &control).unwrap();
+    assert!(lean
+        .rehydrate(&scope(), &lease.identity, &control)
+        .unwrap()
+        .stat
+        .timestamps_ms
+        .is_none());
+    let first_lean = lean
+        .import_file(&scope(), "lean-first", &video, "video", &control)
+        .unwrap();
+    let later_rich = broker
+        .import_file(&scope(), "lean-first", &video, "video", &control)
+        .unwrap();
     assert_eq!(later_rich.identity, first_lean.identity);
     assert_eq!(later_rich.stat.timestamps_ms, lease.stat.timestamps_ms);
-    assert_eq!(broker.rehydrate(&scope(), &first_lean.identity, &control).unwrap().stat.timestamps_ms, lease.stat.timestamps_ms);
-    let grant_path = fs::read_dir(directory.path().join("grants")).unwrap().map(|p| p.unwrap().path())
-        .find(|p| serde_json::from_slice::<serde_json::Value>(&fs::read(p).unwrap()).unwrap()["identity"]["id"] == "vfr").unwrap();
+    assert_eq!(
+        broker
+            .rehydrate(&scope(), &first_lean.identity, &control)
+            .unwrap()
+            .stat
+            .timestamps_ms,
+        lease.stat.timestamps_ms
+    );
+    let grant_path = fs::read_dir(directory.path().join("grants"))
+        .unwrap()
+        .map(|p| p.unwrap().path())
+        .find(|p| {
+            serde_json::from_slice::<serde_json::Value>(&fs::read(p).unwrap()).unwrap()["identity"]
+                ["id"]
+                == "vfr"
+        })
+        .unwrap();
     let original = fs::read(&grant_path).unwrap();
     let mut altered: serde_json::Value = serde_json::from_slice(&original).unwrap();
     altered["stat"]["timestampsMs"][1] = serde_json::json!("41");
     fs::write(&grant_path, serde_json::to_vec(&altered).unwrap()).unwrap();
-    assert!(broker.import_file(&scope(), "vfr", &video, "video", &control).is_err());
-    assert!(broker.rehydrate(&scope(), &lease.identity, &control).is_err());
+    assert!(broker
+        .import_file(&scope(), "vfr", &video, "video", &control)
+        .is_err());
+    assert!(broker
+        .rehydrate(&scope(), &lease.identity, &control)
+        .is_err());
     altered = serde_json::from_slice(&original).unwrap();
     altered["stat"]["width"] = serde_json::json!(17);
     fs::write(&grant_path, serde_json::to_vec(&altered).unwrap()).unwrap();
-    assert!(lean.import_file(&scope(), "vfr", &video, "video", &control).is_err());
+    assert!(lean
+        .import_file(&scope(), "vfr", &video, "video", &control)
+        .is_err());
     fs::write(&grant_path, original).unwrap();
     fs::remove_file(directory.path().join("objects/probe-mode")).unwrap();
     for entry in fs::read_dir(directory.path().join("staging")).unwrap() {
         let path = entry.unwrap().path();
-        if path != session { fs::remove_file(path.join("probe-mode")).unwrap(); }
+        if path != session {
+            fs::remove_file(path.join("probe-mode")).unwrap();
+        }
     }
     lean.close().unwrap();
     for mode in ["hang", "overflow", "malformed"] {

@@ -58,7 +58,10 @@ fn check(control: &Control) -> Result<()> {
     if control.is_cancelled() {
         return Err(error("CANCELLED", "Local media operation was cancelled"));
     }
-    if control.effective_deadline().is_some_and(|d| Instant::now() >= d) {
+    if control
+        .effective_deadline()
+        .is_some_and(|d| Instant::now() >= d)
+    {
         return Err(error("TIMEOUT", "Media request deadline exhausted"));
     }
     Ok(())
@@ -69,7 +72,9 @@ fn check(control: &Control) -> Result<()> {
 // Never copy cached PTS into a lease: the lease always uses this request's probe.
 fn same_measured_facts(a: &MediaStat, b: &MediaStat) -> bool {
     if let (Some(a), Some(b)) = (&a.timestamps_ms, &b.timestamps_ms) {
-        if a != b { return false; }
+        if a != b {
+            return false;
+        }
     }
     let mut a = a.clone();
     let mut b = b.clone();
@@ -509,9 +514,12 @@ impl MediaBroker {
                 let previous = bounded_json(&record_path, budget("maxFrameBytes"))?;
                 let previous: Grant = serde_json::from_value(previous)
                     .map_err(|_| error("INVALID_INPUT", "Stored media identity is malformed"))?;
-                if previous.package != grant.package || previous.binding_id != grant.binding_id
-                    || previous.identity != grant.identity || previous.file_name != grant.file_name
-                    || !same_measured_facts(&previous.stat, &grant.stat) {
+                if previous.package != grant.package
+                    || previous.binding_id != grant.binding_id
+                    || previous.identity != grant.identity
+                    || previous.file_name != grant.file_name
+                    || !same_measured_facts(&previous.stat, &grant.stat)
+                {
                     return Err(error(
                         "INVALID_INPUT",
                         "Existing media identity has different measured facts",
@@ -605,7 +613,8 @@ impl MediaBroker {
             self.probe.as_ref(),
             control,
         )?;
-        if !same_measured_facts(&measured, &grant.stat) || grant.file_name != format!("{}.{extension}", identity.r#digest)
+        if !same_measured_facts(&measured, &grant.stat)
+            || grant.file_name != format!("{}.{extension}", identity.r#digest)
         {
             return Err(error(
                 "INVALID_INPUT",
@@ -648,21 +657,49 @@ impl MediaBroker {
         descriptor: &bgx_adapter_v2_ports::wire::MediaInputV2,
         control: &Control,
     ) -> Result<LeasedMedia> {
-        let descriptor_value = serde_json::to_value(descriptor).map_err(|_| error("INVALID_INPUT", "Invalid media descriptor"))?;
+        let descriptor_value = serde_json::to_value(descriptor)
+            .map_err(|_| error("INVALID_INPUT", "Invalid media descriptor"))?;
         bgx_adapter_v2_validator::SchemaRegistry::validate_public("media-input", &descriptor_value)
-            .map_err(|_| error("INVALID_INPUT", "Media descriptor violates the standard schema"))?;
+            .map_err(|_| {
+                error(
+                    "INVALID_INPUT",
+                    "Media descriptor violates the standard schema",
+                )
+            })?;
         // Store layout is private to this native broker; consumers never parse filenames/grants.
-        let digest = descriptor.r#file_name.split_once('.').map(|(digest, _)| digest)
-            .filter(|digest| digest.len() == 64 && digest.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)))
-            .ok_or_else(|| error("INVALID_INPUT", "Descriptor has no SDK durable content identity"))?;
-        let identity: MediaIdentity = serde_json::from_value(json!({"id":descriptor.r#id,"digest":digest,"kind":descriptor.r#kind}))
-            .map_err(|_| error("INVALID_INPUT", "Invalid durable media identity"))?;
+        let digest = descriptor
+            .r#file_name
+            .split_once('.')
+            .map(|(digest, _)| digest)
+            .filter(|digest| {
+                digest.len() == 64
+                    && digest
+                        .bytes()
+                        .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+            })
+            .ok_or_else(|| {
+                error(
+                    "INVALID_INPUT",
+                    "Descriptor has no SDK durable content identity",
+                )
+            })?;
+        let identity: MediaIdentity = serde_json::from_value(
+            json!({"id":descriptor.r#id,"digest":digest,"kind":descriptor.r#kind}),
+        )
+        .map_err(|_| error("INVALID_INPUT", "Invalid durable media identity"))?;
         let lease = self.rehydrate(scope, &identity, control)?;
-        let stat = serde_json::to_value(&lease.stat).map_err(|_| error("INVALID_INPUT", "Invalid measured media"))?;
-        if ["id", "kind", "mime", "byteLength"].iter().any(|key| stat[*key] != descriptor_value[*key])
-            || lease.file_name != descriptor.r#file_name {
+        let stat = serde_json::to_value(&lease.stat)
+            .map_err(|_| error("INVALID_INPUT", "Invalid measured media"))?;
+        if ["id", "kind", "mime", "byteLength"]
+            .iter()
+            .any(|key| stat[*key] != descriptor_value[*key])
+            || lease.file_name != descriptor.r#file_name
+        {
             self.release(scope, &lease.handle)?;
-            return Err(error("PERMISSION_DENIED", "Descriptor differs from measured durable media"));
+            return Err(error(
+                "PERMISSION_DENIED",
+                "Descriptor differs from measured durable media",
+            ));
         }
         Ok(lease)
     }
@@ -900,7 +937,13 @@ fn verify_object(path: &Path, digest: &str, length: u64, control: &Control) -> R
 /// Measure a host's explicit local input with the same implementation used by
 /// the broker. This creates no lease and grants no access. Call on a blocking
 /// executor, outside database transactions; the broker still verifies the bytes.
-pub fn inspect_file(path: &Path, media_id: &str, kind: &str, tool: Option<&ProbeTool>, control: &Control) -> Result<MediaStat> {
+pub fn inspect_file(
+    path: &Path,
+    media_id: &str,
+    kind: &str,
+    tool: Option<&ProbeTool>,
+    control: &Control,
+) -> Result<MediaStat> {
     if media_id.is_empty() || !matches!(kind, "image" | "audio" | "video" | "file") {
         return Err(error("INVALID_INPUT", "Media identity or kind is invalid"));
     }
@@ -911,68 +954,160 @@ pub fn inspect_file(path: &Path, media_id: &str, kind: &str, tool: Option<&Probe
     loop {
         check(control)?;
         let count = source.read(&mut buffer).map_err(io_error)?;
-        if count == 0 { break; }
-        length = length.checked_add(count as u64).ok_or_else(|| error("BUDGET_EXCEEDED", "Media length overflow"))?;
+        if count == 0 {
+            break;
+        }
+        length = length
+            .checked_add(count as u64)
+            .ok_or_else(|| error("BUDGET_EXCEEDED", "Media length overflow"))?;
         hash.update(&buffer[..count]);
     }
-    if length == 0 { return Err(error("INVALID_INPUT", "Media file is empty")); }
-    let (stat, _) = inspect(path, kind, "application/octet-stream", length, &hex::encode(hash.finalize()), media_id, tool, control)?;
+    if length == 0 {
+        return Err(error("INVALID_INPUT", "Media file is empty"));
+    }
+    let (stat, _) = inspect(
+        path,
+        kind,
+        "application/octet-stream",
+        length,
+        &hex::encode(hash.finalize()),
+        media_id,
+        tool,
+        control,
+    )?;
     Ok(stat)
 }
 
-fn audio_identity(path: &Path, signature: Option<&infer::Type>, facts: &Value) -> Result<(String, String)> {
-    let streams = facts["streams"].as_array().ok_or_else(|| error("INVALID_INPUT", "Audio probe omitted streams"))?;
-    if streams.iter().any(|s| s["codec_type"] == "video" && s["disposition"]["attached_pic"] != 1) {
-        return Err(error("INVALID_INPUT", "Audio input contains a video stream; extract audio explicitly"));
+fn audio_identity(
+    path: &Path,
+    signature: Option<&infer::Type>,
+    facts: &Value,
+) -> Result<(String, String)> {
+    let streams = facts["streams"]
+        .as_array()
+        .ok_or_else(|| error("INVALID_INPUT", "Audio probe omitted streams"))?;
+    if streams
+        .iter()
+        .any(|s| s["codec_type"] == "video" && s["disposition"]["attached_pic"] != 1)
+    {
+        return Err(error(
+            "INVALID_INPUT",
+            "Audio input contains a video stream; extract audio explicitly",
+        ));
     }
-    let audio = streams.iter().find(|s| s["codec_type"] == "audio")
+    let audio = streams
+        .iter()
+        .find(|s| s["codec_type"] == "audio")
         .ok_or_else(|| error("INVALID_INPUT", "Media contains no audio stream"))?;
-    if audio["sample_rate"].as_str().and_then(|s| s.parse::<u64>().ok()).is_none_or(|n| n == 0)
+    if audio["sample_rate"]
+        .as_str()
+        .and_then(|s| s.parse::<u64>().ok())
+        .is_none_or(|n| n == 0)
         || audio["channels"].as_u64().is_none_or(|n| n == 0)
-        || audio["codec_name"].as_str().is_none_or(|s| s.is_empty() || s == "unknown") {
-        return Err(error("INVALID_INPUT", "Audio stream codec, sample rate or channels are invalid"));
+        || audio["codec_name"]
+            .as_str()
+            .is_none_or(|s| s.is_empty() || s == "unknown")
+    {
+        return Err(error(
+            "INVALID_INPUT",
+            "Audio stream codec, sample rate or channels are invalid",
+        ));
     }
     let formats = facts["format"]["format_name"].as_str().unwrap_or("");
     let has = |name| formats.split(',').any(|s| s == name);
-    let (mime, ext) = if has("wav") { ("audio/x-wav", "wav") }
-        else if has("mp3") { ("audio/mpeg", "mp3") }
-        else if has("flac") { ("audio/x-flac", "flac") }
-        else if has("mov") { (if signature.is_some_and(|s| s.mime_type() == "audio/m4a") { "audio/m4a" } else { "audio/mp4" }, "m4a") }
-        else if has("aac") { ("audio/aac", "aac") }
-        else if has("ogg") { if audio["codec_name"] == "opus" { ("audio/opus", "opus") } else { ("audio/ogg", "ogg") } }
-        else if has("asf") { ("audio/x-ms-wma", "wma") }
-        else if has("aiff") { ("audio/x-aiff", "aiff") }
-        else if has("amr") { ("audio/amr", "amr") }
-        else if has("ape") { ("audio/x-ape", "ape") }
-        else if has("matroska") || has("webm") { if ebml_doctype(path)? == "webm" { ("audio/webm", "webm") } else { ("audio/x-matroska", "mka") } }
-        else { return Err(error("INVALID_INPUT", "Probed audio container is unsupported")); };
+    let (mime, ext) = if has("wav") {
+        ("audio/x-wav", "wav")
+    } else if has("mp3") {
+        ("audio/mpeg", "mp3")
+    } else if has("flac") {
+        ("audio/x-flac", "flac")
+    } else if has("mov") {
+        (
+            if signature.is_some_and(|s| s.mime_type() == "audio/m4a") {
+                "audio/m4a"
+            } else {
+                "audio/mp4"
+            },
+            "m4a",
+        )
+    } else if has("aac") {
+        ("audio/aac", "aac")
+    } else if has("ogg") {
+        if audio["codec_name"] == "opus" {
+            ("audio/opus", "opus")
+        } else {
+            ("audio/ogg", "ogg")
+        }
+    } else if has("asf") {
+        ("audio/x-ms-wma", "wma")
+    } else if has("aiff") {
+        ("audio/x-aiff", "aiff")
+    } else if has("amr") {
+        ("audio/amr", "amr")
+    } else if has("ape") {
+        ("audio/x-ape", "ape")
+    } else if has("matroska") || has("webm") {
+        if ebml_doctype(path)? == "webm" {
+            ("audio/webm", "webm")
+        } else {
+            ("audio/x-matroska", "mka")
+        }
+    } else {
+        return Err(error(
+            "INVALID_INPUT",
+            "Probed audio container is unsupported",
+        ));
+    };
     Ok((mime.into(), ext.into()))
 }
 
 fn ebml_doctype(path: &Path) -> Result<String> {
     let mut bytes = Vec::new();
-    File::open(path).map_err(io_error)?.take(4096).read_to_end(&mut bytes).map_err(io_error)?;
+    File::open(path)
+        .map_err(io_error)?
+        .take(4096)
+        .read_to_end(&mut bytes)
+        .map_err(io_error)?;
     let invalid = || error("INVALID_INPUT", "Audio EBML header is invalid");
     fn vint(bytes: &[u8], at: &mut usize, size: bool) -> Option<u64> {
         let first = *bytes.get(*at)?;
         let width = first.leading_zeros() as usize + 1;
-        if width > 8 || (!size && width > 4) { return None; }
-        let mut value = if size { (first & if width == 8 { 0 } else { 0xff >> width }) as u64 } else { first as u64 };
-        for i in 1..width { value = (value << 8) | *bytes.get(*at + i)? as u64; }
+        if width > 8 || (!size && width > 4) {
+            return None;
+        }
+        let mut value = if size {
+            (first & if width == 8 { 0 } else { 0xff >> width }) as u64
+        } else {
+            first as u64
+        };
+        for i in 1..width {
+            value = (value << 8) | *bytes.get(*at + i)? as u64;
+        }
         *at += width;
         Some(value)
     }
     let mut at = 0;
-    if vint(&bytes, &mut at, false) != Some(0x1a45dfa3) { return Err(invalid()); }
+    if vint(&bytes, &mut at, false) != Some(0x1a45dfa3) {
+        return Err(invalid());
+    }
     let length = vint(&bytes, &mut at, true).ok_or_else(invalid)? as usize;
-    let end = at.checked_add(length).filter(|end| *end <= bytes.len()).ok_or_else(invalid)?;
+    let end = at
+        .checked_add(length)
+        .filter(|end| *end <= bytes.len())
+        .ok_or_else(invalid)?;
     while at < end {
         let id = vint(&bytes[..end], &mut at, false).ok_or_else(invalid)?;
         let length = vint(&bytes[..end], &mut at, true).ok_or_else(invalid)? as usize;
-        let next = at.checked_add(length).filter(|next| *next <= end).ok_or_else(invalid)?;
+        let next = at
+            .checked_add(length)
+            .filter(|next| *next <= end)
+            .ok_or_else(invalid)?;
         if id == 0x4282 {
             let doc = std::str::from_utf8(&bytes[at..next]).map_err(|_| invalid())?;
-            return match doc { "matroska" | "webm" => Ok(doc.into()), _ => Err(invalid()) };
+            return match doc {
+                "matroska" | "webm" => Ok(doc.into()),
+                _ => Err(invalid()),
+            };
         }
         at = next;
     }
@@ -992,22 +1127,27 @@ fn inspect(
     check(control)?;
     let found = infer::get_from_path(path).map_err(io_error)?;
     let audio_probe = if kind == "audio" {
-        tool.map(|tool| probe(path, tool, control, true)).transpose()?
-    } else { None };
+        tool.map(|tool| probe(path, tool, control, true))
+            .transpose()?
+    } else {
+        None
+    };
     let (mime, extension) = if let Some(facts) = &audio_probe {
         audio_identity(path, found.as_ref(), facts)?
-    } else { match found {
-        Some(found) => (found.mime_type().to_string(), found.extension().to_string()),
-        None if kind == "file" && mime_hint == "application/octet-stream" => {
-            ("application/octet-stream".into(), "bin".into())
+    } else {
+        match found {
+            Some(found) => (found.mime_type().to_string(), found.extension().to_string()),
+            None if kind == "file" && mime_hint == "application/octet-stream" => {
+                ("application/octet-stream".into(), "bin".into())
+            }
+            None => {
+                return Err(error(
+                    "INVALID_INPUT",
+                    "Media format cannot be identified from its bytes",
+                ))
+            }
         }
-        None => {
-            return Err(error(
-                "INVALID_INPUT",
-                "Media format cannot be identified from its bytes",
-            ))
-        }
-    }};
+    };
     let detected = media_kind(&mime);
     if kind != "file" && kind != detected {
         return Err(error(
@@ -1024,33 +1164,58 @@ fn inspect(
             // decoder directly, with the same allocation ceiling and no repair.
             let bytes = fs::read(path).map_err(io_error)?;
             let options = zune_core::options::DecoderOptions::default()
-                .set_strict_mode(true).set_max_width(usize::MAX).set_max_height(usize::MAX);
+                .set_strict_mode(true)
+                .set_max_width(usize::MAX)
+                .set_max_height(usize::MAX);
             let mut decoder = zune_jpeg::JpegDecoder::new_with_options(
-                zune_core::bytestream::ZCursor::new(bytes.as_slice()), options);
-            decoder.decode_headers().map_err(|_| error("INVALID_INPUT", "JPEG headers cannot be decoded"))?;
-            let size = decoder.output_buffer_size().ok_or_else(|| error("INVALID_INPUT", "JPEG decoded size is missing"))?;
-            if image::Limits::default().max_alloc.is_some_and(|limit| size as u64 > limit) {
-                return Err(error("BUDGET_EXCEEDED", "Decoded image exceeds the image allocation limit"));
+                zune_core::bytestream::ZCursor::new(bytes.as_slice()),
+                options,
+            );
+            decoder
+                .decode_headers()
+                .map_err(|_| error("INVALID_INPUT", "JPEG headers cannot be decoded"))?;
+            let size = decoder
+                .output_buffer_size()
+                .ok_or_else(|| error("INVALID_INPUT", "JPEG decoded size is missing"))?;
+            if image::Limits::default()
+                .max_alloc
+                .is_some_and(|limit| size as u64 > limit)
+            {
+                return Err(error(
+                    "BUDGET_EXCEEDED",
+                    "Decoded image exceeds the image allocation limit",
+                ));
             }
-            decoder.decode().map_err(|_| error("INVALID_INPUT", "JPEG pixels cannot be decoded without repair"))?;
-            let (w, h) = decoder.dimensions().ok_or_else(|| error("INVALID_INPUT", "JPEG dimensions are missing"))?;
-            (u32::try_from(w).map_err(|_| error("INVALID_INPUT", "JPEG width overflow"))?,
-             u32::try_from(h).map_err(|_| error("INVALID_INPUT", "JPEG height overflow"))?)
-        } else { image::ImageReader::open(path)
-            .map_err(io_error)?
-            .with_guessed_format()
-            .map_err(io_error)?
-            // Header dimensions alone accept truncated pixel streams. Decode
-            // under ImageReader's allocation limits before registering facts;
-            // the original encoded bytes remain the durable artifact.
-            .decode()
-            .map(|image| (image.width(), image.height()))
-            .map_err(|_| {
+            decoder.decode().map_err(|_| {
                 error(
                     "INVALID_INPUT",
-                    "Image pixels cannot be decoded from the actual content",
+                    "JPEG pixels cannot be decoded without repair",
                 )
-            })? };
+            })?;
+            let (w, h) = decoder
+                .dimensions()
+                .ok_or_else(|| error("INVALID_INPUT", "JPEG dimensions are missing"))?;
+            (
+                u32::try_from(w).map_err(|_| error("INVALID_INPUT", "JPEG width overflow"))?,
+                u32::try_from(h).map_err(|_| error("INVALID_INPUT", "JPEG height overflow"))?,
+            )
+        } else {
+            image::ImageReader::open(path)
+                .map_err(io_error)?
+                .with_guessed_format()
+                .map_err(io_error)?
+                // Header dimensions alone accept truncated pixel streams. Decode
+                // under ImageReader's allocation limits before registering facts;
+                // the original encoded bytes remain the durable artifact.
+                .decode()
+                .map(|image| (image.width(), image.height()))
+                .map_err(|_| {
+                    error(
+                        "INVALID_INPUT",
+                        "Image pixels cannot be decoded from the actual content",
+                    )
+                })?
+        };
         check(control)?;
         width = Some(dimensions.0);
         height = Some(dimensions.1);
@@ -1195,11 +1360,22 @@ fn probe(path: &Path, tool: &ProbeTool, control: &Control, audio: bool) -> Resul
     if audio {
         // Probe all streams: ASF/MP4/EBML signatures alone do not distinguish
         // audio from video. Restrict demuxers so playlists cannot read other files.
-        command.args(["-format_whitelist", "wav,mp3,flac,mov,aac,ogg,asf,aiff,amr,ape,matroska,webm"]);
+        command.args([
+            "-format_whitelist",
+            "wav,mp3,flac,mov,aac,ogg,asf,aiff,amr,ape,matroska,webm",
+        ]);
     } else {
-        let detected = infer::get_from_path(path).map_err(io_error)?
+        let detected = infer::get_from_path(path)
+            .map_err(io_error)?
             .ok_or_else(|| error("INVALID_INPUT", "Probe source format is unknown"))?;
-        command.args(["-select_streams", if detected.mime_type().starts_with("video/") { "v:0" } else { "a:0" }]);
+        command.args([
+            "-select_streams",
+            if detected.mime_type().starts_with("video/") {
+                "v:0"
+            } else {
+                "a:0"
+            },
+        ]);
     }
     command
         .args([

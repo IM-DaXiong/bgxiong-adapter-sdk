@@ -19,13 +19,22 @@ fn policy() -> Value {
 fn valid_profile_documents_pass() {
     let f = fixtures();
     let v = &f["valid"];
-    bgx_adapter_v2_validator::video_target_keyframes::validate_declaration(&v["declaration"]).unwrap();
+    bgx_adapter_v2_validator::video_target_keyframes::validate_declaration(&v["declaration"])
+        .unwrap();
     bgx_adapter_v2_validator::video_target_keyframes::validate_selection(&v["selection"]).unwrap();
-    bgx_adapter_v2_validator::video_target_keyframes::validate_selection(&v["selectionWithBox"]).unwrap();
-    bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_input(&v["trackingInput"]).unwrap();
+    bgx_adapter_v2_validator::video_target_keyframes::validate_selection(&v["selectionWithBox"])
+        .unwrap();
+    bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_input(&v["trackingInput"])
+        .unwrap();
     bgx_adapter_v2_validator::video_target_keyframes::validate_progress(&v["progress"]).unwrap();
-    bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_receipt(&v["trackingReceiptReady"]).unwrap();
-    bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_receipt(&v["trackingReceiptNotReady"]).unwrap();
+    bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_receipt(
+        &v["trackingReceiptReady"],
+    )
+    .unwrap();
+    bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_receipt(
+        &v["trackingReceiptNotReady"],
+    )
+    .unwrap();
     bgx_adapter_v2_validator::video_target_keyframes::validate_frame_page(&v["framePage"]).unwrap();
     bgx_adapter_v2_validator::video_target_keyframes::validate_generation_freeze(
         &v["generationFreeze"],
@@ -38,26 +47,36 @@ fn valid_profile_documents_pass() {
 fn invalid_profile_documents_fail() {
     let f = fixtures();
     let inv = &f["invalid"];
-    assert!(bgx_adapter_v2_validator::video_target_keyframes::validate_selection(
-        &inv["selectionPointOutsideGeometry"]
-    )
-    .is_err());
-    assert!(bgx_adapter_v2_validator::video_target_keyframes::validate_selection(
-        &inv["selectionNoTools"]
-    )
-    .is_err());
-    assert!(bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_input(
-        &inv["trackingMissingAnchor"]
-    )
-    .is_err());
-    assert!(bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_receipt(
-        &inv["receiptReadyWithoutCoverage"]
-    )
-    .is_err());
-    assert!(bgx_adapter_v2_validator::video_target_keyframes::validate_declaration(
-        &inv["declarationEmptyTools"]
-    )
-    .is_err());
+    assert!(
+        bgx_adapter_v2_validator::video_target_keyframes::validate_selection(
+            &inv["selectionPointOutsideGeometry"]
+        )
+        .is_err()
+    );
+    assert!(
+        bgx_adapter_v2_validator::video_target_keyframes::validate_selection(
+            &inv["selectionNoTools"]
+        )
+        .is_err()
+    );
+    assert!(
+        bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_input(
+            &inv["trackingMissingAnchor"]
+        )
+        .is_err()
+    );
+    assert!(
+        bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_receipt(
+            &inv["receiptReadyWithoutCoverage"]
+        )
+        .is_err()
+    );
+    assert!(
+        bgx_adapter_v2_validator::video_target_keyframes::validate_declaration(
+            &inv["declarationEmptyTools"]
+        )
+        .is_err()
+    );
     let err = bgx_adapter_v2_validator::video_target_keyframes::validate_generation_freeze(
         &inv["freezeMaskMismatch"],
         Some(&f["valid"]["trackingReceiptReady"]),
@@ -70,12 +89,14 @@ fn invalid_profile_documents_fail() {
 fn feature_catalog_lists_profile_and_rejects_unknown() {
     let catalog = catalog();
     let features = catalog["features"].as_array().unwrap();
-    assert!(features.iter().any(|f| f["id"] == "video-target-keyframes-v1"));
-    assert!(features.iter().any(|f| f["id"] == "media-target-selection-v1"));
-    let known: std::collections::BTreeSet<_> = features
+    assert!(features
         .iter()
-        .filter_map(|f| f["id"].as_str())
-        .collect();
+        .any(|f| f["id"] == "video-target-keyframes-v1"));
+    assert!(features
+        .iter()
+        .any(|f| f["id"] == "media-target-selection-v1"));
+    let known: std::collections::BTreeSet<_> =
+        features.iter().filter_map(|f| f["id"].as_str()).collect();
     assert!(!known.contains("not-a-real-feature-v9"));
     assert_eq!(
         bgx_adapter_v2_validator::video_target_keyframes::feature_id(),
@@ -97,23 +118,36 @@ fn relative_range_coverage_and_digest_are_closed() {
 
     let mut mismatch = valid.clone();
     mismatch["sourceIdentity"]["packageId"] = serde_json::json!("other.package");
-    assert!(bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_input(&mismatch).is_err());
+    assert!(
+        bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_input(&mismatch)
+            .is_err()
+    );
 
     let mut range = valid.clone();
     range["range"]["endMs"] = serde_json::json!(4000);
-    assert!(bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_input(&range).is_err());
+    assert!(
+        bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_input(&range).is_err()
+    );
 
     let mut coverage = valid.clone();
     coverage["requestedCoverage"]["endMs"] = serde_json::json!(6000);
-    assert!(bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_input(&coverage).is_err());
+    assert!(
+        bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_input(&coverage)
+            .is_err()
+    );
 
     let mut time = valid.clone();
     time["selection"]["keyframes"][0]["timeMs"] = serde_json::json!(5000);
-    assert!(bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_input(&time).is_err());
+    assert!(
+        bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_input(&time).is_err()
+    );
 
     let mut ready = fixtures()["valid"]["trackingReceiptReady"].clone();
     ready["uncomputedRanges"] = serde_json::json!([{"startMs": 0, "endMs": 100}]);
-    assert!(bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_receipt(&ready).is_err());
+    assert!(
+        bgx_adapter_v2_validator::video_target_keyframes::validate_tracking_receipt(&ready)
+            .is_err()
+    );
 
     let index = serde_json::json!({
         "requestId": "req-1",
@@ -127,10 +161,14 @@ fn relative_range_coverage_and_digest_are_closed() {
     bgx_adapter_v2_validator::video_target_keyframes::validate_frame_index(&index).unwrap();
     let mut cycle = index.clone();
     cycle["pages"][1]["nextCursor"] = serde_json::json!("a");
-    assert!(bgx_adapter_v2_validator::video_target_keyframes::validate_frame_index(&cycle).is_err());
+    assert!(
+        bgx_adapter_v2_validator::video_target_keyframes::validate_frame_index(&cycle).is_err()
+    );
     let mut dangling = index.clone();
     dangling["pages"][0]["nextCursor"] = serde_json::json!("missing");
-    assert!(bgx_adapter_v2_validator::video_target_keyframes::validate_frame_index(&dangling).is_err());
+    assert!(
+        bgx_adapter_v2_validator::video_target_keyframes::validate_frame_index(&dangling).is_err()
+    );
 }
 
 #[test]
@@ -149,7 +187,9 @@ fn canonical_request_digest_bytes_are_stable() {
     );
     let hex = bgx_adapter_v2_validator::video_target_keyframes::sha256_hex(canonical.as_bytes());
     assert_eq!(hex.len(), 64);
-    assert!(hex.chars().all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase()));
+    assert!(hex
+        .chars()
+        .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase()));
 }
 
 #[test]

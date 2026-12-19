@@ -39,7 +39,9 @@ fn limit() -> usize {
 }
 
 fn frame_limit() -> usize {
-    resource_policy()["limits"]["maxFrameBytes"].as_u64().unwrap() as usize
+    resource_policy()["limits"]["maxFrameBytes"]
+        .as_u64()
+        .unwrap() as usize
 }
 
 fn checkpoint_limit(value: &Value) -> usize {
@@ -201,13 +203,23 @@ impl SqliteFixtureRows {
     }
     /// Opens an existing marked fixture without creating or updating any checkpoint data.
     pub fn open_read_only(workspace: &DevelopmentWorkspace) -> Result<Self> {
-        DevelopmentWorkspace::open(workspace.root()).map_err(|_| fail("PERMISSION_DENIED", "Invalid development workspace"))?;
+        DevelopmentWorkspace::open(workspace.root())
+            .map_err(|_| fail("PERMISSION_DENIED", "Invalid development workspace"))?;
         let path = workspace.root().join("checkpoint-fixtures.sqlite");
         if path.canonicalize().ok().as_ref() != Some(&path) || !path.is_file() {
-            return Err(fail("PERMISSION_DENIED", "Original checkpoint fixture is missing or redirected"));
+            return Err(fail(
+                "PERMISSION_DENIED",
+                "Original checkpoint fixture is missing or redirected",
+            ));
         }
-        let connection = Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX).map_err(storage)?;
-        connection.execute_batch("PRAGMA trusted_schema=OFF;").map_err(storage)?;
+        let connection = Connection::open_with_flags(
+            &path,
+            OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX,
+        )
+        .map_err(storage)?;
+        connection
+            .execute_batch("PRAGMA trusted_schema=OFF;")
+            .map_err(storage)?;
         Self::checked(connection)
     }
     fn checked(connection: Connection) -> Result<Self> {
@@ -282,7 +294,10 @@ pub struct CheckpointStore {
 impl CheckpointStore {
     /// Development fixture store in the marked workspace.
     pub fn open(workspace: &DevelopmentWorkspace, policy: SnapshotPolicy) -> Result<Self> {
-        Ok(Self::with_rows(Box::new(SqliteFixtureRows::open(workspace)?), policy))
+        Ok(Self::with_rows(
+            Box::new(SqliteFixtureRows::open(workspace)?),
+            policy,
+        ))
     }
     /// Same rules over an embedding host's own durable rows (e.g. a product task table).
     pub fn with_rows(rows: Box<dyn CheckpointRows>, policy: SnapshotPolicy) -> Self {
@@ -301,7 +316,10 @@ impl CheckpointStore {
         let checkpoint: Value = serde_json::from_slice(&a)
             .map_err(|_| fail("INVALID_INPUT", "Stored checkpoint JSON is corrupt"))?;
         if a.len() > checkpoint_limit(&checkpoint) {
-            return Err(fail("BUDGET_EXCEEDED", "Stored checkpoint exceeds its protocol byte budget"));
+            return Err(fail(
+                "BUDGET_EXCEEDED",
+                "Stored checkpoint exceeds its protocol byte budget",
+            ));
         }
         let frozen: Value = serde_json::from_slice(&b)
             .map_err(|_| fail("INVALID_INPUT", "Frozen request JSON is corrupt"))?;
@@ -382,26 +400,55 @@ pub(crate) fn validate(value: &Value) -> Result<()> {
         .map_err(|_| fail("INVALID_INPUT", "Checkpoint differs from public schema"))?;
     decimal_u64(value["revision"].as_str().unwrap())
         .map_err(|_| fail("INVALID_INPUT", "Checkpoint revision is outside u64"))?;
-    let mut ids=std::collections::BTreeSet::new();
-    if value["mediaIdentities"].as_array().unwrap().iter().any(|id|!ids.insert(id["id"].as_str().unwrap())){return Err(fail("INVALID_INPUT","Checkpoint media identity is duplicated"));}
+    let mut ids = std::collections::BTreeSet::new();
+    if value["mediaIdentities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|id| !ids.insert(id["id"].as_str().unwrap()))
+    {
+        return Err(fail(
+            "INVALID_INPUT",
+            "Checkpoint media identity is duplicated",
+        ));
+    }
     let result = &value["result"];
     if let Some(resolution) = value.get("resolution") {
-        let valid_resolution = matches!((value["state"].as_str(), resolution["outcome"].as_str()),
+        let valid_resolution = matches!(
+            (value["state"].as_str(), resolution["outcome"].as_str()),
             (Some("rejected"), Some("rejected"))
-            | (Some("acceptance_unknown" | "accepted" | "terminal"), Some("unresolved")))
-            || (value["state"] == "terminal" && resolution["outcome"] == "completed" && result["kind"] == "completed" && value["resumeToken"].is_null())
-            || (value["state"] == "rejected" && resolution["outcome"] == "unresolved" && value.get("submissionRejection").is_some());
+                | (
+                    Some("acceptance_unknown" | "accepted" | "terminal"),
+                    Some("unresolved")
+                )
+        ) || (value["state"] == "terminal"
+            && resolution["outcome"] == "completed"
+            && result["kind"] == "completed"
+            && value["resumeToken"].is_null())
+            || (value["state"] == "rejected"
+                && resolution["outcome"] == "unresolved"
+                && value.get("submissionRejection").is_some());
         if resolution["requestId"] != value["requestId"]
             || resolution["requestDigest"] != value["requestDigest"]
-            || !valid_resolution {
-            return Err(fail("INVALID_INPUT", "Resolution and checkpoint identity or state disagree"));
+            || !valid_resolution
+        {
+            return Err(fail(
+                "INVALID_INPUT",
+                "Resolution and checkpoint identity or state disagree",
+            ));
         }
     }
     if let Some(rejection) = value.get("submissionRejection") {
-        if value["state"] != "rejected" || rejection["requestId"] != value["requestId"]
+        if value["state"] != "rejected"
+            || rejection["requestId"] != value["requestId"]
             || rejection["requestDigest"] != value["requestDigest"]
-            || !serde_json::from_str::<Value>(rejection["evidenceJson"].as_str().unwrap()).is_ok_and(|v| v.is_object()) {
-            return Err(fail("INVALID_INPUT", "Submission rejection differs from its original request"));
+            || !serde_json::from_str::<Value>(rejection["evidenceJson"].as_str().unwrap())
+                .is_ok_and(|v| v.is_object())
+        {
+            return Err(fail(
+                "INVALID_INPUT",
+                "Submission rejection differs from its original request",
+            ));
         }
     }
     let terminal = result["kind"] == "completed"
@@ -414,8 +461,11 @@ pub(crate) fn validate(value: &Value) -> Result<()> {
             value["vendorTaskId"].is_null() && value["resumeToken"].is_null() && result.is_null()
         }
         "rejected" => {
-            (value["resolution"]["outcome"] == "rejected" || value.get("submissionRejection").is_some())
-                && value["vendorTaskId"].is_null() && value["resumeToken"].is_null() && result.is_null()
+            (value["resolution"]["outcome"] == "rejected"
+                || value.get("submissionRejection").is_some())
+                && value["vendorTaskId"].is_null()
+                && value["resumeToken"].is_null()
+                && result.is_null()
         }
         "accepted" => {
             !terminal
@@ -469,9 +519,21 @@ mod tests {
         let mut value = serde_json::json!({"capabilityKey":"text.generate","state":"terminal",
             "result":{"kind":"completed","data":{"text":"x".repeat(limit())}}});
         let policy = SnapshotPolicy::new(vec![]).unwrap();
-        assert!(policy.encode(&value, checkpoint_limit(&value)).unwrap().len() > limit());
+        assert!(
+            policy
+                .encode(&value, checkpoint_limit(&value))
+                .unwrap()
+                .len()
+                > limit()
+        );
         value["state"] = "prepared".into();
-        assert_eq!(policy.encode(&value, checkpoint_limit(&value)).unwrap_err().code, "BUDGET_EXCEEDED");
+        assert_eq!(
+            policy
+                .encode(&value, checkpoint_limit(&value))
+                .unwrap_err()
+                .code,
+            "BUDGET_EXCEEDED"
+        );
     }
 
     #[test]
@@ -485,6 +547,9 @@ mod tests {
         assert_eq!(corrupt.read("r", "r").unwrap_err().code, "INVALID_INPUT");
         let off_schema = store(br#"{"requestId":"r","revision":"1"}"#.to_vec());
         assert_eq!(off_schema.read("r", "r").unwrap_err().code, "INVALID_INPUT");
-        assert_eq!(off_schema.read("a", "r").unwrap_err().code, "PERMISSION_DENIED");
+        assert_eq!(
+            off_schema.read("a", "r").unwrap_err().code,
+            "PERMISSION_DENIED"
+        );
     }
 }

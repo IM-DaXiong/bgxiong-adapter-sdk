@@ -78,7 +78,13 @@ fn lock<T>(m: &Mutex<T>) -> Result<std::sync::MutexGuard<'_, T>> {
 fn cv(e: bgx_adapter_v2_validator::ContractError) -> CheckpointError {
     CheckpointError {
         code: e.code.into(),
-        message: Box::leak(format!("Public contract validation failed: {} ({})", e.reason, e.path).into_boxed_str()),
+        message: Box::leak(
+            format!(
+                "Public contract validation failed: {} ({})",
+                e.reason, e.path
+            )
+            .into_boxed_str(),
+        ),
     }
 }
 fn check_control(control: &Control) -> Result<()> {
@@ -89,7 +95,10 @@ fn check_control(control: &Control) -> Result<()> {
         .effective_deadline()
         .is_some_and(|at| std::time::Instant::now() >= at)
     {
-        return Err(fail("TIMEOUT", "Local preparation timed out before any network operation"));
+        return Err(fail(
+            "TIMEOUT",
+            "Local preparation timed out before any network operation",
+        ));
     }
     Ok(())
 }
@@ -253,12 +262,21 @@ impl ReferenceHost {
         self
     }
     /// Trusted embedding-host permission; never supplied by the guest or frozen request.
-    pub fn with_managed_recovery_route(mut self, route: crate::managed_route::ManagedRecoveryRoute) -> Self {
+    pub fn with_managed_recovery_route(
+        mut self,
+        route: crate::managed_route::ManagedRecoveryRoute,
+    ) -> Self {
         self.managed_recovery_route = Some(route);
         self
     }
-    pub fn with_imported_query(mut self, query: crate::imported_query::ImportedQuery) -> Result<Self> {
-        query.validate_original(self.inner.package.verified().identity(), &self.inner.binding)?;
+    pub fn with_imported_query(
+        mut self,
+        query: crate::imported_query::ImportedQuery,
+    ) -> Result<Self> {
+        query.validate_original(
+            self.inner.package.verified().identity(),
+            &self.inner.binding,
+        )?;
         self.inner.snapshot.check(&query.original_checkpoint)?;
         self.inner.snapshot.check(&query.original_frozen)?;
         self.inner.snapshot.check(&encode(&query.review))?;
@@ -270,7 +288,12 @@ impl ReferenceHost {
     }
     pub fn supports_synchronous_http_wait(&self) -> bool {
         self.inner.profile.is_none()
-            && self.inner.package.verified().enabled_features().contains(crate::http::SYNCHRONOUS_WAIT_FEATURE)
+            && self
+                .inner
+                .package
+                .verified()
+                .enabled_features()
+                .contains(crate::http::SYNCHRONOUS_WAIT_FEATURE)
     }
     pub fn scope(&self, request_id: &str) -> LeaseScope {
         LeaseScope {
@@ -386,15 +409,24 @@ impl ReferenceHost {
             control.track_text_stream_progress();
         }
         if self.imported_query.is_some()
-            && (self.managed_recovery_route.is_some() || !matches!(i["operation"].as_str(), Some("capabilities" | "query")))
+            && (self.managed_recovery_route.is_some()
+                || !matches!(i["operation"].as_str(), Some("capabilities" | "query")))
         {
-            return Err(fail("PERMISSION_DENIED", "Reviewed original task authorizes discovery and query only"));
+            return Err(fail(
+                "PERMISSION_DENIED",
+                "Reviewed original task authorizes discovery and query only",
+            ));
         }
         if self.managed_recovery_route.is_some() && i["operation"] != "capabilities" {
-            let payload: Value = serde_json::from_str(i["payloadJson"].as_str().unwrap()).map_err(|_|fail("INVALID_INPUT","Invalid route payload"))?;
+            let payload: Value = serde_json::from_str(i["payloadJson"].as_str().unwrap())
+                .map_err(|_| fail("INVALID_INPUT", "Invalid route payload"))?;
             if !matches!(i["operation"].as_str(), Some("query" | "cancel"))
-                && !(i["operation"] == "probe" && payload["kind"] == "submission_resolution") {
-                return Err(fail("PERMISSION_DENIED","Managed recovery route cannot authorize a new submission or other operation"));
+                && !(i["operation"] == "probe" && payload["kind"] == "submission_resolution")
+            {
+                return Err(fail(
+                    "PERMISSION_DENIED",
+                    "Managed recovery route cannot authorize a new submission or other operation",
+                ));
             }
         }
         let scope = self.scope(i["requestId"].as_str().unwrap());
@@ -596,7 +628,11 @@ impl Inner {
             .iter()
             .map(|v| v.as_str().unwrap().to_owned())
             .collect();
-        if features != bgx_adapter_v2_validator::package::invocation_features(self.package.verified().enabled_features()) {
+        if features
+            != bgx_adapter_v2_validator::package::invocation_features(
+                self.package.verified().enabled_features(),
+            )
+        {
             return Err(fail(
                 "UNSUPPORTED_FEATURE",
                 "Invocation must use the exact negotiated feature set",
@@ -624,34 +660,86 @@ impl Inner {
             }
             "probe" => {
                 if bgx_adapter_v2_validator::submission_resolution::is_kind(&payload) {
-                    let root = root_id.ok_or_else(|| fail("INVALID_INPUT", "Submission probe requires its original checkpoint"))?;
-                    let session = Session::recover(&*lock(&self.checkpoints)?, root, self.package.verified(), &self.binding, &self.config.configuration_ref)?;
-                    if payload != session.submission_probe_request(payload["kind"].as_str().unwrap())? {
-                        return Err(fail("CHECKPOINT_CONFLICT", "Submission probe differs from original request, revision or scope"));
+                    let root = root_id.ok_or_else(|| {
+                        fail(
+                            "INVALID_INPUT",
+                            "Submission probe requires its original checkpoint",
+                        )
+                    })?;
+                    let session = Session::recover(
+                        &*lock(&self.checkpoints)?,
+                        root,
+                        self.package.verified(),
+                        &self.binding,
+                        &self.config.configuration_ref,
+                    )?;
+                    if payload
+                        != session.submission_probe_request(payload["kind"].as_str().unwrap())?
+                    {
+                        return Err(fail(
+                            "CHECKPOINT_CONFLICT",
+                            "Submission probe differs from original request, revision or scope",
+                        ));
                     }
                     prepared.root_id = Some(root.into());
                     prepared.session = Some(Arc::new(Mutex::new(session)));
                     return Ok(prepared);
                 }
-                if root_id.is_some() { return Err(fail("INVALID_INPUT", "This probe cannot access a task checkpoint")); }
+                if root_id.is_some() {
+                    return Err(fail(
+                        "INVALID_INPUT",
+                        "This probe cannot access a task checkpoint",
+                    ));
+                }
                 if payload["kind"] == bgx_adapter_v2_validator::form_options::KIND {
-                    let selected = reference.ok_or_else(|| fail("INVALID_INPUT","Form options require a selected operation"))?;
-                    bgx_adapter_v2_validator::form_options::selected_operation(&*lock(&self.catalog)?, selected, &self.binding, self.package.verified(), &payload).map_err(cv)?;
+                    let selected = reference.ok_or_else(|| {
+                        fail("INVALID_INPUT", "Form options require a selected operation")
+                    })?;
+                    bgx_adapter_v2_validator::form_options::selected_operation(
+                        &*lock(&self.catalog)?,
+                        selected,
+                        &self.binding,
+                        self.package.verified(),
+                        &payload,
+                    )
+                    .map_err(cv)?;
                 } else if payload["kind"] == bgx_adapter_v2_validator::model_catalog::KIND {
                     bgx_adapter_v2_validator::model_catalog::validate_probe_request(
-                        &*lock(&self.contracts)?, &self.binding, self.package.verified(), &payload,
-                    ).map_err(cv)?;
+                        &*lock(&self.contracts)?,
+                        &self.binding,
+                        self.package.verified(),
+                        &payload,
+                    )
+                    .map_err(cv)?;
                 } else if bgx_adapter_v2_validator::operation_input::is_probe(&payload) {
-                    let selected = reference.ok_or_else(|| fail("INVALID_INPUT", "Preflight requires an explicit capability reference"))?;
+                    let selected = reference.ok_or_else(|| {
+                        fail(
+                            "INVALID_INPUT",
+                            "Preflight requires an explicit capability reference",
+                        )
+                    })?;
                     bgx_adapter_v2_validator::operation_input::validate_request(
-                        &*lock(&self.catalog)?, selected, &self.binding, &payload,
-                    ).map_err(cv)?;
+                        &*lock(&self.catalog)?,
+                        selected,
+                        &self.binding,
+                        &payload,
+                    )
+                    .map_err(cv)?;
                 } else if payload["kind"] == "operation_preflight" {
-                    let selected = reference.ok_or_else(|| fail("INVALID_INPUT", "Operation preflight requires an explicit capability reference"))?;
+                    let selected = reference.ok_or_else(|| {
+                        fail(
+                            "INVALID_INPUT",
+                            "Operation preflight requires an explicit capability reference",
+                        )
+                    })?;
                     bgx_adapter_v2_validator::operation_preflight::validate_request(
-                        &*lock(&self.catalog)?, selected, &self.binding,
-                        self.package.verified(), &payload,
-                    ).map_err(cv)?;
+                        &*lock(&self.catalog)?,
+                        selected,
+                        &self.binding,
+                        self.package.verified(),
+                        &payload,
+                    )
+                    .map_err(cv)?;
                 }
                 if payload["kind"] == "connectivity"
                     && payload["configuration"] != *self.binding.configuration()
@@ -724,7 +812,13 @@ impl Inner {
                 }
                 validate_host_media(&context, &facts).map_err(cv)?;
                 if bgx_adapter_v2_validator::operation_input::uses_profile(context.operation()) {
-                    config::verify_preparation(&self.config, selected, &payload, &facts, &self.snapshot)?;
+                    config::verify_preparation(
+                        &self.config,
+                        selected,
+                        &payload,
+                        &facts,
+                        &self.snapshot,
+                    )?;
                 }
                 let mut store = lock(&self.checkpoints)?;
                 let session = Session::prepare(
@@ -750,7 +844,14 @@ impl Inner {
                 })?;
                 if let Some(imported) = imported_query {
                     let catalog = lock(&self.catalog)?;
-                    let context = imported.prepare(self.package.verified(), &self.binding, &catalog, root, &i["capabilitySlot"], &payload)?;
+                    let context = imported.prepare(
+                        self.package.verified(),
+                        &self.binding,
+                        &catalog,
+                        root,
+                        &i["capabilitySlot"],
+                        &payload,
+                    )?;
                     prepared.context = Some(Arc::new(context));
                     return Ok(prepared);
                 }
@@ -887,29 +988,67 @@ impl Inner {
                 let payload: Value = serde_json::from_str(i["payloadJson"].as_str().unwrap())
                     .map_err(|_| fail("INVALID_INPUT", "Invalid probe payload"))?;
                 if payload["kind"] == bgx_adapter_v2_validator::form_options::KIND {
-                    let selected = reference.ok_or_else(|| fail("INVALID_INPUT","Form options require a selected operation"))?;
-                    let op = bgx_adapter_v2_validator::form_options::selected_operation(&*lock(&self.catalog)?, selected, &self.binding, self.package.verified(), &payload).map_err(cv)?;
-                    bgx_adapter_v2_validator::form_options::validate_fields(&op, &data).map_err(cv)?;
+                    let selected = reference.ok_or_else(|| {
+                        fail("INVALID_INPUT", "Form options require a selected operation")
+                    })?;
+                    let op = bgx_adapter_v2_validator::form_options::selected_operation(
+                        &*lock(&self.catalog)?,
+                        selected,
+                        &self.binding,
+                        self.package.verified(),
+                        &payload,
+                    )
+                    .map_err(cv)?;
+                    bgx_adapter_v2_validator::form_options::validate_fields(&op, &data)
+                        .map_err(cv)?;
                     return Ok(None);
                 }
                 if payload["kind"] == bgx_adapter_v2_validator::model_catalog::KIND {
-                    let (_, op, reg) = bgx_adapter_v2_validator::model_catalog::validate_probe_request(
-                        &*lock(&self.contracts)?, &self.binding, self.package.verified(), &payload,
-                    ).map_err(cv)?;
-                    bgx_adapter_v2_validator::model_catalog::validate_probe_result(&op, &reg, &data).map_err(cv)?;
+                    let (_, op, reg) =
+                        bgx_adapter_v2_validator::model_catalog::validate_probe_request(
+                            &*lock(&self.contracts)?,
+                            &self.binding,
+                            self.package.verified(),
+                            &payload,
+                        )
+                        .map_err(cv)?;
+                    bgx_adapter_v2_validator::model_catalog::validate_probe_result(
+                        &op, &reg, &data,
+                    )
+                    .map_err(cv)?;
                     return Ok(None);
                 }
                 if bgx_adapter_v2_validator::operation_input::is_probe(&payload) {
-                    if let Some(preparation) = bgx_adapter_v2_validator::operation_input::seal_result(&payload, &data).map_err(cv)? {
-                        config::save_preparation(&self.config, &payload, &preparation, &self.snapshot)?;
+                    if let Some(preparation) =
+                        bgx_adapter_v2_validator::operation_input::seal_result(&payload, &data)
+                            .map_err(cv)?
+                    {
+                        config::save_preparation(
+                            &self.config,
+                            &payload,
+                            &preparation,
+                            &self.snapshot,
+                        )?;
                     }
                     return Ok(None);
                 }
-                if bgx_adapter_v2_validator::operation_input::metadata_only_probe(&payload) { return Ok(None); }
+                if bgx_adapter_v2_validator::operation_input::metadata_only_probe(&payload) {
+                    return Ok(None);
+                }
                 if bgx_adapter_v2_validator::submission_resolution::is_kind(&payload) {
                     if payload["kind"] == "submission_resolution" {
-                        lock(session.ok_or_else(||fail("INVALID_INPUT","Resolution session missing"))?)?.apply_submission_resolution(
-                            &mut *lock(&self.checkpoints)?, &payload, &data, &mut *lock(&self.media)?, scope, control,
+                        lock(
+                            session.ok_or_else(|| {
+                                fail("INVALID_INPUT", "Resolution session missing")
+                            })?,
+                        )?
+                        .apply_submission_resolution(
+                            &mut *lock(&self.checkpoints)?,
+                            &payload,
+                            &data,
+                            &mut *lock(&self.media)?,
+                            scope,
+                            control,
                         )?;
                     }
                     return Ok(None);
@@ -1199,9 +1338,11 @@ struct ObservedKernel {
     observer: Option<Arc<dyn PortObserver>>,
 }
 impl ManagedHost for ObservedKernel {
-    fn read_media<'a>(&'a mut self, read: bgx_adapter_v2_ports::wire::HostPortCallV2Branch5, control: &'a Control)
-        -> Pin<Box<dyn Future<Output = std::result::Result<Vec<u8>, HostError>> + Send + 'a>>
-    {
+    fn read_media<'a>(
+        &'a mut self,
+        read: bgx_adapter_v2_ports::wire::HostPortCallV2Branch5,
+        control: &'a Control,
+    ) -> Pin<Box<dyn Future<Output = std::result::Result<Vec<u8>, HostError>> + Send + 'a>> {
         Box::pin(async move {
             let call = HostPortCallV2::V5(read);
             if self.observer.is_some() {
@@ -1211,7 +1352,9 @@ impl ManagedHost for ObservedKernel {
                     .map_err(|_| policy::error("INVALID_INPUT", "Invalid recorded media"));
             }
             let mut bytes = Vec::new();
-            self.kernel.dispatch_port(call, control, Some(&mut bytes)).await?;
+            self.kernel
+                .dispatch_port(call, control, Some(&mut bytes))
+                .await?;
             Ok(bytes)
         })
     }
@@ -1233,7 +1376,11 @@ impl ManagedHost for ObservedKernel {
         })
     }
 }
-fn local_prepare_timeout(synchronous_submit: bool, kind: &FaultKind, network_entered: bool) -> bool {
+fn local_prepare_timeout(
+    synchronous_submit: bool,
+    kind: &FaultKind,
+    network_entered: bool,
+) -> bool {
     synchronous_submit && *kind == FaultKind::Deadline && !network_entered
 }
 
@@ -1268,18 +1415,33 @@ impl ManagedHost for Kernel {
     }
 }
 impl Kernel {
-    fn dispatch_port<'a>(&'a mut self, mut call: HostPortCallV2, control: &'a Control, read: Option<&'a mut Vec<u8>>) -> PortFuture<'a> {
+    fn dispatch_port<'a>(
+        &'a mut self,
+        mut call: HostPortCallV2,
+        control: &'a Control,
+        read: Option<&'a mut Vec<u8>>,
+    ) -> PortFuture<'a> {
         Box::pin(async move {
             let chunk = match &mut call {
                 HostPortCallV2::V7(write) => Some(std::mem::take(&mut write.args.bytes)),
                 _ => None,
             };
             let mut call = encode(&call);
-            if call["method"] == "host-stream.emit-event" && call["args"]["event"]["type"] == "usage" {
+            if call["method"] == "host-stream.emit-event"
+                && call["args"]["event"]["type"] == "usage"
+            {
                 let event = &mut call["args"]["event"];
-                if serde_json::to_vec(event).map_err(|_| policy::error("INVALID_INPUT", "Invalid usage event"))?.len()
-                    > resource_policy()["limits"]["maxEventQueueBytes"].as_u64().unwrap() as usize {
-                    return Err(policy::error("BUDGET_EXCEEDED", "Usage event exceeds event budget"));
+                if serde_json::to_vec(event)
+                    .map_err(|_| policy::error("INVALID_INPUT", "Invalid usage event"))?
+                    .len()
+                    > resource_policy()["limits"]["maxEventQueueBytes"]
+                        .as_u64()
+                        .unwrap() as usize
+                {
+                    return Err(policy::error(
+                        "BUDGET_EXCEEDED",
+                        "Usage event exceeds event budget",
+                    ));
                 }
                 self.publisher.normalize_event_usage(event);
             }
@@ -1292,290 +1454,325 @@ impl Kernel {
             // Unknown dependencies must report blocked; content analysis is a
             // separate explicit operation. Only diagnostic logging is allowed.
             if self.form_options && !bgx_adapter_v2_ports::wire::form_options_port_allowed(&call) {
-                return Err(policy::error("UNSUPPORTED_FEATURE", "Form options may only read buffered HTTP metadata"));
+                return Err(policy::error(
+                    "UNSUPPORTED_FEATURE",
+                    "Form options may only read buffered HTTP metadata",
+                ));
             }
-            if self.model_catalog && !bgx_adapter_v2_ports::wire::model_catalog_port_allowed(&call) {
-                return Err(policy::error("UNSUPPORTED_FEATURE", "Model catalog probe may only perform bounded read-only HTTP GET"));
+            if self.model_catalog && !bgx_adapter_v2_ports::wire::model_catalog_port_allowed(&call)
+            {
+                return Err(policy::error(
+                    "UNSUPPORTED_FEATURE",
+                    "Model catalog probe may only perform bounded read-only HTTP GET",
+                ));
             }
             if self.metadata_only && method != "host-log.log" {
-                return Err(policy::error("UNSUPPORTED_FEATURE", "Metadata-only preflight cannot access execution ports"));
+                return Err(policy::error(
+                    "UNSUPPORTED_FEATURE",
+                    "Metadata-only preflight cannot access execution ports",
+                ));
             }
             let outcome: std::result::Result<Value, HostError> = async {
-            let access = self.http.media.clone();
-            let a = args.clone();
-            let c = control.clone();
-            // Record managed network entry before awaiting any IO, including failed calls.
-            if method.starts_with("host-http.") || method.starts_with("host-http-stream.")
-                || method.starts_with("host-websocket.")
-            {
-                self.network_entered.store(true, Ordering::Release);
-            }
-            let result = match method {
-                "host-http.execute" => encode(
-                    &self
-                        .http
-                        .execute(
-                            &serde_json::from_value(args["plan"].clone())
-                                .map_err(|_| policy::error("INVALID_INPUT", "Invalid HTTP plan"))?,
-                            args["credential"].as_str(),
-                            control,
-                        )
-                        .await?,
-                ),
-                "host-http-stream.open" => encode(
-                    &self
-                        .streams
-                        .open(
-                            &serde_json::from_value(args["plan"].clone()).map_err(|_| {
-                                policy::error("INVALID_INPUT", "Invalid stream plan")
-                            })?,
-                            args["credential"].as_str(),
-                            control,
-                        )
-                        .await?,
-                ),
-                "host-http-stream.read" => encode(
-                    &self
-                        .streams
-                        .read(
-                            &self.scope,
-                            args["streamId"].as_str().unwrap(),
-                            args["maxBytes"].as_u64().unwrap() as usize,
-                            control,
-                        )
-                        .await?,
-                ),
-                "host-http-stream.close" => {
-                    self.streams
-                        .close(&self.scope, args["streamId"].as_str().unwrap())?;
-                    Value::Null
+                let access = self.http.media.clone();
+                let a = args.clone();
+                let c = control.clone();
+                // Record managed network entry before awaiting any IO, including failed calls.
+                if method.starts_with("host-http.")
+                    || method.starts_with("host-http-stream.")
+                    || method.starts_with("host-websocket.")
+                {
+                    self.network_entered.store(true, Ordering::Release);
                 }
-                "host-websocket.open" => self.sockets.open(args, control).await?,
-                "host-websocket.read" => {
-                    self.sockets.read(args["socketId"].as_str().unwrap(), args["timeoutMs"].as_u64().unwrap(), control).await?
-                }
-                "host-websocket.write" => {
-                    self.sockets.write(args["socketId"].as_str().unwrap(), &args["message"], control).await?;
-                    Value::Null
-                }
-                "host-websocket.close" => {
-                    self.sockets.close(args["socketId"].as_str().unwrap(), control).await?;
-                    Value::Null
-                }
-                "host-media.info" => {
-                    access
-                        .run(move |b, s| Ok(encode(&b.info(s, a["handle"].as_str().unwrap())?)))
-                        .await?
-                }
-                "host-media.read" => {
-                    let bytes = access
-                        .run(move |b, s| {
-                            b.read(
-                                s,
-                                a["handle"].as_str().unwrap(),
-                                decimal_u64(a["offset"].as_str().unwrap()).map_err(|_| {
-                                    policy::error("INVALID_INPUT", "Media offset exceeds u64")
+                let result = match method {
+                    "host-http.execute" => encode(
+                        &self
+                            .http
+                            .execute(
+                                &serde_json::from_value(args["plan"].clone()).map_err(|_| {
+                                    policy::error("INVALID_INPUT", "Invalid HTTP plan")
                                 })?,
-                                a["maxBytes"].as_u64().unwrap() as usize,
-                                &c,
+                                args["credential"].as_str(),
+                                control,
                             )
-                        })
-                        .await?;
-                    if let Some(dest) = read {
-                        *dest = bytes;
-                        json!([])
-                    } else {
-                        encode(&bytes)
+                            .await?,
+                    ),
+                    "host-http-stream.open" => encode(
+                        &self
+                            .streams
+                            .open(
+                                &serde_json::from_value(args["plan"].clone()).map_err(|_| {
+                                    policy::error("INVALID_INPUT", "Invalid stream plan")
+                                })?,
+                                args["credential"].as_str(),
+                                control,
+                            )
+                            .await?,
+                    ),
+                    "host-http-stream.read" => encode(
+                        &self
+                            .streams
+                            .read(
+                                &self.scope,
+                                args["streamId"].as_str().unwrap(),
+                                args["maxBytes"].as_u64().unwrap() as usize,
+                                control,
+                            )
+                            .await?,
+                    ),
+                    "host-http-stream.close" => {
+                        self.streams
+                            .close(&self.scope, args["streamId"].as_str().unwrap())?;
+                        Value::Null
                     }
-                }
-                "host-media.create" => {
-                    access
-                        .run(move |b, s| {
-                            check_control(&c).map_err(host_error)?;
-                            Ok(encode(&b.create(
-                                s,
-                                a["kind"].as_str().unwrap(),
-                                a["mimeHint"].as_str().unwrap(),
-                            )?))
-                        })
-                        .await?
-                }
-                "host-media.write" => {
-                    access
-                        .run(move |b, s| {
-                            let bytes = chunk.ok_or_else(|| policy::error("INVALID_INPUT", "Missing media bytes"))?;
-                            b.write(s, a["handle"].as_str().unwrap(), &bytes, &c)?;
-                            Ok(Value::Null)
-                        })
-                        .await?
-                }
-                "host-media.finish" => {
-                    access
-                        .run(move |b, s| {
-                            b.finish(s, a["handle"].as_str().unwrap(), &c)?;
-                            Ok(Value::Null)
-                        })
-                        .await?
-                }
-                "host-media.release" => {
-                    access
-                        .run(move |b, s| {
-                            b.release(s, a["handle"].as_str().unwrap())?;
-                            Ok(Value::Null)
-                        })
-                        .await?
-                }
-                "host-credential.capabilities" => encode(
-                    &self
-                        .http
-                        .credentials
-                        .lock()
-                        .map_err(|_| policy::error("INTERNAL_ERROR", "Credential lock failed"))?
-                        .capabilities(&self.http.policy, args["handle"].as_str().unwrap())?,
-                ),
-                "host-credential.sign" => encode(
-                    &self
-                        .http
-                        .credentials
-                        .lock()
-                        .map_err(|_| policy::error("INTERNAL_ERROR", "Credential lock failed"))?
-                        .sign(
-                            &self.http.policy,
-                            args["handle"].as_str().unwrap(),
-                            args["specJson"].as_str().unwrap(),
-                        )?,
-                ),
-                "host-state.get" => encode(
-                    &lock(&self.inner.state)
-                        .map_err(host_error)?
-                        .get(args["key"].as_str().unwrap())
-                        .cloned(),
-                ),
-                "host-state.put" => {
-                    self.inner.snapshot.check(args).map_err(host_error)?;
-                    let mut state = lock(&self.inner.state).map_err(host_error)?;
-                    let mut next = state.clone();
-                    next.insert(
-                        args["key"].as_str().unwrap().into(),
-                        args["value"].as_str().unwrap().into(),
-                    );
-                    let bytes = serde_json::to_vec(&next).unwrap().len() as u64;
-                    if bytes
-                        > self.inner.package.verified().manifest()["requestedCapabilities"]
-                            ["stateBytes"]
-                            .as_u64()
-                            .unwrap()
-                        || bytes
-                            > resource_policy()["limits"]["maxStateBytes"]
-                                .as_u64()
-                                .unwrap()
-                    {
-                        return Err(policy::error(
-                            "BUDGET_EXCEEDED",
-                            "Scoped state exceeds declared/public byte budget",
-                        ));
+                    "host-websocket.open" => self.sockets.open(args, control).await?,
+                    "host-websocket.read" => {
+                        self.sockets
+                            .read(
+                                args["socketId"].as_str().unwrap(),
+                                args["timeoutMs"].as_u64().unwrap(),
+                                control,
+                            )
+                            .await?
                     }
-                    *state = next;
-                    Value::Null
-                }
-                "host-log.log" => {
-                    let mut value = args.clone();
-                    {
-                        let vault = self.http.credentials.lock().map_err(|_| {
-                            policy::error("INTERNAL_ERROR", "Credential log lock failed")
-                        })?;
-                        for k in ["code", "message"] {
-                            value[k] = json!(vault.redact(value[k].as_str().unwrap()));
+                    "host-websocket.write" => {
+                        self.sockets
+                            .write(
+                                args["socketId"].as_str().unwrap(),
+                                &args["message"],
+                                control,
+                            )
+                            .await?;
+                        Value::Null
+                    }
+                    "host-websocket.close" => {
+                        self.sockets
+                            .close(args["socketId"].as_str().unwrap(), control)
+                            .await?;
+                        Value::Null
+                    }
+                    "host-media.info" => {
+                        access
+                            .run(move |b, s| Ok(encode(&b.info(s, a["handle"].as_str().unwrap())?)))
+                            .await?
+                    }
+                    "host-media.read" => {
+                        let bytes = access
+                            .run(move |b, s| {
+                                b.read(
+                                    s,
+                                    a["handle"].as_str().unwrap(),
+                                    decimal_u64(a["offset"].as_str().unwrap()).map_err(|_| {
+                                        policy::error("INVALID_INPUT", "Media offset exceeds u64")
+                                    })?,
+                                    a["maxBytes"].as_u64().unwrap() as usize,
+                                    &c,
+                                )
+                            })
+                            .await?;
+                        if let Some(dest) = read {
+                            *dest = bytes;
+                            json!([])
+                        } else {
+                            encode(&bytes)
                         }
                     }
-                    if serde_json::to_vec(&value).unwrap().len() as u64
-                        > resource_policy()["limits"]["maxDiagnosticBytes"]
-                            .as_u64()
-                            .unwrap()
-                    {
-                        return Err(policy::error(
-                            "BUDGET_EXCEEDED",
-                            "Guest diagnostic exceeds public byte budget",
-                        ));
+                    "host-media.create" => {
+                        access
+                            .run(move |b, s| {
+                                check_control(&c).map_err(host_error)?;
+                                Ok(encode(&b.create(
+                                    s,
+                                    a["kind"].as_str().unwrap(),
+                                    a["mimeHint"].as_str().unwrap(),
+                                )?))
+                            })
+                            .await?
                     }
-                    self.trace
-                        .emit(
-                            json!({"stage":"guest_log","entry":value}),
-                            self.inner.snapshot.clone(),
-                        )
+                    "host-media.write" => {
+                        access
+                            .run(move |b, s| {
+                                let bytes = chunk.ok_or_else(|| {
+                                    policy::error("INVALID_INPUT", "Missing media bytes")
+                                })?;
+                                b.write(s, a["handle"].as_str().unwrap(), &bytes, &c)?;
+                                Ok(Value::Null)
+                            })
+                            .await?
+                    }
+                    "host-media.finish" => {
+                        access
+                            .run(move |b, s| {
+                                b.finish(s, a["handle"].as_str().unwrap(), &c)?;
+                                Ok(Value::Null)
+                            })
+                            .await?
+                    }
+                    "host-media.release" => {
+                        access
+                            .run(move |b, s| {
+                                b.release(s, a["handle"].as_str().unwrap())?;
+                                Ok(Value::Null)
+                            })
+                            .await?
+                    }
+                    "host-credential.capabilities" => encode(
+                        &self
+                            .http
+                            .credentials
+                            .lock()
+                            .map_err(|_| policy::error("INTERNAL_ERROR", "Credential lock failed"))?
+                            .capabilities(&self.http.policy, args["handle"].as_str().unwrap())?,
+                    ),
+                    "host-credential.sign" => encode(
+                        &self
+                            .http
+                            .credentials
+                            .lock()
+                            .map_err(|_| policy::error("INTERNAL_ERROR", "Credential lock failed"))?
+                            .sign(
+                                &self.http.policy,
+                                args["handle"].as_str().unwrap(),
+                                args["specJson"].as_str().unwrap(),
+                            )?,
+                    ),
+                    "host-state.get" => encode(
+                        &lock(&self.inner.state)
+                            .map_err(host_error)?
+                            .get(args["key"].as_str().unwrap())
+                            .cloned(),
+                    ),
+                    "host-state.put" => {
+                        self.inner.snapshot.check(args).map_err(host_error)?;
+                        let mut state = lock(&self.inner.state).map_err(host_error)?;
+                        let mut next = state.clone();
+                        next.insert(
+                            args["key"].as_str().unwrap().into(),
+                            args["value"].as_str().unwrap().into(),
+                        );
+                        let bytes = serde_json::to_vec(&next).unwrap().len() as u64;
+                        if bytes
+                            > self.inner.package.verified().manifest()["requestedCapabilities"]
+                                ["stateBytes"]
+                                .as_u64()
+                                .unwrap()
+                            || bytes
+                                > resource_policy()["limits"]["maxStateBytes"]
+                                    .as_u64()
+                                    .unwrap()
+                        {
+                            return Err(policy::error(
+                                "BUDGET_EXCEEDED",
+                                "Scoped state exceeds declared/public byte budget",
+                            ));
+                        }
+                        *state = next;
+                        Value::Null
+                    }
+                    "host-log.log" => {
+                        let mut value = args.clone();
+                        {
+                            let vault = self.http.credentials.lock().map_err(|_| {
+                                policy::error("INTERNAL_ERROR", "Credential log lock failed")
+                            })?;
+                            for k in ["code", "message"] {
+                                value[k] = json!(vault.redact(value[k].as_str().unwrap()));
+                            }
+                        }
+                        if serde_json::to_vec(&value).unwrap().len() as u64
+                            > resource_policy()["limits"]["maxDiagnosticBytes"]
+                                .as_u64()
+                                .unwrap()
+                        {
+                            return Err(policy::error(
+                                "BUDGET_EXCEEDED",
+                                "Guest diagnostic exceeds public byte budget",
+                            ));
+                        }
+                        self.trace
+                            .emit(
+                                json!({"stage":"guest_log","entry":value}),
+                                self.inner.snapshot.clone(),
+                            )
+                            .await
+                            .map_err(host_error)?;
+                        Value::Null
+                    }
+                    "host-stream.emit-event" => {
+                        let facts = access.run(move |b, s| Ok(b.validation_context(s))).await?;
+                        self.publisher
+                            .emit(
+                                serde_json::from_value(args["event"].clone())
+                                    .map_err(|_| policy::error("INVALID_INPUT", "Invalid event"))?,
+                                Some(&facts),
+                                control,
+                            )
+                            .await?;
+                        Value::Null
+                    }
+                    "host-checkpoint.read" => {
+                        let root = self.root_id.clone().ok_or_else(|| {
+                            policy::error(
+                                "PERMISSION_DENIED",
+                                "This invocation has no request checkpoint",
+                            )
+                        })?;
+                        let store = self.inner.checkpoints.clone();
+                        let request = args["requestId"].as_str().unwrap().to_owned();
+                        blocking(move || {
+                            Ok(lock(&store)?
+                                .read(&root, &request)?
+                                .map(
+                                    |v| json!({"revision":v["revision"],"valueJson":v.to_string()}),
+                                )
+                                .unwrap_or(Value::Null))
+                        })
                         .await
-                        .map_err(host_error)?;
-                    Value::Null
-                }
-                "host-stream.emit-event" => {
-                    let facts = access.run(move |b, s| Ok(b.validation_context(s))).await?;
-                    self.publisher
-                        .emit(
-                            serde_json::from_value(args["event"].clone())
-                                .map_err(|_| policy::error("INVALID_INPUT", "Invalid event"))?,
-                            Some(&facts),
-                            control,
-                        )
-                        .await?;
-                    Value::Null
-                }
-                "host-checkpoint.read" => {
-                    let root = self.root_id.clone().ok_or_else(|| {
-                        policy::error(
-                            "PERMISSION_DENIED",
-                            "This invocation has no request checkpoint",
-                        )
-                    })?;
-                    let store = self.inner.checkpoints.clone();
-                    let request = args["requestId"].as_str().unwrap().to_owned();
-                    blocking(move || {
-                        Ok(lock(&store)?
-                            .read(&root, &request)?
-                            .map(|v| json!({"revision":v["revision"],"valueJson":v.to_string()}))
-                            .unwrap_or(Value::Null))
-                    })
-                    .await
-                    .map_err(host_error)?
-                }
-                "host-checkpoint.write" => {
-                    let session = self.session.clone().ok_or_else(|| {
-                        policy::error(
-                            "PERMISSION_DENIED",
-                            "This invocation has no request checkpoint",
-                        )
-                    })?;
-                    let context = self.context.clone().ok_or_else(|| {
-                        policy::error("PERMISSION_DENIED", "This invocation has no frozen context")
-                    })?;
-                    let store = self.inner.checkpoints.clone();
-                    let media = self.inner.media.clone();
-                    let scope = self.scope.clone();
-                    blocking(move || {
-                        let value: Value =
-                            serde_json::from_str(a["valueJson"].as_str().unwrap())
-                                .map_err(|_| fail("INVALID_INPUT", "Checkpoint JSON is invalid"))?;
-                        let media = lock(&media)?;
-                        let revision = lock(&session)?.write_with_media(
-                            &mut *lock(&store)?,
-                            a["requestId"].as_str().unwrap(),
-                            a["expectedRevision"].as_str().unwrap(),
-                            value,
-                            &context,
-                            &media,
-                            &scope,
-                        )?;
-                        Ok(json!({"revision":revision}))
-                    })
-                    .await
-                    .map_err(host_error)?
-                }
-                _ => return Err(policy::error("INVALID_INPUT", "Unknown managed host port")),
-            };
-            SchemaRegistry::validate_fixed_port_return(method, &result)
-                .map_err(cv)
-                .map_err(host_error)?;
-            Ok(result)
-            }.await;
+                        .map_err(host_error)?
+                    }
+                    "host-checkpoint.write" => {
+                        let session = self.session.clone().ok_or_else(|| {
+                            policy::error(
+                                "PERMISSION_DENIED",
+                                "This invocation has no request checkpoint",
+                            )
+                        })?;
+                        let context = self.context.clone().ok_or_else(|| {
+                            policy::error(
+                                "PERMISSION_DENIED",
+                                "This invocation has no frozen context",
+                            )
+                        })?;
+                        let store = self.inner.checkpoints.clone();
+                        let media = self.inner.media.clone();
+                        let scope = self.scope.clone();
+                        blocking(move || {
+                            let value: Value = serde_json::from_str(
+                                a["valueJson"].as_str().unwrap(),
+                            )
+                            .map_err(|_| fail("INVALID_INPUT", "Checkpoint JSON is invalid"))?;
+                            let media = lock(&media)?;
+                            let revision = lock(&session)?.write_with_media(
+                                &mut *lock(&store)?,
+                                a["requestId"].as_str().unwrap(),
+                                a["expectedRevision"].as_str().unwrap(),
+                                value,
+                                &context,
+                                &media,
+                                &scope,
+                            )?;
+                            Ok(json!({"revision":revision}))
+                        })
+                        .await
+                        .map_err(host_error)?
+                    }
+                    _ => return Err(policy::error("INVALID_INPUT", "Unknown managed host port")),
+                };
+                SchemaRegistry::validate_fixed_port_return(method, &result)
+                    .map_err(cv)
+                    .map_err(host_error)?;
+                Ok(result)
+            }
+            .await;
             if let Err(error) = &outcome {
                 // Only typed public fields: never copy a URL, body, credential or
                 // arbitrary adapter/transport error text into the diagnostic.
@@ -1588,7 +1785,10 @@ impl Kernel {
                         diagnostic["reason"] = json!("http_permission_denied");
                     }
                 }
-                self.trace.emit(diagnostic, self.inner.snapshot.clone()).await.map_err(host_error)?;
+                self.trace
+                    .emit(diagnostic, self.inner.snapshot.clone())
+                    .await
+                    .map_err(host_error)?;
             }
             outcome
         })

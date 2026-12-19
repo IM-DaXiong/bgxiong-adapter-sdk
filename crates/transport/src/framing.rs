@@ -1,13 +1,18 @@
 //! Async IO around the SINGLE native ports frame codec. There is no second DTO.
-use bgx_adapter_v2_ports::{Transfer, read_transfer, resource_policy, wire::WorkerEnvelopeV2};
+use bgx_adapter_v2_ports::{read_transfer, resource_policy, wire::WorkerEnvelopeV2, Transfer};
 use std::io::{self, Cursor};
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 
 pub async fn read<R: AsyncRead + Unpin>(reader: &mut R) -> io::Result<Option<WorkerEnvelopeV2>> {
-    read_packet(reader).await?.map(Transfer::control).transpose()
+    read_packet(reader)
+        .await?
+        .map(Transfer::control)
+        .transpose()
 }
 
-pub(crate) async fn read_packet<R: AsyncRead + Unpin>(reader: &mut R) -> io::Result<Option<Transfer>> {
+pub(crate) async fn read_packet<R: AsyncRead + Unpin>(
+    reader: &mut R,
+) -> io::Result<Option<Transfer>> {
     // Reading is owned by one task for its entire lifetime: select cancellation
     // never discards a partially read frame and then resumes at the wrong byte.
     let mut header = [0u8; 4];
@@ -41,7 +46,9 @@ pub async fn write<W: AsyncWrite + Unpin>(
 }
 
 pub(crate) async fn write_packet<W: AsyncWrite + Unpin>(
-    writer: &mut W, frame: &WorkerEnvelopeV2, chunk: Option<&[u8]>,
+    writer: &mut W,
+    frame: &WorkerEnvelopeV2,
+    chunk: Option<&[u8]>,
 ) -> io::Result<()> {
     let mut bytes = Vec::new();
     bgx_adapter_v2_ports::write_transfer(&mut bytes, frame, chunk)?;

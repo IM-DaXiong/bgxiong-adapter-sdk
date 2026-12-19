@@ -31,7 +31,10 @@ fn range_ok(range: &Value) -> bool {
 fn validate_ranges(path: &str, ranges: &Value) -> Result<(), ContractError> {
     for (i, range) in ranges.as_array().unwrap_or(&Vec::new()).iter().enumerate() {
         if !range_ok(range) {
-            return Err(invalid(&format!("{path}/{i}"), "range startMs must be <= endMs"));
+            return Err(invalid(
+                &format!("{path}/{i}"),
+                "range startMs must be <= endMs",
+            ));
         }
     }
     Ok(())
@@ -104,7 +107,10 @@ pub fn validate_tracking_input(value: &Value) -> Result<(), ContractError> {
         return Err(invalid("/range", "range startMs must be <= endMs"));
     }
     if !range_ok(&value["requestedCoverage"]) {
-        return Err(invalid("/requestedCoverage", "coverage startMs must be <= endMs"));
+        return Err(invalid(
+            "/requestedCoverage",
+            "coverage startMs must be <= endMs",
+        ));
     }
     let source = &value["sourceIdentity"];
     let sel_source = &value["selection"]["sourceIdentity"];
@@ -122,7 +128,9 @@ pub fn validate_tracking_input(value: &Value) -> Result<(), ContractError> {
     }
     let range_start = value["range"]["startMs"].as_u64().unwrap_or(0);
     let range_end = value["range"]["endMs"].as_u64().unwrap_or(0);
-    let cover_start = value["requestedCoverage"]["startMs"].as_u64().unwrap_or(u64::MAX);
+    let cover_start = value["requestedCoverage"]["startMs"]
+        .as_u64()
+        .unwrap_or(u64::MAX);
     let cover_end = value["requestedCoverage"]["endMs"].as_u64().unwrap_or(0);
     if cover_start < range_start || cover_end > range_end {
         return Err(invalid(
@@ -194,7 +202,12 @@ pub fn validate_tracking_receipt(value: &Value) -> Result<(), ContractError> {
         return Err(invalid("/range", "range startMs must be <= endMs"));
     }
     let mut resolved_ids = BTreeSet::new();
-    for (i, item) in value["resolvedKeyframes"].as_array().unwrap().iter().enumerate() {
+    for (i, item) in value["resolvedKeyframes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .enumerate()
+    {
         let id = item["keyframeId"].as_str().unwrap();
         if !resolved_ids.insert(id.to_owned()) {
             return Err(invalid(
@@ -233,7 +246,11 @@ pub fn validate_tracking_receipt(value: &Value) -> Result<(), ContractError> {
         if !has_preview && mask.get("pageIndexRef").and_then(Value::as_str).is_none() {
             // Readable mask/preview resource required when ready.
             // pageIndexRef on maskArtifact or previewMediaRef counts.
-            if value.get("framePageIndexRef").and_then(Value::as_str).is_none() {
+            if value
+                .get("framePageIndexRef")
+                .and_then(Value::as_str)
+                .is_none()
+            {
                 return Err(invalid(
                     "/ready",
                     "ready=true requires previewMediaRef or frame page index reference",
@@ -264,9 +281,7 @@ pub fn validate_frame_page(value: &Value) -> Result<(), ContractError> {
         }
         let state = frame["state"].as_str().unwrap();
         if state == "covered" {
-            let has_mask = frame
-                .get("maskPageRef")
-                .is_some_and(|m| m.is_object());
+            let has_mask = frame.get("maskPageRef").is_some_and(|m| m.is_object());
             if !has_mask {
                 return Err(invalid(
                     &format!("/frames/{i}/maskPageRef"),
@@ -380,12 +395,18 @@ pub fn validate_generation_freeze(
     Ok(())
 }
 
-const FIXTURES: &str = include_str!("../../../profiles/video-target-keyframes-v1/fixtures/receipts.json");
+const FIXTURES: &str =
+    include_str!("../../../profiles/video-target-keyframes-v1/fixtures/receipts.json");
 
 /// The public tracking input that every package declaring this profile must accept unchanged.
 pub fn canonical_tracking_input() -> Result<Value, ContractError> {
-    let fixtures: Value = serde_json::from_str(FIXTURES)
-        .map_err(|_| ContractError::new("INVALID_PACKAGE", "/fixtures", "profile fixtures are not JSON"))?;
+    let fixtures: Value = serde_json::from_str(FIXTURES).map_err(|_| {
+        ContractError::new(
+            "INVALID_PACKAGE",
+            "/fixtures",
+            "profile fixtures are not JSON",
+        )
+    })?;
     let input = fixtures["valid"]["trackingInput"].clone();
     validate_tracking_input(&input)?;
     Ok(input)
@@ -394,7 +415,10 @@ pub fn canonical_tracking_input() -> Result<Value, ContractError> {
 /// A trackingPreview operation is submittable only when its registered input schema and its media
 /// slots accept the canonical public input. Hosts run this when projecting capabilities, so an
 /// installed package with a stale input contract never offers tracking.
-pub fn check_tracking_operation(input_schema_json: &str, media_slots: &Value) -> Result<(), ContractError> {
+pub fn check_tracking_operation(
+    input_schema_json: &str,
+    media_slots: &Value,
+) -> Result<(), ContractError> {
     let input = canonical_tracking_input()?;
     let id = String::from("tracking-input");
     let registry = SchemaRegistry::register(vec![(
@@ -403,7 +427,9 @@ pub fn check_tracking_operation(input_schema_json: &str, media_slots: &Value) ->
         crate::hash_bytes(input_schema_json.as_bytes()),
     )])?;
     registry.validate(&id, &input)?;
-    let source_id = input["sourceIdentity"]["mediaId"].as_str().unwrap_or_default();
+    let source_id = input["sourceIdentity"]["mediaId"]
+        .as_str()
+        .unwrap_or_default();
     let source = serde_json::json!({"kind": "video"});
     let mut media = std::collections::BTreeMap::new();
     media.insert(source_id, &source);

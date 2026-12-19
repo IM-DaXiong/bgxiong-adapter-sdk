@@ -81,10 +81,14 @@ fn legacy_probe_inputs_remain_closed_and_distinct() {
     assert!(registry.validate_dispatch("probe", "input", &old).is_ok());
     old["input"] = json!({});
     assert!(registry.validate_dispatch("probe", "input", &old).is_err());
-    assert!(registry.validate_dispatch("probe", "input", &request()).is_ok());
+    assert!(registry
+        .validate_dispatch("probe", "input", &request())
+        .is_ok());
     let mut input = request();
     input["mediaMetadata"][0]["handle"] = json!("local-file-handle");
-    assert!(registry.validate_dispatch("probe", "input", &input).is_err());
+    assert!(registry
+        .validate_dispatch("probe", "input", &input)
+        .is_err());
 }
 
 #[test]
@@ -92,25 +96,47 @@ fn generic_wire_examples_round_trip_and_bind_results() {
     use bgx_adapter_v2_sdk::{OperationInputV1Draft, OperationInputV1Request};
     use bgx_adapter_v2_validator::operation_input;
 
-    let example: Value = serde_json::from_str(include_str!("../../../profiles/operation-input-v1/examples.json")).unwrap();
+    let example: Value = serde_json::from_str(include_str!(
+        "../../../profiles/operation-input-v1/examples.json"
+    ))
+    .unwrap();
     let draft: OperationInputV1Draft = serde_json::from_value(example["draft"].clone()).unwrap();
-    let request: OperationInputV1Request = serde_json::from_value(example["request"].clone()).unwrap();
+    let request: OperationInputV1Request =
+        serde_json::from_value(example["request"].clone()).unwrap();
     assert_eq!(serde_json::to_value(draft).unwrap(), example["draft"]);
     assert_eq!(serde_json::to_value(request).unwrap(), example["request"]);
 
     let registry = SchemaRegistry::public().unwrap();
-    registry.validate_dispatch("probe", "input", &example["request"]).unwrap();
+    registry
+        .validate_dispatch("probe", "input", &example["request"])
+        .unwrap();
     for result in [&example["ready"], &example["rejected"]] {
-        registry.validate_dispatch("probe", "result", result).unwrap();
+        registry
+            .validate_dispatch("probe", "result", result)
+            .unwrap();
         operation_input::validate_result(&example["request"], result).unwrap();
     }
-    let prepared = operation_input::seal_result(&example["request"], &example["ready"]).unwrap().unwrap();
-    assert_eq!(prepared["material"]["effectiveSeed"], example["draft"]["input"]["seed"]);
-    assert!(operation_input::seal_result(&example["request"], &example["rejected"]).unwrap().is_none());
+    let prepared = operation_input::seal_result(&example["request"], &example["ready"])
+        .unwrap()
+        .unwrap();
+    assert_eq!(
+        prepared["material"]["effectiveSeed"],
+        example["draft"]["input"]["seed"]
+    );
+    assert!(
+        operation_input::seal_result(&example["request"], &example["rejected"])
+            .unwrap()
+            .is_none()
+    );
 
     let mut changed = example["request"].clone();
     changed["input"]["motion"]["keepAudio"] = json!(true);
-    assert_eq!(operation_input::validate_result(&changed, &example["ready"]).unwrap_err().code, "PREPARATION_STALE");
+    assert_eq!(
+        operation_input::validate_result(&changed, &example["ready"])
+            .unwrap_err()
+            .code,
+        "PREPARATION_STALE"
+    );
 }
 
 #[test]
@@ -130,12 +156,18 @@ fn measured_video_requires_explicit_mode_and_preserves_audio_contract() {
     other["capabilityKey"] = json!("video.generate");
     assert!(operation_preflight::validate_result(&other, &result).is_err());
     for (key, value) in [
-        ("width", json!(512)), ("fps", json!(0)), ("videoSpecMode", json!("unknown")),
-        ("audioDurationMs", json!(1000)), ("videoDurationMs", json!(1000)),
+        ("width", json!(512)),
+        ("fps", json!(0)),
+        ("videoSpecMode", json!("unknown")),
+        ("audioDurationMs", json!(1000)),
+        ("videoDurationMs", json!(1000)),
         ("audioPolicy", json!("discard")),
     ] {
         let mut wrong = result.clone();
         wrong["specification"][key] = value;
-        assert!(operation_preflight::validate_result(&input, &wrong).is_err(), "{key}");
+        assert!(
+            operation_preflight::validate_result(&input, &wrong).is_err(),
+            "{key}"
+        );
     }
 }

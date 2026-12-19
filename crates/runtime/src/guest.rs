@@ -1,8 +1,8 @@
 //! Generic component ABI mapping. Schema-generated metadata is the only field
 //! source; unknown fields, enum cases and integer narrowing are hard failures.
-use wasmtime::{bail, ensure, Result};
 use serde_json::{json, Value};
 use wasmtime::component::{types::Type, Val};
+use wasmtime::{bail, ensure, Result};
 
 pub fn validate_type(ty: &Type, name: &str, model: &Value) -> Result<()> {
     let shape = model

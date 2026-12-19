@@ -21,14 +21,41 @@ const NOW: u64 = 1_730_000_000_000;
 
 #[test]
 fn image_projection_async_recovery_keeps_original_id_after_retrieval_denial() {
-    let sdk=Path::new(env!("CARGO_MANIFEST_DIR")).join("../..").canonicalize().unwrap();
-    build(&sdk.join("examples/cloud-task"), &["build","--locked","--offline","--release","--target","wasm32-wasip2","--features","image-projection"]);
-    let root=tempfile::tempdir().unwrap();
-    let output=command("python").arg(sdk.join("crates/tools/tests/fixtures/image_projection_async.py"))
-        .arg(&sdk).arg(root.path().join("evidence")).arg(env!("CARGO_BIN_EXE_bgx-adapter-v2"))
-        .arg(sdk.join(format!("target/debug/bgx-adapter-v2-worker{}",std::env::consts::EXE_SUFFIX)))
-        .output().unwrap();
-    assert!(output.status.success(),"stdout={} stderr={}",String::from_utf8_lossy(&output.stdout),String::from_utf8_lossy(&output.stderr));
+    let sdk = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../..")
+        .canonicalize()
+        .unwrap();
+    build(
+        &sdk.join("examples/cloud-task"),
+        &[
+            "build",
+            "--locked",
+            "--offline",
+            "--release",
+            "--target",
+            "wasm32-wasip2",
+            "--features",
+            "image-projection",
+        ],
+    );
+    let root = tempfile::tempdir().unwrap();
+    let output = command("python")
+        .arg(sdk.join("crates/tools/tests/fixtures/image_projection_async.py"))
+        .arg(&sdk)
+        .arg(root.path().join("evidence"))
+        .arg(env!("CARGO_BIN_EXE_bgx-adapter-v2"))
+        .arg(sdk.join(format!(
+            "target/debug/bgx-adapter-v2-worker{}",
+            std::env::consts::EXE_SUFFIX
+        )))
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "stdout={} stderr={}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
 }
 fn command(program: impl AsRef<std::ffi::OsStr>) -> Command {
     let mut c = Command::new(program);

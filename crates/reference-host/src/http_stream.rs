@@ -194,7 +194,9 @@ impl HttpStreams {
                             error("INTERNAL_ERROR", "Live stream response is missing")
                         })?;
                         let chunk = {
-                            let _wait = stream.remote_wait.then(|| stream_control.pause_local_budget());
+                            let _wait = stream
+                                .remote_wait
+                                .then(|| stream_control.pause_local_budget());
                             response.chunk().await
                         };
                         match chunk {

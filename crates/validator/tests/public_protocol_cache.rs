@@ -47,7 +47,8 @@ fn parallel_first_use_compiles_the_public_registry_once() {
 fn fixed_port_validation_keeps_positions_and_does_not_recompile_per_chunk() {
     let before = return_fragment_compile_count();
     SchemaRegistry::validate_public("host-ports", &stream_read_call()).unwrap();
-    SchemaRegistry::validate_fixed_port_return("host-http-stream.read", &stream_read_result(1)).unwrap();
+    SchemaRegistry::validate_fixed_port_return("host-http-stream.read", &stream_read_result(1))
+        .unwrap();
     let warmed = return_fragment_compile_count();
     assert!(warmed - before <= 1, "one pointer compiles at most once");
     for index in 0..654 {

@@ -26,8 +26,12 @@ pub struct Policy {
 impl Policy {
     pub fn parse(usage: Usage, value: &Value) -> Result<Self, &'static str> {
         let invalid = "invalid transcription policy";
-        let integer = |name| value[name].as_u64()
-            .filter(|&n| (1..=9_007_199_254_740_991).contains(&n)).ok_or(invalid);
+        let integer = |name| {
+            value[name]
+                .as_u64()
+                .filter(|&n| (1..=9_007_199_254_740_991).contains(&n))
+                .ok_or(invalid)
+        };
         if value["schemaVersion"] != 1 || value["usage"] != usage.as_str() {
             return Err(invalid);
         }
@@ -44,7 +48,10 @@ impl Policy {
             }
             _ => return Err(invalid),
         };
-        Ok(Self { max_samples, progressive })
+        Ok(Self {
+            max_samples,
+            progressive,
+        })
     }
 
     pub fn max_samples(self) -> u64 {
@@ -52,8 +59,14 @@ impl Policy {
     }
 
     pub fn planner(self) -> Planner {
-        Planner { policy: self, start: 0, end: 0, pauses: VecDeque::new(),
-            deadline: None, finished: false }
+        Planner {
+            policy: self,
+            start: 0,
+            end: 0,
+            pauses: VecDeque::new(),
+            deadline: None,
+            finished: false,
+        }
     }
 }
 
@@ -72,13 +85,21 @@ impl Planner {
     }
 
     /// Pause offsets may include the preceding block's end when VAD confirms a pause.
-    pub fn push(&mut self, end: u64, pauses: &[u64], now_ms: u64)
-        -> Result<Vec<Range<u64>>, &'static str>
-    {
-        if self.finished || end < self.end
+    pub fn push(
+        &mut self,
+        end: u64,
+        pauses: &[u64],
+        now_ms: u64,
+    ) -> Result<Vec<Range<u64>>, &'static str> {
+        if self.finished
+            || end < self.end
             || pauses.iter().any(|&p| p == 0 || p < self.end || p > end)
             || pauses.windows(2).any(|p| p[0] >= p[1])
-            || self.pauses.back().zip(pauses.first()).is_some_and(|(a, b)| a >= b)
+            || self
+                .pauses
+                .back()
+                .zip(pauses.first())
+                .is_some_and(|(a, b)| a >= b)
         {
             return Err("invalid transcription sample offsets");
         }
@@ -86,7 +107,8 @@ impl Planner {
             self.arm(now_ms);
         }
         self.end = end;
-        self.pauses.extend(pauses.iter().copied().filter(|&p| p > self.start));
+        self.pauses
+            .extend(pauses.iter().copied().filter(|&p| p > self.start));
         Ok(self.poll(now_ms))
     }
 
@@ -105,7 +127,10 @@ impl Planner {
     }
 
     fn arm(&mut self, now_ms: u64) {
-        self.deadline = self.policy.progressive.map(|(_, ms)| now_ms.saturating_add(ms));
+        self.deadline = self
+            .policy
+            .progressive
+            .map(|(_, ms)| now_ms.saturating_add(ms));
     }
 
     fn take_ranges(&mut self, now_ms: u64, finishing: bool) -> Vec<Range<u64>> {
@@ -113,13 +138,20 @@ impl Planner {
         while self.start < self.end {
             let limit = self.start.saturating_add(self.policy.max_samples);
             let pause = self.policy.progressive.and_then(|(min, _)| {
-                self.pauses.iter().copied()
+                self.pauses
+                    .iter()
+                    .copied()
                     .find(|&p| p <= limit && p - self.start >= min)
             });
             let cut = if let Some(pause) = pause {
                 pause
             } else if self.end > limit || (self.end == limit && self.policy.progressive.is_some()) {
-                self.pauses.iter().copied().take_while(|&p| p <= limit).last().unwrap_or(limit)
+                self.pauses
+                    .iter()
+                    .copied()
+                    .take_while(|&p| p <= limit)
+                    .last()
+                    .unwrap_or(limit)
             } else if finishing || self.deadline.is_some_and(|deadline| now_ms >= deadline) {
                 self.end
             } else {
@@ -147,10 +179,20 @@ mod tests {
 
     #[test]
     fn transcription_policy_chat_waits_for_finish_and_covers_input() {
-        let policy = Policy::parse(Usage::ChatMessage, &json!({"schemaVersion":1,"usage":"chatMessage",
-            "strategy":"wholeFile","maxBatchSamples":10})).unwrap();
-        for (samples, cuts) in [(0, vec![]), (1, vec![0..1]), (9, vec![0..9]), (10, vec![0..10]),
-            (11, vec![0..10, 10..11]), (22, vec![0..10, 10..20, 20..22])] {
+        let policy = Policy::parse(
+            Usage::ChatMessage,
+            &json!({"schemaVersion":1,"usage":"chatMessage",
+            "strategy":"wholeFile","maxBatchSamples":10}),
+        )
+        .unwrap();
+        for (samples, cuts) in [
+            (0, vec![]),
+            (1, vec![0..1]),
+            (9, vec![0..9]),
+            (10, vec![0..10]),
+            (11, vec![0..10, 10..11]),
+            (22, vec![0..10, 10..20, 20..22]),
+        ] {
             let mut planner = policy.planner();
             assert!(planner.push(samples, &[], 0).unwrap().is_empty());
             assert_eq!(planner.finish(), cuts);
@@ -163,9 +205,13 @@ mod tests {
 
     #[test]
     fn transcription_policy_progressive_flushes_without_new_audio() {
-        let policy = Policy::parse(Usage::ContinuousDictation, &json!({"schemaVersion":1,
+        let policy = Policy::parse(
+            Usage::ContinuousDictation,
+            &json!({"schemaVersion":1,
             "usage":"continuousDictation","strategy":"progressiveFile","maxBatchSamples":10,
-            "minPauseFlushSamples":4,"maxBufferedMs":8})).unwrap();
+            "minPauseFlushSamples":4,"maxBufferedMs":8}),
+        )
+        .unwrap();
         let mut planner = policy.planner();
         assert!(planner.push(3, &[3], 100).unwrap().is_empty());
         assert_eq!(planner.deadline_ms(), Some(108));
@@ -178,4 +224,3 @@ mod tests {
         assert_eq!(planner.finish(), vec![28..29]);
     }
 }
-

@@ -17,7 +17,10 @@ pub fn prepare_operator_reviewed(
 ) -> Result<Value> {
     validate_reviewed(checkpoint, frozen, expected_revision, evidence)?;
     if evidence["outcome"] == "completed" {
-        return Err(fail("INVALID_INPUT", "Completed recovery requires the original session and live media broker"));
+        return Err(fail(
+            "INVALID_INPUT",
+            "Completed recovery requires the original session and live media broker",
+        ));
     }
     let revision = decimal_u64(expected_revision)
         .map_err(|_| fail("INVALID_INPUT", "Checkpoint revision is invalid"))?
@@ -30,8 +33,17 @@ pub fn prepare_operator_reviewed(
         next["state"] = json!("rejected");
     }
     validate(&next)?;
-    if serde_json::to_vec(&next).map_err(|_| fail("INVALID_INPUT", "Resolution cannot be serialized"))?.len() > resource_policy()["limits"]["maxStateBytes"].as_u64().unwrap() as usize {
-        return Err(fail("BUDGET_EXCEEDED", "Resolved checkpoint exceeds public state byte budget"));
+    if serde_json::to_vec(&next)
+        .map_err(|_| fail("INVALID_INPUT", "Resolution cannot be serialized"))?
+        .len()
+        > resource_policy()["limits"]["maxStateBytes"]
+            .as_u64()
+            .unwrap() as usize
+    {
+        return Err(fail(
+            "BUDGET_EXCEEDED",
+            "Resolved checkpoint exceeds public state byte budget",
+        ));
     }
     Ok(next)
 }
@@ -43,34 +55,67 @@ pub fn apply_operator_reviewed(
     expected_revision: &str,
     evidence: &Value,
 ) -> Result<Value> {
-    let saved = store.load(request_id)?
+    let saved = store
+        .load(request_id)?
         .ok_or_else(|| fail("RESOURCE_UNAVAILABLE", "Original checkpoint is missing"))?;
-    let next = prepare_operator_reviewed(&saved.checkpoint, &saved.frozen, expected_revision, evidence)?;
+    let next = prepare_operator_reviewed(
+        &saved.checkpoint,
+        &saved.frozen,
+        expected_revision,
+        evidence,
+    )?;
     store.update(&saved.checkpoint, &next)?;
     Ok(next)
 }
 
-pub(crate) fn validate_reviewed(checkpoint: &Value, frozen: &Value, expected_revision: &str, evidence: &Value) -> Result<()> {
-    let max = resource_policy()["limits"]["maxStateBytes"].as_u64().unwrap() as usize;
+pub(crate) fn validate_reviewed(
+    checkpoint: &Value,
+    frozen: &Value,
+    expected_revision: &str,
+    evidence: &Value,
+) -> Result<()> {
+    let max = resource_policy()["limits"]["maxStateBytes"]
+        .as_u64()
+        .unwrap() as usize;
     for value in [checkpoint, frozen, evidence] {
-        if serde_json::to_vec(value).map_err(|_| fail("INVALID_INPUT", "Resolution cannot be serialized"))?.len() > max {
-            return Err(fail("BUDGET_EXCEEDED", "Resolution input exceeds public state byte budget"));
+        if serde_json::to_vec(value)
+            .map_err(|_| fail("INVALID_INPUT", "Resolution cannot be serialized"))?
+            .len()
+            > max
+        {
+            return Err(fail(
+                "BUDGET_EXCEEDED",
+                "Resolution input exceeds public state byte budget",
+            ));
         }
     }
     validate(checkpoint)?;
-    SchemaRegistry::validate_public("resolution", evidence)
-        .map_err(|_| fail("INVALID_INPUT", "Resolution evidence differs from public schema"))?;
+    SchemaRegistry::validate_public("resolution", evidence).map_err(|_| {
+        fail(
+            "INVALID_INPUT",
+            "Resolution evidence differs from public schema",
+        )
+    })?;
     crate::session::validate_frozen_checkpoint(checkpoint, frozen)?;
     if checkpoint["revision"] != expected_revision {
-        return Err(fail("CHECKPOINT_CONFLICT", "Checkpoint revision changed; reload original request"));
+        return Err(fail(
+            "CHECKPOINT_CONFLICT",
+            "Checkpoint revision changed; reload original request",
+        ));
     }
     if checkpoint["state"] != "acceptance_unknown" {
-        return Err(fail("INVALID_INPUT", "Only an unknown submission may be adjudicated"));
+        return Err(fail(
+            "INVALID_INPUT",
+            "Only an unknown submission may be adjudicated",
+        ));
     }
     if evidence["requestId"] != checkpoint["requestId"]
         || evidence["requestDigest"] != checkpoint["requestDigest"]
     {
-        return Err(fail("INVALID_INPUT", "Resolution evidence belongs to another frozen request"));
+        return Err(fail(
+            "INVALID_INPUT",
+            "Resolution evidence belongs to another frozen request",
+        ));
     }
     Ok(())
 }

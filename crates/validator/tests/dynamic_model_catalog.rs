@@ -1,4 +1,6 @@
-use bgx_adapter_v2_sdk::{model_catalog_port_allowed, CapabilityContractV2, Invocation, OperationSubmitV2};
+use bgx_adapter_v2_sdk::{
+    model_catalog_port_allowed, CapabilityContractV2, Invocation, OperationSubmitV2,
+};
 use bgx_adapter_v2_validator::{
     capabilities::{Binding, CapabilityRegistry},
     hash_bytes,
@@ -158,9 +160,13 @@ fn dynamic_catalog_offline_refresh_probe_and_submit() {
         "inputSchemaDigest": in_digest,
         "configuration": {}
     });
-    let (_, op, reg) =
-        model_catalog::validate_probe_request(&[contract.clone()], &offline_binding, &package, &probe_req)
-            .unwrap();
+    let (_, op, reg) = model_catalog::validate_probe_request(
+        &[contract.clone()],
+        &offline_binding,
+        &package,
+        &probe_req,
+    )
+    .unwrap();
     let probe_res = json!({
         "kind": KIND,
         "sourceRevision": "cat-rev-1",
@@ -261,7 +267,9 @@ fn dynamic_catalog_offline_refresh_probe_and_submit() {
     let wrong_binding = Binding::new("bind-other".into(), &package, 2, json!({}))
         .unwrap()
         .with_model_catalog_snapshot(Some(snap));
-    assert!(catalog.refresh(&package, &wrong_binding, &[contract.clone()]).is_err());
+    assert!(catalog
+        .refresh(&package, &wrong_binding, &[contract.clone()])
+        .is_err());
 
     // Dynamic contract without negotiated feature is rejected
     let unnegotiated = make_package(false);
@@ -271,7 +279,9 @@ fn dynamic_catalog_offline_refresh_probe_and_submit() {
 
 #[test]
 fn model_catalog_port_guard_restricts_to_bounded_get_or_log() {
-    assert!(model_catalog_port_allowed(&json!({"method": "host-log.log", "args": {}})));
+    assert!(model_catalog_port_allowed(
+        &json!({"method": "host-log.log", "args": {}})
+    ));
     assert!(model_catalog_port_allowed(&json!({
         "method": "host-http.execute",
         "args": {"plan": {"method": "GET", "body": {"kind": "none"}, "sink": {"kind": "buffer", "maxBytes": 262144}}}
@@ -287,5 +297,7 @@ fn model_catalog_port_guard_restricts_to_bounded_get_or_log() {
         "args": {"plan": {"method": "POST", "body": {"kind": "none"}, "sink": {"kind": "buffer", "maxBytes": 1024}}}
     })));
     // Checkpoint/state rejected
-    assert!(!model_catalog_port_allowed(&json!({"method": "host-checkpoint.write", "args": {}})));
+    assert!(!model_catalog_port_allowed(
+        &json!({"method": "host-checkpoint.write", "args": {}})
+    ));
 }

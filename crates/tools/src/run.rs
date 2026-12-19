@@ -70,11 +70,16 @@ impl PortObserver for RecordingObserver {
     ) -> PortObservationFuture<'a> {
         Box::pin(async move {
             if let Some(recorder) = &self.recorder {
-                recorder.completed_port(invocation, call, result).map_err(observation_failure)?;
+                recorder
+                    .completed_port(invocation, call, result)
+                    .map_err(observation_failure)?;
             }
             if self.stream_request.as_deref() == Some(invocation.r#request_id.as_str())
-                && serde_json::to_value(call).is_ok_and(|call| call["method"] == "host-http-stream.read")
-                && result.as_ref().ok()
+                && serde_json::to_value(call)
+                    .is_ok_and(|call| call["method"] == "host-http-stream.read")
+                && result
+                    .as_ref()
+                    .ok()
                     .and_then(|value| value["bytes"].as_array())
                     .is_some_and(|bytes| !bytes.is_empty())
             {
@@ -83,7 +88,9 @@ impl PortObserver for RecordingObserver {
                     let mut out = std::io::stdout().lock();
                     let frame = json!({"streamActivity":{"requestId":invocation.r#request_id}});
                     serde_json::to_writer(&mut out, &frame).map_err(|_| sink_error())?;
-                    out.write_all(b"\n").and_then(|_| out.flush()).map_err(|_| sink_error())?;
+                    out.write_all(b"\n")
+                        .and_then(|_| out.flush())
+                        .map_err(|_| sink_error())?;
                     *last = Some(Instant::now());
                 }
             }
@@ -97,7 +104,9 @@ impl PortObserver for RecordingObserver {
     ) -> PortObservationFuture<'a> {
         Box::pin(async move {
             if let Some(recorder) = &self.recorder {
-                recorder.finished(invocation, response).map_err(observation_failure)?;
+                recorder
+                    .finished(invocation, response)
+                    .map_err(observation_failure)?;
             }
             Ok(())
         })
@@ -136,13 +145,17 @@ impl Arguments {
         while index < args.len() {
             let flag = &args[index];
             if flag == "--stream-events" {
-                if parsed.stream_events { return Err(argument(flag, "Duplicate option")); }
+                if parsed.stream_events {
+                    return Err(argument(flag, "Duplicate option"));
+                }
                 parsed.stream_events = true;
                 index += 1;
                 continue;
             }
             if flag == "--host-channel-v1" {
-                if parsed.host_channel { return Err(argument(flag, "Duplicate option")); }
+                if parsed.host_channel {
+                    return Err(argument(flag, "Duplicate option"));
+                }
                 parsed.host_channel = true;
                 index += 1;
                 continue;
@@ -184,11 +197,21 @@ impl Arguments {
                 .filter(|v| !v.is_empty() && !v.starts_with("--"))
                 .ok_or_else(|| argument(flag, "Option requires a value"))?;
             if flag == "--remote-wait-ms" {
-                let millis = value.parse::<u32>().ok().filter(|n| *n > 0)
+                let millis = value
+                    .parse::<u32>()
+                    .ok()
+                    .filter(|n| *n > 0)
                     .ok_or_else(|| argument(flag, "Expected a positive millisecond limit"))?;
                 if !matches!(parsed.operation.as_str(), "submit" | "query")
-                    || parsed.remote_wait.replace(std::time::Duration::from_millis(millis.into())).is_some() {
-                    return Err(argument(flag, "Remote wait may be specified once for submit or query"));
+                    || parsed
+                        .remote_wait
+                        .replace(std::time::Duration::from_millis(millis.into()))
+                        .is_some()
+                {
+                    return Err(argument(
+                        flag,
+                        "Remote wait may be specified once for submit or query",
+                    ));
                 }
             } else if flag == "--request-id" {
                 if parsed.root.replace(value.clone()).is_some() {
@@ -221,7 +244,9 @@ impl Arguments {
             }
         }
         if (matches!(parsed.operation.as_str(), "query" | "cancel") && parsed.root.is_none())
-            || (parsed.root.is_some() && !matches!(parsed.operation.as_str(), "query" | "cancel" | "probe")) {
+            || (parsed.root.is_some()
+                && !matches!(parsed.operation.as_str(), "query" | "cancel" | "probe"))
+        {
             return Err(argument(
                 "--request-id",
                 "Query/cancel require the original checkpoint; a submission probe may select it explicitly",
@@ -328,8 +353,11 @@ impl EventSink for Sink {
                 }
                 if live {
                     let mut out = std::io::stdout().lock();
-                    serde_json::to_writer(&mut out, &json!({"streamEvent":event})).map_err(|_| sink_error())?;
-                    out.write_all(b"\n").and_then(|_| out.flush()).map_err(|_| sink_error())?;
+                    serde_json::to_writer(&mut out, &json!({"streamEvent":event}))
+                        .map_err(|_| sink_error())?;
+                    out.write_all(b"\n")
+                        .and_then(|_| out.flush())
+                        .map_err(|_| sink_error())?;
                 }
                 Ok(())
             })
@@ -452,12 +480,22 @@ async fn dispatch(
             )
         })?;
     policy.check(&payload).map_err(host_error)?;
-    let input_preflight = args.operation == "probe"
-        && bgx_adapter_v2_validator::operation_input::is_probe(&payload);
+    let input_preflight =
+        args.operation == "probe" && bgx_adapter_v2_validator::operation_input::is_probe(&payload);
     let imported_query = args.operation == "query" && config.imported_query.is_some();
     let discover = matches!(args.operation.as_str(), "submit" | "upload")
-        || (args.operation == "probe" && matches!(payload["kind"].as_str(), Some("connectivity" | "operation_preflight" | "operation_form_options" | "model_catalog")))
-        || input_preflight || imported_query;
+        || (args.operation == "probe"
+            && matches!(
+                payload["kind"].as_str(),
+                Some(
+                    "connectivity"
+                        | "operation_preflight"
+                        | "operation_form_options"
+                        | "model_catalog"
+                )
+            ))
+        || input_preflight
+        || imported_query;
     let mut reference: Option<CapabilityRef> = None;
     if discover {
         let mut discovery = invocation.clone();
@@ -495,9 +533,17 @@ async fn dispatch(
         }
         if input_preflight {
             let selected: CapabilityRef = serde_json::from_value(payload["selection"].clone())
-                .map_err(|_| workspace::invalid("selection", "Invalid frozen operation selection"))?;
+                .map_err(|_| {
+                    workspace::invalid("selection", "Invalid frozen operation selection")
+                })?;
             reference = Some(selected);
-        } else if !imported_query && (args.operation != "probe" || matches!(payload["kind"].as_str(), Some("operation_preflight" | "operation_form_options"))) {
+        } else if !imported_query
+            && (args.operation != "probe"
+                || matches!(
+                    payload["kind"].as_str(),
+                    Some("operation_preflight" | "operation_form_options")
+                ))
+        {
             let mut matches = host
                 .catalog()
                 .map_err(host_error)?
@@ -532,23 +578,46 @@ async fn dispatch(
         // Resolve environmental readiness through the existing explicit probe;
         // never let the caller certify service/model availability with a bool.
         let mut connectivity = invocation.clone();
-        connectivity["requestId"] = json!(format!("sdk-preflight-connectivity-{}",
-            hash_bytes(invocation["requestId"].as_str().unwrap().as_bytes())));
+        connectivity["requestId"] = json!(format!(
+            "sdk-preflight-connectivity-{}",
+            hash_bytes(invocation["requestId"].as_str().unwrap().as_bytes())
+        ));
         connectivity["payloadJson"] = json!(json!({"schemaVersion":2,"kind":"connectivity",
-            "configuration":payload["configuration"]}).to_string());
-        let receipt = host.invoke_observed(
-            serde_json::from_value(connectivity.clone()).unwrap(), reference.clone(), None,
-            control(&connectivity)?, None, observer.clone(),
-        ).await.map_err(host_error)?;
+            "configuration":payload["configuration"]})
+        .to_string());
+        let receipt = host
+            .invoke_observed(
+                serde_json::from_value(connectivity.clone()).unwrap(),
+                reference.clone(),
+                None,
+                control(&connectivity)?,
+                None,
+                observer.clone(),
+            )
+            .await
+            .map_err(host_error)?;
         let response = serde_json::to_value(receipt.response).unwrap();
         check_response(&policy, &response)?;
-        workspace::atomic_json(workspace, &directory.join("preflight-connectivity.response.json"), &response)?;
+        workspace::atomic_json(
+            workspace,
+            &directory.join("preflight-connectivity.response.json"),
+            &response,
+        )?;
         if response.get("error").is_some() {
-            return Err(workspace::invalid("connectivity", "Operation preflight dependency probe failed"));
+            return Err(workspace::invalid(
+                "connectivity",
+                "Operation preflight dependency probe failed",
+            ));
         }
-        let selected = reference.as_ref().ok_or_else(|| workspace::invalid("capability", "Preflight selection is missing"))?;
-        let ready = host.catalog().map_err(host_error)?.iter()
-            .find(|view| view.reference == *selected).is_some_and(|view| view.environment_ready);
+        let selected = reference
+            .as_ref()
+            .ok_or_else(|| workspace::invalid("capability", "Preflight selection is missing"))?;
+        let ready = host
+            .catalog()
+            .map_err(host_error)?
+            .iter()
+            .find(|view| view.reference == *selected)
+            .is_some_and(|view| view.environment_ready);
         payload["environmentReady"] = json!(ready);
         invocation["payloadJson"] = json!(payload.to_string());
     }
@@ -578,7 +647,10 @@ async fn dispatch(
     });
     let ctl = control(&invocation)?;
     let ctl = if let Some(wait) = args.remote_wait {
-        Control::with_remote_wait(ctl.deadline.expect("validated invocation deadline"), std::time::Instant::now() + wait)
+        Control::with_remote_wait(
+            ctl.deadline.expect("validated invocation deadline"),
+            std::time::Instant::now() + wait,
+        )
     } else if args.operation == "submit" && host.supports_synchronous_http_wait() {
         Control::with_local_deadline(ctl.deadline.expect("validated invocation deadline"))
     } else {
@@ -604,28 +676,49 @@ async fn dispatch(
         .map_err(host_error)?;
     if let Some(journal) = stream_journal {
         tokio::task::spawn_blocking(move || {
-            journal.lock().map_err(|_| sink_error())?.sync_all().map_err(|_| sink_error())
-        }).await.ok().and_then(Result::ok).ok_or_else(||
+            journal
+                .lock()
+                .map_err(|_| sink_error())?
+                .sync_all()
+                .map_err(|_| sink_error())
+        })
+        .await
+        .ok()
+        .and_then(Result::ok)
+        .ok_or_else(|| {
             workspace::invalid("events", "Cannot sync the completed live event journal")
-        )?;
+        })?;
     }
     let response = serde_json::to_value(receipt.response).expect("standard response");
     if input_preflight {
         if let Some(data) = response["dataJson"].as_str() {
             let data: Value = serde_json::from_str(data)
                 .map_err(|_| workspace::invalid("dataJson", "Invalid preflight result"))?;
-            if let Some(preparation) = bgx_adapter_v2_validator::operation_input::seal_result(&payload, &data)
-                .map_err(|error| workspace::invalid(error.path, error.reason))? {
-                workspace::atomic_json(workspace, &directory.join("operation-preparation.json"), &preparation)?;
+            if let Some(preparation) =
+                bgx_adapter_v2_validator::operation_input::seal_result(&payload, &data)
+                    .map_err(|error| workspace::invalid(error.path, error.reason))?
+            {
+                workspace::atomic_json(
+                    workspace,
+                    &directory.join("operation-preparation.json"),
+                    &preparation,
+                )?;
             }
         }
     }
     Ok(response)
 }
-fn compilation_cache_root(cache: &Path, sdk: &Path, package: &Path, workspace_root: &Path) -> crate::Result<PathBuf> {
+fn compilation_cache_root(
+    cache: &Path,
+    sdk: &Path,
+    package: &Path,
+    workspace_root: &Path,
+) -> crate::Result<PathBuf> {
     workspace::plain_path(cache)?;
-    let invalid = || workspace::invalid("--trusted-compilation-cache",
-        "Select an existing host-private compilation cache outside the SDK, package and workspace directories");
+    let invalid = || {
+        workspace::invalid("--trusted-compilation-cache",
+        "Select an existing host-private compilation cache outside the SDK, package and workspace directories")
+    };
     let cache = cache.canonicalize().map_err(|_| invalid())?;
     let sdk = sdk.canonicalize().map_err(|_| invalid())?;
     let package = package.canonicalize().map_err(|_| invalid())?;
@@ -754,16 +847,17 @@ async fn execute_inner(
             .map(Arc::new)
         })
         .transpose()?;
-    let stream_request = (args.stream_events && input["capabilitySlot"] == "text"
-        && input["operation"] == "submit")
-        .then(|| input["requestId"].as_str().unwrap().to_owned());
-    let observer: Option<Arc<dyn PortObserver>> = (recorder.is_some() || stream_request.is_some()).then(|| {
-        Arc::new(RecordingObserver {
-            recorder: recorder.clone(),
-            stream_request: stream_request.clone(),
-            last_activity: Mutex::new(None),
-        }) as Arc<dyn PortObserver>
-    });
+    let stream_request =
+        (args.stream_events && input["capabilitySlot"] == "text" && input["operation"] == "submit")
+            .then(|| input["requestId"].as_str().unwrap().to_owned());
+    let observer: Option<Arc<dyn PortObserver>> = (recorder.is_some() || stream_request.is_some())
+        .then(|| {
+            Arc::new(RecordingObserver {
+                recorder: recorder.clone(),
+                stream_request: stream_request.clone(),
+                last_activity: Mutex::new(None),
+            }) as Arc<dyn PortObserver>
+        });
     let binding = Binding::new(
         config.binding_id.clone(),
         package.verified(),
@@ -790,18 +884,33 @@ async fn execute_inner(
     .map_err(host_error)?;
     let host = if let Some(route) = &config.managed_recovery_route {
         host.with_managed_recovery_route(route.clone())
-    } else { host };
+    } else {
+        host
+    };
     let host = if let Some(imported) = &config.imported_query {
         if args.host_checkpoints || !matches!(args.operation.as_str(), "capabilities" | "query") {
-            return Err(workspace::invalid("importedQuery", "Reviewed original-task recovery only permits query in its isolated SDK workspace"));
+            return Err(workspace::invalid(
+                "importedQuery",
+                "Reviewed original-task recovery only permits query in its isolated SDK workspace",
+            ));
         }
-        host.with_imported_query(imported.clone()).map_err(host_error)?
-    } else { host };
+        host.with_imported_query(imported.clone())
+            .map_err(host_error)?
+    } else {
+        host
+    };
     let directory = diagnostic_directory(&workspace, input["requestId"].as_str().unwrap())?;
-    let auditor = crate::host_channel::AuditChannel::open(&directory, args.host_channel, stream_request).await?;
+    let auditor =
+        crate::host_channel::AuditChannel::open(&directory, args.host_channel, stream_request)
+            .await?;
     let host = host.with_before_send(Arc::new(auditor));
     let host = if let Some(cache) = args.paths.get("--trusted-compilation-cache") {
-        let cache = compilation_cache_root(cache, args.path("--sdk"), args.path("--package"), workspace.root())?;
+        let cache = compilation_cache_root(
+            cache,
+            args.path("--sdk"),
+            args.path("--package"),
+            workspace.root(),
+        )?;
         host.with_trusted_compilation_cache(cache)
     } else {
         host

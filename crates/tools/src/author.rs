@@ -171,7 +171,13 @@ fn checked_template(sdk: &Path) -> crate::Result<BTreeMap<String, Vec<u8>>> {
     let lock: TemplateLock = serde_json::from_slice(&lock_bytes)
         .map_err(|error| invalid(&lock_path, error.to_string()))?;
     if lock.schema_version != 2
-        || lock.sdk_release != serde_json::from_str::<serde_json::Value>(include_str!("../../../protocol/vendor-adapter-protocol.json")).expect("public protocol")["contractRelease"].as_str().expect("contract release")
+        || lock.sdk_release
+            != serde_json::from_str::<serde_json::Value>(include_str!(
+                "../../../protocol/vendor-adapter-protocol.json"
+            ))
+            .expect("public protocol")["contractRelease"]
+                .as_str()
+                .expect("contract release")
         || lock.author_dependency_lock != "Cargo.lock"
         || lock.mirror_root != "vendor-sdk"
         || lock.dependency_nodes == 0
@@ -278,8 +284,16 @@ fn init_template(sdk: &Path, destination: &Path, speech: bool) -> crate::Result<
     let sdk = directory(sdk)?;
     let mut files = checked_template(&sdk)?;
     if speech {
-        for name in ["src/lib.rs", "src/capabilities.json", "manifest.json", "README.md"] {
-            files.insert(name.into(), read_file(&sdk, &format!("templates/tts-adapter/{name}"))?);
+        for name in [
+            "src/lib.rs",
+            "src/capabilities.json",
+            "manifest.json",
+            "README.md",
+        ] {
+            files.insert(
+                name.into(),
+                read_file(&sdk, &format!("templates/tts-adapter/{name}"))?,
+            );
         }
     }
     no_links(destination)?;

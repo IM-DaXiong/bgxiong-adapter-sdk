@@ -16,7 +16,10 @@ fn main() {
         }
         _ => usage(),
     };
-    if let Err(error) = bgx_adapter_v2_runtime::server::run_stdio_with_trusted_compilation_cache(&root, cache.as_deref()) {
+    if let Err(error) = bgx_adapter_v2_runtime::server::run_stdio_with_trusted_compilation_cache(
+        &root,
+        cache.as_deref(),
+    ) {
         eprintln!("SDK worker failed: {error}");
         std::process::exit(1);
     }

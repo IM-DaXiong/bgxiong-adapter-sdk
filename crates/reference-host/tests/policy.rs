@@ -33,7 +33,9 @@ fn package_features(embedded: bool, features: &[&str]) -> VerifiedPackage {
         .map(|(k, v)| format!("{v} {k}\n"))
         .collect::<String>();
     let mut trust = TrustContext::default();
-    trust.supported_features.extend(features.iter().map(|feature| feature.to_string()));
+    trust
+        .supported_features
+        .extend(features.iter().map(|feature| feature.to_string()));
     verify_package(
         &PackageContents {
             manifest_bytes: &bytes,
@@ -85,7 +87,12 @@ fn host_timed_jwt_uses_bound_issuer_and_clock() {
 
     let origin = "https://api.example.invalid";
     let other = "https://media.example.invalid";
-    let clock = || SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs();
+    let clock = || {
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_secs()
+    };
     let spec = json!({
         "version": 1, "kind": "jwt-hs256", "claimsJson": "{\"sub\":\"example\"}",
         "hostTime": {"lifetimeSeconds": 1800, "notBeforeLeewaySeconds": 5}
@@ -95,13 +102,15 @@ fn host_timed_jwt_uses_bound_issuer_and_clock() {
         let package = package_features(false, features);
         let policy = policy(&package, "host-timed-jwt", &[origin, other], false);
         let mut vault = CredentialVault::new().unwrap();
-        let handle = vault.insert(
-            &policy,
-            material(b"test-only-signing-key"),
-            BTreeSet::from(["jwt-hs256".into()]),
-            vec![origin.into()],
-            Duration::from_secs(60),
-        ).unwrap();
+        let handle = vault
+            .insert(
+                &policy,
+                material(b"test-only-signing-key"),
+                BTreeSet::from(["jwt-hs256".into()]),
+                vec![origin.into()],
+                Duration::from_secs(60),
+            )
+            .unwrap();
 
         let before = clock();
         let result = vault.sign(&policy, &handle, &spec.to_string());
@@ -112,7 +121,8 @@ fn host_timed_jwt_uses_bound_issuer_and_clock() {
         let token = result.unwrap();
         let after = clock();
         let payload = token.split('.').nth(1).unwrap();
-        let claims: Value = serde_json::from_slice(&URL_SAFE_NO_PAD.decode(payload).unwrap()).unwrap();
+        let claims: Value =
+            serde_json::from_slice(&URL_SAFE_NO_PAD.decode(payload).unwrap()).unwrap();
         assert_eq!(claims["iss"], "public-id");
         assert_eq!(claims["sub"], "example");
         assert!((before + 1800..=after + 1800).contains(&claims["exp"].as_u64().unwrap()));
@@ -120,7 +130,9 @@ fn host_timed_jwt_uses_bound_issuer_and_clock() {
 
         let mut request = plan(origin);
         request["headers"] = json!([{"name": "Authorization", "value": format!("Bearer {token}")}]);
-        assert!(vault.headers(&policy, origin, &request, Some(&handle)).is_ok());
+        assert!(vault
+            .headers(&policy, origin, &request, Some(&handle))
+            .is_ok());
         assert!(vault.headers(&policy, other, &request, None).is_err());
 
         let mut forged = spec.clone();
@@ -134,7 +146,12 @@ fn derived_hmac_credential_uses_ordered_messages_and_keeps_keys_private() {
     use std::time::{SystemTime, UNIX_EPOCH};
 
     let origin = "https://api.example.invalid";
-    let clock = || SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs();
+    let clock = || {
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_secs()
+    };
     let spec = json!({
         "version": 1, "kind": "hmac-sha256-credential", "canonical": "canonical request", "date": "20261116T010203Z",
         "derivation": {
@@ -143,19 +160,29 @@ fn derived_hmac_credential_uses_ordered_messages_and_keeps_keys_private() {
         }
     });
     for enabled in [false, true] {
-        let features: &[&str] = if enabled { &["derived-hmac-credential-v1"] } else { &[] };
+        let features: &[&str] = if enabled {
+            &["derived-hmac-credential-v1"]
+        } else {
+            &[]
+        };
         let package = package_features(false, features);
         let policy = policy(&package, "derived-hmac", &[origin], false);
         let mut vault = CredentialVault::new().unwrap();
-        let handle = vault.insert(
-            &policy,
-            material(b"example-signing-key"),
-            BTreeSet::from(["hmac-sha256-credential".into()]),
-            vec![origin.into()],
-            Duration::from_secs(60),
-        ).unwrap();
+        let handle = vault
+            .insert(
+                &policy,
+                material(b"example-signing-key"),
+                BTreeSet::from(["hmac-sha256-credential".into()]),
+                vec![origin.into()],
+                Duration::from_secs(60),
+            )
+            .unwrap();
         let before = clock();
-        let seconds = vault.sign(&policy, &handle, r#"{"version":1,"kind":"credential-utc-seconds"}"#);
+        let seconds = vault.sign(
+            &policy,
+            &handle,
+            r#"{"version":1,"kind":"credential-utc-seconds"}"#,
+        );
         let authorization = vault.sign(&policy, &handle, &spec.to_string());
         if !enabled {
             assert!(seconds.is_err());
@@ -167,8 +194,12 @@ fn derived_hmac_credential_uses_ordered_messages_and_keeps_keys_private() {
         assert_eq!(authorization, "HMAC-SHA256 Credential=public-id/20261116/region/service/request, SignedHeaders=host;x-date, Signature=b3fe025c58b6a09c4e213b47a53917eb851ec416a6d9819b7b0fff5f2d4b2e1c");
         let mut request = plan(origin);
         request["headers"] = json!([{"name": "Authorization", "value": authorization}]);
-        assert!(vault.headers(&policy, origin, &request, Some(&handle)).is_ok());
-        assert!(vault.headers(&policy, "https://other.example.invalid", &request, None).is_err());
+        assert!(vault
+            .headers(&policy, origin, &request, Some(&handle))
+            .is_ok());
+        assert!(vault
+            .headers(&policy, "https://other.example.invalid", &request, None)
+            .is_err());
         let mut unsigned = spec.clone();
         unsigned["derivation"]["authorizationTemplate"] = json!("unsigned value");
         assert!(vault.sign(&policy, &handle, &unsigned.to_string()).is_err());
@@ -548,43 +579,93 @@ async fn actual_loopback_http_uses_the_gate_and_never_follows_escaping_redirects
 async fn opaque_file_upload_alias_requires_negotiation_and_never_retypes_media() {
     let service = Service::start().await;
     for enabled in [false, true] {
-        let package = package_features(false, if enabled { &["opaque-file-upload-name-v1"] } else { &[] });
+        let package = package_features(
+            false,
+            if enabled {
+                &["opaque-file-upload-name-v1"]
+            } else {
+                &[]
+            },
+        );
         let (directory, broker) = broker(&package, &service.origin);
         let source = directory.path().join("source.bin");
         let bytes = b"opaque geometry payload\0\x01";
         std::fs::write(&source, bytes).unwrap();
         let control = Control::new(None);
         let c = control.clone();
-        let lease = broker.media.run(move |b,s| b.import_file(s,"geometry",&source,"file",&c)).await.unwrap();
+        let lease = broker
+            .media
+            .run(move |b, s| b.import_file(s, "geometry", &source, "file", &c))
+            .await
+            .unwrap();
         assert!(lease.file_name.ends_with(".bin"));
-        let mut upload = plan(&format!("{}/multipart",service.origin));
+        let mut upload = plan(&format!("{}/multipart", service.origin));
         upload["method"] = json!("POST");
         upload["body"] = json!({"kind":"multipart","parts":[{"kind":"file","name":"image","fileName":"scene.glb","handle":lease.handle,"mime":"application/octet-stream"}]});
         let before = service.captures.lock().unwrap().len();
-        let result = broker.execute(&serde_json::from_value(upload.clone()).unwrap(),None,&control).await;
-        assert_eq!(result.is_ok(),enabled);
-        assert_eq!(service.captures.lock().unwrap().len(),before+usize::from(enabled));
+        let result = broker
+            .execute(
+                &serde_json::from_value(upload.clone()).unwrap(),
+                None,
+                &control,
+            )
+            .await;
+        assert_eq!(result.is_ok(), enabled);
+        assert_eq!(
+            service.captures.lock().unwrap().len(),
+            before + usize::from(enabled)
+        );
         if enabled {
-            let body = service.captures.lock().unwrap()[before]["prefix"].as_str().unwrap().to_string();
+            let body = service.captures.lock().unwrap()[before]["prefix"]
+                .as_str()
+                .unwrap()
+                .to_string();
             assert!(body.contains("filename=\"scene.glb\""));
             assert!(body.contains("application/octet-stream"));
-            assert!(body.as_bytes().windows(bytes.len()).any(|part|part==bytes));
-            for (field,value) in [("mime","model/gltf-binary"),("fileName","../scene.glb"),("handle","foreign") ] {
-                let mut bad = upload.clone();bad["body"]["parts"][0][field]=json!(value);
-                assert!(broker.execute(&serde_json::from_value(bad).unwrap(),None,&control).await.is_err());
+            assert!(body
+                .as_bytes()
+                .windows(bytes.len())
+                .any(|part| part == bytes));
+            for (field, value) in [
+                ("mime", "model/gltf-binary"),
+                ("fileName", "../scene.glb"),
+                ("handle", "foreign"),
+            ] {
+                let mut bad = upload.clone();
+                bad["body"]["parts"][0][field] = json!(value);
+                assert!(broker
+                    .execute(&serde_json::from_value(bad).unwrap(), None, &control)
+                    .await
+                    .is_err());
             }
             // Even a generic-file lease with recognized bytes retains its measured format.
             let image = directory.path().join("known.png");
-            image::RgbImage::from_pixel(2,2,image::Rgb([20,30,40])).save(&image).unwrap();
-            let c=control.clone();
-            let known=broker.media.run(move |b,s|b.import_file(s,"known",&image,"file",&c)).await.unwrap();
-            upload["body"]["parts"][0]["handle"]=json!(known.handle);
-            upload["body"]["parts"][0]["mime"]=json!(known.stat.r#mime);
-            assert!(broker.execute(&serde_json::from_value(upload).unwrap(),None,&control).await.is_err());
-            assert_eq!(service.captures.lock().unwrap().len(),before+1);
+            image::RgbImage::from_pixel(2, 2, image::Rgb([20, 30, 40]))
+                .save(&image)
+                .unwrap();
+            let c = control.clone();
+            let known = broker
+                .media
+                .run(move |b, s| b.import_file(s, "known", &image, "file", &c))
+                .await
+                .unwrap();
+            upload["body"]["parts"][0]["handle"] = json!(known.handle);
+            upload["body"]["parts"][0]["mime"] = json!(known.stat.r#mime);
+            assert!(broker
+                .execute(&serde_json::from_value(upload).unwrap(), None, &control)
+                .await
+                .is_err());
+            assert_eq!(service.captures.lock().unwrap().len(), before + 1);
         }
-        let handle=lease.handle.clone();
-        assert_eq!(broker.media.run(move |b,s|b.file_name(s,&handle)).await.unwrap(),lease.file_name);
+        let handle = lease.handle.clone();
+        assert_eq!(
+            broker
+                .media
+                .run(move |b, s| b.file_name(s, &handle))
+                .await
+                .unwrap(),
+            lease.file_name
+        );
     }
     service.close().await;
 }

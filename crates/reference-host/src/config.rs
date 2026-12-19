@@ -69,14 +69,21 @@ pub(crate) fn save_upload(
 
 fn save_receipt(path: &Path, value: &serde_json::Value) -> Result<()> {
     let bytes = serde_json::to_vec(value).unwrap();
-    if bytes.len() as u64 > resource_policy()["limits"]["maxStateBytes"].as_u64().unwrap() {
+    if bytes.len() as u64
+        > resource_policy()["limits"]["maxStateBytes"]
+            .as_u64()
+            .unwrap()
+    {
         return Err(fail("BUDGET_EXCEEDED", "Receipt exceeds state byte budget"));
     }
     let compare_existing = || {
         if bounded(path, "maxStateBytes")? == bytes {
             Ok(())
         } else {
-            Err(fail("INVALID_INPUT", "Receipt key already has different contents"))
+            Err(fail(
+                "INVALID_INPUT",
+                "Receipt key already has different contents",
+            ))
         }
     };
     if path.exists() {
@@ -86,7 +93,8 @@ fn save_receipt(path: &Path, value: &serde_json::Value) -> Result<()> {
         .map_err(|_| fail("RESOURCE_UNAVAILABLE", "Receipt staging failed"))?;
     std::io::Write::write_all(&mut file, &bytes)
         .map_err(|_| fail("RESOURCE_UNAVAILABLE", "Receipt write failed"))?;
-    file.as_file().sync_all()
+    file.as_file()
+        .sync_all()
         .map_err(|_| fail("RESOURCE_UNAVAILABLE", "Receipt sync failed"))?;
     match file.persist_noclobber(path) {
         Ok(_) => Ok(()),
@@ -159,7 +167,12 @@ fn receipt_path(
         match fs::create_dir(&directory) {
             Ok(()) => {}
             Err(e) if e.kind() == ErrorKind::AlreadyExists => {}
-            Err(_) => return Err(fail("RESOURCE_UNAVAILABLE", "Receipt directory is unavailable")),
+            Err(_) => {
+                return Err(fail(
+                    "RESOURCE_UNAVAILABLE",
+                    "Receipt directory is unavailable",
+                ))
+            }
         }
     }
     if directory
@@ -203,7 +216,10 @@ pub(crate) fn save_preparation(
     });
     let key = preparation_key(config, preparation);
     policy.check(&proof)?;
-    save_receipt(&receipt_path(&config.workspace, "operation-preparations", &key, true)?, &proof)
+    save_receipt(
+        &receipt_path(&config.workspace, "operation-preparations", &key, true)?,
+        &proof,
+    )
 }
 
 fn preparation_key(config: &ReferenceConfig, preparation: &serde_json::Value) -> Vec<u8> {
@@ -211,7 +227,8 @@ fn preparation_key(config: &ReferenceConfig, preparation: &serde_json::Value) ->
         config.configuration_ref,
         preparation["requestDigest"],
         preparation["materialDigest"],
-    ])).unwrap()
+    ]))
+    .unwrap()
 }
 
 pub(crate) fn verify_preparation(
@@ -222,7 +239,12 @@ pub(crate) fn verify_preparation(
     policy: &SnapshotPolicy,
 ) -> Result<()> {
     use bgx_adapter_v2_validator::{media::validate_leased_media, operation_input};
-    let stale = || fail("PREPARATION_STALE", "Preflight does not match the current operation, input, media or configuration");
+    let stale = || {
+        fail(
+            "PREPARATION_STALE",
+            "Preflight does not match the current operation, input, media or configuration",
+        )
+    };
     let preparation = request.get("preparation").ok_or_else(stale)?;
     operation_input::validate_value_budget(&preparation["material"], "/preparation/material")
         .map_err(|_| stale())?;
@@ -232,8 +254,9 @@ pub(crate) fn verify_preparation(
     let key = preparation_key(config, preparation);
     let path = receipt_path(&config.workspace, "operation-preparations", &key, false)
         .map_err(|_| stale())?;
-    let proof: serde_json::Value = serde_json::from_slice(&bounded(&path, "maxStateBytes").map_err(|_| stale())?)
-        .map_err(|_| stale())?;
+    let proof: serde_json::Value =
+        serde_json::from_slice(&bounded(&path, "maxStateBytes").map_err(|_| stale())?)
+            .map_err(|_| stale())?;
     policy.check(&proof)?;
     if proof["selection"] != serde_json::to_value(selected).unwrap()
         || proof["inputDigest"] != operation_input::digest(&request["input"])
@@ -249,13 +272,22 @@ pub(crate) fn verify_preparation(
     }
     for media in current {
         let facts = validate_leased_media(media, host_media).map_err(|_| stale())?;
-        let expected = declared.iter().find(|entry| entry["mediaId"] == media["id"]).ok_or_else(stale)?;
+        let expected = declared
+            .iter()
+            .find(|entry| entry["mediaId"] == media["id"])
+            .ok_or_else(stale)?;
         if expected["sha256"] != facts.digest
             || expected["kind"] != facts.kind
             || expected["mime"] != facts.mime
-            || expected.get("width").is_some_and(|v| v.as_u64() != facts.width.map(u64::from))
-            || expected.get("height").is_some_and(|v| v.as_u64() != facts.height.map(u64::from))
-            || expected.get("durationMs").is_some_and(|v| v.as_u64() != facts.duration_ms)
+            || expected
+                .get("width")
+                .is_some_and(|v| v.as_u64() != facts.width.map(u64::from))
+            || expected
+                .get("height")
+                .is_some_and(|v| v.as_u64() != facts.height.map(u64::from))
+            || expected
+                .get("durationMs")
+                .is_some_and(|v| v.as_u64() != facts.duration_ms)
         {
             return Err(stale());
         }

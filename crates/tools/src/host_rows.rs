@@ -18,7 +18,9 @@ fn fail(message: &'static str) -> CheckpointError {
 
 pub(crate) fn exchange(request: Value) -> Result<Value> {
     static LINE: Mutex<()> = Mutex::new(());
-    let _turn = LINE.lock().map_err(|_| fail("Host checkpoint channel is poisoned"))?;
+    let _turn = LINE
+        .lock()
+        .map_err(|_| fail("Host checkpoint channel is poisoned"))?;
     {
         let mut out = std::io::stdout().lock();
         serde_json::to_writer(&mut out, &request)
@@ -28,12 +30,19 @@ pub(crate) fn exchange(request: Value) -> Result<Value> {
             .map_err(|_| fail("Host checkpoint request cannot be written"))?;
     }
     let mut line = String::new();
-    let limit = bgx_adapter_v2_ports::resource_policy()["limits"]["maxFrameBytes"].as_u64().unwrap();
+    let limit = bgx_adapter_v2_ports::resource_policy()["limits"]["maxFrameBytes"]
+        .as_u64()
+        .unwrap();
     let read = std::io::stdin()
-        .lock().take(limit + 1)
+        .lock()
+        .take(limit + 1)
         .read_line(&mut line)
         .map_err(|_| fail("Host checkpoint reply cannot be read"))?;
-    if read as u64 > limit || !line.ends_with('\n') { return Err(fail("Host channel reply exceeds its frame budget or has no newline")); }
+    if read as u64 > limit || !line.ends_with('\n') {
+        return Err(fail(
+            "Host channel reply exceeds its frame budget or has no newline",
+        ));
+    }
     if read == 0 {
         return Err(fail("Host closed the checkpoint channel"));
     }
@@ -45,7 +54,9 @@ pub(crate) fn exchange(request: Value) -> Result<Value> {
     Ok(reply)
 }
 
-fn call(request: Value) -> Result<Value> { exchange(json!({"hostCheckpoint":request})) }
+fn call(request: Value) -> Result<Value> {
+    exchange(json!({"hostCheckpoint":request}))
+}
 
 fn text(bytes: &[u8]) -> Result<&str> {
     std::str::from_utf8(bytes).map_err(|_| fail("Checkpoint bytes are not UTF-8 JSON"))

@@ -282,7 +282,11 @@ impl EventPublisher {
     }
     pub(crate) fn normalize_event_usage(&self, event: &mut Value) {
         let snapshot = reported_usage(&event["payload"], &self.inner.namespace, true);
-        event["payload"] = if snapshot.is_null() { serde_json::json!({"measurements":[]}) } else { snapshot };
+        event["payload"] = if snapshot.is_null() {
+            serde_json::json!({"measurements":[]})
+        } else {
+            snapshot
+        };
     }
 
     pub async fn emit(
@@ -317,12 +321,22 @@ impl EventPublisher {
         let mut value = serde_json::to_value(&event)
             .map_err(|_| error("INVALID_INPUT", "Event cannot be encoded"))?;
         let event = if value["type"] == "usage" {
-            if serde_json::to_vec(&value).map_err(|_| error("INVALID_INPUT", "Invalid usage event"))?.len() > self.inner.budget {
-                return Err(error("BUDGET_EXCEEDED", "Event exceeds the public queue byte budget"));
+            if serde_json::to_vec(&value)
+                .map_err(|_| error("INVALID_INPUT", "Invalid usage event"))?
+                .len()
+                > self.inner.budget
+            {
+                return Err(error(
+                    "BUDGET_EXCEEDED",
+                    "Event exceeds the public queue byte budget",
+                ));
             }
             self.normalize_event_usage(&mut value);
-            serde_json::from_value(value.clone()).map_err(|_| error("INVALID_INPUT", "Invalid usage event"))?
-        } else { event };
+            serde_json::from_value(value.clone())
+                .map_err(|_| error("INVALID_INPUT", "Invalid usage event"))?
+        } else {
+            event
+        };
         self.inner
             .schema
             .validate(
@@ -416,7 +430,11 @@ impl EventPublisher {
                     .map_err(|_| error("RESOURCE_UNAVAILABLE", "Event byte queue was closed"))
             })
             .await?;
-        if value["type"] == "usage" && value["payload"]["measurements"].as_array().is_some_and(|rows| !rows.is_empty()) {
+        if value["type"] == "usage"
+            && value["payload"]["measurements"]
+                .as_array()
+                .is_some_and(|rows| !rows.is_empty())
+        {
             state
                 .usage
                 .replace(&value["payload"], &self.inner.namespace)
@@ -544,12 +562,15 @@ impl EventPublisher {
         let mut response = response.clone();
         if let (Some(context), Response::V0(success)) = (context, &mut response) {
             // Probe and cancel can also carry a frozen operation context.
-            if matches!(success.r#operation,
-                bgx_adapter_v2_ports::wire::ResponseBranch0Operation::V3 |
-                bgx_adapter_v2_ports::wire::ResponseBranch0Operation::V4) {
+            if matches!(
+                success.r#operation,
+                bgx_adapter_v2_ports::wire::ResponseBranch0Operation::V3
+                    | bgx_adapter_v2_ports::wire::ResponseBranch0Operation::V4
+            ) {
                 if let Ok(mut result) = serde_json::from_str::<Value>(&success.r#data_json) {
                     if bgx_adapter_v2_validator::usage::normalize_result_usage(
-                        &mut result, context.operation()["id"].as_str().unwrap(),
+                        &mut result,
+                        context.operation()["id"].as_str().unwrap(),
                     ) {
                         success.r#data_json = result.to_string();
                     }

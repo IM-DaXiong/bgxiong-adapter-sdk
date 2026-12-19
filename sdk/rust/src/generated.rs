@@ -235,12 +235,18 @@ pub struct CapabilityContractV2OperationsItemResumeSchemaValue {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct CapabilityContractV2SchemaVersion;
 impl Serialize for CapabilityContractV2SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for CapabilityContractV2SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -381,12 +387,18 @@ pub struct CheckpointV2Package {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct CheckpointV2SchemaVersion;
 impl Serialize for CheckpointV2SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for CheckpointV2SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -427,9 +439,7 @@ pub enum ControlOperationsV2CancelResultOutcome {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct ControlOperationsV2CapabilitiesInput {
-
-}
+pub struct ControlOperationsV2CapabilitiesInput {}
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -464,12 +474,18 @@ pub enum ControlOperationsV2ProbeInputBranch0Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ControlOperationsV2ProbeInputBranch0SchemaVersion;
 impl Serialize for ControlOperationsV2ProbeInputBranch0SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for ControlOperationsV2ProbeInputBranch0SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -503,12 +519,18 @@ pub enum ControlOperationsV2ProbeInputBranch4Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ControlOperationsV2ProbeInputBranch4SchemaVersion;
 impl Serialize for ControlOperationsV2ProbeInputBranch4SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for ControlOperationsV2ProbeInputBranch4SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -540,12 +562,18 @@ pub enum ControlOperationsV2ProbeInputBranch5Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ControlOperationsV2ProbeInputBranch5SchemaVersion;
 impl Serialize for ControlOperationsV2ProbeInputBranch5SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for ControlOperationsV2ProbeInputBranch5SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -718,12 +746,18 @@ pub struct ControlOperationsV2UploadInput {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ControlOperationsV2UploadInputSchemaVersion;
 impl Serialize for ControlOperationsV2UploadInputSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for ControlOperationsV2UploadInputSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -781,12 +815,18 @@ pub struct HostChannelV1AuditAckResultBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostChannelV1AuditAckResultBranch0Persisted;
 impl Serialize for HostChannelV1AuditAckResultBranch0Persisted {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for HostChannelV1AuditAckResultBranch0Persisted {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -849,24 +889,36 @@ pub enum HostChannelV1AuditAckResultBranch1ErrorCode {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostChannelV1AuditAckResultBranch1Persisted;
 impl Serialize for HostChannelV1AuditAckResultBranch1Persisted {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(false) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
 }
 impl<'de> Deserialize<'de> for HostChannelV1AuditAckResultBranch1Persisted {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == false { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == false {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostChannelV1AuditAckSchemaVersion;
 impl Serialize for HostChannelV1AuditAckSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for HostChannelV1AuditAckSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -922,12 +974,18 @@ pub enum HostChannelV1BeforeSendMethod {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostChannelV1BeforeSendSchemaVersion;
 impl Serialize for HostChannelV1BeforeSendSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for HostChannelV1BeforeSendSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -959,12 +1017,18 @@ pub enum HostChannelV1ChannelAcceptEnabledFeaturesItem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostChannelV1ChannelAcceptSchemaVersion;
 impl Serialize for HostChannelV1ChannelAcceptSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for HostChannelV1ChannelAcceptSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -996,12 +1060,18 @@ pub enum HostChannelV1ChannelHelloFeaturesItem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostChannelV1ChannelHelloSchemaVersion;
 impl Serialize for HostChannelV1ChannelHelloSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for HostChannelV1ChannelHelloSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -1041,12 +1111,18 @@ pub struct HostChannelV1FinalAckResultBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostChannelV1FinalAckResultBranch0Adopted;
 impl Serialize for HostChannelV1FinalAckResultBranch0Adopted {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for HostChannelV1FinalAckResultBranch0Adopted {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -1107,12 +1183,18 @@ pub enum HostChannelV1FinalAckResultBranch1ErrorCode {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostChannelV1FinalAckSchemaVersion;
 impl Serialize for HostChannelV1FinalAckSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for HostChannelV1FinalAckSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -1138,12 +1220,18 @@ pub struct HostChannelV1FinalDelivery {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostChannelV1FinalDeliverySchemaVersion;
 impl Serialize for HostChannelV1FinalDeliverySchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for HostChannelV1FinalDeliverySchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -1239,12 +1327,18 @@ pub enum HostChannelV1MediaBridgeReplyResultBranch1ErrorCode {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostChannelV1MediaBridgeReplySchemaVersion;
 impl Serialize for HostChannelV1MediaBridgeReplySchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for HostChannelV1MediaBridgeReplySchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -1276,12 +1370,18 @@ pub struct HostChannelV1MediaBridgeRequest {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostChannelV1MediaBridgeRequestSchemaVersion;
 impl Serialize for HostChannelV1MediaBridgeRequestSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for HostChannelV1MediaBridgeRequestSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -1321,12 +1421,18 @@ pub struct HostChannelV1StreamAckResultBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostChannelV1StreamAckResultBranch0Consumed;
 impl Serialize for HostChannelV1StreamAckResultBranch0Consumed {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for HostChannelV1StreamAckResultBranch0Consumed {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -1387,12 +1493,18 @@ pub enum HostChannelV1StreamAckResultBranch1ErrorCode {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostChannelV1StreamAckSchemaVersion;
 impl Serialize for HostChannelV1StreamAckSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for HostChannelV1StreamAckSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -1418,12 +1530,18 @@ pub struct HostChannelV1StreamDelivery {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostChannelV1StreamDeliverySchemaVersion;
 impl Serialize for HostChannelV1StreamDeliverySchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for HostChannelV1StreamDeliverySchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -2525,12 +2643,18 @@ pub enum HostPortCallV2SignSpecBranch0Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostPortCallV2SignSpecBranch0Version;
 impl Serialize for HostPortCallV2SignSpecBranch0Version {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for HostPortCallV2SignSpecBranch0Version {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -2564,12 +2688,18 @@ pub enum HostPortCallV2SignSpecBranch1Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostPortCallV2SignSpecBranch1Version;
 impl Serialize for HostPortCallV2SignSpecBranch1Version {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for HostPortCallV2SignSpecBranch1Version {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -2605,12 +2735,18 @@ pub enum HostPortCallV2SignSpecBranch2Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostPortCallV2SignSpecBranch2Version;
 impl Serialize for HostPortCallV2SignSpecBranch2Version {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for HostPortCallV2SignSpecBranch2Version {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -2648,12 +2784,18 @@ pub enum HostPortCallV2SignSpecBranch3Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HostPortCallV2SignSpecBranch3Version;
 impl Serialize for HostPortCallV2SignSpecBranch3Version {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for HostPortCallV2SignSpecBranch3Version {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -2806,12 +2948,18 @@ pub enum InvocationEnabledFeaturesItem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct InvocationNegotiatedVersion;
 impl Serialize for InvocationNegotiatedVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for InvocationNegotiatedVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -2834,12 +2982,18 @@ pub enum InvocationOperation {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct InvocationProtocolVersion;
 impl Serialize for InvocationProtocolVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for InvocationProtocolVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -2990,12 +3144,18 @@ pub enum LocalRuntimeBundleV1ResourcesItemSourceBranch1Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeBundleV1SchemaVersion;
 impl Serialize for LocalRuntimeBundleV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeBundleV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3057,12 +3217,18 @@ pub struct LocalRuntimeControlV1ControlCancelResult {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeControlV1ControlCancelResultSchemaVersion;
 impl Serialize for LocalRuntimeControlV1ControlCancelResultSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeControlV1ControlCancelResultSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3081,12 +3247,18 @@ pub enum LocalRuntimeControlV1ControlCancelResultState {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeControlV1ControlCancelSchemaVersion;
 impl Serialize for LocalRuntimeControlV1ControlCancelSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeControlV1ControlCancelSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3170,12 +3342,18 @@ pub struct LocalRuntimeControlV1InstallStateReplyBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeControlV1InstallStateReplyBranch0Ok;
 impl Serialize for LocalRuntimeControlV1InstallStateReplyBranch0Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeControlV1InstallStateReplyBranch0Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3191,12 +3369,18 @@ pub struct LocalRuntimeControlV1InstallStateReplyBranch1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeControlV1InstallStateReplyBranch1Ok;
 impl Serialize for LocalRuntimeControlV1InstallStateReplyBranch1Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(false) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeControlV1InstallStateReplyBranch1Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == false { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == false {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3228,12 +3412,18 @@ pub struct LocalRuntimeControlV1ReadyMessage {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeControlV1ReadyMessageSchemaVersion;
 impl Serialize for LocalRuntimeControlV1ReadyMessageSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeControlV1ReadyMessageSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3290,12 +3480,18 @@ pub struct LocalRuntimeControlV1ReleaseReceiptReplyBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeControlV1ReleaseReceiptReplyBranch0Ok;
 impl Serialize for LocalRuntimeControlV1ReleaseReceiptReplyBranch0Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeControlV1ReleaseReceiptReplyBranch0Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3311,12 +3507,18 @@ pub struct LocalRuntimeControlV1ReleaseReceiptReplyBranch1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeControlV1ReleaseReceiptReplyBranch1Ok;
 impl Serialize for LocalRuntimeControlV1ReleaseReceiptReplyBranch1Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(false) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeControlV1ReleaseReceiptReplyBranch1Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == false { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == false {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3358,12 +3560,18 @@ pub struct LocalRuntimeControlV1RuntimeIdentity {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeControlV1RuntimeIdentitySchemaVersion;
 impl Serialize for LocalRuntimeControlV1RuntimeIdentitySchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeControlV1RuntimeIdentitySchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3413,12 +3621,18 @@ pub struct LocalRuntimeControlV1RuntimeInstanceReplyBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeControlV1RuntimeInstanceReplyBranch0Ok;
 impl Serialize for LocalRuntimeControlV1RuntimeInstanceReplyBranch0Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeControlV1RuntimeInstanceReplyBranch0Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3434,12 +3648,18 @@ pub struct LocalRuntimeControlV1RuntimeInstanceReplyBranch1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeControlV1RuntimeInstanceReplyBranch1Ok;
 impl Serialize for LocalRuntimeControlV1RuntimeInstanceReplyBranch1Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(false) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeControlV1RuntimeInstanceReplyBranch1Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == false { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == false {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3473,12 +3693,18 @@ pub struct LocalRuntimeControlV1RuntimeLeaseReplyBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeControlV1RuntimeLeaseReplyBranch0Ok;
 impl Serialize for LocalRuntimeControlV1RuntimeLeaseReplyBranch0Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeControlV1RuntimeLeaseReplyBranch0Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3494,12 +3720,18 @@ pub struct LocalRuntimeControlV1RuntimeLeaseReplyBranch1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeControlV1RuntimeLeaseReplyBranch1Ok;
 impl Serialize for LocalRuntimeControlV1RuntimeLeaseReplyBranch1Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(false) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeControlV1RuntimeLeaseReplyBranch1Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == false { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == false {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3554,12 +3786,18 @@ pub struct LocalRuntimeControlV1StopReceiptReplyBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeControlV1StopReceiptReplyBranch0Ok;
 impl Serialize for LocalRuntimeControlV1StopReceiptReplyBranch0Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeControlV1StopReceiptReplyBranch0Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3575,12 +3813,18 @@ pub struct LocalRuntimeControlV1StopReceiptReplyBranch1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeControlV1StopReceiptReplyBranch1Ok;
 impl Serialize for LocalRuntimeControlV1StopReceiptReplyBranch1Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(false) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeControlV1StopReceiptReplyBranch1Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == false { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == false {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3627,12 +3871,18 @@ pub struct LocalRuntimeV1CodeInventoryFilesItem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeV1CodeInventorySchemaVersion;
 impl Serialize for LocalRuntimeV1CodeInventorySchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeV1CodeInventorySchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3689,12 +3939,18 @@ pub struct LocalRuntimeV1LaunchConfigResourcesItem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LocalRuntimeV1LaunchConfigSchemaVersion;
 impl Serialize for LocalRuntimeV1LaunchConfigSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for LocalRuntimeV1LaunchConfigSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -3916,24 +4172,36 @@ pub struct ManifestV2ProtocolRange {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ManifestV2ProtocolRangeMax;
 impl Serialize for ManifestV2ProtocolRangeMax {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for ManifestV2ProtocolRangeMax {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ManifestV2ProtocolRangeMin;
 impl Serialize for ManifestV2ProtocolRangeMin {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for ManifestV2ProtocolRangeMin {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -4007,12 +4275,18 @@ pub enum ManifestV2RequestedCapabilitiesMediaSlotsItem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ManifestV2SchemaVersion;
 impl Serialize for ManifestV2SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for ManifestV2SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -4098,12 +4372,18 @@ pub struct ModelCatalogSnapshotV1ModelsItem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ModelCatalogSnapshotV1SchemaVersion;
 impl Serialize for ModelCatalogSnapshotV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for ModelCatalogSnapshotV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -4147,12 +4427,18 @@ pub struct OperationInputV1Draft {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct OperationInputV1DraftSchemaVersion;
 impl Serialize for OperationInputV1DraftSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for OperationInputV1DraftSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -4275,12 +4561,18 @@ pub enum OperationInputV1RequestKind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct OperationInputV1RequestSchemaVersion;
 impl Serialize for OperationInputV1RequestSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for OperationInputV1RequestSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -4529,12 +4821,18 @@ pub enum OperationPreflightV1RequestKind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct OperationPreflightV1RequestSchemaVersion;
 impl Serialize for OperationPreflightV1RequestSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for OperationPreflightV1RequestSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -4718,12 +5016,18 @@ pub struct OperationSubmitV2 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct OperationSubmitV2SchemaVersion;
 impl Serialize for OperationSubmitV2SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for OperationSubmitV2SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -4760,12 +5064,18 @@ pub struct OperationTaskRefV2 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct OperationTaskRefV2SchemaVersion;
 impl Serialize for OperationTaskRefV2SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for OperationTaskRefV2SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -4930,12 +5240,18 @@ pub enum ProfileV2OperationsItemTransportOperation {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ProfileV2SchemaVersion;
 impl Serialize for ProfileV2SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for ProfileV2SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -5103,12 +5419,18 @@ pub enum ResolutionEvidenceV1Outcome {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ResolutionEvidenceV1SchemaVersion;
 impl Serialize for ResolutionEvidenceV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for ResolutionEvidenceV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -5149,12 +5471,18 @@ pub enum ResponseBranch0Operation {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ResponseBranch0ProtocolVersion;
 impl Serialize for ResponseBranch0ProtocolVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for ResponseBranch0ProtocolVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -5235,12 +5563,18 @@ pub enum ResponseBranch1Operation {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ResponseBranch1ProtocolVersion;
 impl Serialize for ResponseBranch1ProtocolVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for ResponseBranch1ProtocolVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -5260,12 +5594,18 @@ pub struct RuntimeCapsV2 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct RuntimeCapsV2SchemaVersion;
 impl Serialize for RuntimeCapsV2SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for RuntimeCapsV2SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -5356,12 +5696,18 @@ pub enum SchemaPolicyV2RecursiveReferences {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SchemaPolicyV2SchemaVersion;
 impl Serialize for SchemaPolicyV2SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for SchemaPolicyV2SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -5399,12 +5745,18 @@ pub struct SingingAlignInputV1LinesItem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SingingAlignInputV1SchemaVersion;
 impl Serialize for SingingAlignInputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SingingAlignInputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -5440,12 +5792,18 @@ pub struct SingingAlignOutputV1AlignedLinesItem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SingingAlignOutputV1SchemaVersion;
 impl Serialize for SingingAlignOutputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SingingAlignOutputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -5526,12 +5884,18 @@ pub enum SingingConvertInputV1PitchPolicy {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SingingConvertInputV1SchemaVersion;
 impl Serialize for SingingConvertInputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SingingConvertInputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -5756,12 +6120,18 @@ pub struct SingingDescriptorV1PitchCapabilityManualSemitoneRange {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SingingDescriptorV1SchemaVersion;
 impl Serialize for SingingDescriptorV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SingingDescriptorV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -5804,12 +6174,18 @@ pub struct SingingOutputV1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SingingOutputV1SchemaVersion;
 impl Serialize for SingingOutputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SingingOutputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -5981,12 +6357,18 @@ pub enum SingingRelyricsInputV1OutputFormat {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SingingRelyricsInputV1SchemaVersion;
 impl Serialize for SingingRelyricsInputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SingingRelyricsInputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -6046,12 +6428,18 @@ pub struct SingingResumeV1Branch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SingingResumeV1Branch0SchemaVersion;
 impl Serialize for SingingResumeV1Branch0SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SingingResumeV1Branch0SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -6303,12 +6691,18 @@ pub struct SpeechBatchInputV1ItemsItemInputReference {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechBatchInputV1ItemsItemInputSchemaVersion;
 impl Serialize for SpeechBatchInputV1ItemsItemInputSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechBatchInputV1ItemsItemInputSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -6348,12 +6742,18 @@ pub struct SpeechBatchInputV1ReferencesItem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechBatchInputV1SchemaVersion;
 impl Serialize for SpeechBatchInputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechBatchInputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -6435,12 +6835,18 @@ pub enum SpeechBatchOutputV1ItemsItemBranch2Status {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechBatchOutputV1SchemaVersion;
 impl Serialize for SpeechBatchOutputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechBatchOutputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -6688,12 +7094,18 @@ pub struct SpeechDescriptorV1RuntimeProfilesItem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechDescriptorV1SchemaVersion;
 impl Serialize for SpeechDescriptorV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechDescriptorV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -6761,12 +7173,18 @@ pub struct SpeechDubInputV1GlossariesItem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechDubInputV1SchemaVersion;
 impl Serialize for SpeechDubInputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechDubInputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -6852,12 +7270,18 @@ pub enum SpeechDubInputV2OutputsItem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechDubInputV2SchemaVersion;
 impl Serialize for SpeechDubInputV2SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechDubInputV2SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7013,12 +7437,18 @@ pub struct SpeechHostV1BatchBindResultReplyBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1BatchBindResultReplyBranch0Ok;
 impl Serialize for SpeechHostV1BatchBindResultReplyBranch0Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1BatchBindResultReplyBranch0Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7034,12 +7464,18 @@ pub struct SpeechHostV1BatchBindResultReplyBranch1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1BatchBindResultReplyBranch1Ok;
 impl Serialize for SpeechHostV1BatchBindResultReplyBranch1Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(false) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1BatchBindResultReplyBranch1Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == false { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == false {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7060,12 +7496,18 @@ pub struct SpeechHostV1BatchDraft {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1BatchDraftSchemaVersion;
 impl Serialize for SpeechHostV1BatchDraftSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1BatchDraftSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7114,12 +7556,18 @@ pub struct SpeechHostV1CancelReceiptReplyBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1CancelReceiptReplyBranch0Ok;
 impl Serialize for SpeechHostV1CancelReceiptReplyBranch0Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1CancelReceiptReplyBranch0Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7135,12 +7583,18 @@ pub struct SpeechHostV1CancelReceiptReplyBranch1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1CancelReceiptReplyBranch1Ok;
 impl Serialize for SpeechHostV1CancelReceiptReplyBranch1Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(false) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1CancelReceiptReplyBranch1Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == false { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == false {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7173,12 +7627,18 @@ pub struct SpeechHostV1EventsPageReplyBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1EventsPageReplyBranch0Ok;
 impl Serialize for SpeechHostV1EventsPageReplyBranch0Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1EventsPageReplyBranch0Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7194,12 +7654,18 @@ pub struct SpeechHostV1EventsPageReplyBranch1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1EventsPageReplyBranch1Ok;
 impl Serialize for SpeechHostV1EventsPageReplyBranch1Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(false) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1EventsPageReplyBranch1Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == false { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == false {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7360,12 +7826,18 @@ pub struct SpeechHostV1ModelsPageReplyBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1ModelsPageReplyBranch0Ok;
 impl Serialize for SpeechHostV1ModelsPageReplyBranch0Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1ModelsPageReplyBranch0Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7381,12 +7853,18 @@ pub struct SpeechHostV1ModelsPageReplyBranch1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1ModelsPageReplyBranch1Ok;
 impl Serialize for SpeechHostV1ModelsPageReplyBranch1Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(false) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1ModelsPageReplyBranch1Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == false { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == false {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7446,24 +7924,36 @@ pub struct SpeechHostV1PinResourceDigestsItem {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1PinRuntimeContractVersion;
 impl Serialize for SpeechHostV1PinRuntimeContractVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1PinRuntimeContractVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1PinSpeechProfileVersion;
 impl Serialize for SpeechHostV1PinSpeechProfileVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1PinSpeechProfileVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7576,12 +8066,18 @@ pub struct SpeechHostV1SpeechBindResultReplyBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1SpeechBindResultReplyBranch0Ok;
 impl Serialize for SpeechHostV1SpeechBindResultReplyBranch0Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1SpeechBindResultReplyBranch0Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7597,12 +8093,18 @@ pub struct SpeechHostV1SpeechBindResultReplyBranch1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1SpeechBindResultReplyBranch1Ok;
 impl Serialize for SpeechHostV1SpeechBindResultReplyBranch1Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(false) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1SpeechBindResultReplyBranch1Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == false { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == false {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7623,12 +8125,18 @@ pub struct SpeechHostV1SpeechDraft {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1SpeechDraftSchemaVersion;
 impl Serialize for SpeechHostV1SpeechDraftSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1SpeechDraftSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7654,12 +8162,18 @@ pub struct SpeechHostV1SubmitBatch {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1SubmitBatchSchemaVersion;
 impl Serialize for SpeechHostV1SubmitBatchSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1SubmitBatchSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7695,12 +8209,18 @@ pub struct SpeechHostV1SubmitReceiptReplyBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1SubmitReceiptReplyBranch0Ok;
 impl Serialize for SpeechHostV1SubmitReceiptReplyBranch0Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1SubmitReceiptReplyBranch0Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7716,12 +8236,18 @@ pub struct SpeechHostV1SubmitReceiptReplyBranch1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1SubmitReceiptReplyBranch1Ok;
 impl Serialize for SpeechHostV1SubmitReceiptReplyBranch1Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(false) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1SubmitReceiptReplyBranch1Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == false { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == false {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7747,12 +8273,18 @@ pub struct SpeechHostV1SubmitSpeech {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1SubmitSpeechSchemaVersion;
 impl Serialize for SpeechHostV1SubmitSpeechSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1SubmitSpeechSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7887,12 +8419,18 @@ pub struct SpeechHostV1TaskViewReplyBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1TaskViewReplyBranch0Ok;
 impl Serialize for SpeechHostV1TaskViewReplyBranch0Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1TaskViewReplyBranch0Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7908,12 +8446,18 @@ pub struct SpeechHostV1TaskViewReplyBranch1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1TaskViewReplyBranch1Ok;
 impl Serialize for SpeechHostV1TaskViewReplyBranch1Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(false) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1TaskViewReplyBranch1Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == false { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == false {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -7985,12 +8529,18 @@ pub struct SpeechHostV1VoicePageReplyBranch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1VoicePageReplyBranch0Ok;
 impl Serialize for SpeechHostV1VoicePageReplyBranch0Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1VoicePageReplyBranch0Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -8006,12 +8556,18 @@ pub struct SpeechHostV1VoicePageReplyBranch1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechHostV1VoicePageReplyBranch1Ok;
 impl Serialize for SpeechHostV1VoicePageReplyBranch1Ok {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(false) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(false)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechHostV1VoicePageReplyBranch1Ok {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == false { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == false {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -8359,12 +8915,18 @@ pub struct SpeechInputV1SchemaRef {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechInputV1SchemaVersion;
 impl Serialize for SpeechInputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechInputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -8381,12 +8943,18 @@ pub struct SpeechInputV1SpeechData {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechInputV1SpeechDataSchemaVersion;
 impl Serialize for SpeechInputV1SpeechDataSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechInputV1SpeechDataSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -8730,12 +9298,18 @@ pub struct SpeechResumeV1Branch0 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechResumeV1Branch0SchemaVersion;
 impl Serialize for SpeechResumeV1Branch0SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechResumeV1Branch0SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -8755,12 +9329,18 @@ pub struct SpeechRuntimeConfigurationV1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechRuntimeConfigurationV1SchemaVersion;
 impl Serialize for SpeechRuntimeConfigurationV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechRuntimeConfigurationV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -8779,12 +9359,18 @@ pub struct SpeechSeparateInputV1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechSeparateInputV1SchemaVersion;
 impl Serialize for SpeechSeparateInputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechSeparateInputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -8823,12 +9409,18 @@ pub struct SpeechSeparateInputV2OutputPreference {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechSeparateInputV2SchemaVersion;
 impl Serialize for SpeechSeparateInputV2SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechSeparateInputV2SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -8856,12 +9448,18 @@ pub enum SpeechSeparateInputV3Quality {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechSeparateInputV3SchemaVersion;
 impl Serialize for SpeechSeparateInputV3SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechSeparateInputV3SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -8900,12 +9498,18 @@ pub enum SpeechSeparateOutputV3InstrumentalRole {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechSeparateOutputV3SchemaVersion;
 impl Serialize for SpeechSeparateOutputV3SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechSeparateOutputV3SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -9280,12 +9884,18 @@ pub struct SpeechSynthesizeV2InputSchemaRef {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechSynthesizeV2InputSchemaVersion;
 impl Serialize for SpeechSynthesizeV2InputSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechSynthesizeV2InputSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -9302,12 +9912,18 @@ pub struct SpeechSynthesizeV2InputSpeechData {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechSynthesizeV2InputSpeechDataSchemaVersion;
 impl Serialize for SpeechSynthesizeV2InputSpeechDataSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechSynthesizeV2InputSpeechDataSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10098,12 +10714,18 @@ pub struct SpeechSynthesizeV3InputSchemaRef {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechSynthesizeV3InputSchemaVersion;
 impl Serialize for SpeechSynthesizeV3InputSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechSynthesizeV3InputSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10120,12 +10742,18 @@ pub struct SpeechSynthesizeV3InputSpeechData {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechSynthesizeV3InputSpeechDataSchemaVersion;
 impl Serialize for SpeechSynthesizeV3InputSpeechDataSchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechSynthesizeV3InputSpeechDataSchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10207,12 +10835,18 @@ pub struct SpeechVoiceAssetGetInputV1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechVoiceAssetGetInputV1SchemaVersion;
 impl Serialize for SpeechVoiceAssetGetInputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechVoiceAssetGetInputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10228,12 +10862,18 @@ pub struct SpeechVoiceAssetGetOutputV1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechVoiceAssetGetOutputV1SchemaVersion;
 impl Serialize for SpeechVoiceAssetGetOutputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechVoiceAssetGetOutputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10253,12 +10893,18 @@ pub struct SpeechVoiceAssetListInputV2 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechVoiceAssetListInputV2SchemaVersion;
 impl Serialize for SpeechVoiceAssetListInputV2SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechVoiceAssetListInputV2SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10277,12 +10923,18 @@ pub struct SpeechVoiceAssetListOutputV2 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechVoiceAssetListOutputV2SchemaVersion;
 impl Serialize for SpeechVoiceAssetListOutputV2SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechVoiceAssetListOutputV2SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10298,12 +10950,18 @@ pub struct SpeechVoiceDeleteInputV1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechVoiceDeleteInputV1SchemaVersion;
 impl Serialize for SpeechVoiceDeleteInputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechVoiceDeleteInputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10319,12 +10977,18 @@ pub struct SpeechVoiceDeleteOutputV1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechVoiceDeleteOutputV1SchemaVersion;
 impl Serialize for SpeechVoiceDeleteOutputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechVoiceDeleteOutputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10350,12 +11014,18 @@ pub struct SpeechVoiceEnrollInputV1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechVoiceEnrollInputV1SchemaVersion;
 impl Serialize for SpeechVoiceEnrollInputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechVoiceEnrollInputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10409,12 +11079,18 @@ pub struct SpeechVoiceEnrollInputV2SampleAudio {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechVoiceEnrollInputV2SchemaVersion;
 impl Serialize for SpeechVoiceEnrollInputV2SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechVoiceEnrollInputV2SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10481,12 +11157,18 @@ pub struct SpeechVoiceEnrollInputV3SampleAudio {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechVoiceEnrollInputV3SchemaVersion;
 impl Serialize for SpeechVoiceEnrollInputV3SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechVoiceEnrollInputV3SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10504,12 +11186,18 @@ pub struct SpeechVoiceEnrollOutputV1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechVoiceEnrollOutputV1SchemaVersion;
 impl Serialize for SpeechVoiceEnrollOutputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechVoiceEnrollOutputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10525,12 +11213,18 @@ pub struct SpeechVoiceEnrollOutputV3 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechVoiceEnrollOutputV3SchemaVersion;
 impl Serialize for SpeechVoiceEnrollOutputV3SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechVoiceEnrollOutputV3SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10588,12 +11282,18 @@ pub struct SpeechVoicesInputV1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechVoicesInputV1SchemaVersion;
 impl Serialize for SpeechVoicesInputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechVoicesInputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10612,12 +11312,18 @@ pub struct SpeechVoicesOutputV1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpeechVoicesOutputV1SchemaVersion;
 impl Serialize for SpeechVoicesOutputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SpeechVoicesOutputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10789,12 +11495,18 @@ pub enum SubmissionRejectionV1Basis {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SubmissionRejectionV1SchemaVersion;
 impl Serialize for SubmissionRejectionV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for SubmissionRejectionV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10848,12 +11560,18 @@ pub struct SubmissionResolutionV1RequestBranch0Package {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SubmissionResolutionV1RequestBranch0SchemaVersion;
 impl Serialize for SubmissionResolutionV1RequestBranch0SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for SubmissionResolutionV1RequestBranch0SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -10900,12 +11618,18 @@ pub struct SubmissionResolutionV1RequestBranch1Package {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SubmissionResolutionV1RequestBranch1SchemaVersion;
 impl Serialize for SubmissionResolutionV1RequestBranch1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for SubmissionResolutionV1RequestBranch1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -11015,12 +11739,18 @@ pub struct SubmissionResolutionV1ResultBranch2Rejection {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SubmissionResolutionV1ResultBranch2RejectionFencesLateSubmit;
 impl Serialize for SubmissionResolutionV1ResultBranch2RejectionFencesLateSubmit {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_bool(true) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_bool(true)
+    }
 }
 impl<'de> Deserialize<'de> for SubmissionResolutionV1ResultBranch2RejectionFencesLateSubmit {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = bool::deserialize(deserializer)?;
-        if value == true { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == true {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -11304,19 +12034,23 @@ pub struct VideoSpeechInputV1MediaRef {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct VideoSpeechInputV1Parameters {
-
-}
+pub struct VideoSpeechInputV1Parameters {}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct VideoSpeechInputV1SchemaVersion;
 impl Serialize for VideoSpeechInputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for VideoSpeechInputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -11355,12 +12089,18 @@ pub enum VideoSpeechOutputV1ReceiptAudioPolicy {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct VideoSpeechOutputV1SchemaVersion;
 impl Serialize for VideoSpeechOutputV1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(1) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(1)
+    }
 }
 impl<'de> Deserialize<'de> for VideoSpeechOutputV1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 1 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 1 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -11406,24 +12146,36 @@ pub enum WorkerEnvelopeV2Branch0Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct WorkerEnvelopeV2Branch0ProtocolVersion;
 impl Serialize for WorkerEnvelopeV2Branch0ProtocolVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for WorkerEnvelopeV2Branch0ProtocolVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct WorkerEnvelopeV2Branch0SchemaVersion;
 impl Serialize for WorkerEnvelopeV2Branch0SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for WorkerEnvelopeV2Branch0SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -11468,12 +12220,18 @@ pub struct WorkerEnvelopeV2Branch1Package {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct WorkerEnvelopeV2Branch1SchemaVersion;
 impl Serialize for WorkerEnvelopeV2Branch1SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for WorkerEnvelopeV2Branch1SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -11501,12 +12259,18 @@ pub enum WorkerEnvelopeV2Branch2Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct WorkerEnvelopeV2Branch2SchemaVersion;
 impl Serialize for WorkerEnvelopeV2Branch2SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for WorkerEnvelopeV2Branch2SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -11555,12 +12319,18 @@ pub struct WorkerEnvelopeV2Branch3ResultBranch1 {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct WorkerEnvelopeV2Branch3SchemaVersion;
 impl Serialize for WorkerEnvelopeV2Branch3SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for WorkerEnvelopeV2Branch3SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -11584,12 +12354,18 @@ pub enum WorkerEnvelopeV2Branch4Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct WorkerEnvelopeV2Branch4SchemaVersion;
 impl Serialize for WorkerEnvelopeV2Branch4SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for WorkerEnvelopeV2Branch4SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -11615,12 +12391,18 @@ pub enum WorkerEnvelopeV2Branch5Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct WorkerEnvelopeV2Branch5SchemaVersion;
 impl Serialize for WorkerEnvelopeV2Branch5SchemaVersion {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> { serializer.serialize_u64(2) }
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_u64(2)
+    }
 }
 impl<'de> Deserialize<'de> for WorkerEnvelopeV2Branch5SchemaVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         let value = u64::deserialize(deserializer)?;
-        if value == 2 { Ok(Self) } else { Err(serde::de::Error::custom("invalid protocol constant")) }
+        if value == 2 {
+            Ok(Self)
+        } else {
+            Err(serde::de::Error::custom("invalid protocol constant"))
+        }
     }
 }
 
@@ -11628,603 +12410,3113 @@ impl<'de> Deserialize<'de> for WorkerEnvelopeV2Branch5SchemaVersion {
 #[doc(hidden)]
 #[allow(dead_code)]
 pub mod wire_abi {
-use super::*;
-use crate::host::HostError;
-use crate::__bindings::bgxiong::vendor_adapter::types as wit;
-pub fn to_invocation_protocol_version(value: InvocationProtocolVersion) -> Result<wit::InvocationProtocolVersion, HostError> { Ok({ let _ = value; 2 }) }
-
-pub fn from_invocation_protocol_version(value: wit::InvocationProtocolVersion) -> Result<InvocationProtocolVersion, HostError> { Ok({ if value != 2 { return Err(crate::host::invalid_wire("Invalid ABI protocol constant")); } InvocationProtocolVersion }) }
-
-pub fn to_invocation_operation(value: InvocationOperation) -> Result<wit::InvocationOperation, HostError> { Ok(match value { InvocationOperation::V0 => wit::InvocationOperation::V0, InvocationOperation::V1 => wit::InvocationOperation::V1, InvocationOperation::V2 => wit::InvocationOperation::V2, InvocationOperation::V3 => wit::InvocationOperation::V3, InvocationOperation::V4 => wit::InvocationOperation::V4, InvocationOperation::V5 => wit::InvocationOperation::V5 }) }
-
-pub fn from_invocation_operation(value: wit::InvocationOperation) -> Result<InvocationOperation, HostError> { Ok(match value { wit::InvocationOperation::V0 => InvocationOperation::V0, wit::InvocationOperation::V1 => InvocationOperation::V1, wit::InvocationOperation::V2 => InvocationOperation::V2, wit::InvocationOperation::V3 => InvocationOperation::V3, wit::InvocationOperation::V4 => InvocationOperation::V4, wit::InvocationOperation::V5 => InvocationOperation::V5 }) }
-
-pub fn to_invocation_capability_slot(value: InvocationCapabilitySlot) -> Result<wit::InvocationCapabilitySlot, HostError> { Ok(match value { InvocationCapabilitySlot::V0 => wit::InvocationCapabilitySlot::V0, InvocationCapabilitySlot::V1 => wit::InvocationCapabilitySlot::V1, InvocationCapabilitySlot::V2 => wit::InvocationCapabilitySlot::V2, InvocationCapabilitySlot::V3 => wit::InvocationCapabilitySlot::V3, InvocationCapabilitySlot::V4 => wit::InvocationCapabilitySlot::V4, InvocationCapabilitySlot::V5 => wit::InvocationCapabilitySlot::V5, InvocationCapabilitySlot::V6 => wit::InvocationCapabilitySlot::V6, InvocationCapabilitySlot::V7 => wit::InvocationCapabilitySlot::V7, InvocationCapabilitySlot::V8 => wit::InvocationCapabilitySlot::V8, InvocationCapabilitySlot::V9 => wit::InvocationCapabilitySlot::V9, InvocationCapabilitySlot::V10 => wit::InvocationCapabilitySlot::V10, InvocationCapabilitySlot::V11 => wit::InvocationCapabilitySlot::V11, InvocationCapabilitySlot::V12 => wit::InvocationCapabilitySlot::V12, InvocationCapabilitySlot::V13 => wit::InvocationCapabilitySlot::V13 }) }
-
-pub fn from_invocation_capability_slot(value: wit::InvocationCapabilitySlot) -> Result<InvocationCapabilitySlot, HostError> { Ok(match value { wit::InvocationCapabilitySlot::V0 => InvocationCapabilitySlot::V0, wit::InvocationCapabilitySlot::V1 => InvocationCapabilitySlot::V1, wit::InvocationCapabilitySlot::V2 => InvocationCapabilitySlot::V2, wit::InvocationCapabilitySlot::V3 => InvocationCapabilitySlot::V3, wit::InvocationCapabilitySlot::V4 => InvocationCapabilitySlot::V4, wit::InvocationCapabilitySlot::V5 => InvocationCapabilitySlot::V5, wit::InvocationCapabilitySlot::V6 => InvocationCapabilitySlot::V6, wit::InvocationCapabilitySlot::V7 => InvocationCapabilitySlot::V7, wit::InvocationCapabilitySlot::V8 => InvocationCapabilitySlot::V8, wit::InvocationCapabilitySlot::V9 => InvocationCapabilitySlot::V9, wit::InvocationCapabilitySlot::V10 => InvocationCapabilitySlot::V10, wit::InvocationCapabilitySlot::V11 => InvocationCapabilitySlot::V11, wit::InvocationCapabilitySlot::V12 => InvocationCapabilitySlot::V12, wit::InvocationCapabilitySlot::V13 => InvocationCapabilitySlot::V13 }) }
-
-pub fn to_invocation_negotiated_version(value: InvocationNegotiatedVersion) -> Result<wit::InvocationNegotiatedVersion, HostError> { Ok({ let _ = value; 2 }) }
-
-pub fn from_invocation_negotiated_version(value: wit::InvocationNegotiatedVersion) -> Result<InvocationNegotiatedVersion, HostError> { Ok({ if value != 2 { return Err(crate::host::invalid_wire("Invalid ABI protocol constant")); } InvocationNegotiatedVersion }) }
-
-pub fn to_invocation_enabled_features_item(value: InvocationEnabledFeaturesItem) -> Result<wit::InvocationEnabledFeaturesItem, HostError> { Ok(match value { InvocationEnabledFeaturesItem::V0 => wit::InvocationEnabledFeaturesItem::V0 }) }
-
-pub fn from_invocation_enabled_features_item(value: wit::InvocationEnabledFeaturesItem) -> Result<InvocationEnabledFeaturesItem, HostError> { Ok(match value { wit::InvocationEnabledFeaturesItem::V0 => InvocationEnabledFeaturesItem::V0 }) }
-
-pub fn to_invocation(value: Invocation) -> Result<wit::Invocation, HostError> { Ok(wit::Invocation { protocol_version: to_invocation_protocol_version(value.r#protocol_version)?, operation: to_invocation_operation(value.r#operation)?, profile_id: value.r#profile_id, capability_slot: to_invocation_capability_slot(value.r#capability_slot)?, request_id: value.r#request_id, budget_ms: value.r#budget_ms, payload_json: value.r#payload_json, binding_id: value.r#binding_id, negotiated_version: to_invocation_negotiated_version(value.r#negotiated_version)?, enabled_features: value.r#enabled_features.into_iter().map(|item| -> Result<_, HostError> { Ok(to_invocation_enabled_features_item(item)?) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn from_invocation(value: wit::Invocation) -> Result<Invocation, HostError> { Ok(Invocation { r#protocol_version: from_invocation_protocol_version(value.protocol_version)?, r#operation: from_invocation_operation(value.operation)?, r#profile_id: value.profile_id, r#capability_slot: from_invocation_capability_slot(value.capability_slot)?, r#request_id: value.request_id, r#budget_ms: value.budget_ms, r#payload_json: value.payload_json, r#binding_id: value.binding_id, r#negotiated_version: from_invocation_negotiated_version(value.negotiated_version)?, r#enabled_features: value.enabled_features.into_iter().map(|item| -> Result<_, HostError> { Ok(from_invocation_enabled_features_item(item)?) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn to_response_branch0_protocol_version(value: ResponseBranch0ProtocolVersion) -> Result<wit::ResponseBranch0ProtocolVersion, HostError> { Ok({ let _ = value; 2 }) }
-
-pub fn from_response_branch0_protocol_version(value: wit::ResponseBranch0ProtocolVersion) -> Result<ResponseBranch0ProtocolVersion, HostError> { Ok({ if value != 2 { return Err(crate::host::invalid_wire("Invalid ABI protocol constant")); } ResponseBranch0ProtocolVersion }) }
-
-pub fn to_response_branch0_operation(value: ResponseBranch0Operation) -> Result<wit::ResponseBranch0Operation, HostError> { Ok(match value { ResponseBranch0Operation::V0 => wit::ResponseBranch0Operation::V0, ResponseBranch0Operation::V1 => wit::ResponseBranch0Operation::V1, ResponseBranch0Operation::V2 => wit::ResponseBranch0Operation::V2, ResponseBranch0Operation::V3 => wit::ResponseBranch0Operation::V3, ResponseBranch0Operation::V4 => wit::ResponseBranch0Operation::V4, ResponseBranch0Operation::V5 => wit::ResponseBranch0Operation::V5 }) }
-
-pub fn from_response_branch0_operation(value: wit::ResponseBranch0Operation) -> Result<ResponseBranch0Operation, HostError> { Ok(match value { wit::ResponseBranch0Operation::V0 => ResponseBranch0Operation::V0, wit::ResponseBranch0Operation::V1 => ResponseBranch0Operation::V1, wit::ResponseBranch0Operation::V2 => ResponseBranch0Operation::V2, wit::ResponseBranch0Operation::V3 => ResponseBranch0Operation::V3, wit::ResponseBranch0Operation::V4 => ResponseBranch0Operation::V4, wit::ResponseBranch0Operation::V5 => ResponseBranch0Operation::V5 }) }
-
-pub fn to_response_branch0(value: ResponseBranch0) -> Result<wit::ResponseBranch0, HostError> { Ok(wit::ResponseBranch0 { protocol_version: to_response_branch0_protocol_version(value.r#protocol_version)?, operation: to_response_branch0_operation(value.r#operation)?, data_json: value.r#data_json }) }
-
-pub fn from_response_branch0(value: wit::ResponseBranch0) -> Result<ResponseBranch0, HostError> { Ok(ResponseBranch0 { r#protocol_version: from_response_branch0_protocol_version(value.protocol_version)?, r#operation: from_response_branch0_operation(value.operation)?, r#data_json: value.data_json }) }
-
-pub fn to_response_branch1_protocol_version(value: ResponseBranch1ProtocolVersion) -> Result<wit::ResponseBranch1ProtocolVersion, HostError> { Ok({ let _ = value; 2 }) }
-
-pub fn from_response_branch1_protocol_version(value: wit::ResponseBranch1ProtocolVersion) -> Result<ResponseBranch1ProtocolVersion, HostError> { Ok({ if value != 2 { return Err(crate::host::invalid_wire("Invalid ABI protocol constant")); } ResponseBranch1ProtocolVersion }) }
-
-pub fn to_response_branch1_operation(value: ResponseBranch1Operation) -> Result<wit::ResponseBranch1Operation, HostError> { Ok(match value { ResponseBranch1Operation::V0 => wit::ResponseBranch1Operation::V0, ResponseBranch1Operation::V1 => wit::ResponseBranch1Operation::V1, ResponseBranch1Operation::V2 => wit::ResponseBranch1Operation::V2, ResponseBranch1Operation::V3 => wit::ResponseBranch1Operation::V3, ResponseBranch1Operation::V4 => wit::ResponseBranch1Operation::V4, ResponseBranch1Operation::V5 => wit::ResponseBranch1Operation::V5 }) }
-
-pub fn from_response_branch1_operation(value: wit::ResponseBranch1Operation) -> Result<ResponseBranch1Operation, HostError> { Ok(match value { wit::ResponseBranch1Operation::V0 => ResponseBranch1Operation::V0, wit::ResponseBranch1Operation::V1 => ResponseBranch1Operation::V1, wit::ResponseBranch1Operation::V2 => ResponseBranch1Operation::V2, wit::ResponseBranch1Operation::V3 => ResponseBranch1Operation::V3, wit::ResponseBranch1Operation::V4 => ResponseBranch1Operation::V4, wit::ResponseBranch1Operation::V5 => ResponseBranch1Operation::V5 }) }
-
-pub fn to_response_branch1_error_code(value: ResponseBranch1ErrorCode) -> Result<wit::ResponseBranch1ErrorCode, HostError> { Ok(match value { ResponseBranch1ErrorCode::V0 => wit::ResponseBranch1ErrorCode::V0, ResponseBranch1ErrorCode::V1 => wit::ResponseBranch1ErrorCode::V1, ResponseBranch1ErrorCode::V2 => wit::ResponseBranch1ErrorCode::V2, ResponseBranch1ErrorCode::V3 => wit::ResponseBranch1ErrorCode::V3, ResponseBranch1ErrorCode::V4 => wit::ResponseBranch1ErrorCode::V4, ResponseBranch1ErrorCode::V5 => wit::ResponseBranch1ErrorCode::V5, ResponseBranch1ErrorCode::V6 => wit::ResponseBranch1ErrorCode::V6, ResponseBranch1ErrorCode::V7 => wit::ResponseBranch1ErrorCode::V7, ResponseBranch1ErrorCode::V8 => wit::ResponseBranch1ErrorCode::V8, ResponseBranch1ErrorCode::V9 => wit::ResponseBranch1ErrorCode::V9, ResponseBranch1ErrorCode::V10 => wit::ResponseBranch1ErrorCode::V10, ResponseBranch1ErrorCode::V11 => wit::ResponseBranch1ErrorCode::V11, ResponseBranch1ErrorCode::V12 => wit::ResponseBranch1ErrorCode::V12 }) }
-
-pub fn from_response_branch1_error_code(value: wit::ResponseBranch1ErrorCode) -> Result<ResponseBranch1ErrorCode, HostError> { Ok(match value { wit::ResponseBranch1ErrorCode::V0 => ResponseBranch1ErrorCode::V0, wit::ResponseBranch1ErrorCode::V1 => ResponseBranch1ErrorCode::V1, wit::ResponseBranch1ErrorCode::V2 => ResponseBranch1ErrorCode::V2, wit::ResponseBranch1ErrorCode::V3 => ResponseBranch1ErrorCode::V3, wit::ResponseBranch1ErrorCode::V4 => ResponseBranch1ErrorCode::V4, wit::ResponseBranch1ErrorCode::V5 => ResponseBranch1ErrorCode::V5, wit::ResponseBranch1ErrorCode::V6 => ResponseBranch1ErrorCode::V6, wit::ResponseBranch1ErrorCode::V7 => ResponseBranch1ErrorCode::V7, wit::ResponseBranch1ErrorCode::V8 => ResponseBranch1ErrorCode::V8, wit::ResponseBranch1ErrorCode::V9 => ResponseBranch1ErrorCode::V9, wit::ResponseBranch1ErrorCode::V10 => ResponseBranch1ErrorCode::V10, wit::ResponseBranch1ErrorCode::V11 => ResponseBranch1ErrorCode::V11, wit::ResponseBranch1ErrorCode::V12 => ResponseBranch1ErrorCode::V12 }) }
-
-pub fn to_response_branch1_error(value: ResponseBranch1Error) -> Result<wit::ResponseBranch1Error, HostError> { Ok(wit::ResponseBranch1Error { code: to_response_branch1_error_code(value.r#code)?, message: value.r#message, retryable: value.r#retryable, vendor_code: value.r#vendor_code.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()?, vendor_request_id: value.r#vendor_request_id.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()? }) }
-
-pub fn from_response_branch1_error(value: wit::ResponseBranch1Error) -> Result<ResponseBranch1Error, HostError> { Ok(ResponseBranch1Error { r#code: from_response_branch1_error_code(value.code)?, r#message: value.message, r#retryable: value.retryable, r#vendor_code: value.vendor_code.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()?, r#vendor_request_id: value.vendor_request_id.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()? }) }
-
-pub fn to_response_branch1(value: ResponseBranch1) -> Result<wit::ResponseBranch1, HostError> { Ok(wit::ResponseBranch1 { protocol_version: to_response_branch1_protocol_version(value.r#protocol_version)?, operation: to_response_branch1_operation(value.r#operation)?, error: to_response_branch1_error(value.r#error)? }) }
-
-pub fn from_response_branch1(value: wit::ResponseBranch1) -> Result<ResponseBranch1, HostError> { Ok(ResponseBranch1 { r#protocol_version: from_response_branch1_protocol_version(value.protocol_version)?, r#operation: from_response_branch1_operation(value.operation)?, r#error: from_response_branch1_error(value.error)? }) }
-
-pub fn to_response(value: Response) -> Result<wit::Response, HostError> { Ok(match value { Response::V0(item) => wit::Response::V0(to_response_branch0(item)?), Response::V1(item) => wit::Response::V1(to_response_branch1(item)?) }) }
-
-pub fn from_response(value: wit::Response) -> Result<Response, HostError> { Ok(match value { wit::Response::V0(item) => Response::V0(from_response_branch0(item)?), wit::Response::V1(item) => Response::V1(from_response_branch1(item)?) }) }
-
-pub fn to_host_port_call_v2_host_error_code(value: HostPortCallV2HostErrorCode) -> Result<wit::HostPortCallV2HostErrorCode, HostError> { Ok(match value { HostPortCallV2HostErrorCode::V0 => wit::HostPortCallV2HostErrorCode::V0, HostPortCallV2HostErrorCode::V1 => wit::HostPortCallV2HostErrorCode::V1, HostPortCallV2HostErrorCode::V2 => wit::HostPortCallV2HostErrorCode::V2, HostPortCallV2HostErrorCode::V3 => wit::HostPortCallV2HostErrorCode::V3, HostPortCallV2HostErrorCode::V4 => wit::HostPortCallV2HostErrorCode::V4, HostPortCallV2HostErrorCode::V5 => wit::HostPortCallV2HostErrorCode::V5, HostPortCallV2HostErrorCode::V6 => wit::HostPortCallV2HostErrorCode::V6 }) }
-
-pub fn from_host_port_call_v2_host_error_code(value: wit::HostPortCallV2HostErrorCode) -> Result<HostPortCallV2HostErrorCode, HostError> { Ok(match value { wit::HostPortCallV2HostErrorCode::V0 => HostPortCallV2HostErrorCode::V0, wit::HostPortCallV2HostErrorCode::V1 => HostPortCallV2HostErrorCode::V1, wit::HostPortCallV2HostErrorCode::V2 => HostPortCallV2HostErrorCode::V2, wit::HostPortCallV2HostErrorCode::V3 => HostPortCallV2HostErrorCode::V3, wit::HostPortCallV2HostErrorCode::V4 => HostPortCallV2HostErrorCode::V4, wit::HostPortCallV2HostErrorCode::V5 => HostPortCallV2HostErrorCode::V5, wit::HostPortCallV2HostErrorCode::V6 => HostPortCallV2HostErrorCode::V6 }) }
-
-pub fn to_host_port_call_v2_host_error(value: HostPortCallV2HostError) -> Result<wit::HostPortCallV2HostError, HostError> { Ok(wit::HostPortCallV2HostError { code: to_host_port_call_v2_host_error_code(value.r#code)?, message: value.r#message }) }
-
-pub fn from_host_port_call_v2_host_error(value: wit::HostPortCallV2HostError) -> Result<HostPortCallV2HostError, HostError> { Ok(HostPortCallV2HostError { r#code: from_host_port_call_v2_host_error_code(value.code)?, r#message: value.message }) }
-
-pub fn to_host_port_call_v2_http_request_method(value: HostPortCallV2HttpRequestMethod) -> Result<wit::HostPortCallV2HttpRequestMethod, HostError> { Ok(match value { HostPortCallV2HttpRequestMethod::V0 => wit::HostPortCallV2HttpRequestMethod::V0, HostPortCallV2HttpRequestMethod::V1 => wit::HostPortCallV2HttpRequestMethod::V1, HostPortCallV2HttpRequestMethod::V2 => wit::HostPortCallV2HttpRequestMethod::V2, HostPortCallV2HttpRequestMethod::V3 => wit::HostPortCallV2HttpRequestMethod::V3, HostPortCallV2HttpRequestMethod::V4 => wit::HostPortCallV2HttpRequestMethod::V4, HostPortCallV2HttpRequestMethod::V5 => wit::HostPortCallV2HttpRequestMethod::V5, HostPortCallV2HttpRequestMethod::V6 => wit::HostPortCallV2HttpRequestMethod::V6 }) }
-
-pub fn from_host_port_call_v2_http_request_method(value: wit::HostPortCallV2HttpRequestMethod) -> Result<HostPortCallV2HttpRequestMethod, HostError> { Ok(match value { wit::HostPortCallV2HttpRequestMethod::V0 => HostPortCallV2HttpRequestMethod::V0, wit::HostPortCallV2HttpRequestMethod::V1 => HostPortCallV2HttpRequestMethod::V1, wit::HostPortCallV2HttpRequestMethod::V2 => HostPortCallV2HttpRequestMethod::V2, wit::HostPortCallV2HttpRequestMethod::V3 => HostPortCallV2HttpRequestMethod::V3, wit::HostPortCallV2HttpRequestMethod::V4 => HostPortCallV2HttpRequestMethod::V4, wit::HostPortCallV2HttpRequestMethod::V5 => HostPortCallV2HttpRequestMethod::V5, wit::HostPortCallV2HttpRequestMethod::V6 => HostPortCallV2HttpRequestMethod::V6 }) }
-
-pub fn to_host_port_call_v2_header(value: HostPortCallV2Header) -> Result<wit::HostPortCallV2Header, HostError> { Ok(wit::HostPortCallV2Header { name: value.r#name, value: value.r#value }) }
-
-pub fn from_host_port_call_v2_header(value: wit::HostPortCallV2Header) -> Result<HostPortCallV2Header, HostError> { Ok(HostPortCallV2Header { r#name: value.name, r#value: value.value }) }
-
-pub fn to_host_port_call_v2_generated_header(value: HostPortCallV2GeneratedHeader) -> Result<wit::HostPortCallV2GeneratedHeader, HostError> { Ok(wit::HostPortCallV2GeneratedHeader { name: value.r#name, kind: value.r#kind, target_field: value.r#target_field }) }
-
-pub fn from_host_port_call_v2_generated_header(value: wit::HostPortCallV2GeneratedHeader) -> Result<HostPortCallV2GeneratedHeader, HostError> { Ok(HostPortCallV2GeneratedHeader { r#name: value.name, r#kind: value.kind, r#target_field: value.target_field }) }
-
-pub fn to_host_port_call_v2_http_body_branch0_kind(value: HostPortCallV2HttpBodyBranch0Kind) -> Result<wit::HostPortCallV2HttpBodyBranch0Kind, HostError> { Ok(match value { HostPortCallV2HttpBodyBranch0Kind::V0 => wit::HostPortCallV2HttpBodyBranch0Kind::V0 }) }
-
-pub fn from_host_port_call_v2_http_body_branch0_kind(value: wit::HostPortCallV2HttpBodyBranch0Kind) -> Result<HostPortCallV2HttpBodyBranch0Kind, HostError> { Ok(match value { wit::HostPortCallV2HttpBodyBranch0Kind::V0 => HostPortCallV2HttpBodyBranch0Kind::V0 }) }
-
-pub fn to_host_port_call_v2_http_body_branch0(value: HostPortCallV2HttpBodyBranch0) -> Result<wit::HostPortCallV2HttpBodyBranch0, HostError> { Ok(wit::HostPortCallV2HttpBodyBranch0 { kind: to_host_port_call_v2_http_body_branch0_kind(value.r#kind)? }) }
-
-pub fn from_host_port_call_v2_http_body_branch0(value: wit::HostPortCallV2HttpBodyBranch0) -> Result<HostPortCallV2HttpBodyBranch0, HostError> { Ok(HostPortCallV2HttpBodyBranch0 { r#kind: from_host_port_call_v2_http_body_branch0_kind(value.kind)? }) }
-
-pub fn to_host_port_call_v2_http_body_branch1_kind(value: HostPortCallV2HttpBodyBranch1Kind) -> Result<wit::HostPortCallV2HttpBodyBranch1Kind, HostError> { Ok(match value { HostPortCallV2HttpBodyBranch1Kind::V0 => wit::HostPortCallV2HttpBodyBranch1Kind::V0 }) }
-
-pub fn from_host_port_call_v2_http_body_branch1_kind(value: wit::HostPortCallV2HttpBodyBranch1Kind) -> Result<HostPortCallV2HttpBodyBranch1Kind, HostError> { Ok(match value { wit::HostPortCallV2HttpBodyBranch1Kind::V0 => HostPortCallV2HttpBodyBranch1Kind::V0 }) }
-
-pub fn to_host_port_call_v2_http_body_branch1(value: HostPortCallV2HttpBodyBranch1) -> Result<wit::HostPortCallV2HttpBodyBranch1, HostError> { Ok(wit::HostPortCallV2HttpBodyBranch1 { kind: to_host_port_call_v2_http_body_branch1_kind(value.r#kind)?, bytes: value.r#bytes.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn from_host_port_call_v2_http_body_branch1(value: wit::HostPortCallV2HttpBodyBranch1) -> Result<HostPortCallV2HttpBodyBranch1, HostError> { Ok(HostPortCallV2HttpBodyBranch1 { r#kind: from_host_port_call_v2_http_body_branch1_kind(value.kind)?, r#bytes: value.bytes.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn to_host_port_call_v2_http_body_branch2_kind(value: HostPortCallV2HttpBodyBranch2Kind) -> Result<wit::HostPortCallV2HttpBodyBranch2Kind, HostError> { Ok(match value { HostPortCallV2HttpBodyBranch2Kind::V0 => wit::HostPortCallV2HttpBodyBranch2Kind::V0 }) }
-
-pub fn from_host_port_call_v2_http_body_branch2_kind(value: wit::HostPortCallV2HttpBodyBranch2Kind) -> Result<HostPortCallV2HttpBodyBranch2Kind, HostError> { Ok(match value { wit::HostPortCallV2HttpBodyBranch2Kind::V0 => HostPortCallV2HttpBodyBranch2Kind::V0 }) }
-
-pub fn to_host_port_call_v2_http_body_branch2(value: HostPortCallV2HttpBodyBranch2) -> Result<wit::HostPortCallV2HttpBodyBranch2, HostError> { Ok(wit::HostPortCallV2HttpBodyBranch2 { kind: to_host_port_call_v2_http_body_branch2_kind(value.r#kind)?, handle: value.r#handle }) }
-
-pub fn from_host_port_call_v2_http_body_branch2(value: wit::HostPortCallV2HttpBodyBranch2) -> Result<HostPortCallV2HttpBodyBranch2, HostError> { Ok(HostPortCallV2HttpBodyBranch2 { r#kind: from_host_port_call_v2_http_body_branch2_kind(value.kind)?, r#handle: value.handle }) }
-
-pub fn to_host_port_call_v2_http_body_branch3_kind(value: HostPortCallV2HttpBodyBranch3Kind) -> Result<wit::HostPortCallV2HttpBodyBranch3Kind, HostError> { Ok(match value { HostPortCallV2HttpBodyBranch3Kind::V0 => wit::HostPortCallV2HttpBodyBranch3Kind::V0 }) }
-
-pub fn from_host_port_call_v2_http_body_branch3_kind(value: wit::HostPortCallV2HttpBodyBranch3Kind) -> Result<HostPortCallV2HttpBodyBranch3Kind, HostError> { Ok(match value { wit::HostPortCallV2HttpBodyBranch3Kind::V0 => HostPortCallV2HttpBodyBranch3Kind::V0 }) }
-
-pub fn to_host_port_call_v2_multipart_part_branch0_kind(value: HostPortCallV2MultipartPartBranch0Kind) -> Result<wit::HostPortCallV2MultipartPartBranch0Kind, HostError> { Ok(match value { HostPortCallV2MultipartPartBranch0Kind::V0 => wit::HostPortCallV2MultipartPartBranch0Kind::V0 }) }
-
-pub fn from_host_port_call_v2_multipart_part_branch0_kind(value: wit::HostPortCallV2MultipartPartBranch0Kind) -> Result<HostPortCallV2MultipartPartBranch0Kind, HostError> { Ok(match value { wit::HostPortCallV2MultipartPartBranch0Kind::V0 => HostPortCallV2MultipartPartBranch0Kind::V0 }) }
-
-pub fn to_host_port_call_v2_multipart_part_branch0(value: HostPortCallV2MultipartPartBranch0) -> Result<wit::HostPortCallV2MultipartPartBranch0, HostError> { Ok(wit::HostPortCallV2MultipartPartBranch0 { kind: to_host_port_call_v2_multipart_part_branch0_kind(value.r#kind)?, name: value.r#name, value: value.r#value }) }
-
-pub fn from_host_port_call_v2_multipart_part_branch0(value: wit::HostPortCallV2MultipartPartBranch0) -> Result<HostPortCallV2MultipartPartBranch0, HostError> { Ok(HostPortCallV2MultipartPartBranch0 { r#kind: from_host_port_call_v2_multipart_part_branch0_kind(value.kind)?, r#name: value.name, r#value: value.value }) }
-
-pub fn to_host_port_call_v2_multipart_part_branch1_kind(value: HostPortCallV2MultipartPartBranch1Kind) -> Result<wit::HostPortCallV2MultipartPartBranch1Kind, HostError> { Ok(match value { HostPortCallV2MultipartPartBranch1Kind::V0 => wit::HostPortCallV2MultipartPartBranch1Kind::V0 }) }
-
-pub fn from_host_port_call_v2_multipart_part_branch1_kind(value: wit::HostPortCallV2MultipartPartBranch1Kind) -> Result<HostPortCallV2MultipartPartBranch1Kind, HostError> { Ok(match value { wit::HostPortCallV2MultipartPartBranch1Kind::V0 => HostPortCallV2MultipartPartBranch1Kind::V0 }) }
-
-pub fn to_host_port_call_v2_multipart_part_branch1(value: HostPortCallV2MultipartPartBranch1) -> Result<wit::HostPortCallV2MultipartPartBranch1, HostError> { Ok(wit::HostPortCallV2MultipartPartBranch1 { kind: to_host_port_call_v2_multipart_part_branch1_kind(value.r#kind)?, name: value.r#name, file_name: value.r#file_name, handle: value.r#handle, mime: value.r#mime }) }
-
-pub fn from_host_port_call_v2_multipart_part_branch1(value: wit::HostPortCallV2MultipartPartBranch1) -> Result<HostPortCallV2MultipartPartBranch1, HostError> { Ok(HostPortCallV2MultipartPartBranch1 { r#kind: from_host_port_call_v2_multipart_part_branch1_kind(value.kind)?, r#name: value.name, r#file_name: value.file_name, r#handle: value.handle, r#mime: value.mime }) }
-
-pub fn to_host_port_call_v2_multipart_part(value: HostPortCallV2MultipartPart) -> Result<wit::HostPortCallV2MultipartPart, HostError> { Ok(match value { HostPortCallV2MultipartPart::V0(item) => wit::HostPortCallV2MultipartPart::V0(to_host_port_call_v2_multipart_part_branch0(item)?), HostPortCallV2MultipartPart::V1(item) => wit::HostPortCallV2MultipartPart::V1(to_host_port_call_v2_multipart_part_branch1(item)?) }) }
-
-pub fn from_host_port_call_v2_multipart_part(value: wit::HostPortCallV2MultipartPart) -> Result<HostPortCallV2MultipartPart, HostError> { Ok(match value { wit::HostPortCallV2MultipartPart::V0(item) => HostPortCallV2MultipartPart::V0(from_host_port_call_v2_multipart_part_branch0(item)?), wit::HostPortCallV2MultipartPart::V1(item) => HostPortCallV2MultipartPart::V1(from_host_port_call_v2_multipart_part_branch1(item)?) }) }
-
-pub fn to_host_port_call_v2_http_body_branch3(value: HostPortCallV2HttpBodyBranch3) -> Result<wit::HostPortCallV2HttpBodyBranch3, HostError> { Ok(wit::HostPortCallV2HttpBodyBranch3 { kind: to_host_port_call_v2_http_body_branch3_kind(value.r#kind)?, parts: value.r#parts.into_iter().map(|item| -> Result<_, HostError> { Ok(to_host_port_call_v2_multipart_part(item)?) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn from_host_port_call_v2_http_body_branch3(value: wit::HostPortCallV2HttpBodyBranch3) -> Result<HostPortCallV2HttpBodyBranch3, HostError> { Ok(HostPortCallV2HttpBodyBranch3 { r#kind: from_host_port_call_v2_http_body_branch3_kind(value.kind)?, r#parts: value.parts.into_iter().map(|item| -> Result<_, HostError> { Ok(from_host_port_call_v2_multipart_part(item)?) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn to_host_port_call_v2_http_body(value: HostPortCallV2HttpBody) -> Result<wit::HostPortCallV2HttpBody, HostError> { Ok(match value { HostPortCallV2HttpBody::V0(item) => wit::HostPortCallV2HttpBody::V0(to_host_port_call_v2_http_body_branch0(item)?), HostPortCallV2HttpBody::V1(item) => wit::HostPortCallV2HttpBody::V1(to_host_port_call_v2_http_body_branch1(item)?), HostPortCallV2HttpBody::V2(item) => wit::HostPortCallV2HttpBody::V2(to_host_port_call_v2_http_body_branch2(item)?), HostPortCallV2HttpBody::V3(item) => wit::HostPortCallV2HttpBody::V3(to_host_port_call_v2_http_body_branch3(item)?) }) }
-
-pub fn from_host_port_call_v2_http_body(value: wit::HostPortCallV2HttpBody) -> Result<HostPortCallV2HttpBody, HostError> { Ok(match value { wit::HostPortCallV2HttpBody::V0(item) => HostPortCallV2HttpBody::V0(from_host_port_call_v2_http_body_branch0(item)?), wit::HostPortCallV2HttpBody::V1(item) => HostPortCallV2HttpBody::V1(from_host_port_call_v2_http_body_branch1(item)?), wit::HostPortCallV2HttpBody::V2(item) => HostPortCallV2HttpBody::V2(from_host_port_call_v2_http_body_branch2(item)?), wit::HostPortCallV2HttpBody::V3(item) => HostPortCallV2HttpBody::V3(from_host_port_call_v2_http_body_branch3(item)?) }) }
-
-pub fn to_host_port_call_v2_http_sink_branch0_kind(value: HostPortCallV2HttpSinkBranch0Kind) -> Result<wit::HostPortCallV2HttpSinkBranch0Kind, HostError> { Ok(match value { HostPortCallV2HttpSinkBranch0Kind::V0 => wit::HostPortCallV2HttpSinkBranch0Kind::V0 }) }
-
-pub fn from_host_port_call_v2_http_sink_branch0_kind(value: wit::HostPortCallV2HttpSinkBranch0Kind) -> Result<HostPortCallV2HttpSinkBranch0Kind, HostError> { Ok(match value { wit::HostPortCallV2HttpSinkBranch0Kind::V0 => HostPortCallV2HttpSinkBranch0Kind::V0 }) }
-
-pub fn to_host_port_call_v2_http_sink_branch0(value: HostPortCallV2HttpSinkBranch0) -> Result<wit::HostPortCallV2HttpSinkBranch0, HostError> { Ok(wit::HostPortCallV2HttpSinkBranch0 { kind: to_host_port_call_v2_http_sink_branch0_kind(value.r#kind)?, max_bytes: value.r#max_bytes }) }
-
-pub fn from_host_port_call_v2_http_sink_branch0(value: wit::HostPortCallV2HttpSinkBranch0) -> Result<HostPortCallV2HttpSinkBranch0, HostError> { Ok(HostPortCallV2HttpSinkBranch0 { r#kind: from_host_port_call_v2_http_sink_branch0_kind(value.kind)?, r#max_bytes: value.max_bytes }) }
-
-pub fn to_host_port_call_v2_http_sink_branch1_kind(value: HostPortCallV2HttpSinkBranch1Kind) -> Result<wit::HostPortCallV2HttpSinkBranch1Kind, HostError> { Ok(match value { HostPortCallV2HttpSinkBranch1Kind::V0 => wit::HostPortCallV2HttpSinkBranch1Kind::V0 }) }
-
-pub fn from_host_port_call_v2_http_sink_branch1_kind(value: wit::HostPortCallV2HttpSinkBranch1Kind) -> Result<HostPortCallV2HttpSinkBranch1Kind, HostError> { Ok(match value { wit::HostPortCallV2HttpSinkBranch1Kind::V0 => HostPortCallV2HttpSinkBranch1Kind::V0 }) }
-
-pub fn to_host_port_call_v2_http_sink_branch1(value: HostPortCallV2HttpSinkBranch1) -> Result<wit::HostPortCallV2HttpSinkBranch1, HostError> { Ok(wit::HostPortCallV2HttpSinkBranch1 { kind: to_host_port_call_v2_http_sink_branch1_kind(value.r#kind)? }) }
-
-pub fn from_host_port_call_v2_http_sink_branch1(value: wit::HostPortCallV2HttpSinkBranch1) -> Result<HostPortCallV2HttpSinkBranch1, HostError> { Ok(HostPortCallV2HttpSinkBranch1 { r#kind: from_host_port_call_v2_http_sink_branch1_kind(value.kind)? }) }
-
-pub fn to_host_port_call_v2_http_sink(value: HostPortCallV2HttpSink) -> Result<wit::HostPortCallV2HttpSink, HostError> { Ok(match value { HostPortCallV2HttpSink::V0(item) => wit::HostPortCallV2HttpSink::V0(to_host_port_call_v2_http_sink_branch0(item)?), HostPortCallV2HttpSink::V1(item) => wit::HostPortCallV2HttpSink::V1(to_host_port_call_v2_http_sink_branch1(item)?) }) }
-
-pub fn from_host_port_call_v2_http_sink(value: wit::HostPortCallV2HttpSink) -> Result<HostPortCallV2HttpSink, HostError> { Ok(match value { wit::HostPortCallV2HttpSink::V0(item) => HostPortCallV2HttpSink::V0(from_host_port_call_v2_http_sink_branch0(item)?), wit::HostPortCallV2HttpSink::V1(item) => HostPortCallV2HttpSink::V1(from_host_port_call_v2_http_sink_branch1(item)?) }) }
-
-pub fn to_host_port_call_v2_http_request(value: HostPortCallV2HttpRequest) -> Result<wit::HostPortCallV2HttpRequest, HostError> { Ok(wit::HostPortCallV2HttpRequest { method: to_host_port_call_v2_http_request_method(value.r#method)?, url: value.r#url, headers: value.r#headers.into_iter().map(|item| -> Result<_, HostError> { Ok(to_host_port_call_v2_header(item)?) }).collect::<Result<Vec<_>, HostError>>()?, generated_headers: value.r#generated_headers.into_iter().map(|item| -> Result<_, HostError> { Ok(to_host_port_call_v2_generated_header(item)?) }).collect::<Result<Vec<_>, HostError>>()?, body: to_host_port_call_v2_http_body(value.r#body)?, sink: to_host_port_call_v2_http_sink(value.r#sink)?, timeout_ms: value.r#timeout_ms }) }
-
-pub fn from_host_port_call_v2_http_request(value: wit::HostPortCallV2HttpRequest) -> Result<HostPortCallV2HttpRequest, HostError> { Ok(HostPortCallV2HttpRequest { r#method: from_host_port_call_v2_http_request_method(value.method)?, r#url: value.url, r#headers: value.headers.into_iter().map(|item| -> Result<_, HostError> { Ok(from_host_port_call_v2_header(item)?) }).collect::<Result<Vec<_>, HostError>>()?, r#generated_headers: value.generated_headers.into_iter().map(|item| -> Result<_, HostError> { Ok(from_host_port_call_v2_generated_header(item)?) }).collect::<Result<Vec<_>, HostError>>()?, r#body: from_host_port_call_v2_http_body(value.body)?, r#sink: from_host_port_call_v2_http_sink(value.sink)?, r#timeout_ms: value.timeout_ms }) }
-
-pub fn to_host_port_call_v2_host_http_execute_args(value: HostPortCallV2HostHttpExecuteArgs) -> Result<wit::HostPortCallV2HostHttpExecuteArgs, HostError> { Ok(wit::HostPortCallV2HostHttpExecuteArgs { plan: to_host_port_call_v2_http_request(value.r#plan)?, credential: value.r#credential.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()? }) }
-
-pub fn from_host_port_call_v2_host_http_execute_args(value: wit::HostPortCallV2HostHttpExecuteArgs) -> Result<HostPortCallV2HostHttpExecuteArgs, HostError> { Ok(HostPortCallV2HostHttpExecuteArgs { r#plan: from_host_port_call_v2_http_request(value.plan)?, r#credential: value.credential.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()? }) }
-
-pub fn to_host_port_call_v2_http_response_payload_branch0_kind(value: HostPortCallV2HttpResponsePayloadBranch0Kind) -> Result<wit::HostPortCallV2HttpResponsePayloadBranch0Kind, HostError> { Ok(match value { HostPortCallV2HttpResponsePayloadBranch0Kind::V0 => wit::HostPortCallV2HttpResponsePayloadBranch0Kind::V0 }) }
-
-pub fn from_host_port_call_v2_http_response_payload_branch0_kind(value: wit::HostPortCallV2HttpResponsePayloadBranch0Kind) -> Result<HostPortCallV2HttpResponsePayloadBranch0Kind, HostError> { Ok(match value { wit::HostPortCallV2HttpResponsePayloadBranch0Kind::V0 => HostPortCallV2HttpResponsePayloadBranch0Kind::V0 }) }
-
-pub fn to_host_port_call_v2_http_response_payload_branch0(value: HostPortCallV2HttpResponsePayloadBranch0) -> Result<wit::HostPortCallV2HttpResponsePayloadBranch0, HostError> { Ok(wit::HostPortCallV2HttpResponsePayloadBranch0 { kind: to_host_port_call_v2_http_response_payload_branch0_kind(value.r#kind)?, bytes: value.r#bytes.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn from_host_port_call_v2_http_response_payload_branch0(value: wit::HostPortCallV2HttpResponsePayloadBranch0) -> Result<HostPortCallV2HttpResponsePayloadBranch0, HostError> { Ok(HostPortCallV2HttpResponsePayloadBranch0 { r#kind: from_host_port_call_v2_http_response_payload_branch0_kind(value.kind)?, r#bytes: value.bytes.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn to_host_port_call_v2_http_response_payload_branch1_kind(value: HostPortCallV2HttpResponsePayloadBranch1Kind) -> Result<wit::HostPortCallV2HttpResponsePayloadBranch1Kind, HostError> { Ok(match value { HostPortCallV2HttpResponsePayloadBranch1Kind::V0 => wit::HostPortCallV2HttpResponsePayloadBranch1Kind::V0 }) }
-
-pub fn from_host_port_call_v2_http_response_payload_branch1_kind(value: wit::HostPortCallV2HttpResponsePayloadBranch1Kind) -> Result<HostPortCallV2HttpResponsePayloadBranch1Kind, HostError> { Ok(match value { wit::HostPortCallV2HttpResponsePayloadBranch1Kind::V0 => HostPortCallV2HttpResponsePayloadBranch1Kind::V0 }) }
-
-pub fn to_host_port_call_v2_http_response_payload_branch1(value: HostPortCallV2HttpResponsePayloadBranch1) -> Result<wit::HostPortCallV2HttpResponsePayloadBranch1, HostError> { Ok(wit::HostPortCallV2HttpResponsePayloadBranch1 { kind: to_host_port_call_v2_http_response_payload_branch1_kind(value.r#kind)?, handle: value.r#handle }) }
-
-pub fn from_host_port_call_v2_http_response_payload_branch1(value: wit::HostPortCallV2HttpResponsePayloadBranch1) -> Result<HostPortCallV2HttpResponsePayloadBranch1, HostError> { Ok(HostPortCallV2HttpResponsePayloadBranch1 { r#kind: from_host_port_call_v2_http_response_payload_branch1_kind(value.kind)?, r#handle: value.handle }) }
-
-pub fn to_host_port_call_v2_http_response_payload(value: HostPortCallV2HttpResponsePayload) -> Result<wit::HostPortCallV2HttpResponsePayload, HostError> { Ok(match value { HostPortCallV2HttpResponsePayload::V0(item) => wit::HostPortCallV2HttpResponsePayload::V0(to_host_port_call_v2_http_response_payload_branch0(item)?), HostPortCallV2HttpResponsePayload::V1(item) => wit::HostPortCallV2HttpResponsePayload::V1(to_host_port_call_v2_http_response_payload_branch1(item)?) }) }
-
-pub fn from_host_port_call_v2_http_response_payload(value: wit::HostPortCallV2HttpResponsePayload) -> Result<HostPortCallV2HttpResponsePayload, HostError> { Ok(match value { wit::HostPortCallV2HttpResponsePayload::V0(item) => HostPortCallV2HttpResponsePayload::V0(from_host_port_call_v2_http_response_payload_branch0(item)?), wit::HostPortCallV2HttpResponsePayload::V1(item) => HostPortCallV2HttpResponsePayload::V1(from_host_port_call_v2_http_response_payload_branch1(item)?) }) }
-
-pub fn to_host_port_call_v2_http_response(value: HostPortCallV2HttpResponse) -> Result<wit::HostPortCallV2HttpResponse, HostError> { Ok(wit::HostPortCallV2HttpResponse { status: value.r#status, headers: value.r#headers.into_iter().map(|item| -> Result<_, HostError> { Ok(to_host_port_call_v2_header(item)?) }).collect::<Result<Vec<_>, HostError>>()?, payload: to_host_port_call_v2_http_response_payload(value.r#payload)? }) }
-
-pub fn from_host_port_call_v2_http_response(value: wit::HostPortCallV2HttpResponse) -> Result<HostPortCallV2HttpResponse, HostError> { Ok(HostPortCallV2HttpResponse { r#status: value.status, r#headers: value.headers.into_iter().map(|item| -> Result<_, HostError> { Ok(from_host_port_call_v2_header(item)?) }).collect::<Result<Vec<_>, HostError>>()?, r#payload: from_host_port_call_v2_http_response_payload(value.payload)? }) }
-
-pub fn to_host_port_call_v2_host_http_execute_result(value: HostPortCallV2HostHttpExecuteResult) -> Result<wit::HostPortCallV2HostHttpExecuteResult, HostError> { Ok(to_host_port_call_v2_http_response(value)?) }
-
-pub fn from_host_port_call_v2_host_http_execute_result(value: wit::HostPortCallV2HostHttpExecuteResult) -> Result<HostPortCallV2HostHttpExecuteResult, HostError> { Ok(from_host_port_call_v2_http_response(value)?) }
-
-pub fn to_host_port_call_v2_host_http_stream_open_args(value: HostPortCallV2HostHttpStreamOpenArgs) -> Result<wit::HostPortCallV2HostHttpStreamOpenArgs, HostError> { Ok(wit::HostPortCallV2HostHttpStreamOpenArgs { plan: to_host_port_call_v2_http_request(value.r#plan)?, credential: value.r#credential.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()? }) }
-
-pub fn from_host_port_call_v2_host_http_stream_open_args(value: wit::HostPortCallV2HostHttpStreamOpenArgs) -> Result<HostPortCallV2HostHttpStreamOpenArgs, HostError> { Ok(HostPortCallV2HostHttpStreamOpenArgs { r#plan: from_host_port_call_v2_http_request(value.plan)?, r#credential: value.credential.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()? }) }
-
-pub fn to_host_port_call_v2_stream_response(value: HostPortCallV2StreamResponse) -> Result<wit::HostPortCallV2StreamResponse, HostError> { Ok(wit::HostPortCallV2StreamResponse { stream_id: value.r#stream_id, status: value.r#status, headers: value.r#headers.into_iter().map(|item| -> Result<_, HostError> { Ok(to_host_port_call_v2_header(item)?) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn from_host_port_call_v2_stream_response(value: wit::HostPortCallV2StreamResponse) -> Result<HostPortCallV2StreamResponse, HostError> { Ok(HostPortCallV2StreamResponse { r#stream_id: value.stream_id, r#status: value.status, r#headers: value.headers.into_iter().map(|item| -> Result<_, HostError> { Ok(from_host_port_call_v2_header(item)?) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn to_host_port_call_v2_host_http_stream_open_result(value: HostPortCallV2HostHttpStreamOpenResult) -> Result<wit::HostPortCallV2HostHttpStreamOpenResult, HostError> { Ok(to_host_port_call_v2_stream_response(value)?) }
-
-pub fn from_host_port_call_v2_host_http_stream_open_result(value: wit::HostPortCallV2HostHttpStreamOpenResult) -> Result<HostPortCallV2HostHttpStreamOpenResult, HostError> { Ok(from_host_port_call_v2_stream_response(value)?) }
-
-pub fn to_host_port_call_v2_host_http_stream_read_args(value: HostPortCallV2HostHttpStreamReadArgs) -> Result<wit::HostPortCallV2HostHttpStreamReadArgs, HostError> { Ok(wit::HostPortCallV2HostHttpStreamReadArgs { stream_id: value.r#stream_id, max_bytes: value.r#max_bytes }) }
-
-pub fn from_host_port_call_v2_host_http_stream_read_args(value: wit::HostPortCallV2HostHttpStreamReadArgs) -> Result<HostPortCallV2HostHttpStreamReadArgs, HostError> { Ok(HostPortCallV2HostHttpStreamReadArgs { r#stream_id: value.stream_id, r#max_bytes: value.max_bytes }) }
-
-pub fn to_host_port_call_v2_stream_read(value: HostPortCallV2StreamRead) -> Result<wit::HostPortCallV2StreamRead, HostError> { Ok(wit::HostPortCallV2StreamRead { bytes: value.r#bytes.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()?, eof: value.r#eof }) }
-
-pub fn from_host_port_call_v2_stream_read(value: wit::HostPortCallV2StreamRead) -> Result<HostPortCallV2StreamRead, HostError> { Ok(HostPortCallV2StreamRead { r#bytes: value.bytes.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()?, r#eof: value.eof }) }
-
-pub fn to_host_port_call_v2_host_http_stream_read_result(value: HostPortCallV2HostHttpStreamReadResult) -> Result<wit::HostPortCallV2HostHttpStreamReadResult, HostError> { Ok(to_host_port_call_v2_stream_read(value)?) }
-
-pub fn from_host_port_call_v2_host_http_stream_read_result(value: wit::HostPortCallV2HostHttpStreamReadResult) -> Result<HostPortCallV2HostHttpStreamReadResult, HostError> { Ok(from_host_port_call_v2_stream_read(value)?) }
-
-pub fn to_host_port_call_v2_host_http_stream_close_args(value: HostPortCallV2HostHttpStreamCloseArgs) -> Result<wit::HostPortCallV2HostHttpStreamCloseArgs, HostError> { Ok(wit::HostPortCallV2HostHttpStreamCloseArgs { stream_id: value.r#stream_id }) }
-
-pub fn from_host_port_call_v2_host_http_stream_close_args(value: wit::HostPortCallV2HostHttpStreamCloseArgs) -> Result<HostPortCallV2HostHttpStreamCloseArgs, HostError> { Ok(HostPortCallV2HostHttpStreamCloseArgs { r#stream_id: value.stream_id }) }
-
-pub fn to_host_port_call_v2_host_media_info_args(value: HostPortCallV2HostMediaInfoArgs) -> Result<wit::HostPortCallV2HostMediaInfoArgs, HostError> { Ok(wit::HostPortCallV2HostMediaInfoArgs { handle: value.r#handle }) }
-
-pub fn from_host_port_call_v2_host_media_info_args(value: wit::HostPortCallV2HostMediaInfoArgs) -> Result<HostPortCallV2HostMediaInfoArgs, HostError> { Ok(HostPortCallV2HostMediaInfoArgs { r#handle: value.handle }) }
-
-pub fn to_host_port_call_v2_media_stat_kind(value: HostPortCallV2MediaStatKind) -> Result<wit::HostPortCallV2MediaStatKind, HostError> { Ok(match value { HostPortCallV2MediaStatKind::V0 => wit::HostPortCallV2MediaStatKind::V0, HostPortCallV2MediaStatKind::V1 => wit::HostPortCallV2MediaStatKind::V1, HostPortCallV2MediaStatKind::V2 => wit::HostPortCallV2MediaStatKind::V2, HostPortCallV2MediaStatKind::V3 => wit::HostPortCallV2MediaStatKind::V3 }) }
-
-pub fn from_host_port_call_v2_media_stat_kind(value: wit::HostPortCallV2MediaStatKind) -> Result<HostPortCallV2MediaStatKind, HostError> { Ok(match value { wit::HostPortCallV2MediaStatKind::V0 => HostPortCallV2MediaStatKind::V0, wit::HostPortCallV2MediaStatKind::V1 => HostPortCallV2MediaStatKind::V1, wit::HostPortCallV2MediaStatKind::V2 => HostPortCallV2MediaStatKind::V2, wit::HostPortCallV2MediaStatKind::V3 => HostPortCallV2MediaStatKind::V3 }) }
-
-pub fn to_host_port_call_v2_media_stat(value: HostPortCallV2MediaStat) -> Result<wit::HostPortCallV2MediaStat, HostError> { Ok(wit::HostPortCallV2MediaStat { kind: to_host_port_call_v2_media_stat_kind(value.r#kind)?, mime: value.r#mime, byte_length: value.r#byte_length, sha256: value.r#sha256, width: value.r#width.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()?, height: value.r#height.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()?, duration_ms: value.r#duration_ms.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()?, timestamps_ms: value.r#timestamps_ms.map(|item| -> Result<_, HostError> { Ok(item.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()?) }).transpose()?, id: value.r#id, file_name: value.r#file_name }) }
-
-pub fn from_host_port_call_v2_media_stat(value: wit::HostPortCallV2MediaStat) -> Result<HostPortCallV2MediaStat, HostError> { Ok(HostPortCallV2MediaStat { r#kind: from_host_port_call_v2_media_stat_kind(value.kind)?, r#mime: value.mime, r#byte_length: value.byte_length, r#sha256: value.sha256, r#width: value.width.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()?, r#height: value.height.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()?, r#duration_ms: value.duration_ms.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()?, r#timestamps_ms: value.timestamps_ms.map(|item| -> Result<_, HostError> { Ok(item.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()?) }).transpose()?, r#id: value.id, r#file_name: value.file_name }) }
-
-pub fn to_host_port_call_v2_host_media_info_result(value: HostPortCallV2HostMediaInfoResult) -> Result<wit::HostPortCallV2HostMediaInfoResult, HostError> { Ok(to_host_port_call_v2_media_stat(value)?) }
-
-pub fn from_host_port_call_v2_host_media_info_result(value: wit::HostPortCallV2HostMediaInfoResult) -> Result<HostPortCallV2HostMediaInfoResult, HostError> { Ok(from_host_port_call_v2_media_stat(value)?) }
-
-pub fn to_host_port_call_v2_host_media_read_args(value: HostPortCallV2HostMediaReadArgs) -> Result<wit::HostPortCallV2HostMediaReadArgs, HostError> { Ok(wit::HostPortCallV2HostMediaReadArgs { handle: value.r#handle, offset: value.r#offset, max_bytes: value.r#max_bytes }) }
-
-pub fn from_host_port_call_v2_host_media_read_args(value: wit::HostPortCallV2HostMediaReadArgs) -> Result<HostPortCallV2HostMediaReadArgs, HostError> { Ok(HostPortCallV2HostMediaReadArgs { r#handle: value.handle, r#offset: value.offset, r#max_bytes: value.max_bytes }) }
-
-pub fn to_host_port_call_v2_host_media_read_result(value: HostPortCallV2HostMediaReadResult) -> Result<wit::HostPortCallV2HostMediaReadResult, HostError> { Ok(value.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()?) }
-
-pub fn from_host_port_call_v2_host_media_read_result(value: wit::HostPortCallV2HostMediaReadResult) -> Result<HostPortCallV2HostMediaReadResult, HostError> { Ok(value.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()?) }
-
-pub fn to_host_port_call_v2_host_media_create_args_kind(value: HostPortCallV2HostMediaCreateArgsKind) -> Result<wit::HostPortCallV2HostMediaCreateArgsKind, HostError> { Ok(match value { HostPortCallV2HostMediaCreateArgsKind::V0 => wit::HostPortCallV2HostMediaCreateArgsKind::V0, HostPortCallV2HostMediaCreateArgsKind::V1 => wit::HostPortCallV2HostMediaCreateArgsKind::V1, HostPortCallV2HostMediaCreateArgsKind::V2 => wit::HostPortCallV2HostMediaCreateArgsKind::V2, HostPortCallV2HostMediaCreateArgsKind::V3 => wit::HostPortCallV2HostMediaCreateArgsKind::V3 }) }
-
-pub fn from_host_port_call_v2_host_media_create_args_kind(value: wit::HostPortCallV2HostMediaCreateArgsKind) -> Result<HostPortCallV2HostMediaCreateArgsKind, HostError> { Ok(match value { wit::HostPortCallV2HostMediaCreateArgsKind::V0 => HostPortCallV2HostMediaCreateArgsKind::V0, wit::HostPortCallV2HostMediaCreateArgsKind::V1 => HostPortCallV2HostMediaCreateArgsKind::V1, wit::HostPortCallV2HostMediaCreateArgsKind::V2 => HostPortCallV2HostMediaCreateArgsKind::V2, wit::HostPortCallV2HostMediaCreateArgsKind::V3 => HostPortCallV2HostMediaCreateArgsKind::V3 }) }
-
-pub fn to_host_port_call_v2_host_media_create_args(value: HostPortCallV2HostMediaCreateArgs) -> Result<wit::HostPortCallV2HostMediaCreateArgs, HostError> { Ok(wit::HostPortCallV2HostMediaCreateArgs { kind: to_host_port_call_v2_host_media_create_args_kind(value.r#kind)?, mime_hint: value.r#mime_hint }) }
-
-pub fn from_host_port_call_v2_host_media_create_args(value: wit::HostPortCallV2HostMediaCreateArgs) -> Result<HostPortCallV2HostMediaCreateArgs, HostError> { Ok(HostPortCallV2HostMediaCreateArgs { r#kind: from_host_port_call_v2_host_media_create_args_kind(value.kind)?, r#mime_hint: value.mime_hint }) }
-
-pub fn to_host_port_call_v2_host_media_create_result(value: HostPortCallV2HostMediaCreateResult) -> Result<wit::HostPortCallV2HostMediaCreateResult, HostError> { Ok(value) }
-
-pub fn from_host_port_call_v2_host_media_create_result(value: wit::HostPortCallV2HostMediaCreateResult) -> Result<HostPortCallV2HostMediaCreateResult, HostError> { Ok(value) }
-
-pub fn to_host_port_call_v2_host_media_write_args(value: HostPortCallV2HostMediaWriteArgs) -> Result<wit::HostPortCallV2HostMediaWriteArgs, HostError> { Ok(wit::HostPortCallV2HostMediaWriteArgs { handle: value.r#handle, bytes: value.r#bytes.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn from_host_port_call_v2_host_media_write_args(value: wit::HostPortCallV2HostMediaWriteArgs) -> Result<HostPortCallV2HostMediaWriteArgs, HostError> { Ok(HostPortCallV2HostMediaWriteArgs { r#handle: value.handle, r#bytes: value.bytes.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn to_host_port_call_v2_host_media_finish_args(value: HostPortCallV2HostMediaFinishArgs) -> Result<wit::HostPortCallV2HostMediaFinishArgs, HostError> { Ok(wit::HostPortCallV2HostMediaFinishArgs { handle: value.r#handle }) }
-
-pub fn from_host_port_call_v2_host_media_finish_args(value: wit::HostPortCallV2HostMediaFinishArgs) -> Result<HostPortCallV2HostMediaFinishArgs, HostError> { Ok(HostPortCallV2HostMediaFinishArgs { r#handle: value.handle }) }
-
-pub fn to_host_port_call_v2_host_media_release_args(value: HostPortCallV2HostMediaReleaseArgs) -> Result<wit::HostPortCallV2HostMediaReleaseArgs, HostError> { Ok(wit::HostPortCallV2HostMediaReleaseArgs { handle: value.r#handle }) }
-
-pub fn from_host_port_call_v2_host_media_release_args(value: wit::HostPortCallV2HostMediaReleaseArgs) -> Result<HostPortCallV2HostMediaReleaseArgs, HostError> { Ok(HostPortCallV2HostMediaReleaseArgs { r#handle: value.handle }) }
-
-pub fn to_host_port_call_v2_host_credential_capabilities_args(value: HostPortCallV2HostCredentialCapabilitiesArgs) -> Result<wit::HostPortCallV2HostCredentialCapabilitiesArgs, HostError> { Ok(wit::HostPortCallV2HostCredentialCapabilitiesArgs { handle: value.r#handle }) }
-
-pub fn from_host_port_call_v2_host_credential_capabilities_args(value: wit::HostPortCallV2HostCredentialCapabilitiesArgs) -> Result<HostPortCallV2HostCredentialCapabilitiesArgs, HostError> { Ok(HostPortCallV2HostCredentialCapabilitiesArgs { r#handle: value.handle }) }
-
-pub fn to_host_port_call_v2_host_credential_capabilities_result(value: HostPortCallV2HostCredentialCapabilitiesResult) -> Result<wit::HostPortCallV2HostCredentialCapabilitiesResult, HostError> { Ok(value.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()?) }
-
-pub fn from_host_port_call_v2_host_credential_capabilities_result(value: wit::HostPortCallV2HostCredentialCapabilitiesResult) -> Result<HostPortCallV2HostCredentialCapabilitiesResult, HostError> { Ok(value.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()?) }
-
-pub fn to_host_port_call_v2_host_credential_sign_args(value: HostPortCallV2HostCredentialSignArgs) -> Result<wit::HostPortCallV2HostCredentialSignArgs, HostError> { Ok(wit::HostPortCallV2HostCredentialSignArgs { handle: value.r#handle, spec_json: value.r#spec_json }) }
-
-pub fn from_host_port_call_v2_host_credential_sign_args(value: wit::HostPortCallV2HostCredentialSignArgs) -> Result<HostPortCallV2HostCredentialSignArgs, HostError> { Ok(HostPortCallV2HostCredentialSignArgs { r#handle: value.handle, r#spec_json: value.spec_json }) }
-
-pub fn to_host_port_call_v2_host_credential_sign_result(value: HostPortCallV2HostCredentialSignResult) -> Result<wit::HostPortCallV2HostCredentialSignResult, HostError> { Ok(value) }
-
-pub fn from_host_port_call_v2_host_credential_sign_result(value: wit::HostPortCallV2HostCredentialSignResult) -> Result<HostPortCallV2HostCredentialSignResult, HostError> { Ok(value) }
-
-pub fn to_host_port_call_v2_host_state_get_args(value: HostPortCallV2HostStateGetArgs) -> Result<wit::HostPortCallV2HostStateGetArgs, HostError> { Ok(wit::HostPortCallV2HostStateGetArgs { key: value.r#key }) }
-
-pub fn from_host_port_call_v2_host_state_get_args(value: wit::HostPortCallV2HostStateGetArgs) -> Result<HostPortCallV2HostStateGetArgs, HostError> { Ok(HostPortCallV2HostStateGetArgs { r#key: value.key }) }
-
-pub fn to_host_port_call_v2_host_state_get_result(value: HostPortCallV2HostStateGetResult) -> Result<wit::HostPortCallV2HostStateGetResult, HostError> { Ok(match value { HostPortCallV2HostStateGetResult::V0(item) => wit::HostPortCallV2HostStateGetResult::V0(item), HostPortCallV2HostStateGetResult::V1(_) => wit::HostPortCallV2HostStateGetResult::V1 }) }
-
-pub fn from_host_port_call_v2_host_state_get_result(value: wit::HostPortCallV2HostStateGetResult) -> Result<HostPortCallV2HostStateGetResult, HostError> { Ok(match value { wit::HostPortCallV2HostStateGetResult::V0(item) => HostPortCallV2HostStateGetResult::V0(item), wit::HostPortCallV2HostStateGetResult::V1 => HostPortCallV2HostStateGetResult::V1(()) }) }
-
-pub fn to_host_port_call_v2_host_state_put_args(value: HostPortCallV2HostStatePutArgs) -> Result<wit::HostPortCallV2HostStatePutArgs, HostError> { Ok(wit::HostPortCallV2HostStatePutArgs { key: value.r#key, value: value.r#value }) }
-
-pub fn from_host_port_call_v2_host_state_put_args(value: wit::HostPortCallV2HostStatePutArgs) -> Result<HostPortCallV2HostStatePutArgs, HostError> { Ok(HostPortCallV2HostStatePutArgs { r#key: value.key, r#value: value.value }) }
-
-pub fn to_host_port_call_v2_host_log_log_args_level(value: HostPortCallV2HostLogLogArgsLevel) -> Result<wit::HostPortCallV2HostLogLogArgsLevel, HostError> { Ok(match value { HostPortCallV2HostLogLogArgsLevel::V0 => wit::HostPortCallV2HostLogLogArgsLevel::V0, HostPortCallV2HostLogLogArgsLevel::V1 => wit::HostPortCallV2HostLogLogArgsLevel::V1, HostPortCallV2HostLogLogArgsLevel::V2 => wit::HostPortCallV2HostLogLogArgsLevel::V2, HostPortCallV2HostLogLogArgsLevel::V3 => wit::HostPortCallV2HostLogLogArgsLevel::V3 }) }
-
-pub fn from_host_port_call_v2_host_log_log_args_level(value: wit::HostPortCallV2HostLogLogArgsLevel) -> Result<HostPortCallV2HostLogLogArgsLevel, HostError> { Ok(match value { wit::HostPortCallV2HostLogLogArgsLevel::V0 => HostPortCallV2HostLogLogArgsLevel::V0, wit::HostPortCallV2HostLogLogArgsLevel::V1 => HostPortCallV2HostLogLogArgsLevel::V1, wit::HostPortCallV2HostLogLogArgsLevel::V2 => HostPortCallV2HostLogLogArgsLevel::V2, wit::HostPortCallV2HostLogLogArgsLevel::V3 => HostPortCallV2HostLogLogArgsLevel::V3 }) }
-
-pub fn to_host_port_call_v2_host_log_log_args(value: HostPortCallV2HostLogLogArgs) -> Result<wit::HostPortCallV2HostLogLogArgs, HostError> { Ok(wit::HostPortCallV2HostLogLogArgs { level: to_host_port_call_v2_host_log_log_args_level(value.r#level)?, code: value.r#code, message: value.r#message }) }
-
-pub fn from_host_port_call_v2_host_log_log_args(value: wit::HostPortCallV2HostLogLogArgs) -> Result<HostPortCallV2HostLogLogArgs, HostError> { Ok(HostPortCallV2HostLogLogArgs { r#level: from_host_port_call_v2_host_log_log_args_level(value.level)?, r#code: value.code, r#message: value.message }) }
-
-pub fn to_stream_event_v1_branch0_type(value: StreamEventV1Branch0Type) -> Result<wit::StreamEventV1Branch0Type, HostError> { Ok(match value { StreamEventV1Branch0Type::V0 => wit::StreamEventV1Branch0Type::V0 }) }
-
-pub fn from_stream_event_v1_branch0_type(value: wit::StreamEventV1Branch0Type) -> Result<StreamEventV1Branch0Type, HostError> { Ok(match value { wit::StreamEventV1Branch0Type::V0 => StreamEventV1Branch0Type::V0 }) }
-
-pub fn to_stream_event_v1_branch0_payload(value: StreamEventV1Branch0Payload) -> Result<wit::StreamEventV1Branch0Payload, HostError> { Ok(wit::StreamEventV1Branch0Payload { fraction: value.r#fraction.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()?, message: value.r#message.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()? }) }
-
-pub fn from_stream_event_v1_branch0_payload(value: wit::StreamEventV1Branch0Payload) -> Result<StreamEventV1Branch0Payload, HostError> { Ok(StreamEventV1Branch0Payload { r#fraction: value.fraction.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()?, r#message: value.message.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()? }) }
-
-pub fn to_stream_event_v1_branch0(value: StreamEventV1Branch0) -> Result<wit::StreamEventV1Branch0, HostError> { Ok(wit::StreamEventV1Branch0 { request_id: value.r#request_id, sequence: value.r#sequence, type_: to_stream_event_v1_branch0_type(value.r#type)?, payload: to_stream_event_v1_branch0_payload(value.r#payload)? }) }
-
-pub fn from_stream_event_v1_branch0(value: wit::StreamEventV1Branch0) -> Result<StreamEventV1Branch0, HostError> { Ok(StreamEventV1Branch0 { r#request_id: value.request_id, r#sequence: value.sequence, r#type: from_stream_event_v1_branch0_type(value.type_)?, r#payload: from_stream_event_v1_branch0_payload(value.payload)? }) }
-
-pub fn to_stream_event_v1_branch1_type(value: StreamEventV1Branch1Type) -> Result<wit::StreamEventV1Branch1Type, HostError> { Ok(match value { StreamEventV1Branch1Type::V0 => wit::StreamEventV1Branch1Type::V0 }) }
-
-pub fn from_stream_event_v1_branch1_type(value: wit::StreamEventV1Branch1Type) -> Result<StreamEventV1Branch1Type, HostError> { Ok(match value { wit::StreamEventV1Branch1Type::V0 => StreamEventV1Branch1Type::V0 }) }
-
-pub fn to_stream_event_v1_branch1_payload(value: StreamEventV1Branch1Payload) -> Result<wit::StreamEventV1Branch1Payload, HostError> { Ok(wit::StreamEventV1Branch1Payload { channel: value.r#channel, text: value.r#text }) }
-
-pub fn from_stream_event_v1_branch1_payload(value: wit::StreamEventV1Branch1Payload) -> Result<StreamEventV1Branch1Payload, HostError> { Ok(StreamEventV1Branch1Payload { r#channel: value.channel, r#text: value.text }) }
-
-pub fn to_stream_event_v1_branch1(value: StreamEventV1Branch1) -> Result<wit::StreamEventV1Branch1, HostError> { Ok(wit::StreamEventV1Branch1 { request_id: value.r#request_id, sequence: value.r#sequence, type_: to_stream_event_v1_branch1_type(value.r#type)?, payload: to_stream_event_v1_branch1_payload(value.r#payload)? }) }
-
-pub fn from_stream_event_v1_branch1(value: wit::StreamEventV1Branch1) -> Result<StreamEventV1Branch1, HostError> { Ok(StreamEventV1Branch1 { r#request_id: value.request_id, r#sequence: value.sequence, r#type: from_stream_event_v1_branch1_type(value.type_)?, r#payload: from_stream_event_v1_branch1_payload(value.payload)? }) }
-
-pub fn to_stream_event_v1_branch2_type(value: StreamEventV1Branch2Type) -> Result<wit::StreamEventV1Branch2Type, HostError> { Ok(match value { StreamEventV1Branch2Type::V0 => wit::StreamEventV1Branch2Type::V0 }) }
-
-pub fn from_stream_event_v1_branch2_type(value: wit::StreamEventV1Branch2Type) -> Result<StreamEventV1Branch2Type, HostError> { Ok(match value { wit::StreamEventV1Branch2Type::V0 => StreamEventV1Branch2Type::V0 }) }
-
-pub fn to_media_input_v2_kind(value: MediaInputV2Kind) -> Result<wit::MediaInputV2Kind, HostError> { Ok(match value { MediaInputV2Kind::V0 => wit::MediaInputV2Kind::V0, MediaInputV2Kind::V1 => wit::MediaInputV2Kind::V1, MediaInputV2Kind::V2 => wit::MediaInputV2Kind::V2, MediaInputV2Kind::V3 => wit::MediaInputV2Kind::V3 }) }
-
-pub fn from_media_input_v2_kind(value: wit::MediaInputV2Kind) -> Result<MediaInputV2Kind, HostError> { Ok(match value { wit::MediaInputV2Kind::V0 => MediaInputV2Kind::V0, wit::MediaInputV2Kind::V1 => MediaInputV2Kind::V1, wit::MediaInputV2Kind::V2 => MediaInputV2Kind::V2, wit::MediaInputV2Kind::V3 => MediaInputV2Kind::V3 }) }
-
-pub fn to_media_input_v2(value: MediaInputV2) -> Result<wit::MediaInputV2, HostError> { Ok(wit::MediaInputV2 { id: value.r#id, kind: to_media_input_v2_kind(value.r#kind)?, handle: value.r#handle, mime: value.r#mime, file_name: value.r#file_name, byte_length: value.r#byte_length }) }
-
-pub fn from_media_input_v2(value: wit::MediaInputV2) -> Result<MediaInputV2, HostError> { Ok(MediaInputV2 { r#id: value.id, r#kind: from_media_input_v2_kind(value.kind)?, r#handle: value.handle, r#mime: value.mime, r#file_name: value.file_name, r#byte_length: value.byte_length }) }
-
-pub fn to_stream_event_v1_branch2_payload(value: StreamEventV1Branch2Payload) -> Result<wit::StreamEventV1Branch2Payload, HostError> { Ok(wit::StreamEventV1Branch2Payload { role: value.r#role, media: to_media_input_v2(value.r#media)? }) }
-
-pub fn from_stream_event_v1_branch2_payload(value: wit::StreamEventV1Branch2Payload) -> Result<StreamEventV1Branch2Payload, HostError> { Ok(StreamEventV1Branch2Payload { r#role: value.role, r#media: from_media_input_v2(value.media)? }) }
-
-pub fn to_stream_event_v1_branch2(value: StreamEventV1Branch2) -> Result<wit::StreamEventV1Branch2, HostError> { Ok(wit::StreamEventV1Branch2 { request_id: value.r#request_id, sequence: value.r#sequence, type_: to_stream_event_v1_branch2_type(value.r#type)?, payload: to_stream_event_v1_branch2_payload(value.r#payload)? }) }
-
-pub fn from_stream_event_v1_branch2(value: wit::StreamEventV1Branch2) -> Result<StreamEventV1Branch2, HostError> { Ok(StreamEventV1Branch2 { r#request_id: value.request_id, r#sequence: value.sequence, r#type: from_stream_event_v1_branch2_type(value.type_)?, r#payload: from_stream_event_v1_branch2_payload(value.payload)? }) }
-
-pub fn to_stream_event_v1_branch3_type(value: StreamEventV1Branch3Type) -> Result<wit::StreamEventV1Branch3Type, HostError> { Ok(match value { StreamEventV1Branch3Type::V0 => wit::StreamEventV1Branch3Type::V0 }) }
-
-pub fn from_stream_event_v1_branch3_type(value: wit::StreamEventV1Branch3Type) -> Result<StreamEventV1Branch3Type, HostError> { Ok(match value { wit::StreamEventV1Branch3Type::V0 => StreamEventV1Branch3Type::V0 }) }
-
-pub fn to_stream_event_v1_branch3_payload_measurements_item_source(value: StreamEventV1Branch3PayloadMeasurementsItemSource) -> Result<wit::StreamEventV1Branch3PayloadMeasurementsItemSource, HostError> { Ok(match value { StreamEventV1Branch3PayloadMeasurementsItemSource::V0 => wit::StreamEventV1Branch3PayloadMeasurementsItemSource::V0 }) }
-
-pub fn from_stream_event_v1_branch3_payload_measurements_item_source(value: wit::StreamEventV1Branch3PayloadMeasurementsItemSource) -> Result<StreamEventV1Branch3PayloadMeasurementsItemSource, HostError> { Ok(match value { wit::StreamEventV1Branch3PayloadMeasurementsItemSource::V0 => StreamEventV1Branch3PayloadMeasurementsItemSource::V0 }) }
-
-pub fn to_stream_event_v1_branch3_payload_measurements_item(value: StreamEventV1Branch3PayloadMeasurementsItem) -> Result<wit::StreamEventV1Branch3PayloadMeasurementsItem, HostError> { Ok(wit::StreamEventV1Branch3PayloadMeasurementsItem { metric: value.r#metric, unit: value.r#unit, amount: value.r#amount, source: to_stream_event_v1_branch3_payload_measurements_item_source(value.r#source)? }) }
-
-pub fn from_stream_event_v1_branch3_payload_measurements_item(value: wit::StreamEventV1Branch3PayloadMeasurementsItem) -> Result<StreamEventV1Branch3PayloadMeasurementsItem, HostError> { Ok(StreamEventV1Branch3PayloadMeasurementsItem { r#metric: value.metric, r#unit: value.unit, r#amount: value.amount, r#source: from_stream_event_v1_branch3_payload_measurements_item_source(value.source)? }) }
-
-pub fn to_stream_event_v1_branch3_payload(value: StreamEventV1Branch3Payload) -> Result<wit::StreamEventV1Branch3Payload, HostError> { Ok(wit::StreamEventV1Branch3Payload { measurements: value.r#measurements.into_iter().map(|item| -> Result<_, HostError> { Ok(to_stream_event_v1_branch3_payload_measurements_item(item)?) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn from_stream_event_v1_branch3_payload(value: wit::StreamEventV1Branch3Payload) -> Result<StreamEventV1Branch3Payload, HostError> { Ok(StreamEventV1Branch3Payload { r#measurements: value.measurements.into_iter().map(|item| -> Result<_, HostError> { Ok(from_stream_event_v1_branch3_payload_measurements_item(item)?) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn to_stream_event_v1_branch3(value: StreamEventV1Branch3) -> Result<wit::StreamEventV1Branch3, HostError> { Ok(wit::StreamEventV1Branch3 { request_id: value.r#request_id, sequence: value.r#sequence, type_: to_stream_event_v1_branch3_type(value.r#type)?, payload: to_stream_event_v1_branch3_payload(value.r#payload)? }) }
-
-pub fn from_stream_event_v1_branch3(value: wit::StreamEventV1Branch3) -> Result<StreamEventV1Branch3, HostError> { Ok(StreamEventV1Branch3 { r#request_id: value.request_id, r#sequence: value.sequence, r#type: from_stream_event_v1_branch3_type(value.type_)?, r#payload: from_stream_event_v1_branch3_payload(value.payload)? }) }
-
-pub fn to_stream_event_v1(value: StreamEventV1) -> Result<wit::StreamEventV1, HostError> { Ok(match value { StreamEventV1::V0(item) => wit::StreamEventV1::V0(to_stream_event_v1_branch0(item)?), StreamEventV1::V1(item) => wit::StreamEventV1::V1(to_stream_event_v1_branch1(item)?), StreamEventV1::V2(item) => wit::StreamEventV1::V2(to_stream_event_v1_branch2(item)?), StreamEventV1::V3(item) => wit::StreamEventV1::V3(to_stream_event_v1_branch3(item)?) }) }
-
-pub fn from_stream_event_v1(value: wit::StreamEventV1) -> Result<StreamEventV1, HostError> { Ok(match value { wit::StreamEventV1::V0(item) => StreamEventV1::V0(from_stream_event_v1_branch0(item)?), wit::StreamEventV1::V1(item) => StreamEventV1::V1(from_stream_event_v1_branch1(item)?), wit::StreamEventV1::V2(item) => StreamEventV1::V2(from_stream_event_v1_branch2(item)?), wit::StreamEventV1::V3(item) => StreamEventV1::V3(from_stream_event_v1_branch3(item)?) }) }
-
-pub fn to_host_port_call_v2_host_stream_emit_event_args(value: HostPortCallV2HostStreamEmitEventArgs) -> Result<wit::HostPortCallV2HostStreamEmitEventArgs, HostError> { Ok(wit::HostPortCallV2HostStreamEmitEventArgs { event: to_stream_event_v1(value.r#event)? }) }
-
-pub fn from_host_port_call_v2_host_stream_emit_event_args(value: wit::HostPortCallV2HostStreamEmitEventArgs) -> Result<HostPortCallV2HostStreamEmitEventArgs, HostError> { Ok(HostPortCallV2HostStreamEmitEventArgs { r#event: from_stream_event_v1(value.event)? }) }
-
-pub fn to_host_port_call_v2_host_checkpoint_read_args(value: HostPortCallV2HostCheckpointReadArgs) -> Result<wit::HostPortCallV2HostCheckpointReadArgs, HostError> { Ok(wit::HostPortCallV2HostCheckpointReadArgs { request_id: value.r#request_id }) }
-
-pub fn from_host_port_call_v2_host_checkpoint_read_args(value: wit::HostPortCallV2HostCheckpointReadArgs) -> Result<HostPortCallV2HostCheckpointReadArgs, HostError> { Ok(HostPortCallV2HostCheckpointReadArgs { r#request_id: value.request_id }) }
-
-pub fn to_host_port_call_v2_checkpoint_read(value: HostPortCallV2CheckpointRead) -> Result<wit::HostPortCallV2CheckpointRead, HostError> { Ok(wit::HostPortCallV2CheckpointRead { revision: value.r#revision, value_json: value.r#value_json }) }
-
-pub fn from_host_port_call_v2_checkpoint_read(value: wit::HostPortCallV2CheckpointRead) -> Result<HostPortCallV2CheckpointRead, HostError> { Ok(HostPortCallV2CheckpointRead { r#revision: value.revision, r#value_json: value.value_json }) }
-
-pub fn to_host_port_call_v2_host_checkpoint_read_result(value: HostPortCallV2HostCheckpointReadResult) -> Result<wit::HostPortCallV2HostCheckpointReadResult, HostError> { Ok(match value { HostPortCallV2HostCheckpointReadResult::V0(item) => wit::HostPortCallV2HostCheckpointReadResult::V0(to_host_port_call_v2_checkpoint_read(item)?), HostPortCallV2HostCheckpointReadResult::V1(_) => wit::HostPortCallV2HostCheckpointReadResult::V1 }) }
-
-pub fn from_host_port_call_v2_host_checkpoint_read_result(value: wit::HostPortCallV2HostCheckpointReadResult) -> Result<HostPortCallV2HostCheckpointReadResult, HostError> { Ok(match value { wit::HostPortCallV2HostCheckpointReadResult::V0(item) => HostPortCallV2HostCheckpointReadResult::V0(from_host_port_call_v2_checkpoint_read(item)?), wit::HostPortCallV2HostCheckpointReadResult::V1 => HostPortCallV2HostCheckpointReadResult::V1(()) }) }
-
-pub fn to_host_port_call_v2_host_checkpoint_write_args(value: HostPortCallV2HostCheckpointWriteArgs) -> Result<wit::HostPortCallV2HostCheckpointWriteArgs, HostError> { Ok(wit::HostPortCallV2HostCheckpointWriteArgs { request_id: value.r#request_id, expected_revision: value.r#expected_revision, value_json: value.r#value_json }) }
-
-pub fn from_host_port_call_v2_host_checkpoint_write_args(value: wit::HostPortCallV2HostCheckpointWriteArgs) -> Result<HostPortCallV2HostCheckpointWriteArgs, HostError> { Ok(HostPortCallV2HostCheckpointWriteArgs { r#request_id: value.request_id, r#expected_revision: value.expected_revision, r#value_json: value.value_json }) }
-
-pub fn to_host_port_call_v2_checkpoint_write(value: HostPortCallV2CheckpointWrite) -> Result<wit::HostPortCallV2CheckpointWrite, HostError> { Ok(wit::HostPortCallV2CheckpointWrite { revision: value.r#revision }) }
-
-pub fn from_host_port_call_v2_checkpoint_write(value: wit::HostPortCallV2CheckpointWrite) -> Result<HostPortCallV2CheckpointWrite, HostError> { Ok(HostPortCallV2CheckpointWrite { r#revision: value.revision }) }
-
-pub fn to_host_port_call_v2_host_checkpoint_write_result(value: HostPortCallV2HostCheckpointWriteResult) -> Result<wit::HostPortCallV2HostCheckpointWriteResult, HostError> { Ok(to_host_port_call_v2_checkpoint_write(value)?) }
-
-pub fn from_host_port_call_v2_host_checkpoint_write_result(value: wit::HostPortCallV2HostCheckpointWriteResult) -> Result<HostPortCallV2HostCheckpointWriteResult, HostError> { Ok(from_host_port_call_v2_checkpoint_write(value)?) }
-
-pub fn to_host_port_call_v2_websocket_plan(value: HostPortCallV2WebsocketPlan) -> Result<wit::HostPortCallV2WebsocketPlan, HostError> { Ok(wit::HostPortCallV2WebsocketPlan { url: value.r#url, timeout_ms: value.r#timeout_ms, max_message_bytes: value.r#max_message_bytes, headers: value.r#headers.into_iter().map(|item| -> Result<_, HostError> { Ok(to_host_port_call_v2_header(item)?) }).collect::<Result<Vec<_>, HostError>>()?, generated_headers: value.r#generated_headers.into_iter().map(|item| -> Result<_, HostError> { Ok(to_host_port_call_v2_generated_header(item)?) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn from_host_port_call_v2_websocket_plan(value: wit::HostPortCallV2WebsocketPlan) -> Result<HostPortCallV2WebsocketPlan, HostError> { Ok(HostPortCallV2WebsocketPlan { r#url: value.url, r#timeout_ms: value.timeout_ms, r#max_message_bytes: value.max_message_bytes, r#headers: value.headers.into_iter().map(|item| -> Result<_, HostError> { Ok(from_host_port_call_v2_header(item)?) }).collect::<Result<Vec<_>, HostError>>()?, r#generated_headers: value.generated_headers.into_iter().map(|item| -> Result<_, HostError> { Ok(from_host_port_call_v2_generated_header(item)?) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn to_host_port_call_v2_host_websocket_open_args(value: HostPortCallV2HostWebsocketOpenArgs) -> Result<wit::HostPortCallV2HostWebsocketOpenArgs, HostError> { Ok(wit::HostPortCallV2HostWebsocketOpenArgs { plan: to_host_port_call_v2_websocket_plan(value.r#plan)?, credential: value.r#credential.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()? }) }
-
-pub fn from_host_port_call_v2_host_websocket_open_args(value: wit::HostPortCallV2HostWebsocketOpenArgs) -> Result<HostPortCallV2HostWebsocketOpenArgs, HostError> { Ok(HostPortCallV2HostWebsocketOpenArgs { r#plan: from_host_port_call_v2_websocket_plan(value.plan)?, r#credential: value.credential.map(|item| -> Result<_, HostError> { Ok(item) }).transpose()? }) }
-
-pub fn to_host_port_call_v2_host_websocket_open_result(value: HostPortCallV2HostWebsocketOpenResult) -> Result<wit::HostPortCallV2HostWebsocketOpenResult, HostError> { Ok(wit::HostPortCallV2HostWebsocketOpenResult { socket_id: value.r#socket_id }) }
-
-pub fn from_host_port_call_v2_host_websocket_open_result(value: wit::HostPortCallV2HostWebsocketOpenResult) -> Result<HostPortCallV2HostWebsocketOpenResult, HostError> { Ok(HostPortCallV2HostWebsocketOpenResult { r#socket_id: value.socket_id }) }
-
-pub fn to_host_port_call_v2_host_websocket_read_args(value: HostPortCallV2HostWebsocketReadArgs) -> Result<wit::HostPortCallV2HostWebsocketReadArgs, HostError> { Ok(wit::HostPortCallV2HostWebsocketReadArgs { socket_id: value.r#socket_id, timeout_ms: value.r#timeout_ms }) }
-
-pub fn from_host_port_call_v2_host_websocket_read_args(value: wit::HostPortCallV2HostWebsocketReadArgs) -> Result<HostPortCallV2HostWebsocketReadArgs, HostError> { Ok(HostPortCallV2HostWebsocketReadArgs { r#socket_id: value.socket_id, r#timeout_ms: value.timeout_ms }) }
-
-pub fn to_host_port_call_v2_host_websocket_read_result_branch0_kind(value: HostPortCallV2HostWebsocketReadResultBranch0Kind) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch0Kind, HostError> { Ok(match value { HostPortCallV2HostWebsocketReadResultBranch0Kind::V0 => wit::HostPortCallV2HostWebsocketReadResultBranch0Kind::V0 }) }
-
-pub fn from_host_port_call_v2_host_websocket_read_result_branch0_kind(value: wit::HostPortCallV2HostWebsocketReadResultBranch0Kind) -> Result<HostPortCallV2HostWebsocketReadResultBranch0Kind, HostError> { Ok(match value { wit::HostPortCallV2HostWebsocketReadResultBranch0Kind::V0 => HostPortCallV2HostWebsocketReadResultBranch0Kind::V0 }) }
-
-pub fn to_host_port_call_v2_host_websocket_read_result_branch0(value: HostPortCallV2HostWebsocketReadResultBranch0) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch0, HostError> { Ok(wit::HostPortCallV2HostWebsocketReadResultBranch0 { kind: to_host_port_call_v2_host_websocket_read_result_branch0_kind(value.r#kind)?, text: value.r#text }) }
-
-pub fn from_host_port_call_v2_host_websocket_read_result_branch0(value: wit::HostPortCallV2HostWebsocketReadResultBranch0) -> Result<HostPortCallV2HostWebsocketReadResultBranch0, HostError> { Ok(HostPortCallV2HostWebsocketReadResultBranch0 { r#kind: from_host_port_call_v2_host_websocket_read_result_branch0_kind(value.kind)?, r#text: value.text }) }
-
-pub fn to_host_port_call_v2_host_websocket_read_result_branch1_kind(value: HostPortCallV2HostWebsocketReadResultBranch1Kind) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch1Kind, HostError> { Ok(match value { HostPortCallV2HostWebsocketReadResultBranch1Kind::V0 => wit::HostPortCallV2HostWebsocketReadResultBranch1Kind::V0 }) }
-
-pub fn from_host_port_call_v2_host_websocket_read_result_branch1_kind(value: wit::HostPortCallV2HostWebsocketReadResultBranch1Kind) -> Result<HostPortCallV2HostWebsocketReadResultBranch1Kind, HostError> { Ok(match value { wit::HostPortCallV2HostWebsocketReadResultBranch1Kind::V0 => HostPortCallV2HostWebsocketReadResultBranch1Kind::V0 }) }
-
-pub fn to_host_port_call_v2_host_websocket_read_result_branch1(value: HostPortCallV2HostWebsocketReadResultBranch1) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch1, HostError> { Ok(wit::HostPortCallV2HostWebsocketReadResultBranch1 { kind: to_host_port_call_v2_host_websocket_read_result_branch1_kind(value.r#kind)?, bytes: value.r#bytes.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn from_host_port_call_v2_host_websocket_read_result_branch1(value: wit::HostPortCallV2HostWebsocketReadResultBranch1) -> Result<HostPortCallV2HostWebsocketReadResultBranch1, HostError> { Ok(HostPortCallV2HostWebsocketReadResultBranch1 { r#kind: from_host_port_call_v2_host_websocket_read_result_branch1_kind(value.kind)?, r#bytes: value.bytes.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn to_host_port_call_v2_host_websocket_read_result_branch2_kind(value: HostPortCallV2HostWebsocketReadResultBranch2Kind) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch2Kind, HostError> { Ok(match value { HostPortCallV2HostWebsocketReadResultBranch2Kind::V0 => wit::HostPortCallV2HostWebsocketReadResultBranch2Kind::V0 }) }
-
-pub fn from_host_port_call_v2_host_websocket_read_result_branch2_kind(value: wit::HostPortCallV2HostWebsocketReadResultBranch2Kind) -> Result<HostPortCallV2HostWebsocketReadResultBranch2Kind, HostError> { Ok(match value { wit::HostPortCallV2HostWebsocketReadResultBranch2Kind::V0 => HostPortCallV2HostWebsocketReadResultBranch2Kind::V0 }) }
-
-pub fn to_host_port_call_v2_host_websocket_read_result_branch2(value: HostPortCallV2HostWebsocketReadResultBranch2) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch2, HostError> { Ok(wit::HostPortCallV2HostWebsocketReadResultBranch2 { kind: to_host_port_call_v2_host_websocket_read_result_branch2_kind(value.r#kind)? }) }
-
-pub fn from_host_port_call_v2_host_websocket_read_result_branch2(value: wit::HostPortCallV2HostWebsocketReadResultBranch2) -> Result<HostPortCallV2HostWebsocketReadResultBranch2, HostError> { Ok(HostPortCallV2HostWebsocketReadResultBranch2 { r#kind: from_host_port_call_v2_host_websocket_read_result_branch2_kind(value.kind)? }) }
-
-pub fn to_host_port_call_v2_host_websocket_read_result_branch3_kind(value: HostPortCallV2HostWebsocketReadResultBranch3Kind) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch3Kind, HostError> { Ok(match value { HostPortCallV2HostWebsocketReadResultBranch3Kind::V0 => wit::HostPortCallV2HostWebsocketReadResultBranch3Kind::V0 }) }
-
-pub fn from_host_port_call_v2_host_websocket_read_result_branch3_kind(value: wit::HostPortCallV2HostWebsocketReadResultBranch3Kind) -> Result<HostPortCallV2HostWebsocketReadResultBranch3Kind, HostError> { Ok(match value { wit::HostPortCallV2HostWebsocketReadResultBranch3Kind::V0 => HostPortCallV2HostWebsocketReadResultBranch3Kind::V0 }) }
-
-pub fn to_host_port_call_v2_host_websocket_read_result_branch3(value: HostPortCallV2HostWebsocketReadResultBranch3) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch3, HostError> { Ok(wit::HostPortCallV2HostWebsocketReadResultBranch3 { kind: to_host_port_call_v2_host_websocket_read_result_branch3_kind(value.r#kind)? }) }
-
-pub fn from_host_port_call_v2_host_websocket_read_result_branch3(value: wit::HostPortCallV2HostWebsocketReadResultBranch3) -> Result<HostPortCallV2HostWebsocketReadResultBranch3, HostError> { Ok(HostPortCallV2HostWebsocketReadResultBranch3 { r#kind: from_host_port_call_v2_host_websocket_read_result_branch3_kind(value.kind)? }) }
-
-pub fn to_host_port_call_v2_host_websocket_read_result(value: HostPortCallV2HostWebsocketReadResult) -> Result<wit::HostPortCallV2HostWebsocketReadResult, HostError> { Ok(match value { HostPortCallV2HostWebsocketReadResult::V0(item) => wit::HostPortCallV2HostWebsocketReadResult::V0(to_host_port_call_v2_host_websocket_read_result_branch0(item)?), HostPortCallV2HostWebsocketReadResult::V1(item) => wit::HostPortCallV2HostWebsocketReadResult::V1(to_host_port_call_v2_host_websocket_read_result_branch1(item)?), HostPortCallV2HostWebsocketReadResult::V2(item) => wit::HostPortCallV2HostWebsocketReadResult::V2(to_host_port_call_v2_host_websocket_read_result_branch2(item)?), HostPortCallV2HostWebsocketReadResult::V3(item) => wit::HostPortCallV2HostWebsocketReadResult::V3(to_host_port_call_v2_host_websocket_read_result_branch3(item)?) }) }
-
-pub fn from_host_port_call_v2_host_websocket_read_result(value: wit::HostPortCallV2HostWebsocketReadResult) -> Result<HostPortCallV2HostWebsocketReadResult, HostError> { Ok(match value { wit::HostPortCallV2HostWebsocketReadResult::V0(item) => HostPortCallV2HostWebsocketReadResult::V0(from_host_port_call_v2_host_websocket_read_result_branch0(item)?), wit::HostPortCallV2HostWebsocketReadResult::V1(item) => HostPortCallV2HostWebsocketReadResult::V1(from_host_port_call_v2_host_websocket_read_result_branch1(item)?), wit::HostPortCallV2HostWebsocketReadResult::V2(item) => HostPortCallV2HostWebsocketReadResult::V2(from_host_port_call_v2_host_websocket_read_result_branch2(item)?), wit::HostPortCallV2HostWebsocketReadResult::V3(item) => HostPortCallV2HostWebsocketReadResult::V3(from_host_port_call_v2_host_websocket_read_result_branch3(item)?) }) }
-
-pub fn to_host_port_call_v2_host_websocket_write_args_message_branch0_kind(value: HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind) -> Result<wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind, HostError> { Ok(match value { HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind::V0 => wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind::V0 }) }
-
-pub fn from_host_port_call_v2_host_websocket_write_args_message_branch0_kind(value: wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind) -> Result<HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind, HostError> { Ok(match value { wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind::V0 => HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind::V0 }) }
-
-pub fn to_host_port_call_v2_host_websocket_write_args_message_branch0(value: HostPortCallV2HostWebsocketWriteArgsMessageBranch0) -> Result<wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch0, HostError> { Ok(wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch0 { kind: to_host_port_call_v2_host_websocket_write_args_message_branch0_kind(value.r#kind)?, text: value.r#text }) }
-
-pub fn from_host_port_call_v2_host_websocket_write_args_message_branch0(value: wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch0) -> Result<HostPortCallV2HostWebsocketWriteArgsMessageBranch0, HostError> { Ok(HostPortCallV2HostWebsocketWriteArgsMessageBranch0 { r#kind: from_host_port_call_v2_host_websocket_write_args_message_branch0_kind(value.kind)?, r#text: value.text }) }
-
-pub fn to_host_port_call_v2_host_websocket_write_args_message_branch1_kind(value: HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind) -> Result<wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind, HostError> { Ok(match value { HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind::V0 => wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind::V0 }) }
-
-pub fn from_host_port_call_v2_host_websocket_write_args_message_branch1_kind(value: wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind) -> Result<HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind, HostError> { Ok(match value { wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind::V0 => HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind::V0 }) }
-
-pub fn to_host_port_call_v2_host_websocket_write_args_message_branch1(value: HostPortCallV2HostWebsocketWriteArgsMessageBranch1) -> Result<wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch1, HostError> { Ok(wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch1 { kind: to_host_port_call_v2_host_websocket_write_args_message_branch1_kind(value.r#kind)?, bytes: value.r#bytes.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn from_host_port_call_v2_host_websocket_write_args_message_branch1(value: wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch1) -> Result<HostPortCallV2HostWebsocketWriteArgsMessageBranch1, HostError> { Ok(HostPortCallV2HostWebsocketWriteArgsMessageBranch1 { r#kind: from_host_port_call_v2_host_websocket_write_args_message_branch1_kind(value.kind)?, r#bytes: value.bytes.into_iter().map(|item| -> Result<_, HostError> { Ok(item) }).collect::<Result<Vec<_>, HostError>>()? }) }
-
-pub fn to_host_port_call_v2_host_websocket_write_args_message(value: HostPortCallV2HostWebsocketWriteArgsMessage) -> Result<wit::HostPortCallV2HostWebsocketWriteArgsMessage, HostError> { Ok(match value { HostPortCallV2HostWebsocketWriteArgsMessage::V0(item) => wit::HostPortCallV2HostWebsocketWriteArgsMessage::V0(to_host_port_call_v2_host_websocket_write_args_message_branch0(item)?), HostPortCallV2HostWebsocketWriteArgsMessage::V1(item) => wit::HostPortCallV2HostWebsocketWriteArgsMessage::V1(to_host_port_call_v2_host_websocket_write_args_message_branch1(item)?) }) }
-
-pub fn from_host_port_call_v2_host_websocket_write_args_message(value: wit::HostPortCallV2HostWebsocketWriteArgsMessage) -> Result<HostPortCallV2HostWebsocketWriteArgsMessage, HostError> { Ok(match value { wit::HostPortCallV2HostWebsocketWriteArgsMessage::V0(item) => HostPortCallV2HostWebsocketWriteArgsMessage::V0(from_host_port_call_v2_host_websocket_write_args_message_branch0(item)?), wit::HostPortCallV2HostWebsocketWriteArgsMessage::V1(item) => HostPortCallV2HostWebsocketWriteArgsMessage::V1(from_host_port_call_v2_host_websocket_write_args_message_branch1(item)?) }) }
-
-pub fn to_host_port_call_v2_host_websocket_write_args(value: HostPortCallV2HostWebsocketWriteArgs) -> Result<wit::HostPortCallV2HostWebsocketWriteArgs, HostError> { Ok(wit::HostPortCallV2HostWebsocketWriteArgs { socket_id: value.r#socket_id, message: to_host_port_call_v2_host_websocket_write_args_message(value.r#message)? }) }
-
-pub fn from_host_port_call_v2_host_websocket_write_args(value: wit::HostPortCallV2HostWebsocketWriteArgs) -> Result<HostPortCallV2HostWebsocketWriteArgs, HostError> { Ok(HostPortCallV2HostWebsocketWriteArgs { r#socket_id: value.socket_id, r#message: from_host_port_call_v2_host_websocket_write_args_message(value.message)? }) }
-
-pub fn to_host_port_call_v2_host_websocket_close_args(value: HostPortCallV2HostWebsocketCloseArgs) -> Result<wit::HostPortCallV2HostWebsocketCloseArgs, HostError> { Ok(wit::HostPortCallV2HostWebsocketCloseArgs { socket_id: value.r#socket_id }) }
-
-pub fn from_host_port_call_v2_host_websocket_close_args(value: wit::HostPortCallV2HostWebsocketCloseArgs) -> Result<HostPortCallV2HostWebsocketCloseArgs, HostError> { Ok(HostPortCallV2HostWebsocketCloseArgs { r#socket_id: value.socket_id }) }
-pub const BINDING_MODEL_JSON: &str = "{\"Invocation\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"protocolVersion\",\"binding\":\"protocol_version\",\"wit\":\"protocol-version\",\"type\":{\"kind\":\"named\",\"name\":\"InvocationProtocolVersion\"}},{\"wire\":\"operation\",\"binding\":\"operation\",\"wit\":\"operation\",\"type\":{\"kind\":\"named\",\"name\":\"InvocationOperation\"}},{\"wire\":\"profileId\",\"binding\":\"profile_id\",\"wit\":\"profile-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"capabilitySlot\",\"binding\":\"capability_slot\",\"wit\":\"capability-slot\",\"type\":{\"kind\":\"named\",\"name\":\"InvocationCapabilitySlot\"}},{\"wire\":\"requestId\",\"binding\":\"request_id\",\"wit\":\"request-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"budgetMs\",\"binding\":\"budget_ms\",\"wit\":\"budget-ms\",\"type\":{\"kind\":\"primitive\",\"name\":\"u64\"}},{\"wire\":\"payloadJson\",\"binding\":\"payload_json\",\"wit\":\"payload-json\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"bindingId\",\"binding\":\"binding_id\",\"wit\":\"binding-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"negotiatedVersion\",\"binding\":\"negotiated_version\",\"wit\":\"negotiated-version\",\"type\":{\"kind\":\"named\",\"name\":\"InvocationNegotiatedVersion\"}},{\"wire\":\"enabledFeatures\",\"binding\":\"enabled_features\",\"wit\":\"enabled-features\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"InvocationEnabledFeaturesItem\"}}}],\"witName\":\"invocation\"},\"InvocationProtocolVersion\":{\"kind\":\"constant\",\"value\":2,\"witName\":\"invocation-protocol-version\"},\"InvocationOperation\":{\"kind\":\"enum\",\"values\":[\"capabilities\",\"probe\",\"upload\",\"submit\",\"query\",\"cancel\"],\"witName\":\"invocation-operation\"},\"InvocationCapabilitySlot\":{\"kind\":\"enum\",\"values\":[\"image\",\"imageToImage\",\"video\",\"keyframe\",\"text\",\"speech\",\"voiceDesign\",\"sfx\",\"avatar\",\"lipsync\",\"videoUpscale\",\"videoFaceRefine\",\"imageUpscale\",\"generic\"],\"witName\":\"invocation-capability-slot\"},\"InvocationNegotiatedVersion\":{\"kind\":\"constant\",\"value\":2,\"witName\":\"invocation-negotiated-version\"},\"InvocationEnabledFeaturesItem\":{\"kind\":\"enum\",\"values\":[\"stream-events-v1\"],\"witName\":\"invocation-enabled-features-item\"},\"Response\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"ResponseBranch0\"},{\"kind\":\"named\",\"name\":\"ResponseBranch1\"}],\"witName\":\"response\"},\"ResponseBranch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"protocolVersion\",\"binding\":\"protocol_version\",\"wit\":\"protocol-version\",\"type\":{\"kind\":\"named\",\"name\":\"ResponseBranch0ProtocolVersion\"}},{\"wire\":\"operation\",\"binding\":\"operation\",\"wit\":\"operation\",\"type\":{\"kind\":\"named\",\"name\":\"ResponseBranch0Operation\"}},{\"wire\":\"dataJson\",\"binding\":\"data_json\",\"wit\":\"data-json\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"response-branch0\"},\"ResponseBranch0ProtocolVersion\":{\"kind\":\"constant\",\"value\":2,\"witName\":\"response-branch0-protocol-version\"},\"ResponseBranch0Operation\":{\"kind\":\"enum\",\"values\":[\"capabilities\",\"probe\",\"upload\",\"submit\",\"query\",\"cancel\"],\"witName\":\"response-branch0-operation\"},\"ResponseBranch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"protocolVersion\",\"binding\":\"protocol_version\",\"wit\":\"protocol-version\",\"type\":{\"kind\":\"named\",\"name\":\"ResponseBranch1ProtocolVersion\"}},{\"wire\":\"operation\",\"binding\":\"operation\",\"wit\":\"operation\",\"type\":{\"kind\":\"named\",\"name\":\"ResponseBranch1Operation\"}},{\"wire\":\"error\",\"binding\":\"error\",\"wit\":\"error\",\"type\":{\"kind\":\"named\",\"name\":\"ResponseBranch1Error\"}}],\"witName\":\"response-branch1\"},\"ResponseBranch1ProtocolVersion\":{\"kind\":\"constant\",\"value\":2,\"witName\":\"response-branch1-protocol-version\"},\"ResponseBranch1Operation\":{\"kind\":\"enum\",\"values\":[\"capabilities\",\"probe\",\"upload\",\"submit\",\"query\",\"cancel\"],\"witName\":\"response-branch1-operation\"},\"ResponseBranch1Error\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"code\",\"binding\":\"code\",\"wit\":\"code\",\"type\":{\"kind\":\"named\",\"name\":\"ResponseBranch1ErrorCode\"}},{\"wire\":\"message\",\"binding\":\"message\",\"wit\":\"message\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"retryable\",\"binding\":\"retryable\",\"wit\":\"retryable\",\"type\":{\"kind\":\"primitive\",\"name\":\"bool\"}},{\"wire\":\"vendorCode\",\"binding\":\"vendor_code\",\"wit\":\"vendor-code\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}},{\"wire\":\"vendorRequestId\",\"binding\":\"vendor_request_id\",\"wit\":\"vendor-request-id\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}}],\"witName\":\"response-branch1-error\"},\"ResponseBranch1ErrorCode\":{\"kind\":\"enum\",\"values\":[\"INVALID_PACKAGE\",\"UNSUPPORTED_VERSION\",\"UNSUPPORTED_FEATURE\",\"INVALID_INPUT\",\"UNAUTHORIZED\",\"PERMISSION_DENIED\",\"UPSTREAM_ERROR\",\"RATE_LIMITED\",\"TIMEOUT\",\"ACCEPTANCE_UNKNOWN\",\"RESOURCE_UNAVAILABLE\",\"CANCEL_UNSUPPORTED\",\"INTERNAL_ERROR\"],\"witName\":\"response-branch1-error-code\"},\"HostPortCallV2HostError\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"code\",\"binding\":\"code\",\"wit\":\"code\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostErrorCode\"}},{\"wire\":\"message\",\"binding\":\"message\",\"wit\":\"message\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-error\"},\"HostPortCallV2HostErrorCode\":{\"kind\":\"enum\",\"values\":[\"INVALID_INPUT\",\"PERMISSION_DENIED\",\"RESOURCE_UNAVAILABLE\",\"TIMEOUT\",\"CANCELLED\",\"BUDGET_EXCEEDED\",\"INTERNAL_ERROR\"],\"witName\":\"host-port-call-v2-host-error-code\"},\"HostPortCallV2HostHttpExecuteArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"plan\",\"binding\":\"plan\",\"wit\":\"plan\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpRequest\"}},{\"wire\":\"credential\",\"binding\":\"credential\",\"wit\":\"credential\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}}],\"witName\":\"host-port-call-v2-host-http-execute-args\"},\"HostPortCallV2HttpRequest\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"method\",\"binding\":\"method\",\"wit\":\"method\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpRequestMethod\"}},{\"wire\":\"url\",\"binding\":\"url\",\"wit\":\"url\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"headers\",\"binding\":\"headers\",\"wit\":\"headers\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"HostPortCallV2Header\"}}},{\"wire\":\"generatedHeaders\",\"binding\":\"generated_headers\",\"wit\":\"generated-headers\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"HostPortCallV2GeneratedHeader\"}}},{\"wire\":\"body\",\"binding\":\"body\",\"wit\":\"body\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBody\"}},{\"wire\":\"sink\",\"binding\":\"sink\",\"wit\":\"sink\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpSink\"}},{\"wire\":\"timeoutMs\",\"binding\":\"timeout_ms\",\"wit\":\"timeout-ms\",\"type\":{\"kind\":\"primitive\",\"name\":\"u32\"}}],\"witName\":\"host-port-call-v2-http-request\"},\"HostPortCallV2HttpRequestMethod\":{\"kind\":\"enum\",\"values\":[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\",\"HEAD\",\"OPTIONS\"],\"witName\":\"host-port-call-v2-http-request-method\"},\"HostPortCallV2Header\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"name\",\"binding\":\"name\",\"wit\":\"name\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"value\",\"binding\":\"value\",\"wit\":\"value\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-header\"},\"HostPortCallV2GeneratedHeader\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"name\",\"binding\":\"name\",\"wit\":\"name\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"targetField\",\"binding\":\"target_field\",\"wit\":\"target-field\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-generated-header\"},\"HostPortCallV2HttpBody\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch0\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch1\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch2\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch3\"}],\"witName\":\"host-port-call-v2-http-body\"},\"HostPortCallV2HttpBodyBranch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch0Kind\"}}],\"witName\":\"host-port-call-v2-http-body-branch0\"},\"HostPortCallV2HttpBodyBranch0Kind\":{\"kind\":\"enum\",\"values\":[\"none\"],\"witName\":\"host-port-call-v2-http-body-branch0-kind\"},\"HostPortCallV2HttpBodyBranch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch1Kind\"}},{\"wire\":\"bytes\",\"binding\":\"bytes\",\"wit\":\"bytes\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"u8\"}}}],\"witName\":\"host-port-call-v2-http-body-branch1\"},\"HostPortCallV2HttpBodyBranch1Kind\":{\"kind\":\"enum\",\"values\":[\"bytes\"],\"witName\":\"host-port-call-v2-http-body-branch1-kind\"},\"HostPortCallV2HttpBodyBranch2\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch2Kind\"}},{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-http-body-branch2\"},\"HostPortCallV2HttpBodyBranch2Kind\":{\"kind\":\"enum\",\"values\":[\"media\"],\"witName\":\"host-port-call-v2-http-body-branch2-kind\"},\"HostPortCallV2HttpBodyBranch3\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch3Kind\"}},{\"wire\":\"parts\",\"binding\":\"parts\",\"wit\":\"parts\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"HostPortCallV2MultipartPart\"}}}],\"witName\":\"host-port-call-v2-http-body-branch3\"},\"HostPortCallV2HttpBodyBranch3Kind\":{\"kind\":\"enum\",\"values\":[\"multipart\"],\"witName\":\"host-port-call-v2-http-body-branch3-kind\"},\"HostPortCallV2MultipartPart\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"HostPortCallV2MultipartPartBranch0\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2MultipartPartBranch1\"}],\"witName\":\"host-port-call-v2-multipart-part\"},\"HostPortCallV2MultipartPartBranch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2MultipartPartBranch0Kind\"}},{\"wire\":\"name\",\"binding\":\"name\",\"wit\":\"name\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"value\",\"binding\":\"value\",\"wit\":\"value\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-multipart-part-branch0\"},\"HostPortCallV2MultipartPartBranch0Kind\":{\"kind\":\"enum\",\"values\":[\"field\"],\"witName\":\"host-port-call-v2-multipart-part-branch0-kind\"},\"HostPortCallV2MultipartPartBranch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2MultipartPartBranch1Kind\"}},{\"wire\":\"name\",\"binding\":\"name\",\"wit\":\"name\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"fileName\",\"binding\":\"file_name\",\"wit\":\"file-name\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"mime\",\"binding\":\"mime\",\"wit\":\"mime\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-multipart-part-branch1\"},\"HostPortCallV2MultipartPartBranch1Kind\":{\"kind\":\"enum\",\"values\":[\"file\"],\"witName\":\"host-port-call-v2-multipart-part-branch1-kind\"},\"HostPortCallV2HttpSink\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpSinkBranch0\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpSinkBranch1\"}],\"witName\":\"host-port-call-v2-http-sink\"},\"HostPortCallV2HttpSinkBranch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpSinkBranch0Kind\"}},{\"wire\":\"maxBytes\",\"binding\":\"max_bytes\",\"wit\":\"max-bytes\",\"type\":{\"kind\":\"primitive\",\"name\":\"u32\"}}],\"witName\":\"host-port-call-v2-http-sink-branch0\"},\"HostPortCallV2HttpSinkBranch0Kind\":{\"kind\":\"enum\",\"values\":[\"buffer\"],\"witName\":\"host-port-call-v2-http-sink-branch0-kind\"},\"HostPortCallV2HttpSinkBranch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpSinkBranch1Kind\"}}],\"witName\":\"host-port-call-v2-http-sink-branch1\"},\"HostPortCallV2HttpSinkBranch1Kind\":{\"kind\":\"enum\",\"values\":[\"media\"],\"witName\":\"host-port-call-v2-http-sink-branch1-kind\"},\"HostPortCallV2HostHttpExecuteResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpResponse\"},\"witName\":\"host-port-call-v2-host-http-execute-result\"},\"HostPortCallV2HttpResponse\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"status\",\"binding\":\"status\",\"wit\":\"status\",\"type\":{\"kind\":\"primitive\",\"name\":\"u16\"}},{\"wire\":\"headers\",\"binding\":\"headers\",\"wit\":\"headers\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"HostPortCallV2Header\"}}},{\"wire\":\"payload\",\"binding\":\"payload\",\"wit\":\"payload\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpResponsePayload\"}}],\"witName\":\"host-port-call-v2-http-response\"},\"HostPortCallV2HttpResponsePayload\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpResponsePayloadBranch0\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpResponsePayloadBranch1\"}],\"witName\":\"host-port-call-v2-http-response-payload\"},\"HostPortCallV2HttpResponsePayloadBranch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpResponsePayloadBranch0Kind\"}},{\"wire\":\"bytes\",\"binding\":\"bytes\",\"wit\":\"bytes\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"u8\"}}}],\"witName\":\"host-port-call-v2-http-response-payload-branch0\"},\"HostPortCallV2HttpResponsePayloadBranch0Kind\":{\"kind\":\"enum\",\"values\":[\"buffered\"],\"witName\":\"host-port-call-v2-http-response-payload-branch0-kind\"},\"HostPortCallV2HttpResponsePayloadBranch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpResponsePayloadBranch1Kind\"}},{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-http-response-payload-branch1\"},\"HostPortCallV2HttpResponsePayloadBranch1Kind\":{\"kind\":\"enum\",\"values\":[\"media\"],\"witName\":\"host-port-call-v2-http-response-payload-branch1-kind\"},\"HostPortCallV2HostHttpStreamOpenArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"plan\",\"binding\":\"plan\",\"wit\":\"plan\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpRequest\"}},{\"wire\":\"credential\",\"binding\":\"credential\",\"wit\":\"credential\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}}],\"witName\":\"host-port-call-v2-host-http-stream-open-args\"},\"HostPortCallV2HostHttpStreamOpenResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2StreamResponse\"},\"witName\":\"host-port-call-v2-host-http-stream-open-result\"},\"HostPortCallV2StreamResponse\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"streamId\",\"binding\":\"stream_id\",\"wit\":\"stream-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"status\",\"binding\":\"status\",\"wit\":\"status\",\"type\":{\"kind\":\"primitive\",\"name\":\"u16\"}},{\"wire\":\"headers\",\"binding\":\"headers\",\"wit\":\"headers\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"HostPortCallV2Header\"}}}],\"witName\":\"host-port-call-v2-stream-response\"},\"HostPortCallV2HostHttpStreamReadArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"streamId\",\"binding\":\"stream_id\",\"wit\":\"stream-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"maxBytes\",\"binding\":\"max_bytes\",\"wit\":\"max-bytes\",\"type\":{\"kind\":\"primitive\",\"name\":\"u32\"}}],\"witName\":\"host-port-call-v2-host-http-stream-read-args\"},\"HostPortCallV2HostHttpStreamReadResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2StreamRead\"},\"witName\":\"host-port-call-v2-host-http-stream-read-result\"},\"HostPortCallV2StreamRead\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"bytes\",\"binding\":\"bytes\",\"wit\":\"bytes\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"u8\"}}},{\"wire\":\"eof\",\"binding\":\"eof\",\"wit\":\"eof\",\"type\":{\"kind\":\"primitive\",\"name\":\"bool\"}}],\"witName\":\"host-port-call-v2-stream-read\"},\"HostPortCallV2HostHttpStreamCloseArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"streamId\",\"binding\":\"stream_id\",\"wit\":\"stream-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-http-stream-close-args\"},\"HostPortCallV2HostMediaInfoArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-media-info-args\"},\"HostPortCallV2HostMediaInfoResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2MediaStat\"},\"witName\":\"host-port-call-v2-host-media-info-result\"},\"HostPortCallV2MediaStat\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2MediaStatKind\"}},{\"wire\":\"mime\",\"binding\":\"mime\",\"wit\":\"mime\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"byteLength\",\"binding\":\"byte_length\",\"wit\":\"byte-length\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"sha256\",\"binding\":\"sha256\",\"wit\":\"sha256\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"width\",\"binding\":\"width\",\"wit\":\"width\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"u32\"}}},{\"wire\":\"height\",\"binding\":\"height\",\"wit\":\"height\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"u32\"}}},{\"wire\":\"durationMs\",\"binding\":\"duration_ms\",\"wit\":\"duration-ms\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}},{\"wire\":\"timestampsMs\",\"binding\":\"timestamps_ms\",\"wit\":\"timestamps-ms\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}}},{\"wire\":\"id\",\"binding\":\"id\",\"wit\":\"id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"fileName\",\"binding\":\"file_name\",\"wit\":\"file-name\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-media-stat\"},\"HostPortCallV2MediaStatKind\":{\"kind\":\"enum\",\"values\":[\"image\",\"video\",\"audio\",\"file\"],\"witName\":\"host-port-call-v2-media-stat-kind\"},\"HostPortCallV2HostMediaReadArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"offset\",\"binding\":\"offset\",\"wit\":\"offset\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"maxBytes\",\"binding\":\"max_bytes\",\"wit\":\"max-bytes\",\"type\":{\"kind\":\"primitive\",\"name\":\"u32\"}}],\"witName\":\"host-port-call-v2-host-media-read-args\"},\"HostPortCallV2HostMediaReadResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"u8\"}},\"witName\":\"host-port-call-v2-host-media-read-result\"},\"HostPortCallV2HostMediaCreateArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostMediaCreateArgsKind\"}},{\"wire\":\"mimeHint\",\"binding\":\"mime_hint\",\"wit\":\"mime-hint\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-media-create-args\"},\"HostPortCallV2HostMediaCreateArgsKind\":{\"kind\":\"enum\",\"values\":[\"image\",\"video\",\"audio\",\"file\"],\"witName\":\"host-port-call-v2-host-media-create-args-kind\"},\"HostPortCallV2HostMediaCreateResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"},\"witName\":\"host-port-call-v2-host-media-create-result\"},\"HostPortCallV2HostMediaWriteArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"bytes\",\"binding\":\"bytes\",\"wit\":\"bytes\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"u8\"}}}],\"witName\":\"host-port-call-v2-host-media-write-args\"},\"HostPortCallV2HostMediaFinishArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-media-finish-args\"},\"HostPortCallV2HostMediaReleaseArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-media-release-args\"},\"HostPortCallV2HostCredentialCapabilitiesArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-credential-capabilities-args\"},\"HostPortCallV2HostCredentialCapabilitiesResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}},\"witName\":\"host-port-call-v2-host-credential-capabilities-result\"},\"HostPortCallV2HostCredentialSignArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"specJson\",\"binding\":\"spec_json\",\"wit\":\"spec-json\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-credential-sign-args\"},\"HostPortCallV2HostCredentialSignResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"},\"witName\":\"host-port-call-v2-host-credential-sign-result\"},\"HostPortCallV2HostStateGetArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"key\",\"binding\":\"key\",\"wit\":\"key\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-state-get-args\"},\"HostPortCallV2HostStateGetResult\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"primitive\",\"name\":\"String\"},{\"kind\":\"primitive\",\"name\":\"()\"}],\"witName\":\"host-port-call-v2-host-state-get-result\"},\"HostPortCallV2HostStatePutArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"key\",\"binding\":\"key\",\"wit\":\"key\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"value\",\"binding\":\"value\",\"wit\":\"value\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-state-put-args\"},\"HostPortCallV2HostLogLogArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"level\",\"binding\":\"level\",\"wit\":\"level\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostLogLogArgsLevel\"}},{\"wire\":\"code\",\"binding\":\"code\",\"wit\":\"code\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"message\",\"binding\":\"message\",\"wit\":\"message\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-log-log-args\"},\"HostPortCallV2HostLogLogArgsLevel\":{\"kind\":\"enum\",\"values\":[\"debug\",\"info\",\"warn\",\"error\"],\"witName\":\"host-port-call-v2-host-log-log-args-level\"},\"HostPortCallV2HostStreamEmitEventArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"event\",\"binding\":\"event\",\"wit\":\"event\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1\"}}],\"witName\":\"host-port-call-v2-host-stream-emit-event-args\"},\"StreamEventV1\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"StreamEventV1Branch0\"},{\"kind\":\"named\",\"name\":\"StreamEventV1Branch1\"},{\"kind\":\"named\",\"name\":\"StreamEventV1Branch2\"},{\"kind\":\"named\",\"name\":\"StreamEventV1Branch3\"}],\"witName\":\"stream-event-v1\"},\"StreamEventV1Branch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"requestId\",\"binding\":\"request_id\",\"wit\":\"request-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"sequence\",\"binding\":\"sequence\",\"wit\":\"sequence\",\"type\":{\"kind\":\"primitive\",\"name\":\"u64\"}},{\"wire\":\"type\",\"binding\":\"type_\",\"wit\":\"type\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch0Type\"}},{\"wire\":\"payload\",\"binding\":\"payload\",\"wit\":\"payload\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch0Payload\"}}],\"witName\":\"stream-event-v1-branch0\"},\"StreamEventV1Branch0Type\":{\"kind\":\"enum\",\"values\":[\"progress\"],\"witName\":\"stream-event-v1-branch0-type\"},\"StreamEventV1Branch0Payload\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"fraction\",\"binding\":\"fraction\",\"wit\":\"fraction\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"f64\"}}},{\"wire\":\"message\",\"binding\":\"message\",\"wit\":\"message\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}}],\"witName\":\"stream-event-v1-branch0-payload\"},\"StreamEventV1Branch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"requestId\",\"binding\":\"request_id\",\"wit\":\"request-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"sequence\",\"binding\":\"sequence\",\"wit\":\"sequence\",\"type\":{\"kind\":\"primitive\",\"name\":\"u64\"}},{\"wire\":\"type\",\"binding\":\"type_\",\"wit\":\"type\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch1Type\"}},{\"wire\":\"payload\",\"binding\":\"payload\",\"wit\":\"payload\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch1Payload\"}}],\"witName\":\"stream-event-v1-branch1\"},\"StreamEventV1Branch1Type\":{\"kind\":\"enum\",\"values\":[\"text_delta\"],\"witName\":\"stream-event-v1-branch1-type\"},\"StreamEventV1Branch1Payload\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"channel\",\"binding\":\"channel\",\"wit\":\"channel\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"text\",\"binding\":\"text\",\"wit\":\"text\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"stream-event-v1-branch1-payload\"},\"StreamEventV1Branch2\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"requestId\",\"binding\":\"request_id\",\"wit\":\"request-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"sequence\",\"binding\":\"sequence\",\"wit\":\"sequence\",\"type\":{\"kind\":\"primitive\",\"name\":\"u64\"}},{\"wire\":\"type\",\"binding\":\"type_\",\"wit\":\"type\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch2Type\"}},{\"wire\":\"payload\",\"binding\":\"payload\",\"wit\":\"payload\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch2Payload\"}}],\"witName\":\"stream-event-v1-branch2\"},\"StreamEventV1Branch2Type\":{\"kind\":\"enum\",\"values\":[\"media_chunk\"],\"witName\":\"stream-event-v1-branch2-type\"},\"StreamEventV1Branch2Payload\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"role\",\"binding\":\"role\",\"wit\":\"role\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"media\",\"binding\":\"media\",\"wit\":\"media\",\"type\":{\"kind\":\"named\",\"name\":\"MediaInputV2\"}}],\"witName\":\"stream-event-v1-branch2-payload\"},\"MediaInputV2\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"id\",\"binding\":\"id\",\"wit\":\"id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"MediaInputV2Kind\"}},{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"mime\",\"binding\":\"mime\",\"wit\":\"mime\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"fileName\",\"binding\":\"file_name\",\"wit\":\"file-name\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"byteLength\",\"binding\":\"byte_length\",\"wit\":\"byte-length\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"media-input-v2\"},\"MediaInputV2Kind\":{\"kind\":\"enum\",\"values\":[\"image\",\"audio\",\"video\",\"file\"],\"witName\":\"media-input-v2-kind\"},\"StreamEventV1Branch3\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"requestId\",\"binding\":\"request_id\",\"wit\":\"request-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"sequence\",\"binding\":\"sequence\",\"wit\":\"sequence\",\"type\":{\"kind\":\"primitive\",\"name\":\"u64\"}},{\"wire\":\"type\",\"binding\":\"type_\",\"wit\":\"type\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch3Type\"}},{\"wire\":\"payload\",\"binding\":\"payload\",\"wit\":\"payload\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch3Payload\"}}],\"witName\":\"stream-event-v1-branch3\"},\"StreamEventV1Branch3Type\":{\"kind\":\"enum\",\"values\":[\"usage\"],\"witName\":\"stream-event-v1-branch3-type\"},\"StreamEventV1Branch3Payload\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"measurements\",\"binding\":\"measurements\",\"wit\":\"measurements\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch3PayloadMeasurementsItem\"}}}],\"witName\":\"stream-event-v1-branch3-payload\"},\"StreamEventV1Branch3PayloadMeasurementsItem\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"metric\",\"binding\":\"metric\",\"wit\":\"metric\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"unit\",\"binding\":\"unit\",\"wit\":\"unit\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"amount\",\"binding\":\"amount\",\"wit\":\"amount\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"source\",\"binding\":\"source\",\"wit\":\"source\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch3PayloadMeasurementsItemSource\"}}],\"witName\":\"stream-event-v1-branch3-payload-measurements-item\"},\"StreamEventV1Branch3PayloadMeasurementsItemSource\":{\"kind\":\"enum\",\"values\":[\"reported\"],\"witName\":\"stream-event-v1-branch3-payload-measurements-item-source\"},\"HostPortCallV2HostCheckpointReadArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"requestId\",\"binding\":\"request_id\",\"wit\":\"request-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-checkpoint-read-args\"},\"HostPortCallV2HostCheckpointReadResult\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"HostPortCallV2CheckpointRead\"},{\"kind\":\"primitive\",\"name\":\"()\"}],\"witName\":\"host-port-call-v2-host-checkpoint-read-result\"},\"HostPortCallV2CheckpointRead\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"revision\",\"binding\":\"revision\",\"wit\":\"revision\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"valueJson\",\"binding\":\"value_json\",\"wit\":\"value-json\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-checkpoint-read\"},\"HostPortCallV2HostCheckpointWriteArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"requestId\",\"binding\":\"request_id\",\"wit\":\"request-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"expectedRevision\",\"binding\":\"expected_revision\",\"wit\":\"expected-revision\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"valueJson\",\"binding\":\"value_json\",\"wit\":\"value-json\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-checkpoint-write-args\"},\"HostPortCallV2HostCheckpointWriteResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2CheckpointWrite\"},\"witName\":\"host-port-call-v2-host-checkpoint-write-result\"},\"HostPortCallV2CheckpointWrite\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"revision\",\"binding\":\"revision\",\"wit\":\"revision\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-checkpoint-write\"},\"HostPortCallV2HostWebsocketOpenArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"plan\",\"binding\":\"plan\",\"wit\":\"plan\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2WebsocketPlan\"}},{\"wire\":\"credential\",\"binding\":\"credential\",\"wit\":\"credential\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}}],\"witName\":\"host-port-call-v2-host-websocket-open-args\"},\"HostPortCallV2WebsocketPlan\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"url\",\"binding\":\"url\",\"wit\":\"url\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"timeoutMs\",\"binding\":\"timeout_ms\",\"wit\":\"timeout-ms\",\"type\":{\"kind\":\"primitive\",\"name\":\"u32\"}},{\"wire\":\"maxMessageBytes\",\"binding\":\"max_message_bytes\",\"wit\":\"max-message-bytes\",\"type\":{\"kind\":\"primitive\",\"name\":\"u32\"}},{\"wire\":\"headers\",\"binding\":\"headers\",\"wit\":\"headers\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"HostPortCallV2Header\"}}},{\"wire\":\"generatedHeaders\",\"binding\":\"generated_headers\",\"wit\":\"generated-headers\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"HostPortCallV2GeneratedHeader\"}}}],\"witName\":\"host-port-call-v2-websocket-plan\"},\"HostPortCallV2HostWebsocketOpenResult\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"socketId\",\"binding\":\"socket_id\",\"wit\":\"socket-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-websocket-open-result\"},\"HostPortCallV2HostWebsocketReadArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"socketId\",\"binding\":\"socket_id\",\"wit\":\"socket-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"timeoutMs\",\"binding\":\"timeout_ms\",\"wit\":\"timeout-ms\",\"type\":{\"kind\":\"primitive\",\"name\":\"u32\"}}],\"witName\":\"host-port-call-v2-host-websocket-read-args\"},\"HostPortCallV2HostWebsocketReadResult\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch0\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch1\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch2\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch3\"}],\"witName\":\"host-port-call-v2-host-websocket-read-result\"},\"HostPortCallV2HostWebsocketReadResultBranch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch0Kind\"}},{\"wire\":\"text\",\"binding\":\"text\",\"wit\":\"text\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch0\"},\"HostPortCallV2HostWebsocketReadResultBranch0Kind\":{\"kind\":\"enum\",\"values\":[\"text\"],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch0-kind\"},\"HostPortCallV2HostWebsocketReadResultBranch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch1Kind\"}},{\"wire\":\"bytes\",\"binding\":\"bytes\",\"wit\":\"bytes\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"u8\"}}}],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch1\"},\"HostPortCallV2HostWebsocketReadResultBranch1Kind\":{\"kind\":\"enum\",\"values\":[\"binary\"],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch1-kind\"},\"HostPortCallV2HostWebsocketReadResultBranch2\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch2Kind\"}}],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch2\"},\"HostPortCallV2HostWebsocketReadResultBranch2Kind\":{\"kind\":\"enum\",\"values\":[\"idle\"],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch2-kind\"},\"HostPortCallV2HostWebsocketReadResultBranch3\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch3Kind\"}}],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch3\"},\"HostPortCallV2HostWebsocketReadResultBranch3Kind\":{\"kind\":\"enum\",\"values\":[\"closed\"],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch3-kind\"},\"HostPortCallV2HostWebsocketWriteArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"socketId\",\"binding\":\"socket_id\",\"wit\":\"socket-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"message\",\"binding\":\"message\",\"wit\":\"message\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketWriteArgsMessage\"}}],\"witName\":\"host-port-call-v2-host-websocket-write-args\"},\"HostPortCallV2HostWebsocketWriteArgsMessage\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketWriteArgsMessageBranch0\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketWriteArgsMessageBranch1\"}],\"witName\":\"host-port-call-v2-host-websocket-write-args-message\"},\"HostPortCallV2HostWebsocketWriteArgsMessageBranch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind\"}},{\"wire\":\"text\",\"binding\":\"text\",\"wit\":\"text\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-websocket-write-args-message-branch0\"},\"HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind\":{\"kind\":\"enum\",\"values\":[\"text\"],\"witName\":\"host-port-call-v2-host-websocket-write-args-message-branch0-kind\"},\"HostPortCallV2HostWebsocketWriteArgsMessageBranch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind\"}},{\"wire\":\"bytes\",\"binding\":\"bytes\",\"wit\":\"bytes\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"u8\"}}}],\"witName\":\"host-port-call-v2-host-websocket-write-args-message-branch1\"},\"HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind\":{\"kind\":\"enum\",\"values\":[\"binary\"],\"witName\":\"host-port-call-v2-host-websocket-write-args-message-branch1-kind\"},\"HostPortCallV2HostWebsocketCloseArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"socketId\",\"binding\":\"socket_id\",\"wit\":\"socket-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-websocket-close-args\"}}";
-pub const PORT_SIGNATURES_JSON: &str = "{\"host-http.execute\":{\"args\":\"HostPortCallV2HostHttpExecuteArgs\",\"result\":\"HostPortCallV2HostHttpExecuteResult\",\"error\":\"HostPortCallV2HostError\"},\"host-http-stream.open\":{\"args\":\"HostPortCallV2HostHttpStreamOpenArgs\",\"result\":\"HostPortCallV2HostHttpStreamOpenResult\",\"error\":\"HostPortCallV2HostError\"},\"host-http-stream.read\":{\"args\":\"HostPortCallV2HostHttpStreamReadArgs\",\"result\":\"HostPortCallV2HostHttpStreamReadResult\",\"error\":\"HostPortCallV2HostError\"},\"host-http-stream.close\":{\"args\":\"HostPortCallV2HostHttpStreamCloseArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-media.info\":{\"args\":\"HostPortCallV2HostMediaInfoArgs\",\"result\":\"HostPortCallV2HostMediaInfoResult\",\"error\":\"HostPortCallV2HostError\"},\"host-media.read\":{\"args\":\"HostPortCallV2HostMediaReadArgs\",\"result\":\"HostPortCallV2HostMediaReadResult\",\"error\":\"HostPortCallV2HostError\"},\"host-media.create\":{\"args\":\"HostPortCallV2HostMediaCreateArgs\",\"result\":\"HostPortCallV2HostMediaCreateResult\",\"error\":\"HostPortCallV2HostError\"},\"host-media.write\":{\"args\":\"HostPortCallV2HostMediaWriteArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-media.finish\":{\"args\":\"HostPortCallV2HostMediaFinishArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-media.release\":{\"args\":\"HostPortCallV2HostMediaReleaseArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-credential.capabilities\":{\"args\":\"HostPortCallV2HostCredentialCapabilitiesArgs\",\"result\":\"HostPortCallV2HostCredentialCapabilitiesResult\",\"error\":\"HostPortCallV2HostError\"},\"host-credential.sign\":{\"args\":\"HostPortCallV2HostCredentialSignArgs\",\"result\":\"HostPortCallV2HostCredentialSignResult\",\"error\":\"HostPortCallV2HostError\"},\"host-state.get\":{\"args\":\"HostPortCallV2HostStateGetArgs\",\"result\":\"HostPortCallV2HostStateGetResult\",\"error\":\"HostPortCallV2HostError\"},\"host-state.put\":{\"args\":\"HostPortCallV2HostStatePutArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-log.log\":{\"args\":\"HostPortCallV2HostLogLogArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-stream.emit-event\":{\"args\":\"HostPortCallV2HostStreamEmitEventArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-checkpoint.read\":{\"args\":\"HostPortCallV2HostCheckpointReadArgs\",\"result\":\"HostPortCallV2HostCheckpointReadResult\",\"error\":\"HostPortCallV2HostError\"},\"host-checkpoint.write\":{\"args\":\"HostPortCallV2HostCheckpointWriteArgs\",\"result\":\"HostPortCallV2HostCheckpointWriteResult\",\"error\":\"HostPortCallV2HostError\"},\"host-websocket.open\":{\"args\":\"HostPortCallV2HostWebsocketOpenArgs\",\"result\":\"HostPortCallV2HostWebsocketOpenResult\",\"error\":\"HostPortCallV2HostError\"},\"host-websocket.read\":{\"args\":\"HostPortCallV2HostWebsocketReadArgs\",\"result\":\"HostPortCallV2HostWebsocketReadResult\",\"error\":\"HostPortCallV2HostError\"},\"host-websocket.write\":{\"args\":\"HostPortCallV2HostWebsocketWriteArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-websocket.close\":{\"args\":\"HostPortCallV2HostWebsocketCloseArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"}}";
-
-pub fn decode_binding(model:&Value,name:&str,value:&Value)->Result<Value,HostError>{
-    fn walk(model:&Value,ty:&Value,value:&Value)->Result<Value,HostError>{
-        let bad=||crate::host::invalid_wire("Component value does not match the generated ABI");
-        match ty["kind"].as_str(){
-            Some("Vec")=>Ok(Value::Array(value.as_array().ok_or_else(bad)?.iter().map(|v|walk(model,&ty["item"],v)).collect::<Result<_,_>>()?)),
-            Some("Option")=>if value.is_null(){Ok(Value::Null)}else{walk(model,&ty["item"],value)},
-            Some("primitive")=>if ty["name"]=="()"&&!value.is_null(){Err(bad())}else{Ok(value.clone())},
-            Some("named")=>decode_binding(model,ty["name"].as_str().ok_or_else(bad)?,value),
-            _=>Err(bad()),
+    use super::*;
+    use crate::__bindings::bgxiong::vendor_adapter::types as wit;
+    use crate::host::HostError;
+    pub fn to_invocation_protocol_version(
+        value: InvocationProtocolVersion,
+    ) -> Result<wit::InvocationProtocolVersion, HostError> {
+        Ok({
+            let _ = value;
+            2
+        })
+    }
+
+    pub fn from_invocation_protocol_version(
+        value: wit::InvocationProtocolVersion,
+    ) -> Result<InvocationProtocolVersion, HostError> {
+        Ok({
+            if value != 2 {
+                return Err(crate::host::invalid_wire("Invalid ABI protocol constant"));
+            }
+            InvocationProtocolVersion
+        })
+    }
+
+    pub fn to_invocation_operation(
+        value: InvocationOperation,
+    ) -> Result<wit::InvocationOperation, HostError> {
+        Ok(match value {
+            InvocationOperation::V0 => wit::InvocationOperation::V0,
+            InvocationOperation::V1 => wit::InvocationOperation::V1,
+            InvocationOperation::V2 => wit::InvocationOperation::V2,
+            InvocationOperation::V3 => wit::InvocationOperation::V3,
+            InvocationOperation::V4 => wit::InvocationOperation::V4,
+            InvocationOperation::V5 => wit::InvocationOperation::V5,
+        })
+    }
+
+    pub fn from_invocation_operation(
+        value: wit::InvocationOperation,
+    ) -> Result<InvocationOperation, HostError> {
+        Ok(match value {
+            wit::InvocationOperation::V0 => InvocationOperation::V0,
+            wit::InvocationOperation::V1 => InvocationOperation::V1,
+            wit::InvocationOperation::V2 => InvocationOperation::V2,
+            wit::InvocationOperation::V3 => InvocationOperation::V3,
+            wit::InvocationOperation::V4 => InvocationOperation::V4,
+            wit::InvocationOperation::V5 => InvocationOperation::V5,
+        })
+    }
+
+    pub fn to_invocation_capability_slot(
+        value: InvocationCapabilitySlot,
+    ) -> Result<wit::InvocationCapabilitySlot, HostError> {
+        Ok(match value {
+            InvocationCapabilitySlot::V0 => wit::InvocationCapabilitySlot::V0,
+            InvocationCapabilitySlot::V1 => wit::InvocationCapabilitySlot::V1,
+            InvocationCapabilitySlot::V2 => wit::InvocationCapabilitySlot::V2,
+            InvocationCapabilitySlot::V3 => wit::InvocationCapabilitySlot::V3,
+            InvocationCapabilitySlot::V4 => wit::InvocationCapabilitySlot::V4,
+            InvocationCapabilitySlot::V5 => wit::InvocationCapabilitySlot::V5,
+            InvocationCapabilitySlot::V6 => wit::InvocationCapabilitySlot::V6,
+            InvocationCapabilitySlot::V7 => wit::InvocationCapabilitySlot::V7,
+            InvocationCapabilitySlot::V8 => wit::InvocationCapabilitySlot::V8,
+            InvocationCapabilitySlot::V9 => wit::InvocationCapabilitySlot::V9,
+            InvocationCapabilitySlot::V10 => wit::InvocationCapabilitySlot::V10,
+            InvocationCapabilitySlot::V11 => wit::InvocationCapabilitySlot::V11,
+            InvocationCapabilitySlot::V12 => wit::InvocationCapabilitySlot::V12,
+            InvocationCapabilitySlot::V13 => wit::InvocationCapabilitySlot::V13,
+        })
+    }
+
+    pub fn from_invocation_capability_slot(
+        value: wit::InvocationCapabilitySlot,
+    ) -> Result<InvocationCapabilitySlot, HostError> {
+        Ok(match value {
+            wit::InvocationCapabilitySlot::V0 => InvocationCapabilitySlot::V0,
+            wit::InvocationCapabilitySlot::V1 => InvocationCapabilitySlot::V1,
+            wit::InvocationCapabilitySlot::V2 => InvocationCapabilitySlot::V2,
+            wit::InvocationCapabilitySlot::V3 => InvocationCapabilitySlot::V3,
+            wit::InvocationCapabilitySlot::V4 => InvocationCapabilitySlot::V4,
+            wit::InvocationCapabilitySlot::V5 => InvocationCapabilitySlot::V5,
+            wit::InvocationCapabilitySlot::V6 => InvocationCapabilitySlot::V6,
+            wit::InvocationCapabilitySlot::V7 => InvocationCapabilitySlot::V7,
+            wit::InvocationCapabilitySlot::V8 => InvocationCapabilitySlot::V8,
+            wit::InvocationCapabilitySlot::V9 => InvocationCapabilitySlot::V9,
+            wit::InvocationCapabilitySlot::V10 => InvocationCapabilitySlot::V10,
+            wit::InvocationCapabilitySlot::V11 => InvocationCapabilitySlot::V11,
+            wit::InvocationCapabilitySlot::V12 => InvocationCapabilitySlot::V12,
+            wit::InvocationCapabilitySlot::V13 => InvocationCapabilitySlot::V13,
+        })
+    }
+
+    pub fn to_invocation_negotiated_version(
+        value: InvocationNegotiatedVersion,
+    ) -> Result<wit::InvocationNegotiatedVersion, HostError> {
+        Ok({
+            let _ = value;
+            2
+        })
+    }
+
+    pub fn from_invocation_negotiated_version(
+        value: wit::InvocationNegotiatedVersion,
+    ) -> Result<InvocationNegotiatedVersion, HostError> {
+        Ok({
+            if value != 2 {
+                return Err(crate::host::invalid_wire("Invalid ABI protocol constant"));
+            }
+            InvocationNegotiatedVersion
+        })
+    }
+
+    pub fn to_invocation_enabled_features_item(
+        value: InvocationEnabledFeaturesItem,
+    ) -> Result<wit::InvocationEnabledFeaturesItem, HostError> {
+        Ok(match value {
+            InvocationEnabledFeaturesItem::V0 => wit::InvocationEnabledFeaturesItem::V0,
+        })
+    }
+
+    pub fn from_invocation_enabled_features_item(
+        value: wit::InvocationEnabledFeaturesItem,
+    ) -> Result<InvocationEnabledFeaturesItem, HostError> {
+        Ok(match value {
+            wit::InvocationEnabledFeaturesItem::V0 => InvocationEnabledFeaturesItem::V0,
+        })
+    }
+
+    pub fn to_invocation(value: Invocation) -> Result<wit::Invocation, HostError> {
+        Ok(wit::Invocation {
+            protocol_version: to_invocation_protocol_version(value.r#protocol_version)?,
+            operation: to_invocation_operation(value.r#operation)?,
+            profile_id: value.r#profile_id,
+            capability_slot: to_invocation_capability_slot(value.r#capability_slot)?,
+            request_id: value.r#request_id,
+            budget_ms: value.r#budget_ms,
+            payload_json: value.r#payload_json,
+            binding_id: value.r#binding_id,
+            negotiated_version: to_invocation_negotiated_version(value.r#negotiated_version)?,
+            enabled_features: value
+                .r#enabled_features
+                .into_iter()
+                .map(|item| -> Result<_, HostError> {
+                    Ok(to_invocation_enabled_features_item(item)?)
+                })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn from_invocation(value: wit::Invocation) -> Result<Invocation, HostError> {
+        Ok(Invocation {
+            r#protocol_version: from_invocation_protocol_version(value.protocol_version)?,
+            r#operation: from_invocation_operation(value.operation)?,
+            r#profile_id: value.profile_id,
+            r#capability_slot: from_invocation_capability_slot(value.capability_slot)?,
+            r#request_id: value.request_id,
+            r#budget_ms: value.budget_ms,
+            r#payload_json: value.payload_json,
+            r#binding_id: value.binding_id,
+            r#negotiated_version: from_invocation_negotiated_version(value.negotiated_version)?,
+            r#enabled_features: value
+                .enabled_features
+                .into_iter()
+                .map(|item| -> Result<_, HostError> {
+                    Ok(from_invocation_enabled_features_item(item)?)
+                })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn to_response_branch0_protocol_version(
+        value: ResponseBranch0ProtocolVersion,
+    ) -> Result<wit::ResponseBranch0ProtocolVersion, HostError> {
+        Ok({
+            let _ = value;
+            2
+        })
+    }
+
+    pub fn from_response_branch0_protocol_version(
+        value: wit::ResponseBranch0ProtocolVersion,
+    ) -> Result<ResponseBranch0ProtocolVersion, HostError> {
+        Ok({
+            if value != 2 {
+                return Err(crate::host::invalid_wire("Invalid ABI protocol constant"));
+            }
+            ResponseBranch0ProtocolVersion
+        })
+    }
+
+    pub fn to_response_branch0_operation(
+        value: ResponseBranch0Operation,
+    ) -> Result<wit::ResponseBranch0Operation, HostError> {
+        Ok(match value {
+            ResponseBranch0Operation::V0 => wit::ResponseBranch0Operation::V0,
+            ResponseBranch0Operation::V1 => wit::ResponseBranch0Operation::V1,
+            ResponseBranch0Operation::V2 => wit::ResponseBranch0Operation::V2,
+            ResponseBranch0Operation::V3 => wit::ResponseBranch0Operation::V3,
+            ResponseBranch0Operation::V4 => wit::ResponseBranch0Operation::V4,
+            ResponseBranch0Operation::V5 => wit::ResponseBranch0Operation::V5,
+        })
+    }
+
+    pub fn from_response_branch0_operation(
+        value: wit::ResponseBranch0Operation,
+    ) -> Result<ResponseBranch0Operation, HostError> {
+        Ok(match value {
+            wit::ResponseBranch0Operation::V0 => ResponseBranch0Operation::V0,
+            wit::ResponseBranch0Operation::V1 => ResponseBranch0Operation::V1,
+            wit::ResponseBranch0Operation::V2 => ResponseBranch0Operation::V2,
+            wit::ResponseBranch0Operation::V3 => ResponseBranch0Operation::V3,
+            wit::ResponseBranch0Operation::V4 => ResponseBranch0Operation::V4,
+            wit::ResponseBranch0Operation::V5 => ResponseBranch0Operation::V5,
+        })
+    }
+
+    pub fn to_response_branch0(value: ResponseBranch0) -> Result<wit::ResponseBranch0, HostError> {
+        Ok(wit::ResponseBranch0 {
+            protocol_version: to_response_branch0_protocol_version(value.r#protocol_version)?,
+            operation: to_response_branch0_operation(value.r#operation)?,
+            data_json: value.r#data_json,
+        })
+    }
+
+    pub fn from_response_branch0(
+        value: wit::ResponseBranch0,
+    ) -> Result<ResponseBranch0, HostError> {
+        Ok(ResponseBranch0 {
+            r#protocol_version: from_response_branch0_protocol_version(value.protocol_version)?,
+            r#operation: from_response_branch0_operation(value.operation)?,
+            r#data_json: value.data_json,
+        })
+    }
+
+    pub fn to_response_branch1_protocol_version(
+        value: ResponseBranch1ProtocolVersion,
+    ) -> Result<wit::ResponseBranch1ProtocolVersion, HostError> {
+        Ok({
+            let _ = value;
+            2
+        })
+    }
+
+    pub fn from_response_branch1_protocol_version(
+        value: wit::ResponseBranch1ProtocolVersion,
+    ) -> Result<ResponseBranch1ProtocolVersion, HostError> {
+        Ok({
+            if value != 2 {
+                return Err(crate::host::invalid_wire("Invalid ABI protocol constant"));
+            }
+            ResponseBranch1ProtocolVersion
+        })
+    }
+
+    pub fn to_response_branch1_operation(
+        value: ResponseBranch1Operation,
+    ) -> Result<wit::ResponseBranch1Operation, HostError> {
+        Ok(match value {
+            ResponseBranch1Operation::V0 => wit::ResponseBranch1Operation::V0,
+            ResponseBranch1Operation::V1 => wit::ResponseBranch1Operation::V1,
+            ResponseBranch1Operation::V2 => wit::ResponseBranch1Operation::V2,
+            ResponseBranch1Operation::V3 => wit::ResponseBranch1Operation::V3,
+            ResponseBranch1Operation::V4 => wit::ResponseBranch1Operation::V4,
+            ResponseBranch1Operation::V5 => wit::ResponseBranch1Operation::V5,
+        })
+    }
+
+    pub fn from_response_branch1_operation(
+        value: wit::ResponseBranch1Operation,
+    ) -> Result<ResponseBranch1Operation, HostError> {
+        Ok(match value {
+            wit::ResponseBranch1Operation::V0 => ResponseBranch1Operation::V0,
+            wit::ResponseBranch1Operation::V1 => ResponseBranch1Operation::V1,
+            wit::ResponseBranch1Operation::V2 => ResponseBranch1Operation::V2,
+            wit::ResponseBranch1Operation::V3 => ResponseBranch1Operation::V3,
+            wit::ResponseBranch1Operation::V4 => ResponseBranch1Operation::V4,
+            wit::ResponseBranch1Operation::V5 => ResponseBranch1Operation::V5,
+        })
+    }
+
+    pub fn to_response_branch1_error_code(
+        value: ResponseBranch1ErrorCode,
+    ) -> Result<wit::ResponseBranch1ErrorCode, HostError> {
+        Ok(match value {
+            ResponseBranch1ErrorCode::V0 => wit::ResponseBranch1ErrorCode::V0,
+            ResponseBranch1ErrorCode::V1 => wit::ResponseBranch1ErrorCode::V1,
+            ResponseBranch1ErrorCode::V2 => wit::ResponseBranch1ErrorCode::V2,
+            ResponseBranch1ErrorCode::V3 => wit::ResponseBranch1ErrorCode::V3,
+            ResponseBranch1ErrorCode::V4 => wit::ResponseBranch1ErrorCode::V4,
+            ResponseBranch1ErrorCode::V5 => wit::ResponseBranch1ErrorCode::V5,
+            ResponseBranch1ErrorCode::V6 => wit::ResponseBranch1ErrorCode::V6,
+            ResponseBranch1ErrorCode::V7 => wit::ResponseBranch1ErrorCode::V7,
+            ResponseBranch1ErrorCode::V8 => wit::ResponseBranch1ErrorCode::V8,
+            ResponseBranch1ErrorCode::V9 => wit::ResponseBranch1ErrorCode::V9,
+            ResponseBranch1ErrorCode::V10 => wit::ResponseBranch1ErrorCode::V10,
+            ResponseBranch1ErrorCode::V11 => wit::ResponseBranch1ErrorCode::V11,
+            ResponseBranch1ErrorCode::V12 => wit::ResponseBranch1ErrorCode::V12,
+        })
+    }
+
+    pub fn from_response_branch1_error_code(
+        value: wit::ResponseBranch1ErrorCode,
+    ) -> Result<ResponseBranch1ErrorCode, HostError> {
+        Ok(match value {
+            wit::ResponseBranch1ErrorCode::V0 => ResponseBranch1ErrorCode::V0,
+            wit::ResponseBranch1ErrorCode::V1 => ResponseBranch1ErrorCode::V1,
+            wit::ResponseBranch1ErrorCode::V2 => ResponseBranch1ErrorCode::V2,
+            wit::ResponseBranch1ErrorCode::V3 => ResponseBranch1ErrorCode::V3,
+            wit::ResponseBranch1ErrorCode::V4 => ResponseBranch1ErrorCode::V4,
+            wit::ResponseBranch1ErrorCode::V5 => ResponseBranch1ErrorCode::V5,
+            wit::ResponseBranch1ErrorCode::V6 => ResponseBranch1ErrorCode::V6,
+            wit::ResponseBranch1ErrorCode::V7 => ResponseBranch1ErrorCode::V7,
+            wit::ResponseBranch1ErrorCode::V8 => ResponseBranch1ErrorCode::V8,
+            wit::ResponseBranch1ErrorCode::V9 => ResponseBranch1ErrorCode::V9,
+            wit::ResponseBranch1ErrorCode::V10 => ResponseBranch1ErrorCode::V10,
+            wit::ResponseBranch1ErrorCode::V11 => ResponseBranch1ErrorCode::V11,
+            wit::ResponseBranch1ErrorCode::V12 => ResponseBranch1ErrorCode::V12,
+        })
+    }
+
+    pub fn to_response_branch1_error(
+        value: ResponseBranch1Error,
+    ) -> Result<wit::ResponseBranch1Error, HostError> {
+        Ok(wit::ResponseBranch1Error {
+            code: to_response_branch1_error_code(value.r#code)?,
+            message: value.r#message,
+            retryable: value.r#retryable,
+            vendor_code: value
+                .r#vendor_code
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+            vendor_request_id: value
+                .r#vendor_request_id
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+        })
+    }
+
+    pub fn from_response_branch1_error(
+        value: wit::ResponseBranch1Error,
+    ) -> Result<ResponseBranch1Error, HostError> {
+        Ok(ResponseBranch1Error {
+            r#code: from_response_branch1_error_code(value.code)?,
+            r#message: value.message,
+            r#retryable: value.retryable,
+            r#vendor_code: value
+                .vendor_code
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+            r#vendor_request_id: value
+                .vendor_request_id
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+        })
+    }
+
+    pub fn to_response_branch1(value: ResponseBranch1) -> Result<wit::ResponseBranch1, HostError> {
+        Ok(wit::ResponseBranch1 {
+            protocol_version: to_response_branch1_protocol_version(value.r#protocol_version)?,
+            operation: to_response_branch1_operation(value.r#operation)?,
+            error: to_response_branch1_error(value.r#error)?,
+        })
+    }
+
+    pub fn from_response_branch1(
+        value: wit::ResponseBranch1,
+    ) -> Result<ResponseBranch1, HostError> {
+        Ok(ResponseBranch1 {
+            r#protocol_version: from_response_branch1_protocol_version(value.protocol_version)?,
+            r#operation: from_response_branch1_operation(value.operation)?,
+            r#error: from_response_branch1_error(value.error)?,
+        })
+    }
+
+    pub fn to_response(value: Response) -> Result<wit::Response, HostError> {
+        Ok(match value {
+            Response::V0(item) => wit::Response::V0(to_response_branch0(item)?),
+            Response::V1(item) => wit::Response::V1(to_response_branch1(item)?),
+        })
+    }
+
+    pub fn from_response(value: wit::Response) -> Result<Response, HostError> {
+        Ok(match value {
+            wit::Response::V0(item) => Response::V0(from_response_branch0(item)?),
+            wit::Response::V1(item) => Response::V1(from_response_branch1(item)?),
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_error_code(
+        value: HostPortCallV2HostErrorCode,
+    ) -> Result<wit::HostPortCallV2HostErrorCode, HostError> {
+        Ok(match value {
+            HostPortCallV2HostErrorCode::V0 => wit::HostPortCallV2HostErrorCode::V0,
+            HostPortCallV2HostErrorCode::V1 => wit::HostPortCallV2HostErrorCode::V1,
+            HostPortCallV2HostErrorCode::V2 => wit::HostPortCallV2HostErrorCode::V2,
+            HostPortCallV2HostErrorCode::V3 => wit::HostPortCallV2HostErrorCode::V3,
+            HostPortCallV2HostErrorCode::V4 => wit::HostPortCallV2HostErrorCode::V4,
+            HostPortCallV2HostErrorCode::V5 => wit::HostPortCallV2HostErrorCode::V5,
+            HostPortCallV2HostErrorCode::V6 => wit::HostPortCallV2HostErrorCode::V6,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_error_code(
+        value: wit::HostPortCallV2HostErrorCode,
+    ) -> Result<HostPortCallV2HostErrorCode, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HostErrorCode::V0 => HostPortCallV2HostErrorCode::V0,
+            wit::HostPortCallV2HostErrorCode::V1 => HostPortCallV2HostErrorCode::V1,
+            wit::HostPortCallV2HostErrorCode::V2 => HostPortCallV2HostErrorCode::V2,
+            wit::HostPortCallV2HostErrorCode::V3 => HostPortCallV2HostErrorCode::V3,
+            wit::HostPortCallV2HostErrorCode::V4 => HostPortCallV2HostErrorCode::V4,
+            wit::HostPortCallV2HostErrorCode::V5 => HostPortCallV2HostErrorCode::V5,
+            wit::HostPortCallV2HostErrorCode::V6 => HostPortCallV2HostErrorCode::V6,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_error(
+        value: HostPortCallV2HostError,
+    ) -> Result<wit::HostPortCallV2HostError, HostError> {
+        Ok(wit::HostPortCallV2HostError {
+            code: to_host_port_call_v2_host_error_code(value.r#code)?,
+            message: value.r#message,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_error(
+        value: wit::HostPortCallV2HostError,
+    ) -> Result<HostPortCallV2HostError, HostError> {
+        Ok(HostPortCallV2HostError {
+            r#code: from_host_port_call_v2_host_error_code(value.code)?,
+            r#message: value.message,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_request_method(
+        value: HostPortCallV2HttpRequestMethod,
+    ) -> Result<wit::HostPortCallV2HttpRequestMethod, HostError> {
+        Ok(match value {
+            HostPortCallV2HttpRequestMethod::V0 => wit::HostPortCallV2HttpRequestMethod::V0,
+            HostPortCallV2HttpRequestMethod::V1 => wit::HostPortCallV2HttpRequestMethod::V1,
+            HostPortCallV2HttpRequestMethod::V2 => wit::HostPortCallV2HttpRequestMethod::V2,
+            HostPortCallV2HttpRequestMethod::V3 => wit::HostPortCallV2HttpRequestMethod::V3,
+            HostPortCallV2HttpRequestMethod::V4 => wit::HostPortCallV2HttpRequestMethod::V4,
+            HostPortCallV2HttpRequestMethod::V5 => wit::HostPortCallV2HttpRequestMethod::V5,
+            HostPortCallV2HttpRequestMethod::V6 => wit::HostPortCallV2HttpRequestMethod::V6,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_request_method(
+        value: wit::HostPortCallV2HttpRequestMethod,
+    ) -> Result<HostPortCallV2HttpRequestMethod, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HttpRequestMethod::V0 => HostPortCallV2HttpRequestMethod::V0,
+            wit::HostPortCallV2HttpRequestMethod::V1 => HostPortCallV2HttpRequestMethod::V1,
+            wit::HostPortCallV2HttpRequestMethod::V2 => HostPortCallV2HttpRequestMethod::V2,
+            wit::HostPortCallV2HttpRequestMethod::V3 => HostPortCallV2HttpRequestMethod::V3,
+            wit::HostPortCallV2HttpRequestMethod::V4 => HostPortCallV2HttpRequestMethod::V4,
+            wit::HostPortCallV2HttpRequestMethod::V5 => HostPortCallV2HttpRequestMethod::V5,
+            wit::HostPortCallV2HttpRequestMethod::V6 => HostPortCallV2HttpRequestMethod::V6,
+        })
+    }
+
+    pub fn to_host_port_call_v2_header(
+        value: HostPortCallV2Header,
+    ) -> Result<wit::HostPortCallV2Header, HostError> {
+        Ok(wit::HostPortCallV2Header {
+            name: value.r#name,
+            value: value.r#value,
+        })
+    }
+
+    pub fn from_host_port_call_v2_header(
+        value: wit::HostPortCallV2Header,
+    ) -> Result<HostPortCallV2Header, HostError> {
+        Ok(HostPortCallV2Header {
+            r#name: value.name,
+            r#value: value.value,
+        })
+    }
+
+    pub fn to_host_port_call_v2_generated_header(
+        value: HostPortCallV2GeneratedHeader,
+    ) -> Result<wit::HostPortCallV2GeneratedHeader, HostError> {
+        Ok(wit::HostPortCallV2GeneratedHeader {
+            name: value.r#name,
+            kind: value.r#kind,
+            target_field: value.r#target_field,
+        })
+    }
+
+    pub fn from_host_port_call_v2_generated_header(
+        value: wit::HostPortCallV2GeneratedHeader,
+    ) -> Result<HostPortCallV2GeneratedHeader, HostError> {
+        Ok(HostPortCallV2GeneratedHeader {
+            r#name: value.name,
+            r#kind: value.kind,
+            r#target_field: value.target_field,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_body_branch0_kind(
+        value: HostPortCallV2HttpBodyBranch0Kind,
+    ) -> Result<wit::HostPortCallV2HttpBodyBranch0Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2HttpBodyBranch0Kind::V0 => wit::HostPortCallV2HttpBodyBranch0Kind::V0,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_body_branch0_kind(
+        value: wit::HostPortCallV2HttpBodyBranch0Kind,
+    ) -> Result<HostPortCallV2HttpBodyBranch0Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HttpBodyBranch0Kind::V0 => HostPortCallV2HttpBodyBranch0Kind::V0,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_body_branch0(
+        value: HostPortCallV2HttpBodyBranch0,
+    ) -> Result<wit::HostPortCallV2HttpBodyBranch0, HostError> {
+        Ok(wit::HostPortCallV2HttpBodyBranch0 {
+            kind: to_host_port_call_v2_http_body_branch0_kind(value.r#kind)?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_body_branch0(
+        value: wit::HostPortCallV2HttpBodyBranch0,
+    ) -> Result<HostPortCallV2HttpBodyBranch0, HostError> {
+        Ok(HostPortCallV2HttpBodyBranch0 {
+            r#kind: from_host_port_call_v2_http_body_branch0_kind(value.kind)?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_body_branch1_kind(
+        value: HostPortCallV2HttpBodyBranch1Kind,
+    ) -> Result<wit::HostPortCallV2HttpBodyBranch1Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2HttpBodyBranch1Kind::V0 => wit::HostPortCallV2HttpBodyBranch1Kind::V0,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_body_branch1_kind(
+        value: wit::HostPortCallV2HttpBodyBranch1Kind,
+    ) -> Result<HostPortCallV2HttpBodyBranch1Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HttpBodyBranch1Kind::V0 => HostPortCallV2HttpBodyBranch1Kind::V0,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_body_branch1(
+        value: HostPortCallV2HttpBodyBranch1,
+    ) -> Result<wit::HostPortCallV2HttpBodyBranch1, HostError> {
+        Ok(wit::HostPortCallV2HttpBodyBranch1 {
+            kind: to_host_port_call_v2_http_body_branch1_kind(value.r#kind)?,
+            bytes: value
+                .r#bytes
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_body_branch1(
+        value: wit::HostPortCallV2HttpBodyBranch1,
+    ) -> Result<HostPortCallV2HttpBodyBranch1, HostError> {
+        Ok(HostPortCallV2HttpBodyBranch1 {
+            r#kind: from_host_port_call_v2_http_body_branch1_kind(value.kind)?,
+            r#bytes: value
+                .bytes
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_body_branch2_kind(
+        value: HostPortCallV2HttpBodyBranch2Kind,
+    ) -> Result<wit::HostPortCallV2HttpBodyBranch2Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2HttpBodyBranch2Kind::V0 => wit::HostPortCallV2HttpBodyBranch2Kind::V0,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_body_branch2_kind(
+        value: wit::HostPortCallV2HttpBodyBranch2Kind,
+    ) -> Result<HostPortCallV2HttpBodyBranch2Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HttpBodyBranch2Kind::V0 => HostPortCallV2HttpBodyBranch2Kind::V0,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_body_branch2(
+        value: HostPortCallV2HttpBodyBranch2,
+    ) -> Result<wit::HostPortCallV2HttpBodyBranch2, HostError> {
+        Ok(wit::HostPortCallV2HttpBodyBranch2 {
+            kind: to_host_port_call_v2_http_body_branch2_kind(value.r#kind)?,
+            handle: value.r#handle,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_body_branch2(
+        value: wit::HostPortCallV2HttpBodyBranch2,
+    ) -> Result<HostPortCallV2HttpBodyBranch2, HostError> {
+        Ok(HostPortCallV2HttpBodyBranch2 {
+            r#kind: from_host_port_call_v2_http_body_branch2_kind(value.kind)?,
+            r#handle: value.handle,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_body_branch3_kind(
+        value: HostPortCallV2HttpBodyBranch3Kind,
+    ) -> Result<wit::HostPortCallV2HttpBodyBranch3Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2HttpBodyBranch3Kind::V0 => wit::HostPortCallV2HttpBodyBranch3Kind::V0,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_body_branch3_kind(
+        value: wit::HostPortCallV2HttpBodyBranch3Kind,
+    ) -> Result<HostPortCallV2HttpBodyBranch3Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HttpBodyBranch3Kind::V0 => HostPortCallV2HttpBodyBranch3Kind::V0,
+        })
+    }
+
+    pub fn to_host_port_call_v2_multipart_part_branch0_kind(
+        value: HostPortCallV2MultipartPartBranch0Kind,
+    ) -> Result<wit::HostPortCallV2MultipartPartBranch0Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2MultipartPartBranch0Kind::V0 => {
+                wit::HostPortCallV2MultipartPartBranch0Kind::V0
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_multipart_part_branch0_kind(
+        value: wit::HostPortCallV2MultipartPartBranch0Kind,
+    ) -> Result<HostPortCallV2MultipartPartBranch0Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2MultipartPartBranch0Kind::V0 => {
+                HostPortCallV2MultipartPartBranch0Kind::V0
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_multipart_part_branch0(
+        value: HostPortCallV2MultipartPartBranch0,
+    ) -> Result<wit::HostPortCallV2MultipartPartBranch0, HostError> {
+        Ok(wit::HostPortCallV2MultipartPartBranch0 {
+            kind: to_host_port_call_v2_multipart_part_branch0_kind(value.r#kind)?,
+            name: value.r#name,
+            value: value.r#value,
+        })
+    }
+
+    pub fn from_host_port_call_v2_multipart_part_branch0(
+        value: wit::HostPortCallV2MultipartPartBranch0,
+    ) -> Result<HostPortCallV2MultipartPartBranch0, HostError> {
+        Ok(HostPortCallV2MultipartPartBranch0 {
+            r#kind: from_host_port_call_v2_multipart_part_branch0_kind(value.kind)?,
+            r#name: value.name,
+            r#value: value.value,
+        })
+    }
+
+    pub fn to_host_port_call_v2_multipart_part_branch1_kind(
+        value: HostPortCallV2MultipartPartBranch1Kind,
+    ) -> Result<wit::HostPortCallV2MultipartPartBranch1Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2MultipartPartBranch1Kind::V0 => {
+                wit::HostPortCallV2MultipartPartBranch1Kind::V0
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_multipart_part_branch1_kind(
+        value: wit::HostPortCallV2MultipartPartBranch1Kind,
+    ) -> Result<HostPortCallV2MultipartPartBranch1Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2MultipartPartBranch1Kind::V0 => {
+                HostPortCallV2MultipartPartBranch1Kind::V0
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_multipart_part_branch1(
+        value: HostPortCallV2MultipartPartBranch1,
+    ) -> Result<wit::HostPortCallV2MultipartPartBranch1, HostError> {
+        Ok(wit::HostPortCallV2MultipartPartBranch1 {
+            kind: to_host_port_call_v2_multipart_part_branch1_kind(value.r#kind)?,
+            name: value.r#name,
+            file_name: value.r#file_name,
+            handle: value.r#handle,
+            mime: value.r#mime,
+        })
+    }
+
+    pub fn from_host_port_call_v2_multipart_part_branch1(
+        value: wit::HostPortCallV2MultipartPartBranch1,
+    ) -> Result<HostPortCallV2MultipartPartBranch1, HostError> {
+        Ok(HostPortCallV2MultipartPartBranch1 {
+            r#kind: from_host_port_call_v2_multipart_part_branch1_kind(value.kind)?,
+            r#name: value.name,
+            r#file_name: value.file_name,
+            r#handle: value.handle,
+            r#mime: value.mime,
+        })
+    }
+
+    pub fn to_host_port_call_v2_multipart_part(
+        value: HostPortCallV2MultipartPart,
+    ) -> Result<wit::HostPortCallV2MultipartPart, HostError> {
+        Ok(match value {
+            HostPortCallV2MultipartPart::V0(item) => wit::HostPortCallV2MultipartPart::V0(
+                to_host_port_call_v2_multipart_part_branch0(item)?,
+            ),
+            HostPortCallV2MultipartPart::V1(item) => wit::HostPortCallV2MultipartPart::V1(
+                to_host_port_call_v2_multipart_part_branch1(item)?,
+            ),
+        })
+    }
+
+    pub fn from_host_port_call_v2_multipart_part(
+        value: wit::HostPortCallV2MultipartPart,
+    ) -> Result<HostPortCallV2MultipartPart, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2MultipartPart::V0(item) => HostPortCallV2MultipartPart::V0(
+                from_host_port_call_v2_multipart_part_branch0(item)?,
+            ),
+            wit::HostPortCallV2MultipartPart::V1(item) => HostPortCallV2MultipartPart::V1(
+                from_host_port_call_v2_multipart_part_branch1(item)?,
+            ),
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_body_branch3(
+        value: HostPortCallV2HttpBodyBranch3,
+    ) -> Result<wit::HostPortCallV2HttpBodyBranch3, HostError> {
+        Ok(wit::HostPortCallV2HttpBodyBranch3 {
+            kind: to_host_port_call_v2_http_body_branch3_kind(value.r#kind)?,
+            parts: value
+                .r#parts
+                .into_iter()
+                .map(|item| -> Result<_, HostError> {
+                    Ok(to_host_port_call_v2_multipart_part(item)?)
+                })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_body_branch3(
+        value: wit::HostPortCallV2HttpBodyBranch3,
+    ) -> Result<HostPortCallV2HttpBodyBranch3, HostError> {
+        Ok(HostPortCallV2HttpBodyBranch3 {
+            r#kind: from_host_port_call_v2_http_body_branch3_kind(value.kind)?,
+            r#parts: value
+                .parts
+                .into_iter()
+                .map(|item| -> Result<_, HostError> {
+                    Ok(from_host_port_call_v2_multipart_part(item)?)
+                })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_body(
+        value: HostPortCallV2HttpBody,
+    ) -> Result<wit::HostPortCallV2HttpBody, HostError> {
+        Ok(match value {
+            HostPortCallV2HttpBody::V0(item) => {
+                wit::HostPortCallV2HttpBody::V0(to_host_port_call_v2_http_body_branch0(item)?)
+            }
+            HostPortCallV2HttpBody::V1(item) => {
+                wit::HostPortCallV2HttpBody::V1(to_host_port_call_v2_http_body_branch1(item)?)
+            }
+            HostPortCallV2HttpBody::V2(item) => {
+                wit::HostPortCallV2HttpBody::V2(to_host_port_call_v2_http_body_branch2(item)?)
+            }
+            HostPortCallV2HttpBody::V3(item) => {
+                wit::HostPortCallV2HttpBody::V3(to_host_port_call_v2_http_body_branch3(item)?)
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_body(
+        value: wit::HostPortCallV2HttpBody,
+    ) -> Result<HostPortCallV2HttpBody, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HttpBody::V0(item) => {
+                HostPortCallV2HttpBody::V0(from_host_port_call_v2_http_body_branch0(item)?)
+            }
+            wit::HostPortCallV2HttpBody::V1(item) => {
+                HostPortCallV2HttpBody::V1(from_host_port_call_v2_http_body_branch1(item)?)
+            }
+            wit::HostPortCallV2HttpBody::V2(item) => {
+                HostPortCallV2HttpBody::V2(from_host_port_call_v2_http_body_branch2(item)?)
+            }
+            wit::HostPortCallV2HttpBody::V3(item) => {
+                HostPortCallV2HttpBody::V3(from_host_port_call_v2_http_body_branch3(item)?)
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_sink_branch0_kind(
+        value: HostPortCallV2HttpSinkBranch0Kind,
+    ) -> Result<wit::HostPortCallV2HttpSinkBranch0Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2HttpSinkBranch0Kind::V0 => wit::HostPortCallV2HttpSinkBranch0Kind::V0,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_sink_branch0_kind(
+        value: wit::HostPortCallV2HttpSinkBranch0Kind,
+    ) -> Result<HostPortCallV2HttpSinkBranch0Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HttpSinkBranch0Kind::V0 => HostPortCallV2HttpSinkBranch0Kind::V0,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_sink_branch0(
+        value: HostPortCallV2HttpSinkBranch0,
+    ) -> Result<wit::HostPortCallV2HttpSinkBranch0, HostError> {
+        Ok(wit::HostPortCallV2HttpSinkBranch0 {
+            kind: to_host_port_call_v2_http_sink_branch0_kind(value.r#kind)?,
+            max_bytes: value.r#max_bytes,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_sink_branch0(
+        value: wit::HostPortCallV2HttpSinkBranch0,
+    ) -> Result<HostPortCallV2HttpSinkBranch0, HostError> {
+        Ok(HostPortCallV2HttpSinkBranch0 {
+            r#kind: from_host_port_call_v2_http_sink_branch0_kind(value.kind)?,
+            r#max_bytes: value.max_bytes,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_sink_branch1_kind(
+        value: HostPortCallV2HttpSinkBranch1Kind,
+    ) -> Result<wit::HostPortCallV2HttpSinkBranch1Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2HttpSinkBranch1Kind::V0 => wit::HostPortCallV2HttpSinkBranch1Kind::V0,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_sink_branch1_kind(
+        value: wit::HostPortCallV2HttpSinkBranch1Kind,
+    ) -> Result<HostPortCallV2HttpSinkBranch1Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HttpSinkBranch1Kind::V0 => HostPortCallV2HttpSinkBranch1Kind::V0,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_sink_branch1(
+        value: HostPortCallV2HttpSinkBranch1,
+    ) -> Result<wit::HostPortCallV2HttpSinkBranch1, HostError> {
+        Ok(wit::HostPortCallV2HttpSinkBranch1 {
+            kind: to_host_port_call_v2_http_sink_branch1_kind(value.r#kind)?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_sink_branch1(
+        value: wit::HostPortCallV2HttpSinkBranch1,
+    ) -> Result<HostPortCallV2HttpSinkBranch1, HostError> {
+        Ok(HostPortCallV2HttpSinkBranch1 {
+            r#kind: from_host_port_call_v2_http_sink_branch1_kind(value.kind)?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_sink(
+        value: HostPortCallV2HttpSink,
+    ) -> Result<wit::HostPortCallV2HttpSink, HostError> {
+        Ok(match value {
+            HostPortCallV2HttpSink::V0(item) => {
+                wit::HostPortCallV2HttpSink::V0(to_host_port_call_v2_http_sink_branch0(item)?)
+            }
+            HostPortCallV2HttpSink::V1(item) => {
+                wit::HostPortCallV2HttpSink::V1(to_host_port_call_v2_http_sink_branch1(item)?)
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_sink(
+        value: wit::HostPortCallV2HttpSink,
+    ) -> Result<HostPortCallV2HttpSink, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HttpSink::V0(item) => {
+                HostPortCallV2HttpSink::V0(from_host_port_call_v2_http_sink_branch0(item)?)
+            }
+            wit::HostPortCallV2HttpSink::V1(item) => {
+                HostPortCallV2HttpSink::V1(from_host_port_call_v2_http_sink_branch1(item)?)
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_request(
+        value: HostPortCallV2HttpRequest,
+    ) -> Result<wit::HostPortCallV2HttpRequest, HostError> {
+        Ok(wit::HostPortCallV2HttpRequest {
+            method: to_host_port_call_v2_http_request_method(value.r#method)?,
+            url: value.r#url,
+            headers: value
+                .r#headers
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(to_host_port_call_v2_header(item)?) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+            generated_headers: value
+                .r#generated_headers
+                .into_iter()
+                .map(|item| -> Result<_, HostError> {
+                    Ok(to_host_port_call_v2_generated_header(item)?)
+                })
+                .collect::<Result<Vec<_>, HostError>>()?,
+            body: to_host_port_call_v2_http_body(value.r#body)?,
+            sink: to_host_port_call_v2_http_sink(value.r#sink)?,
+            timeout_ms: value.r#timeout_ms,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_request(
+        value: wit::HostPortCallV2HttpRequest,
+    ) -> Result<HostPortCallV2HttpRequest, HostError> {
+        Ok(HostPortCallV2HttpRequest {
+            r#method: from_host_port_call_v2_http_request_method(value.method)?,
+            r#url: value.url,
+            r#headers: value
+                .headers
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(from_host_port_call_v2_header(item)?) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+            r#generated_headers: value
+                .generated_headers
+                .into_iter()
+                .map(|item| -> Result<_, HostError> {
+                    Ok(from_host_port_call_v2_generated_header(item)?)
+                })
+                .collect::<Result<Vec<_>, HostError>>()?,
+            r#body: from_host_port_call_v2_http_body(value.body)?,
+            r#sink: from_host_port_call_v2_http_sink(value.sink)?,
+            r#timeout_ms: value.timeout_ms,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_http_execute_args(
+        value: HostPortCallV2HostHttpExecuteArgs,
+    ) -> Result<wit::HostPortCallV2HostHttpExecuteArgs, HostError> {
+        Ok(wit::HostPortCallV2HostHttpExecuteArgs {
+            plan: to_host_port_call_v2_http_request(value.r#plan)?,
+            credential: value
+                .r#credential
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_http_execute_args(
+        value: wit::HostPortCallV2HostHttpExecuteArgs,
+    ) -> Result<HostPortCallV2HostHttpExecuteArgs, HostError> {
+        Ok(HostPortCallV2HostHttpExecuteArgs {
+            r#plan: from_host_port_call_v2_http_request(value.plan)?,
+            r#credential: value
+                .credential
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_response_payload_branch0_kind(
+        value: HostPortCallV2HttpResponsePayloadBranch0Kind,
+    ) -> Result<wit::HostPortCallV2HttpResponsePayloadBranch0Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2HttpResponsePayloadBranch0Kind::V0 => {
+                wit::HostPortCallV2HttpResponsePayloadBranch0Kind::V0
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_response_payload_branch0_kind(
+        value: wit::HostPortCallV2HttpResponsePayloadBranch0Kind,
+    ) -> Result<HostPortCallV2HttpResponsePayloadBranch0Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HttpResponsePayloadBranch0Kind::V0 => {
+                HostPortCallV2HttpResponsePayloadBranch0Kind::V0
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_response_payload_branch0(
+        value: HostPortCallV2HttpResponsePayloadBranch0,
+    ) -> Result<wit::HostPortCallV2HttpResponsePayloadBranch0, HostError> {
+        Ok(wit::HostPortCallV2HttpResponsePayloadBranch0 {
+            kind: to_host_port_call_v2_http_response_payload_branch0_kind(value.r#kind)?,
+            bytes: value
+                .r#bytes
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_response_payload_branch0(
+        value: wit::HostPortCallV2HttpResponsePayloadBranch0,
+    ) -> Result<HostPortCallV2HttpResponsePayloadBranch0, HostError> {
+        Ok(HostPortCallV2HttpResponsePayloadBranch0 {
+            r#kind: from_host_port_call_v2_http_response_payload_branch0_kind(value.kind)?,
+            r#bytes: value
+                .bytes
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_response_payload_branch1_kind(
+        value: HostPortCallV2HttpResponsePayloadBranch1Kind,
+    ) -> Result<wit::HostPortCallV2HttpResponsePayloadBranch1Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2HttpResponsePayloadBranch1Kind::V0 => {
+                wit::HostPortCallV2HttpResponsePayloadBranch1Kind::V0
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_response_payload_branch1_kind(
+        value: wit::HostPortCallV2HttpResponsePayloadBranch1Kind,
+    ) -> Result<HostPortCallV2HttpResponsePayloadBranch1Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HttpResponsePayloadBranch1Kind::V0 => {
+                HostPortCallV2HttpResponsePayloadBranch1Kind::V0
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_response_payload_branch1(
+        value: HostPortCallV2HttpResponsePayloadBranch1,
+    ) -> Result<wit::HostPortCallV2HttpResponsePayloadBranch1, HostError> {
+        Ok(wit::HostPortCallV2HttpResponsePayloadBranch1 {
+            kind: to_host_port_call_v2_http_response_payload_branch1_kind(value.r#kind)?,
+            handle: value.r#handle,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_response_payload_branch1(
+        value: wit::HostPortCallV2HttpResponsePayloadBranch1,
+    ) -> Result<HostPortCallV2HttpResponsePayloadBranch1, HostError> {
+        Ok(HostPortCallV2HttpResponsePayloadBranch1 {
+            r#kind: from_host_port_call_v2_http_response_payload_branch1_kind(value.kind)?,
+            r#handle: value.handle,
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_response_payload(
+        value: HostPortCallV2HttpResponsePayload,
+    ) -> Result<wit::HostPortCallV2HttpResponsePayload, HostError> {
+        Ok(match value {
+            HostPortCallV2HttpResponsePayload::V0(item) => {
+                wit::HostPortCallV2HttpResponsePayload::V0(
+                    to_host_port_call_v2_http_response_payload_branch0(item)?,
+                )
+            }
+            HostPortCallV2HttpResponsePayload::V1(item) => {
+                wit::HostPortCallV2HttpResponsePayload::V1(
+                    to_host_port_call_v2_http_response_payload_branch1(item)?,
+                )
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_response_payload(
+        value: wit::HostPortCallV2HttpResponsePayload,
+    ) -> Result<HostPortCallV2HttpResponsePayload, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HttpResponsePayload::V0(item) => {
+                HostPortCallV2HttpResponsePayload::V0(
+                    from_host_port_call_v2_http_response_payload_branch0(item)?,
+                )
+            }
+            wit::HostPortCallV2HttpResponsePayload::V1(item) => {
+                HostPortCallV2HttpResponsePayload::V1(
+                    from_host_port_call_v2_http_response_payload_branch1(item)?,
+                )
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_http_response(
+        value: HostPortCallV2HttpResponse,
+    ) -> Result<wit::HostPortCallV2HttpResponse, HostError> {
+        Ok(wit::HostPortCallV2HttpResponse {
+            status: value.r#status,
+            headers: value
+                .r#headers
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(to_host_port_call_v2_header(item)?) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+            payload: to_host_port_call_v2_http_response_payload(value.r#payload)?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_http_response(
+        value: wit::HostPortCallV2HttpResponse,
+    ) -> Result<HostPortCallV2HttpResponse, HostError> {
+        Ok(HostPortCallV2HttpResponse {
+            r#status: value.status,
+            r#headers: value
+                .headers
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(from_host_port_call_v2_header(item)?) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+            r#payload: from_host_port_call_v2_http_response_payload(value.payload)?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_http_execute_result(
+        value: HostPortCallV2HostHttpExecuteResult,
+    ) -> Result<wit::HostPortCallV2HostHttpExecuteResult, HostError> {
+        Ok(to_host_port_call_v2_http_response(value)?)
+    }
+
+    pub fn from_host_port_call_v2_host_http_execute_result(
+        value: wit::HostPortCallV2HostHttpExecuteResult,
+    ) -> Result<HostPortCallV2HostHttpExecuteResult, HostError> {
+        Ok(from_host_port_call_v2_http_response(value)?)
+    }
+
+    pub fn to_host_port_call_v2_host_http_stream_open_args(
+        value: HostPortCallV2HostHttpStreamOpenArgs,
+    ) -> Result<wit::HostPortCallV2HostHttpStreamOpenArgs, HostError> {
+        Ok(wit::HostPortCallV2HostHttpStreamOpenArgs {
+            plan: to_host_port_call_v2_http_request(value.r#plan)?,
+            credential: value
+                .r#credential
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_http_stream_open_args(
+        value: wit::HostPortCallV2HostHttpStreamOpenArgs,
+    ) -> Result<HostPortCallV2HostHttpStreamOpenArgs, HostError> {
+        Ok(HostPortCallV2HostHttpStreamOpenArgs {
+            r#plan: from_host_port_call_v2_http_request(value.plan)?,
+            r#credential: value
+                .credential
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_stream_response(
+        value: HostPortCallV2StreamResponse,
+    ) -> Result<wit::HostPortCallV2StreamResponse, HostError> {
+        Ok(wit::HostPortCallV2StreamResponse {
+            stream_id: value.r#stream_id,
+            status: value.r#status,
+            headers: value
+                .r#headers
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(to_host_port_call_v2_header(item)?) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_stream_response(
+        value: wit::HostPortCallV2StreamResponse,
+    ) -> Result<HostPortCallV2StreamResponse, HostError> {
+        Ok(HostPortCallV2StreamResponse {
+            r#stream_id: value.stream_id,
+            r#status: value.status,
+            r#headers: value
+                .headers
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(from_host_port_call_v2_header(item)?) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_http_stream_open_result(
+        value: HostPortCallV2HostHttpStreamOpenResult,
+    ) -> Result<wit::HostPortCallV2HostHttpStreamOpenResult, HostError> {
+        Ok(to_host_port_call_v2_stream_response(value)?)
+    }
+
+    pub fn from_host_port_call_v2_host_http_stream_open_result(
+        value: wit::HostPortCallV2HostHttpStreamOpenResult,
+    ) -> Result<HostPortCallV2HostHttpStreamOpenResult, HostError> {
+        Ok(from_host_port_call_v2_stream_response(value)?)
+    }
+
+    pub fn to_host_port_call_v2_host_http_stream_read_args(
+        value: HostPortCallV2HostHttpStreamReadArgs,
+    ) -> Result<wit::HostPortCallV2HostHttpStreamReadArgs, HostError> {
+        Ok(wit::HostPortCallV2HostHttpStreamReadArgs {
+            stream_id: value.r#stream_id,
+            max_bytes: value.r#max_bytes,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_http_stream_read_args(
+        value: wit::HostPortCallV2HostHttpStreamReadArgs,
+    ) -> Result<HostPortCallV2HostHttpStreamReadArgs, HostError> {
+        Ok(HostPortCallV2HostHttpStreamReadArgs {
+            r#stream_id: value.stream_id,
+            r#max_bytes: value.max_bytes,
+        })
+    }
+
+    pub fn to_host_port_call_v2_stream_read(
+        value: HostPortCallV2StreamRead,
+    ) -> Result<wit::HostPortCallV2StreamRead, HostError> {
+        Ok(wit::HostPortCallV2StreamRead {
+            bytes: value
+                .r#bytes
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+            eof: value.r#eof,
+        })
+    }
+
+    pub fn from_host_port_call_v2_stream_read(
+        value: wit::HostPortCallV2StreamRead,
+    ) -> Result<HostPortCallV2StreamRead, HostError> {
+        Ok(HostPortCallV2StreamRead {
+            r#bytes: value
+                .bytes
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+            r#eof: value.eof,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_http_stream_read_result(
+        value: HostPortCallV2HostHttpStreamReadResult,
+    ) -> Result<wit::HostPortCallV2HostHttpStreamReadResult, HostError> {
+        Ok(to_host_port_call_v2_stream_read(value)?)
+    }
+
+    pub fn from_host_port_call_v2_host_http_stream_read_result(
+        value: wit::HostPortCallV2HostHttpStreamReadResult,
+    ) -> Result<HostPortCallV2HostHttpStreamReadResult, HostError> {
+        Ok(from_host_port_call_v2_stream_read(value)?)
+    }
+
+    pub fn to_host_port_call_v2_host_http_stream_close_args(
+        value: HostPortCallV2HostHttpStreamCloseArgs,
+    ) -> Result<wit::HostPortCallV2HostHttpStreamCloseArgs, HostError> {
+        Ok(wit::HostPortCallV2HostHttpStreamCloseArgs {
+            stream_id: value.r#stream_id,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_http_stream_close_args(
+        value: wit::HostPortCallV2HostHttpStreamCloseArgs,
+    ) -> Result<HostPortCallV2HostHttpStreamCloseArgs, HostError> {
+        Ok(HostPortCallV2HostHttpStreamCloseArgs {
+            r#stream_id: value.stream_id,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_media_info_args(
+        value: HostPortCallV2HostMediaInfoArgs,
+    ) -> Result<wit::HostPortCallV2HostMediaInfoArgs, HostError> {
+        Ok(wit::HostPortCallV2HostMediaInfoArgs {
+            handle: value.r#handle,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_media_info_args(
+        value: wit::HostPortCallV2HostMediaInfoArgs,
+    ) -> Result<HostPortCallV2HostMediaInfoArgs, HostError> {
+        Ok(HostPortCallV2HostMediaInfoArgs {
+            r#handle: value.handle,
+        })
+    }
+
+    pub fn to_host_port_call_v2_media_stat_kind(
+        value: HostPortCallV2MediaStatKind,
+    ) -> Result<wit::HostPortCallV2MediaStatKind, HostError> {
+        Ok(match value {
+            HostPortCallV2MediaStatKind::V0 => wit::HostPortCallV2MediaStatKind::V0,
+            HostPortCallV2MediaStatKind::V1 => wit::HostPortCallV2MediaStatKind::V1,
+            HostPortCallV2MediaStatKind::V2 => wit::HostPortCallV2MediaStatKind::V2,
+            HostPortCallV2MediaStatKind::V3 => wit::HostPortCallV2MediaStatKind::V3,
+        })
+    }
+
+    pub fn from_host_port_call_v2_media_stat_kind(
+        value: wit::HostPortCallV2MediaStatKind,
+    ) -> Result<HostPortCallV2MediaStatKind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2MediaStatKind::V0 => HostPortCallV2MediaStatKind::V0,
+            wit::HostPortCallV2MediaStatKind::V1 => HostPortCallV2MediaStatKind::V1,
+            wit::HostPortCallV2MediaStatKind::V2 => HostPortCallV2MediaStatKind::V2,
+            wit::HostPortCallV2MediaStatKind::V3 => HostPortCallV2MediaStatKind::V3,
+        })
+    }
+
+    pub fn to_host_port_call_v2_media_stat(
+        value: HostPortCallV2MediaStat,
+    ) -> Result<wit::HostPortCallV2MediaStat, HostError> {
+        Ok(wit::HostPortCallV2MediaStat {
+            kind: to_host_port_call_v2_media_stat_kind(value.r#kind)?,
+            mime: value.r#mime,
+            byte_length: value.r#byte_length,
+            sha256: value.r#sha256,
+            width: value
+                .r#width
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+            height: value
+                .r#height
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+            duration_ms: value
+                .r#duration_ms
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+            timestamps_ms: value
+                .r#timestamps_ms
+                .map(|item| -> Result<_, HostError> {
+                    Ok(item
+                        .into_iter()
+                        .map(|item| -> Result<_, HostError> { Ok(item) })
+                        .collect::<Result<Vec<_>, HostError>>()?)
+                })
+                .transpose()?,
+            id: value.r#id,
+            file_name: value.r#file_name,
+        })
+    }
+
+    pub fn from_host_port_call_v2_media_stat(
+        value: wit::HostPortCallV2MediaStat,
+    ) -> Result<HostPortCallV2MediaStat, HostError> {
+        Ok(HostPortCallV2MediaStat {
+            r#kind: from_host_port_call_v2_media_stat_kind(value.kind)?,
+            r#mime: value.mime,
+            r#byte_length: value.byte_length,
+            r#sha256: value.sha256,
+            r#width: value
+                .width
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+            r#height: value
+                .height
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+            r#duration_ms: value
+                .duration_ms
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+            r#timestamps_ms: value
+                .timestamps_ms
+                .map(|item| -> Result<_, HostError> {
+                    Ok(item
+                        .into_iter()
+                        .map(|item| -> Result<_, HostError> { Ok(item) })
+                        .collect::<Result<Vec<_>, HostError>>()?)
+                })
+                .transpose()?,
+            r#id: value.id,
+            r#file_name: value.file_name,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_media_info_result(
+        value: HostPortCallV2HostMediaInfoResult,
+    ) -> Result<wit::HostPortCallV2HostMediaInfoResult, HostError> {
+        Ok(to_host_port_call_v2_media_stat(value)?)
+    }
+
+    pub fn from_host_port_call_v2_host_media_info_result(
+        value: wit::HostPortCallV2HostMediaInfoResult,
+    ) -> Result<HostPortCallV2HostMediaInfoResult, HostError> {
+        Ok(from_host_port_call_v2_media_stat(value)?)
+    }
+
+    pub fn to_host_port_call_v2_host_media_read_args(
+        value: HostPortCallV2HostMediaReadArgs,
+    ) -> Result<wit::HostPortCallV2HostMediaReadArgs, HostError> {
+        Ok(wit::HostPortCallV2HostMediaReadArgs {
+            handle: value.r#handle,
+            offset: value.r#offset,
+            max_bytes: value.r#max_bytes,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_media_read_args(
+        value: wit::HostPortCallV2HostMediaReadArgs,
+    ) -> Result<HostPortCallV2HostMediaReadArgs, HostError> {
+        Ok(HostPortCallV2HostMediaReadArgs {
+            r#handle: value.handle,
+            r#offset: value.offset,
+            r#max_bytes: value.max_bytes,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_media_read_result(
+        value: HostPortCallV2HostMediaReadResult,
+    ) -> Result<wit::HostPortCallV2HostMediaReadResult, HostError> {
+        Ok(value
+            .into_iter()
+            .map(|item| -> Result<_, HostError> { Ok(item) })
+            .collect::<Result<Vec<_>, HostError>>()?)
+    }
+
+    pub fn from_host_port_call_v2_host_media_read_result(
+        value: wit::HostPortCallV2HostMediaReadResult,
+    ) -> Result<HostPortCallV2HostMediaReadResult, HostError> {
+        Ok(value
+            .into_iter()
+            .map(|item| -> Result<_, HostError> { Ok(item) })
+            .collect::<Result<Vec<_>, HostError>>()?)
+    }
+
+    pub fn to_host_port_call_v2_host_media_create_args_kind(
+        value: HostPortCallV2HostMediaCreateArgsKind,
+    ) -> Result<wit::HostPortCallV2HostMediaCreateArgsKind, HostError> {
+        Ok(match value {
+            HostPortCallV2HostMediaCreateArgsKind::V0 => {
+                wit::HostPortCallV2HostMediaCreateArgsKind::V0
+            }
+            HostPortCallV2HostMediaCreateArgsKind::V1 => {
+                wit::HostPortCallV2HostMediaCreateArgsKind::V1
+            }
+            HostPortCallV2HostMediaCreateArgsKind::V2 => {
+                wit::HostPortCallV2HostMediaCreateArgsKind::V2
+            }
+            HostPortCallV2HostMediaCreateArgsKind::V3 => {
+                wit::HostPortCallV2HostMediaCreateArgsKind::V3
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_media_create_args_kind(
+        value: wit::HostPortCallV2HostMediaCreateArgsKind,
+    ) -> Result<HostPortCallV2HostMediaCreateArgsKind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HostMediaCreateArgsKind::V0 => {
+                HostPortCallV2HostMediaCreateArgsKind::V0
+            }
+            wit::HostPortCallV2HostMediaCreateArgsKind::V1 => {
+                HostPortCallV2HostMediaCreateArgsKind::V1
+            }
+            wit::HostPortCallV2HostMediaCreateArgsKind::V2 => {
+                HostPortCallV2HostMediaCreateArgsKind::V2
+            }
+            wit::HostPortCallV2HostMediaCreateArgsKind::V3 => {
+                HostPortCallV2HostMediaCreateArgsKind::V3
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_media_create_args(
+        value: HostPortCallV2HostMediaCreateArgs,
+    ) -> Result<wit::HostPortCallV2HostMediaCreateArgs, HostError> {
+        Ok(wit::HostPortCallV2HostMediaCreateArgs {
+            kind: to_host_port_call_v2_host_media_create_args_kind(value.r#kind)?,
+            mime_hint: value.r#mime_hint,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_media_create_args(
+        value: wit::HostPortCallV2HostMediaCreateArgs,
+    ) -> Result<HostPortCallV2HostMediaCreateArgs, HostError> {
+        Ok(HostPortCallV2HostMediaCreateArgs {
+            r#kind: from_host_port_call_v2_host_media_create_args_kind(value.kind)?,
+            r#mime_hint: value.mime_hint,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_media_create_result(
+        value: HostPortCallV2HostMediaCreateResult,
+    ) -> Result<wit::HostPortCallV2HostMediaCreateResult, HostError> {
+        Ok(value)
+    }
+
+    pub fn from_host_port_call_v2_host_media_create_result(
+        value: wit::HostPortCallV2HostMediaCreateResult,
+    ) -> Result<HostPortCallV2HostMediaCreateResult, HostError> {
+        Ok(value)
+    }
+
+    pub fn to_host_port_call_v2_host_media_write_args(
+        value: HostPortCallV2HostMediaWriteArgs,
+    ) -> Result<wit::HostPortCallV2HostMediaWriteArgs, HostError> {
+        Ok(wit::HostPortCallV2HostMediaWriteArgs {
+            handle: value.r#handle,
+            bytes: value
+                .r#bytes
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_media_write_args(
+        value: wit::HostPortCallV2HostMediaWriteArgs,
+    ) -> Result<HostPortCallV2HostMediaWriteArgs, HostError> {
+        Ok(HostPortCallV2HostMediaWriteArgs {
+            r#handle: value.handle,
+            r#bytes: value
+                .bytes
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_media_finish_args(
+        value: HostPortCallV2HostMediaFinishArgs,
+    ) -> Result<wit::HostPortCallV2HostMediaFinishArgs, HostError> {
+        Ok(wit::HostPortCallV2HostMediaFinishArgs {
+            handle: value.r#handle,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_media_finish_args(
+        value: wit::HostPortCallV2HostMediaFinishArgs,
+    ) -> Result<HostPortCallV2HostMediaFinishArgs, HostError> {
+        Ok(HostPortCallV2HostMediaFinishArgs {
+            r#handle: value.handle,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_media_release_args(
+        value: HostPortCallV2HostMediaReleaseArgs,
+    ) -> Result<wit::HostPortCallV2HostMediaReleaseArgs, HostError> {
+        Ok(wit::HostPortCallV2HostMediaReleaseArgs {
+            handle: value.r#handle,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_media_release_args(
+        value: wit::HostPortCallV2HostMediaReleaseArgs,
+    ) -> Result<HostPortCallV2HostMediaReleaseArgs, HostError> {
+        Ok(HostPortCallV2HostMediaReleaseArgs {
+            r#handle: value.handle,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_credential_capabilities_args(
+        value: HostPortCallV2HostCredentialCapabilitiesArgs,
+    ) -> Result<wit::HostPortCallV2HostCredentialCapabilitiesArgs, HostError> {
+        Ok(wit::HostPortCallV2HostCredentialCapabilitiesArgs {
+            handle: value.r#handle,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_credential_capabilities_args(
+        value: wit::HostPortCallV2HostCredentialCapabilitiesArgs,
+    ) -> Result<HostPortCallV2HostCredentialCapabilitiesArgs, HostError> {
+        Ok(HostPortCallV2HostCredentialCapabilitiesArgs {
+            r#handle: value.handle,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_credential_capabilities_result(
+        value: HostPortCallV2HostCredentialCapabilitiesResult,
+    ) -> Result<wit::HostPortCallV2HostCredentialCapabilitiesResult, HostError> {
+        Ok(value
+            .into_iter()
+            .map(|item| -> Result<_, HostError> { Ok(item) })
+            .collect::<Result<Vec<_>, HostError>>()?)
+    }
+
+    pub fn from_host_port_call_v2_host_credential_capabilities_result(
+        value: wit::HostPortCallV2HostCredentialCapabilitiesResult,
+    ) -> Result<HostPortCallV2HostCredentialCapabilitiesResult, HostError> {
+        Ok(value
+            .into_iter()
+            .map(|item| -> Result<_, HostError> { Ok(item) })
+            .collect::<Result<Vec<_>, HostError>>()?)
+    }
+
+    pub fn to_host_port_call_v2_host_credential_sign_args(
+        value: HostPortCallV2HostCredentialSignArgs,
+    ) -> Result<wit::HostPortCallV2HostCredentialSignArgs, HostError> {
+        Ok(wit::HostPortCallV2HostCredentialSignArgs {
+            handle: value.r#handle,
+            spec_json: value.r#spec_json,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_credential_sign_args(
+        value: wit::HostPortCallV2HostCredentialSignArgs,
+    ) -> Result<HostPortCallV2HostCredentialSignArgs, HostError> {
+        Ok(HostPortCallV2HostCredentialSignArgs {
+            r#handle: value.handle,
+            r#spec_json: value.spec_json,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_credential_sign_result(
+        value: HostPortCallV2HostCredentialSignResult,
+    ) -> Result<wit::HostPortCallV2HostCredentialSignResult, HostError> {
+        Ok(value)
+    }
+
+    pub fn from_host_port_call_v2_host_credential_sign_result(
+        value: wit::HostPortCallV2HostCredentialSignResult,
+    ) -> Result<HostPortCallV2HostCredentialSignResult, HostError> {
+        Ok(value)
+    }
+
+    pub fn to_host_port_call_v2_host_state_get_args(
+        value: HostPortCallV2HostStateGetArgs,
+    ) -> Result<wit::HostPortCallV2HostStateGetArgs, HostError> {
+        Ok(wit::HostPortCallV2HostStateGetArgs { key: value.r#key })
+    }
+
+    pub fn from_host_port_call_v2_host_state_get_args(
+        value: wit::HostPortCallV2HostStateGetArgs,
+    ) -> Result<HostPortCallV2HostStateGetArgs, HostError> {
+        Ok(HostPortCallV2HostStateGetArgs { r#key: value.key })
+    }
+
+    pub fn to_host_port_call_v2_host_state_get_result(
+        value: HostPortCallV2HostStateGetResult,
+    ) -> Result<wit::HostPortCallV2HostStateGetResult, HostError> {
+        Ok(match value {
+            HostPortCallV2HostStateGetResult::V0(item) => {
+                wit::HostPortCallV2HostStateGetResult::V0(item)
+            }
+            HostPortCallV2HostStateGetResult::V1(_) => wit::HostPortCallV2HostStateGetResult::V1,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_state_get_result(
+        value: wit::HostPortCallV2HostStateGetResult,
+    ) -> Result<HostPortCallV2HostStateGetResult, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HostStateGetResult::V0(item) => {
+                HostPortCallV2HostStateGetResult::V0(item)
+            }
+            wit::HostPortCallV2HostStateGetResult::V1 => HostPortCallV2HostStateGetResult::V1(()),
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_state_put_args(
+        value: HostPortCallV2HostStatePutArgs,
+    ) -> Result<wit::HostPortCallV2HostStatePutArgs, HostError> {
+        Ok(wit::HostPortCallV2HostStatePutArgs {
+            key: value.r#key,
+            value: value.r#value,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_state_put_args(
+        value: wit::HostPortCallV2HostStatePutArgs,
+    ) -> Result<HostPortCallV2HostStatePutArgs, HostError> {
+        Ok(HostPortCallV2HostStatePutArgs {
+            r#key: value.key,
+            r#value: value.value,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_log_log_args_level(
+        value: HostPortCallV2HostLogLogArgsLevel,
+    ) -> Result<wit::HostPortCallV2HostLogLogArgsLevel, HostError> {
+        Ok(match value {
+            HostPortCallV2HostLogLogArgsLevel::V0 => wit::HostPortCallV2HostLogLogArgsLevel::V0,
+            HostPortCallV2HostLogLogArgsLevel::V1 => wit::HostPortCallV2HostLogLogArgsLevel::V1,
+            HostPortCallV2HostLogLogArgsLevel::V2 => wit::HostPortCallV2HostLogLogArgsLevel::V2,
+            HostPortCallV2HostLogLogArgsLevel::V3 => wit::HostPortCallV2HostLogLogArgsLevel::V3,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_log_log_args_level(
+        value: wit::HostPortCallV2HostLogLogArgsLevel,
+    ) -> Result<HostPortCallV2HostLogLogArgsLevel, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HostLogLogArgsLevel::V0 => HostPortCallV2HostLogLogArgsLevel::V0,
+            wit::HostPortCallV2HostLogLogArgsLevel::V1 => HostPortCallV2HostLogLogArgsLevel::V1,
+            wit::HostPortCallV2HostLogLogArgsLevel::V2 => HostPortCallV2HostLogLogArgsLevel::V2,
+            wit::HostPortCallV2HostLogLogArgsLevel::V3 => HostPortCallV2HostLogLogArgsLevel::V3,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_log_log_args(
+        value: HostPortCallV2HostLogLogArgs,
+    ) -> Result<wit::HostPortCallV2HostLogLogArgs, HostError> {
+        Ok(wit::HostPortCallV2HostLogLogArgs {
+            level: to_host_port_call_v2_host_log_log_args_level(value.r#level)?,
+            code: value.r#code,
+            message: value.r#message,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_log_log_args(
+        value: wit::HostPortCallV2HostLogLogArgs,
+    ) -> Result<HostPortCallV2HostLogLogArgs, HostError> {
+        Ok(HostPortCallV2HostLogLogArgs {
+            r#level: from_host_port_call_v2_host_log_log_args_level(value.level)?,
+            r#code: value.code,
+            r#message: value.message,
+        })
+    }
+
+    pub fn to_stream_event_v1_branch0_type(
+        value: StreamEventV1Branch0Type,
+    ) -> Result<wit::StreamEventV1Branch0Type, HostError> {
+        Ok(match value {
+            StreamEventV1Branch0Type::V0 => wit::StreamEventV1Branch0Type::V0,
+        })
+    }
+
+    pub fn from_stream_event_v1_branch0_type(
+        value: wit::StreamEventV1Branch0Type,
+    ) -> Result<StreamEventV1Branch0Type, HostError> {
+        Ok(match value {
+            wit::StreamEventV1Branch0Type::V0 => StreamEventV1Branch0Type::V0,
+        })
+    }
+
+    pub fn to_stream_event_v1_branch0_payload(
+        value: StreamEventV1Branch0Payload,
+    ) -> Result<wit::StreamEventV1Branch0Payload, HostError> {
+        Ok(wit::StreamEventV1Branch0Payload {
+            fraction: value
+                .r#fraction
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+            message: value
+                .r#message
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+        })
+    }
+
+    pub fn from_stream_event_v1_branch0_payload(
+        value: wit::StreamEventV1Branch0Payload,
+    ) -> Result<StreamEventV1Branch0Payload, HostError> {
+        Ok(StreamEventV1Branch0Payload {
+            r#fraction: value
+                .fraction
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+            r#message: value
+                .message
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+        })
+    }
+
+    pub fn to_stream_event_v1_branch0(
+        value: StreamEventV1Branch0,
+    ) -> Result<wit::StreamEventV1Branch0, HostError> {
+        Ok(wit::StreamEventV1Branch0 {
+            request_id: value.r#request_id,
+            sequence: value.r#sequence,
+            type_: to_stream_event_v1_branch0_type(value.r#type)?,
+            payload: to_stream_event_v1_branch0_payload(value.r#payload)?,
+        })
+    }
+
+    pub fn from_stream_event_v1_branch0(
+        value: wit::StreamEventV1Branch0,
+    ) -> Result<StreamEventV1Branch0, HostError> {
+        Ok(StreamEventV1Branch0 {
+            r#request_id: value.request_id,
+            r#sequence: value.sequence,
+            r#type: from_stream_event_v1_branch0_type(value.type_)?,
+            r#payload: from_stream_event_v1_branch0_payload(value.payload)?,
+        })
+    }
+
+    pub fn to_stream_event_v1_branch1_type(
+        value: StreamEventV1Branch1Type,
+    ) -> Result<wit::StreamEventV1Branch1Type, HostError> {
+        Ok(match value {
+            StreamEventV1Branch1Type::V0 => wit::StreamEventV1Branch1Type::V0,
+        })
+    }
+
+    pub fn from_stream_event_v1_branch1_type(
+        value: wit::StreamEventV1Branch1Type,
+    ) -> Result<StreamEventV1Branch1Type, HostError> {
+        Ok(match value {
+            wit::StreamEventV1Branch1Type::V0 => StreamEventV1Branch1Type::V0,
+        })
+    }
+
+    pub fn to_stream_event_v1_branch1_payload(
+        value: StreamEventV1Branch1Payload,
+    ) -> Result<wit::StreamEventV1Branch1Payload, HostError> {
+        Ok(wit::StreamEventV1Branch1Payload {
+            channel: value.r#channel,
+            text: value.r#text,
+        })
+    }
+
+    pub fn from_stream_event_v1_branch1_payload(
+        value: wit::StreamEventV1Branch1Payload,
+    ) -> Result<StreamEventV1Branch1Payload, HostError> {
+        Ok(StreamEventV1Branch1Payload {
+            r#channel: value.channel,
+            r#text: value.text,
+        })
+    }
+
+    pub fn to_stream_event_v1_branch1(
+        value: StreamEventV1Branch1,
+    ) -> Result<wit::StreamEventV1Branch1, HostError> {
+        Ok(wit::StreamEventV1Branch1 {
+            request_id: value.r#request_id,
+            sequence: value.r#sequence,
+            type_: to_stream_event_v1_branch1_type(value.r#type)?,
+            payload: to_stream_event_v1_branch1_payload(value.r#payload)?,
+        })
+    }
+
+    pub fn from_stream_event_v1_branch1(
+        value: wit::StreamEventV1Branch1,
+    ) -> Result<StreamEventV1Branch1, HostError> {
+        Ok(StreamEventV1Branch1 {
+            r#request_id: value.request_id,
+            r#sequence: value.sequence,
+            r#type: from_stream_event_v1_branch1_type(value.type_)?,
+            r#payload: from_stream_event_v1_branch1_payload(value.payload)?,
+        })
+    }
+
+    pub fn to_stream_event_v1_branch2_type(
+        value: StreamEventV1Branch2Type,
+    ) -> Result<wit::StreamEventV1Branch2Type, HostError> {
+        Ok(match value {
+            StreamEventV1Branch2Type::V0 => wit::StreamEventV1Branch2Type::V0,
+        })
+    }
+
+    pub fn from_stream_event_v1_branch2_type(
+        value: wit::StreamEventV1Branch2Type,
+    ) -> Result<StreamEventV1Branch2Type, HostError> {
+        Ok(match value {
+            wit::StreamEventV1Branch2Type::V0 => StreamEventV1Branch2Type::V0,
+        })
+    }
+
+    pub fn to_media_input_v2_kind(
+        value: MediaInputV2Kind,
+    ) -> Result<wit::MediaInputV2Kind, HostError> {
+        Ok(match value {
+            MediaInputV2Kind::V0 => wit::MediaInputV2Kind::V0,
+            MediaInputV2Kind::V1 => wit::MediaInputV2Kind::V1,
+            MediaInputV2Kind::V2 => wit::MediaInputV2Kind::V2,
+            MediaInputV2Kind::V3 => wit::MediaInputV2Kind::V3,
+        })
+    }
+
+    pub fn from_media_input_v2_kind(
+        value: wit::MediaInputV2Kind,
+    ) -> Result<MediaInputV2Kind, HostError> {
+        Ok(match value {
+            wit::MediaInputV2Kind::V0 => MediaInputV2Kind::V0,
+            wit::MediaInputV2Kind::V1 => MediaInputV2Kind::V1,
+            wit::MediaInputV2Kind::V2 => MediaInputV2Kind::V2,
+            wit::MediaInputV2Kind::V3 => MediaInputV2Kind::V3,
+        })
+    }
+
+    pub fn to_media_input_v2(value: MediaInputV2) -> Result<wit::MediaInputV2, HostError> {
+        Ok(wit::MediaInputV2 {
+            id: value.r#id,
+            kind: to_media_input_v2_kind(value.r#kind)?,
+            handle: value.r#handle,
+            mime: value.r#mime,
+            file_name: value.r#file_name,
+            byte_length: value.r#byte_length,
+        })
+    }
+
+    pub fn from_media_input_v2(value: wit::MediaInputV2) -> Result<MediaInputV2, HostError> {
+        Ok(MediaInputV2 {
+            r#id: value.id,
+            r#kind: from_media_input_v2_kind(value.kind)?,
+            r#handle: value.handle,
+            r#mime: value.mime,
+            r#file_name: value.file_name,
+            r#byte_length: value.byte_length,
+        })
+    }
+
+    pub fn to_stream_event_v1_branch2_payload(
+        value: StreamEventV1Branch2Payload,
+    ) -> Result<wit::StreamEventV1Branch2Payload, HostError> {
+        Ok(wit::StreamEventV1Branch2Payload {
+            role: value.r#role,
+            media: to_media_input_v2(value.r#media)?,
+        })
+    }
+
+    pub fn from_stream_event_v1_branch2_payload(
+        value: wit::StreamEventV1Branch2Payload,
+    ) -> Result<StreamEventV1Branch2Payload, HostError> {
+        Ok(StreamEventV1Branch2Payload {
+            r#role: value.role,
+            r#media: from_media_input_v2(value.media)?,
+        })
+    }
+
+    pub fn to_stream_event_v1_branch2(
+        value: StreamEventV1Branch2,
+    ) -> Result<wit::StreamEventV1Branch2, HostError> {
+        Ok(wit::StreamEventV1Branch2 {
+            request_id: value.r#request_id,
+            sequence: value.r#sequence,
+            type_: to_stream_event_v1_branch2_type(value.r#type)?,
+            payload: to_stream_event_v1_branch2_payload(value.r#payload)?,
+        })
+    }
+
+    pub fn from_stream_event_v1_branch2(
+        value: wit::StreamEventV1Branch2,
+    ) -> Result<StreamEventV1Branch2, HostError> {
+        Ok(StreamEventV1Branch2 {
+            r#request_id: value.request_id,
+            r#sequence: value.sequence,
+            r#type: from_stream_event_v1_branch2_type(value.type_)?,
+            r#payload: from_stream_event_v1_branch2_payload(value.payload)?,
+        })
+    }
+
+    pub fn to_stream_event_v1_branch3_type(
+        value: StreamEventV1Branch3Type,
+    ) -> Result<wit::StreamEventV1Branch3Type, HostError> {
+        Ok(match value {
+            StreamEventV1Branch3Type::V0 => wit::StreamEventV1Branch3Type::V0,
+        })
+    }
+
+    pub fn from_stream_event_v1_branch3_type(
+        value: wit::StreamEventV1Branch3Type,
+    ) -> Result<StreamEventV1Branch3Type, HostError> {
+        Ok(match value {
+            wit::StreamEventV1Branch3Type::V0 => StreamEventV1Branch3Type::V0,
+        })
+    }
+
+    pub fn to_stream_event_v1_branch3_payload_measurements_item_source(
+        value: StreamEventV1Branch3PayloadMeasurementsItemSource,
+    ) -> Result<wit::StreamEventV1Branch3PayloadMeasurementsItemSource, HostError> {
+        Ok(match value {
+            StreamEventV1Branch3PayloadMeasurementsItemSource::V0 => {
+                wit::StreamEventV1Branch3PayloadMeasurementsItemSource::V0
+            }
+        })
+    }
+
+    pub fn from_stream_event_v1_branch3_payload_measurements_item_source(
+        value: wit::StreamEventV1Branch3PayloadMeasurementsItemSource,
+    ) -> Result<StreamEventV1Branch3PayloadMeasurementsItemSource, HostError> {
+        Ok(match value {
+            wit::StreamEventV1Branch3PayloadMeasurementsItemSource::V0 => {
+                StreamEventV1Branch3PayloadMeasurementsItemSource::V0
+            }
+        })
+    }
+
+    pub fn to_stream_event_v1_branch3_payload_measurements_item(
+        value: StreamEventV1Branch3PayloadMeasurementsItem,
+    ) -> Result<wit::StreamEventV1Branch3PayloadMeasurementsItem, HostError> {
+        Ok(wit::StreamEventV1Branch3PayloadMeasurementsItem {
+            metric: value.r#metric,
+            unit: value.r#unit,
+            amount: value.r#amount,
+            source: to_stream_event_v1_branch3_payload_measurements_item_source(value.r#source)?,
+        })
+    }
+
+    pub fn from_stream_event_v1_branch3_payload_measurements_item(
+        value: wit::StreamEventV1Branch3PayloadMeasurementsItem,
+    ) -> Result<StreamEventV1Branch3PayloadMeasurementsItem, HostError> {
+        Ok(StreamEventV1Branch3PayloadMeasurementsItem {
+            r#metric: value.metric,
+            r#unit: value.unit,
+            r#amount: value.amount,
+            r#source: from_stream_event_v1_branch3_payload_measurements_item_source(value.source)?,
+        })
+    }
+
+    pub fn to_stream_event_v1_branch3_payload(
+        value: StreamEventV1Branch3Payload,
+    ) -> Result<wit::StreamEventV1Branch3Payload, HostError> {
+        Ok(wit::StreamEventV1Branch3Payload {
+            measurements: value
+                .r#measurements
+                .into_iter()
+                .map(|item| -> Result<_, HostError> {
+                    Ok(to_stream_event_v1_branch3_payload_measurements_item(item)?)
+                })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn from_stream_event_v1_branch3_payload(
+        value: wit::StreamEventV1Branch3Payload,
+    ) -> Result<StreamEventV1Branch3Payload, HostError> {
+        Ok(StreamEventV1Branch3Payload {
+            r#measurements: value
+                .measurements
+                .into_iter()
+                .map(|item| -> Result<_, HostError> {
+                    Ok(from_stream_event_v1_branch3_payload_measurements_item(
+                        item,
+                    )?)
+                })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn to_stream_event_v1_branch3(
+        value: StreamEventV1Branch3,
+    ) -> Result<wit::StreamEventV1Branch3, HostError> {
+        Ok(wit::StreamEventV1Branch3 {
+            request_id: value.r#request_id,
+            sequence: value.r#sequence,
+            type_: to_stream_event_v1_branch3_type(value.r#type)?,
+            payload: to_stream_event_v1_branch3_payload(value.r#payload)?,
+        })
+    }
+
+    pub fn from_stream_event_v1_branch3(
+        value: wit::StreamEventV1Branch3,
+    ) -> Result<StreamEventV1Branch3, HostError> {
+        Ok(StreamEventV1Branch3 {
+            r#request_id: value.request_id,
+            r#sequence: value.sequence,
+            r#type: from_stream_event_v1_branch3_type(value.type_)?,
+            r#payload: from_stream_event_v1_branch3_payload(value.payload)?,
+        })
+    }
+
+    pub fn to_stream_event_v1(value: StreamEventV1) -> Result<wit::StreamEventV1, HostError> {
+        Ok(match value {
+            StreamEventV1::V0(item) => wit::StreamEventV1::V0(to_stream_event_v1_branch0(item)?),
+            StreamEventV1::V1(item) => wit::StreamEventV1::V1(to_stream_event_v1_branch1(item)?),
+            StreamEventV1::V2(item) => wit::StreamEventV1::V2(to_stream_event_v1_branch2(item)?),
+            StreamEventV1::V3(item) => wit::StreamEventV1::V3(to_stream_event_v1_branch3(item)?),
+        })
+    }
+
+    pub fn from_stream_event_v1(value: wit::StreamEventV1) -> Result<StreamEventV1, HostError> {
+        Ok(match value {
+            wit::StreamEventV1::V0(item) => StreamEventV1::V0(from_stream_event_v1_branch0(item)?),
+            wit::StreamEventV1::V1(item) => StreamEventV1::V1(from_stream_event_v1_branch1(item)?),
+            wit::StreamEventV1::V2(item) => StreamEventV1::V2(from_stream_event_v1_branch2(item)?),
+            wit::StreamEventV1::V3(item) => StreamEventV1::V3(from_stream_event_v1_branch3(item)?),
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_stream_emit_event_args(
+        value: HostPortCallV2HostStreamEmitEventArgs,
+    ) -> Result<wit::HostPortCallV2HostStreamEmitEventArgs, HostError> {
+        Ok(wit::HostPortCallV2HostStreamEmitEventArgs {
+            event: to_stream_event_v1(value.r#event)?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_stream_emit_event_args(
+        value: wit::HostPortCallV2HostStreamEmitEventArgs,
+    ) -> Result<HostPortCallV2HostStreamEmitEventArgs, HostError> {
+        Ok(HostPortCallV2HostStreamEmitEventArgs {
+            r#event: from_stream_event_v1(value.event)?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_checkpoint_read_args(
+        value: HostPortCallV2HostCheckpointReadArgs,
+    ) -> Result<wit::HostPortCallV2HostCheckpointReadArgs, HostError> {
+        Ok(wit::HostPortCallV2HostCheckpointReadArgs {
+            request_id: value.r#request_id,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_checkpoint_read_args(
+        value: wit::HostPortCallV2HostCheckpointReadArgs,
+    ) -> Result<HostPortCallV2HostCheckpointReadArgs, HostError> {
+        Ok(HostPortCallV2HostCheckpointReadArgs {
+            r#request_id: value.request_id,
+        })
+    }
+
+    pub fn to_host_port_call_v2_checkpoint_read(
+        value: HostPortCallV2CheckpointRead,
+    ) -> Result<wit::HostPortCallV2CheckpointRead, HostError> {
+        Ok(wit::HostPortCallV2CheckpointRead {
+            revision: value.r#revision,
+            value_json: value.r#value_json,
+        })
+    }
+
+    pub fn from_host_port_call_v2_checkpoint_read(
+        value: wit::HostPortCallV2CheckpointRead,
+    ) -> Result<HostPortCallV2CheckpointRead, HostError> {
+        Ok(HostPortCallV2CheckpointRead {
+            r#revision: value.revision,
+            r#value_json: value.value_json,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_checkpoint_read_result(
+        value: HostPortCallV2HostCheckpointReadResult,
+    ) -> Result<wit::HostPortCallV2HostCheckpointReadResult, HostError> {
+        Ok(match value {
+            HostPortCallV2HostCheckpointReadResult::V0(item) => {
+                wit::HostPortCallV2HostCheckpointReadResult::V0(
+                    to_host_port_call_v2_checkpoint_read(item)?,
+                )
+            }
+            HostPortCallV2HostCheckpointReadResult::V1(_) => {
+                wit::HostPortCallV2HostCheckpointReadResult::V1
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_checkpoint_read_result(
+        value: wit::HostPortCallV2HostCheckpointReadResult,
+    ) -> Result<HostPortCallV2HostCheckpointReadResult, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HostCheckpointReadResult::V0(item) => {
+                HostPortCallV2HostCheckpointReadResult::V0(from_host_port_call_v2_checkpoint_read(
+                    item,
+                )?)
+            }
+            wit::HostPortCallV2HostCheckpointReadResult::V1 => {
+                HostPortCallV2HostCheckpointReadResult::V1(())
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_checkpoint_write_args(
+        value: HostPortCallV2HostCheckpointWriteArgs,
+    ) -> Result<wit::HostPortCallV2HostCheckpointWriteArgs, HostError> {
+        Ok(wit::HostPortCallV2HostCheckpointWriteArgs {
+            request_id: value.r#request_id,
+            expected_revision: value.r#expected_revision,
+            value_json: value.r#value_json,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_checkpoint_write_args(
+        value: wit::HostPortCallV2HostCheckpointWriteArgs,
+    ) -> Result<HostPortCallV2HostCheckpointWriteArgs, HostError> {
+        Ok(HostPortCallV2HostCheckpointWriteArgs {
+            r#request_id: value.request_id,
+            r#expected_revision: value.expected_revision,
+            r#value_json: value.value_json,
+        })
+    }
+
+    pub fn to_host_port_call_v2_checkpoint_write(
+        value: HostPortCallV2CheckpointWrite,
+    ) -> Result<wit::HostPortCallV2CheckpointWrite, HostError> {
+        Ok(wit::HostPortCallV2CheckpointWrite {
+            revision: value.r#revision,
+        })
+    }
+
+    pub fn from_host_port_call_v2_checkpoint_write(
+        value: wit::HostPortCallV2CheckpointWrite,
+    ) -> Result<HostPortCallV2CheckpointWrite, HostError> {
+        Ok(HostPortCallV2CheckpointWrite {
+            r#revision: value.revision,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_checkpoint_write_result(
+        value: HostPortCallV2HostCheckpointWriteResult,
+    ) -> Result<wit::HostPortCallV2HostCheckpointWriteResult, HostError> {
+        Ok(to_host_port_call_v2_checkpoint_write(value)?)
+    }
+
+    pub fn from_host_port_call_v2_host_checkpoint_write_result(
+        value: wit::HostPortCallV2HostCheckpointWriteResult,
+    ) -> Result<HostPortCallV2HostCheckpointWriteResult, HostError> {
+        Ok(from_host_port_call_v2_checkpoint_write(value)?)
+    }
+
+    pub fn to_host_port_call_v2_websocket_plan(
+        value: HostPortCallV2WebsocketPlan,
+    ) -> Result<wit::HostPortCallV2WebsocketPlan, HostError> {
+        Ok(wit::HostPortCallV2WebsocketPlan {
+            url: value.r#url,
+            timeout_ms: value.r#timeout_ms,
+            max_message_bytes: value.r#max_message_bytes,
+            headers: value
+                .r#headers
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(to_host_port_call_v2_header(item)?) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+            generated_headers: value
+                .r#generated_headers
+                .into_iter()
+                .map(|item| -> Result<_, HostError> {
+                    Ok(to_host_port_call_v2_generated_header(item)?)
+                })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_websocket_plan(
+        value: wit::HostPortCallV2WebsocketPlan,
+    ) -> Result<HostPortCallV2WebsocketPlan, HostError> {
+        Ok(HostPortCallV2WebsocketPlan {
+            r#url: value.url,
+            r#timeout_ms: value.timeout_ms,
+            r#max_message_bytes: value.max_message_bytes,
+            r#headers: value
+                .headers
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(from_host_port_call_v2_header(item)?) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+            r#generated_headers: value
+                .generated_headers
+                .into_iter()
+                .map(|item| -> Result<_, HostError> {
+                    Ok(from_host_port_call_v2_generated_header(item)?)
+                })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_open_args(
+        value: HostPortCallV2HostWebsocketOpenArgs,
+    ) -> Result<wit::HostPortCallV2HostWebsocketOpenArgs, HostError> {
+        Ok(wit::HostPortCallV2HostWebsocketOpenArgs {
+            plan: to_host_port_call_v2_websocket_plan(value.r#plan)?,
+            credential: value
+                .r#credential
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_open_args(
+        value: wit::HostPortCallV2HostWebsocketOpenArgs,
+    ) -> Result<HostPortCallV2HostWebsocketOpenArgs, HostError> {
+        Ok(HostPortCallV2HostWebsocketOpenArgs {
+            r#plan: from_host_port_call_v2_websocket_plan(value.plan)?,
+            r#credential: value
+                .credential
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .transpose()?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_open_result(
+        value: HostPortCallV2HostWebsocketOpenResult,
+    ) -> Result<wit::HostPortCallV2HostWebsocketOpenResult, HostError> {
+        Ok(wit::HostPortCallV2HostWebsocketOpenResult {
+            socket_id: value.r#socket_id,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_open_result(
+        value: wit::HostPortCallV2HostWebsocketOpenResult,
+    ) -> Result<HostPortCallV2HostWebsocketOpenResult, HostError> {
+        Ok(HostPortCallV2HostWebsocketOpenResult {
+            r#socket_id: value.socket_id,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_read_args(
+        value: HostPortCallV2HostWebsocketReadArgs,
+    ) -> Result<wit::HostPortCallV2HostWebsocketReadArgs, HostError> {
+        Ok(wit::HostPortCallV2HostWebsocketReadArgs {
+            socket_id: value.r#socket_id,
+            timeout_ms: value.r#timeout_ms,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_read_args(
+        value: wit::HostPortCallV2HostWebsocketReadArgs,
+    ) -> Result<HostPortCallV2HostWebsocketReadArgs, HostError> {
+        Ok(HostPortCallV2HostWebsocketReadArgs {
+            r#socket_id: value.socket_id,
+            r#timeout_ms: value.timeout_ms,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_read_result_branch0_kind(
+        value: HostPortCallV2HostWebsocketReadResultBranch0Kind,
+    ) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch0Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2HostWebsocketReadResultBranch0Kind::V0 => {
+                wit::HostPortCallV2HostWebsocketReadResultBranch0Kind::V0
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_read_result_branch0_kind(
+        value: wit::HostPortCallV2HostWebsocketReadResultBranch0Kind,
+    ) -> Result<HostPortCallV2HostWebsocketReadResultBranch0Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HostWebsocketReadResultBranch0Kind::V0 => {
+                HostPortCallV2HostWebsocketReadResultBranch0Kind::V0
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_read_result_branch0(
+        value: HostPortCallV2HostWebsocketReadResultBranch0,
+    ) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch0, HostError> {
+        Ok(wit::HostPortCallV2HostWebsocketReadResultBranch0 {
+            kind: to_host_port_call_v2_host_websocket_read_result_branch0_kind(value.r#kind)?,
+            text: value.r#text,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_read_result_branch0(
+        value: wit::HostPortCallV2HostWebsocketReadResultBranch0,
+    ) -> Result<HostPortCallV2HostWebsocketReadResultBranch0, HostError> {
+        Ok(HostPortCallV2HostWebsocketReadResultBranch0 {
+            r#kind: from_host_port_call_v2_host_websocket_read_result_branch0_kind(value.kind)?,
+            r#text: value.text,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_read_result_branch1_kind(
+        value: HostPortCallV2HostWebsocketReadResultBranch1Kind,
+    ) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch1Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2HostWebsocketReadResultBranch1Kind::V0 => {
+                wit::HostPortCallV2HostWebsocketReadResultBranch1Kind::V0
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_read_result_branch1_kind(
+        value: wit::HostPortCallV2HostWebsocketReadResultBranch1Kind,
+    ) -> Result<HostPortCallV2HostWebsocketReadResultBranch1Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HostWebsocketReadResultBranch1Kind::V0 => {
+                HostPortCallV2HostWebsocketReadResultBranch1Kind::V0
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_read_result_branch1(
+        value: HostPortCallV2HostWebsocketReadResultBranch1,
+    ) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch1, HostError> {
+        Ok(wit::HostPortCallV2HostWebsocketReadResultBranch1 {
+            kind: to_host_port_call_v2_host_websocket_read_result_branch1_kind(value.r#kind)?,
+            bytes: value
+                .r#bytes
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_read_result_branch1(
+        value: wit::HostPortCallV2HostWebsocketReadResultBranch1,
+    ) -> Result<HostPortCallV2HostWebsocketReadResultBranch1, HostError> {
+        Ok(HostPortCallV2HostWebsocketReadResultBranch1 {
+            r#kind: from_host_port_call_v2_host_websocket_read_result_branch1_kind(value.kind)?,
+            r#bytes: value
+                .bytes
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_read_result_branch2_kind(
+        value: HostPortCallV2HostWebsocketReadResultBranch2Kind,
+    ) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch2Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2HostWebsocketReadResultBranch2Kind::V0 => {
+                wit::HostPortCallV2HostWebsocketReadResultBranch2Kind::V0
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_read_result_branch2_kind(
+        value: wit::HostPortCallV2HostWebsocketReadResultBranch2Kind,
+    ) -> Result<HostPortCallV2HostWebsocketReadResultBranch2Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HostWebsocketReadResultBranch2Kind::V0 => {
+                HostPortCallV2HostWebsocketReadResultBranch2Kind::V0
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_read_result_branch2(
+        value: HostPortCallV2HostWebsocketReadResultBranch2,
+    ) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch2, HostError> {
+        Ok(wit::HostPortCallV2HostWebsocketReadResultBranch2 {
+            kind: to_host_port_call_v2_host_websocket_read_result_branch2_kind(value.r#kind)?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_read_result_branch2(
+        value: wit::HostPortCallV2HostWebsocketReadResultBranch2,
+    ) -> Result<HostPortCallV2HostWebsocketReadResultBranch2, HostError> {
+        Ok(HostPortCallV2HostWebsocketReadResultBranch2 {
+            r#kind: from_host_port_call_v2_host_websocket_read_result_branch2_kind(value.kind)?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_read_result_branch3_kind(
+        value: HostPortCallV2HostWebsocketReadResultBranch3Kind,
+    ) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch3Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2HostWebsocketReadResultBranch3Kind::V0 => {
+                wit::HostPortCallV2HostWebsocketReadResultBranch3Kind::V0
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_read_result_branch3_kind(
+        value: wit::HostPortCallV2HostWebsocketReadResultBranch3Kind,
+    ) -> Result<HostPortCallV2HostWebsocketReadResultBranch3Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HostWebsocketReadResultBranch3Kind::V0 => {
+                HostPortCallV2HostWebsocketReadResultBranch3Kind::V0
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_read_result_branch3(
+        value: HostPortCallV2HostWebsocketReadResultBranch3,
+    ) -> Result<wit::HostPortCallV2HostWebsocketReadResultBranch3, HostError> {
+        Ok(wit::HostPortCallV2HostWebsocketReadResultBranch3 {
+            kind: to_host_port_call_v2_host_websocket_read_result_branch3_kind(value.r#kind)?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_read_result_branch3(
+        value: wit::HostPortCallV2HostWebsocketReadResultBranch3,
+    ) -> Result<HostPortCallV2HostWebsocketReadResultBranch3, HostError> {
+        Ok(HostPortCallV2HostWebsocketReadResultBranch3 {
+            r#kind: from_host_port_call_v2_host_websocket_read_result_branch3_kind(value.kind)?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_read_result(
+        value: HostPortCallV2HostWebsocketReadResult,
+    ) -> Result<wit::HostPortCallV2HostWebsocketReadResult, HostError> {
+        Ok(match value {
+            HostPortCallV2HostWebsocketReadResult::V0(item) => {
+                wit::HostPortCallV2HostWebsocketReadResult::V0(
+                    to_host_port_call_v2_host_websocket_read_result_branch0(item)?,
+                )
+            }
+            HostPortCallV2HostWebsocketReadResult::V1(item) => {
+                wit::HostPortCallV2HostWebsocketReadResult::V1(
+                    to_host_port_call_v2_host_websocket_read_result_branch1(item)?,
+                )
+            }
+            HostPortCallV2HostWebsocketReadResult::V2(item) => {
+                wit::HostPortCallV2HostWebsocketReadResult::V2(
+                    to_host_port_call_v2_host_websocket_read_result_branch2(item)?,
+                )
+            }
+            HostPortCallV2HostWebsocketReadResult::V3(item) => {
+                wit::HostPortCallV2HostWebsocketReadResult::V3(
+                    to_host_port_call_v2_host_websocket_read_result_branch3(item)?,
+                )
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_read_result(
+        value: wit::HostPortCallV2HostWebsocketReadResult,
+    ) -> Result<HostPortCallV2HostWebsocketReadResult, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HostWebsocketReadResult::V0(item) => {
+                HostPortCallV2HostWebsocketReadResult::V0(
+                    from_host_port_call_v2_host_websocket_read_result_branch0(item)?,
+                )
+            }
+            wit::HostPortCallV2HostWebsocketReadResult::V1(item) => {
+                HostPortCallV2HostWebsocketReadResult::V1(
+                    from_host_port_call_v2_host_websocket_read_result_branch1(item)?,
+                )
+            }
+            wit::HostPortCallV2HostWebsocketReadResult::V2(item) => {
+                HostPortCallV2HostWebsocketReadResult::V2(
+                    from_host_port_call_v2_host_websocket_read_result_branch2(item)?,
+                )
+            }
+            wit::HostPortCallV2HostWebsocketReadResult::V3(item) => {
+                HostPortCallV2HostWebsocketReadResult::V3(
+                    from_host_port_call_v2_host_websocket_read_result_branch3(item)?,
+                )
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_write_args_message_branch0_kind(
+        value: HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind,
+    ) -> Result<wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind::V0 => {
+                wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind::V0
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_write_args_message_branch0_kind(
+        value: wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind,
+    ) -> Result<HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind::V0 => {
+                HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind::V0
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_write_args_message_branch0(
+        value: HostPortCallV2HostWebsocketWriteArgsMessageBranch0,
+    ) -> Result<wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch0, HostError> {
+        Ok(wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch0 {
+            kind: to_host_port_call_v2_host_websocket_write_args_message_branch0_kind(
+                value.r#kind,
+            )?,
+            text: value.r#text,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_write_args_message_branch0(
+        value: wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch0,
+    ) -> Result<HostPortCallV2HostWebsocketWriteArgsMessageBranch0, HostError> {
+        Ok(HostPortCallV2HostWebsocketWriteArgsMessageBranch0 {
+            r#kind: from_host_port_call_v2_host_websocket_write_args_message_branch0_kind(
+                value.kind,
+            )?,
+            r#text: value.text,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_write_args_message_branch1_kind(
+        value: HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind,
+    ) -> Result<wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind, HostError> {
+        Ok(match value {
+            HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind::V0 => {
+                wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind::V0
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_write_args_message_branch1_kind(
+        value: wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind,
+    ) -> Result<HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind::V0 => {
+                HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind::V0
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_write_args_message_branch1(
+        value: HostPortCallV2HostWebsocketWriteArgsMessageBranch1,
+    ) -> Result<wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch1, HostError> {
+        Ok(wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch1 {
+            kind: to_host_port_call_v2_host_websocket_write_args_message_branch1_kind(
+                value.r#kind,
+            )?,
+            bytes: value
+                .r#bytes
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_write_args_message_branch1(
+        value: wit::HostPortCallV2HostWebsocketWriteArgsMessageBranch1,
+    ) -> Result<HostPortCallV2HostWebsocketWriteArgsMessageBranch1, HostError> {
+        Ok(HostPortCallV2HostWebsocketWriteArgsMessageBranch1 {
+            r#kind: from_host_port_call_v2_host_websocket_write_args_message_branch1_kind(
+                value.kind,
+            )?,
+            r#bytes: value
+                .bytes
+                .into_iter()
+                .map(|item| -> Result<_, HostError> { Ok(item) })
+                .collect::<Result<Vec<_>, HostError>>()?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_write_args_message(
+        value: HostPortCallV2HostWebsocketWriteArgsMessage,
+    ) -> Result<wit::HostPortCallV2HostWebsocketWriteArgsMessage, HostError> {
+        Ok(match value {
+            HostPortCallV2HostWebsocketWriteArgsMessage::V0(item) => {
+                wit::HostPortCallV2HostWebsocketWriteArgsMessage::V0(
+                    to_host_port_call_v2_host_websocket_write_args_message_branch0(item)?,
+                )
+            }
+            HostPortCallV2HostWebsocketWriteArgsMessage::V1(item) => {
+                wit::HostPortCallV2HostWebsocketWriteArgsMessage::V1(
+                    to_host_port_call_v2_host_websocket_write_args_message_branch1(item)?,
+                )
+            }
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_write_args_message(
+        value: wit::HostPortCallV2HostWebsocketWriteArgsMessage,
+    ) -> Result<HostPortCallV2HostWebsocketWriteArgsMessage, HostError> {
+        Ok(match value {
+            wit::HostPortCallV2HostWebsocketWriteArgsMessage::V0(item) => {
+                HostPortCallV2HostWebsocketWriteArgsMessage::V0(
+                    from_host_port_call_v2_host_websocket_write_args_message_branch0(item)?,
+                )
+            }
+            wit::HostPortCallV2HostWebsocketWriteArgsMessage::V1(item) => {
+                HostPortCallV2HostWebsocketWriteArgsMessage::V1(
+                    from_host_port_call_v2_host_websocket_write_args_message_branch1(item)?,
+                )
+            }
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_write_args(
+        value: HostPortCallV2HostWebsocketWriteArgs,
+    ) -> Result<wit::HostPortCallV2HostWebsocketWriteArgs, HostError> {
+        Ok(wit::HostPortCallV2HostWebsocketWriteArgs {
+            socket_id: value.r#socket_id,
+            message: to_host_port_call_v2_host_websocket_write_args_message(value.r#message)?,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_write_args(
+        value: wit::HostPortCallV2HostWebsocketWriteArgs,
+    ) -> Result<HostPortCallV2HostWebsocketWriteArgs, HostError> {
+        Ok(HostPortCallV2HostWebsocketWriteArgs {
+            r#socket_id: value.socket_id,
+            r#message: from_host_port_call_v2_host_websocket_write_args_message(value.message)?,
+        })
+    }
+
+    pub fn to_host_port_call_v2_host_websocket_close_args(
+        value: HostPortCallV2HostWebsocketCloseArgs,
+    ) -> Result<wit::HostPortCallV2HostWebsocketCloseArgs, HostError> {
+        Ok(wit::HostPortCallV2HostWebsocketCloseArgs {
+            socket_id: value.r#socket_id,
+        })
+    }
+
+    pub fn from_host_port_call_v2_host_websocket_close_args(
+        value: wit::HostPortCallV2HostWebsocketCloseArgs,
+    ) -> Result<HostPortCallV2HostWebsocketCloseArgs, HostError> {
+        Ok(HostPortCallV2HostWebsocketCloseArgs {
+            r#socket_id: value.socket_id,
+        })
+    }
+    pub const BINDING_MODEL_JSON: &str = "{\"Invocation\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"protocolVersion\",\"binding\":\"protocol_version\",\"wit\":\"protocol-version\",\"type\":{\"kind\":\"named\",\"name\":\"InvocationProtocolVersion\"}},{\"wire\":\"operation\",\"binding\":\"operation\",\"wit\":\"operation\",\"type\":{\"kind\":\"named\",\"name\":\"InvocationOperation\"}},{\"wire\":\"profileId\",\"binding\":\"profile_id\",\"wit\":\"profile-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"capabilitySlot\",\"binding\":\"capability_slot\",\"wit\":\"capability-slot\",\"type\":{\"kind\":\"named\",\"name\":\"InvocationCapabilitySlot\"}},{\"wire\":\"requestId\",\"binding\":\"request_id\",\"wit\":\"request-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"budgetMs\",\"binding\":\"budget_ms\",\"wit\":\"budget-ms\",\"type\":{\"kind\":\"primitive\",\"name\":\"u64\"}},{\"wire\":\"payloadJson\",\"binding\":\"payload_json\",\"wit\":\"payload-json\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"bindingId\",\"binding\":\"binding_id\",\"wit\":\"binding-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"negotiatedVersion\",\"binding\":\"negotiated_version\",\"wit\":\"negotiated-version\",\"type\":{\"kind\":\"named\",\"name\":\"InvocationNegotiatedVersion\"}},{\"wire\":\"enabledFeatures\",\"binding\":\"enabled_features\",\"wit\":\"enabled-features\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"InvocationEnabledFeaturesItem\"}}}],\"witName\":\"invocation\"},\"InvocationProtocolVersion\":{\"kind\":\"constant\",\"value\":2,\"witName\":\"invocation-protocol-version\"},\"InvocationOperation\":{\"kind\":\"enum\",\"values\":[\"capabilities\",\"probe\",\"upload\",\"submit\",\"query\",\"cancel\"],\"witName\":\"invocation-operation\"},\"InvocationCapabilitySlot\":{\"kind\":\"enum\",\"values\":[\"image\",\"imageToImage\",\"video\",\"keyframe\",\"text\",\"speech\",\"voiceDesign\",\"sfx\",\"avatar\",\"lipsync\",\"videoUpscale\",\"videoFaceRefine\",\"imageUpscale\",\"generic\"],\"witName\":\"invocation-capability-slot\"},\"InvocationNegotiatedVersion\":{\"kind\":\"constant\",\"value\":2,\"witName\":\"invocation-negotiated-version\"},\"InvocationEnabledFeaturesItem\":{\"kind\":\"enum\",\"values\":[\"stream-events-v1\"],\"witName\":\"invocation-enabled-features-item\"},\"Response\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"ResponseBranch0\"},{\"kind\":\"named\",\"name\":\"ResponseBranch1\"}],\"witName\":\"response\"},\"ResponseBranch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"protocolVersion\",\"binding\":\"protocol_version\",\"wit\":\"protocol-version\",\"type\":{\"kind\":\"named\",\"name\":\"ResponseBranch0ProtocolVersion\"}},{\"wire\":\"operation\",\"binding\":\"operation\",\"wit\":\"operation\",\"type\":{\"kind\":\"named\",\"name\":\"ResponseBranch0Operation\"}},{\"wire\":\"dataJson\",\"binding\":\"data_json\",\"wit\":\"data-json\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"response-branch0\"},\"ResponseBranch0ProtocolVersion\":{\"kind\":\"constant\",\"value\":2,\"witName\":\"response-branch0-protocol-version\"},\"ResponseBranch0Operation\":{\"kind\":\"enum\",\"values\":[\"capabilities\",\"probe\",\"upload\",\"submit\",\"query\",\"cancel\"],\"witName\":\"response-branch0-operation\"},\"ResponseBranch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"protocolVersion\",\"binding\":\"protocol_version\",\"wit\":\"protocol-version\",\"type\":{\"kind\":\"named\",\"name\":\"ResponseBranch1ProtocolVersion\"}},{\"wire\":\"operation\",\"binding\":\"operation\",\"wit\":\"operation\",\"type\":{\"kind\":\"named\",\"name\":\"ResponseBranch1Operation\"}},{\"wire\":\"error\",\"binding\":\"error\",\"wit\":\"error\",\"type\":{\"kind\":\"named\",\"name\":\"ResponseBranch1Error\"}}],\"witName\":\"response-branch1\"},\"ResponseBranch1ProtocolVersion\":{\"kind\":\"constant\",\"value\":2,\"witName\":\"response-branch1-protocol-version\"},\"ResponseBranch1Operation\":{\"kind\":\"enum\",\"values\":[\"capabilities\",\"probe\",\"upload\",\"submit\",\"query\",\"cancel\"],\"witName\":\"response-branch1-operation\"},\"ResponseBranch1Error\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"code\",\"binding\":\"code\",\"wit\":\"code\",\"type\":{\"kind\":\"named\",\"name\":\"ResponseBranch1ErrorCode\"}},{\"wire\":\"message\",\"binding\":\"message\",\"wit\":\"message\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"retryable\",\"binding\":\"retryable\",\"wit\":\"retryable\",\"type\":{\"kind\":\"primitive\",\"name\":\"bool\"}},{\"wire\":\"vendorCode\",\"binding\":\"vendor_code\",\"wit\":\"vendor-code\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}},{\"wire\":\"vendorRequestId\",\"binding\":\"vendor_request_id\",\"wit\":\"vendor-request-id\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}}],\"witName\":\"response-branch1-error\"},\"ResponseBranch1ErrorCode\":{\"kind\":\"enum\",\"values\":[\"INVALID_PACKAGE\",\"UNSUPPORTED_VERSION\",\"UNSUPPORTED_FEATURE\",\"INVALID_INPUT\",\"UNAUTHORIZED\",\"PERMISSION_DENIED\",\"UPSTREAM_ERROR\",\"RATE_LIMITED\",\"TIMEOUT\",\"ACCEPTANCE_UNKNOWN\",\"RESOURCE_UNAVAILABLE\",\"CANCEL_UNSUPPORTED\",\"INTERNAL_ERROR\"],\"witName\":\"response-branch1-error-code\"},\"HostPortCallV2HostError\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"code\",\"binding\":\"code\",\"wit\":\"code\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostErrorCode\"}},{\"wire\":\"message\",\"binding\":\"message\",\"wit\":\"message\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-error\"},\"HostPortCallV2HostErrorCode\":{\"kind\":\"enum\",\"values\":[\"INVALID_INPUT\",\"PERMISSION_DENIED\",\"RESOURCE_UNAVAILABLE\",\"TIMEOUT\",\"CANCELLED\",\"BUDGET_EXCEEDED\",\"INTERNAL_ERROR\"],\"witName\":\"host-port-call-v2-host-error-code\"},\"HostPortCallV2HostHttpExecuteArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"plan\",\"binding\":\"plan\",\"wit\":\"plan\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpRequest\"}},{\"wire\":\"credential\",\"binding\":\"credential\",\"wit\":\"credential\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}}],\"witName\":\"host-port-call-v2-host-http-execute-args\"},\"HostPortCallV2HttpRequest\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"method\",\"binding\":\"method\",\"wit\":\"method\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpRequestMethod\"}},{\"wire\":\"url\",\"binding\":\"url\",\"wit\":\"url\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"headers\",\"binding\":\"headers\",\"wit\":\"headers\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"HostPortCallV2Header\"}}},{\"wire\":\"generatedHeaders\",\"binding\":\"generated_headers\",\"wit\":\"generated-headers\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"HostPortCallV2GeneratedHeader\"}}},{\"wire\":\"body\",\"binding\":\"body\",\"wit\":\"body\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBody\"}},{\"wire\":\"sink\",\"binding\":\"sink\",\"wit\":\"sink\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpSink\"}},{\"wire\":\"timeoutMs\",\"binding\":\"timeout_ms\",\"wit\":\"timeout-ms\",\"type\":{\"kind\":\"primitive\",\"name\":\"u32\"}}],\"witName\":\"host-port-call-v2-http-request\"},\"HostPortCallV2HttpRequestMethod\":{\"kind\":\"enum\",\"values\":[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\",\"HEAD\",\"OPTIONS\"],\"witName\":\"host-port-call-v2-http-request-method\"},\"HostPortCallV2Header\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"name\",\"binding\":\"name\",\"wit\":\"name\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"value\",\"binding\":\"value\",\"wit\":\"value\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-header\"},\"HostPortCallV2GeneratedHeader\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"name\",\"binding\":\"name\",\"wit\":\"name\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"targetField\",\"binding\":\"target_field\",\"wit\":\"target-field\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-generated-header\"},\"HostPortCallV2HttpBody\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch0\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch1\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch2\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch3\"}],\"witName\":\"host-port-call-v2-http-body\"},\"HostPortCallV2HttpBodyBranch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch0Kind\"}}],\"witName\":\"host-port-call-v2-http-body-branch0\"},\"HostPortCallV2HttpBodyBranch0Kind\":{\"kind\":\"enum\",\"values\":[\"none\"],\"witName\":\"host-port-call-v2-http-body-branch0-kind\"},\"HostPortCallV2HttpBodyBranch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch1Kind\"}},{\"wire\":\"bytes\",\"binding\":\"bytes\",\"wit\":\"bytes\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"u8\"}}}],\"witName\":\"host-port-call-v2-http-body-branch1\"},\"HostPortCallV2HttpBodyBranch1Kind\":{\"kind\":\"enum\",\"values\":[\"bytes\"],\"witName\":\"host-port-call-v2-http-body-branch1-kind\"},\"HostPortCallV2HttpBodyBranch2\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch2Kind\"}},{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-http-body-branch2\"},\"HostPortCallV2HttpBodyBranch2Kind\":{\"kind\":\"enum\",\"values\":[\"media\"],\"witName\":\"host-port-call-v2-http-body-branch2-kind\"},\"HostPortCallV2HttpBodyBranch3\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpBodyBranch3Kind\"}},{\"wire\":\"parts\",\"binding\":\"parts\",\"wit\":\"parts\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"HostPortCallV2MultipartPart\"}}}],\"witName\":\"host-port-call-v2-http-body-branch3\"},\"HostPortCallV2HttpBodyBranch3Kind\":{\"kind\":\"enum\",\"values\":[\"multipart\"],\"witName\":\"host-port-call-v2-http-body-branch3-kind\"},\"HostPortCallV2MultipartPart\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"HostPortCallV2MultipartPartBranch0\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2MultipartPartBranch1\"}],\"witName\":\"host-port-call-v2-multipart-part\"},\"HostPortCallV2MultipartPartBranch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2MultipartPartBranch0Kind\"}},{\"wire\":\"name\",\"binding\":\"name\",\"wit\":\"name\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"value\",\"binding\":\"value\",\"wit\":\"value\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-multipart-part-branch0\"},\"HostPortCallV2MultipartPartBranch0Kind\":{\"kind\":\"enum\",\"values\":[\"field\"],\"witName\":\"host-port-call-v2-multipart-part-branch0-kind\"},\"HostPortCallV2MultipartPartBranch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2MultipartPartBranch1Kind\"}},{\"wire\":\"name\",\"binding\":\"name\",\"wit\":\"name\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"fileName\",\"binding\":\"file_name\",\"wit\":\"file-name\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"mime\",\"binding\":\"mime\",\"wit\":\"mime\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-multipart-part-branch1\"},\"HostPortCallV2MultipartPartBranch1Kind\":{\"kind\":\"enum\",\"values\":[\"file\"],\"witName\":\"host-port-call-v2-multipart-part-branch1-kind\"},\"HostPortCallV2HttpSink\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpSinkBranch0\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpSinkBranch1\"}],\"witName\":\"host-port-call-v2-http-sink\"},\"HostPortCallV2HttpSinkBranch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpSinkBranch0Kind\"}},{\"wire\":\"maxBytes\",\"binding\":\"max_bytes\",\"wit\":\"max-bytes\",\"type\":{\"kind\":\"primitive\",\"name\":\"u32\"}}],\"witName\":\"host-port-call-v2-http-sink-branch0\"},\"HostPortCallV2HttpSinkBranch0Kind\":{\"kind\":\"enum\",\"values\":[\"buffer\"],\"witName\":\"host-port-call-v2-http-sink-branch0-kind\"},\"HostPortCallV2HttpSinkBranch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpSinkBranch1Kind\"}}],\"witName\":\"host-port-call-v2-http-sink-branch1\"},\"HostPortCallV2HttpSinkBranch1Kind\":{\"kind\":\"enum\",\"values\":[\"media\"],\"witName\":\"host-port-call-v2-http-sink-branch1-kind\"},\"HostPortCallV2HostHttpExecuteResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpResponse\"},\"witName\":\"host-port-call-v2-host-http-execute-result\"},\"HostPortCallV2HttpResponse\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"status\",\"binding\":\"status\",\"wit\":\"status\",\"type\":{\"kind\":\"primitive\",\"name\":\"u16\"}},{\"wire\":\"headers\",\"binding\":\"headers\",\"wit\":\"headers\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"HostPortCallV2Header\"}}},{\"wire\":\"payload\",\"binding\":\"payload\",\"wit\":\"payload\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpResponsePayload\"}}],\"witName\":\"host-port-call-v2-http-response\"},\"HostPortCallV2HttpResponsePayload\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpResponsePayloadBranch0\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpResponsePayloadBranch1\"}],\"witName\":\"host-port-call-v2-http-response-payload\"},\"HostPortCallV2HttpResponsePayloadBranch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpResponsePayloadBranch0Kind\"}},{\"wire\":\"bytes\",\"binding\":\"bytes\",\"wit\":\"bytes\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"u8\"}}}],\"witName\":\"host-port-call-v2-http-response-payload-branch0\"},\"HostPortCallV2HttpResponsePayloadBranch0Kind\":{\"kind\":\"enum\",\"values\":[\"buffered\"],\"witName\":\"host-port-call-v2-http-response-payload-branch0-kind\"},\"HostPortCallV2HttpResponsePayloadBranch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpResponsePayloadBranch1Kind\"}},{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-http-response-payload-branch1\"},\"HostPortCallV2HttpResponsePayloadBranch1Kind\":{\"kind\":\"enum\",\"values\":[\"media\"],\"witName\":\"host-port-call-v2-http-response-payload-branch1-kind\"},\"HostPortCallV2HostHttpStreamOpenArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"plan\",\"binding\":\"plan\",\"wit\":\"plan\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HttpRequest\"}},{\"wire\":\"credential\",\"binding\":\"credential\",\"wit\":\"credential\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}}],\"witName\":\"host-port-call-v2-host-http-stream-open-args\"},\"HostPortCallV2HostHttpStreamOpenResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2StreamResponse\"},\"witName\":\"host-port-call-v2-host-http-stream-open-result\"},\"HostPortCallV2StreamResponse\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"streamId\",\"binding\":\"stream_id\",\"wit\":\"stream-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"status\",\"binding\":\"status\",\"wit\":\"status\",\"type\":{\"kind\":\"primitive\",\"name\":\"u16\"}},{\"wire\":\"headers\",\"binding\":\"headers\",\"wit\":\"headers\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"HostPortCallV2Header\"}}}],\"witName\":\"host-port-call-v2-stream-response\"},\"HostPortCallV2HostHttpStreamReadArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"streamId\",\"binding\":\"stream_id\",\"wit\":\"stream-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"maxBytes\",\"binding\":\"max_bytes\",\"wit\":\"max-bytes\",\"type\":{\"kind\":\"primitive\",\"name\":\"u32\"}}],\"witName\":\"host-port-call-v2-host-http-stream-read-args\"},\"HostPortCallV2HostHttpStreamReadResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2StreamRead\"},\"witName\":\"host-port-call-v2-host-http-stream-read-result\"},\"HostPortCallV2StreamRead\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"bytes\",\"binding\":\"bytes\",\"wit\":\"bytes\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"u8\"}}},{\"wire\":\"eof\",\"binding\":\"eof\",\"wit\":\"eof\",\"type\":{\"kind\":\"primitive\",\"name\":\"bool\"}}],\"witName\":\"host-port-call-v2-stream-read\"},\"HostPortCallV2HostHttpStreamCloseArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"streamId\",\"binding\":\"stream_id\",\"wit\":\"stream-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-http-stream-close-args\"},\"HostPortCallV2HostMediaInfoArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-media-info-args\"},\"HostPortCallV2HostMediaInfoResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2MediaStat\"},\"witName\":\"host-port-call-v2-host-media-info-result\"},\"HostPortCallV2MediaStat\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2MediaStatKind\"}},{\"wire\":\"mime\",\"binding\":\"mime\",\"wit\":\"mime\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"byteLength\",\"binding\":\"byte_length\",\"wit\":\"byte-length\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"sha256\",\"binding\":\"sha256\",\"wit\":\"sha256\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"width\",\"binding\":\"width\",\"wit\":\"width\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"u32\"}}},{\"wire\":\"height\",\"binding\":\"height\",\"wit\":\"height\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"u32\"}}},{\"wire\":\"durationMs\",\"binding\":\"duration_ms\",\"wit\":\"duration-ms\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}},{\"wire\":\"timestampsMs\",\"binding\":\"timestamps_ms\",\"wit\":\"timestamps-ms\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}}},{\"wire\":\"id\",\"binding\":\"id\",\"wit\":\"id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"fileName\",\"binding\":\"file_name\",\"wit\":\"file-name\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-media-stat\"},\"HostPortCallV2MediaStatKind\":{\"kind\":\"enum\",\"values\":[\"image\",\"video\",\"audio\",\"file\"],\"witName\":\"host-port-call-v2-media-stat-kind\"},\"HostPortCallV2HostMediaReadArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"offset\",\"binding\":\"offset\",\"wit\":\"offset\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"maxBytes\",\"binding\":\"max_bytes\",\"wit\":\"max-bytes\",\"type\":{\"kind\":\"primitive\",\"name\":\"u32\"}}],\"witName\":\"host-port-call-v2-host-media-read-args\"},\"HostPortCallV2HostMediaReadResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"u8\"}},\"witName\":\"host-port-call-v2-host-media-read-result\"},\"HostPortCallV2HostMediaCreateArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostMediaCreateArgsKind\"}},{\"wire\":\"mimeHint\",\"binding\":\"mime_hint\",\"wit\":\"mime-hint\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-media-create-args\"},\"HostPortCallV2HostMediaCreateArgsKind\":{\"kind\":\"enum\",\"values\":[\"image\",\"video\",\"audio\",\"file\"],\"witName\":\"host-port-call-v2-host-media-create-args-kind\"},\"HostPortCallV2HostMediaCreateResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"},\"witName\":\"host-port-call-v2-host-media-create-result\"},\"HostPortCallV2HostMediaWriteArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"bytes\",\"binding\":\"bytes\",\"wit\":\"bytes\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"u8\"}}}],\"witName\":\"host-port-call-v2-host-media-write-args\"},\"HostPortCallV2HostMediaFinishArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-media-finish-args\"},\"HostPortCallV2HostMediaReleaseArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-media-release-args\"},\"HostPortCallV2HostCredentialCapabilitiesArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-credential-capabilities-args\"},\"HostPortCallV2HostCredentialCapabilitiesResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}},\"witName\":\"host-port-call-v2-host-credential-capabilities-result\"},\"HostPortCallV2HostCredentialSignArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"specJson\",\"binding\":\"spec_json\",\"wit\":\"spec-json\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-credential-sign-args\"},\"HostPortCallV2HostCredentialSignResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"},\"witName\":\"host-port-call-v2-host-credential-sign-result\"},\"HostPortCallV2HostStateGetArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"key\",\"binding\":\"key\",\"wit\":\"key\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-state-get-args\"},\"HostPortCallV2HostStateGetResult\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"primitive\",\"name\":\"String\"},{\"kind\":\"primitive\",\"name\":\"()\"}],\"witName\":\"host-port-call-v2-host-state-get-result\"},\"HostPortCallV2HostStatePutArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"key\",\"binding\":\"key\",\"wit\":\"key\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"value\",\"binding\":\"value\",\"wit\":\"value\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-state-put-args\"},\"HostPortCallV2HostLogLogArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"level\",\"binding\":\"level\",\"wit\":\"level\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostLogLogArgsLevel\"}},{\"wire\":\"code\",\"binding\":\"code\",\"wit\":\"code\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"message\",\"binding\":\"message\",\"wit\":\"message\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-log-log-args\"},\"HostPortCallV2HostLogLogArgsLevel\":{\"kind\":\"enum\",\"values\":[\"debug\",\"info\",\"warn\",\"error\"],\"witName\":\"host-port-call-v2-host-log-log-args-level\"},\"HostPortCallV2HostStreamEmitEventArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"event\",\"binding\":\"event\",\"wit\":\"event\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1\"}}],\"witName\":\"host-port-call-v2-host-stream-emit-event-args\"},\"StreamEventV1\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"StreamEventV1Branch0\"},{\"kind\":\"named\",\"name\":\"StreamEventV1Branch1\"},{\"kind\":\"named\",\"name\":\"StreamEventV1Branch2\"},{\"kind\":\"named\",\"name\":\"StreamEventV1Branch3\"}],\"witName\":\"stream-event-v1\"},\"StreamEventV1Branch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"requestId\",\"binding\":\"request_id\",\"wit\":\"request-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"sequence\",\"binding\":\"sequence\",\"wit\":\"sequence\",\"type\":{\"kind\":\"primitive\",\"name\":\"u64\"}},{\"wire\":\"type\",\"binding\":\"type_\",\"wit\":\"type\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch0Type\"}},{\"wire\":\"payload\",\"binding\":\"payload\",\"wit\":\"payload\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch0Payload\"}}],\"witName\":\"stream-event-v1-branch0\"},\"StreamEventV1Branch0Type\":{\"kind\":\"enum\",\"values\":[\"progress\"],\"witName\":\"stream-event-v1-branch0-type\"},\"StreamEventV1Branch0Payload\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"fraction\",\"binding\":\"fraction\",\"wit\":\"fraction\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"f64\"}}},{\"wire\":\"message\",\"binding\":\"message\",\"wit\":\"message\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}}],\"witName\":\"stream-event-v1-branch0-payload\"},\"StreamEventV1Branch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"requestId\",\"binding\":\"request_id\",\"wit\":\"request-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"sequence\",\"binding\":\"sequence\",\"wit\":\"sequence\",\"type\":{\"kind\":\"primitive\",\"name\":\"u64\"}},{\"wire\":\"type\",\"binding\":\"type_\",\"wit\":\"type\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch1Type\"}},{\"wire\":\"payload\",\"binding\":\"payload\",\"wit\":\"payload\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch1Payload\"}}],\"witName\":\"stream-event-v1-branch1\"},\"StreamEventV1Branch1Type\":{\"kind\":\"enum\",\"values\":[\"text_delta\"],\"witName\":\"stream-event-v1-branch1-type\"},\"StreamEventV1Branch1Payload\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"channel\",\"binding\":\"channel\",\"wit\":\"channel\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"text\",\"binding\":\"text\",\"wit\":\"text\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"stream-event-v1-branch1-payload\"},\"StreamEventV1Branch2\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"requestId\",\"binding\":\"request_id\",\"wit\":\"request-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"sequence\",\"binding\":\"sequence\",\"wit\":\"sequence\",\"type\":{\"kind\":\"primitive\",\"name\":\"u64\"}},{\"wire\":\"type\",\"binding\":\"type_\",\"wit\":\"type\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch2Type\"}},{\"wire\":\"payload\",\"binding\":\"payload\",\"wit\":\"payload\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch2Payload\"}}],\"witName\":\"stream-event-v1-branch2\"},\"StreamEventV1Branch2Type\":{\"kind\":\"enum\",\"values\":[\"media_chunk\"],\"witName\":\"stream-event-v1-branch2-type\"},\"StreamEventV1Branch2Payload\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"role\",\"binding\":\"role\",\"wit\":\"role\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"media\",\"binding\":\"media\",\"wit\":\"media\",\"type\":{\"kind\":\"named\",\"name\":\"MediaInputV2\"}}],\"witName\":\"stream-event-v1-branch2-payload\"},\"MediaInputV2\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"id\",\"binding\":\"id\",\"wit\":\"id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"MediaInputV2Kind\"}},{\"wire\":\"handle\",\"binding\":\"handle\",\"wit\":\"handle\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"mime\",\"binding\":\"mime\",\"wit\":\"mime\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"fileName\",\"binding\":\"file_name\",\"wit\":\"file-name\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"byteLength\",\"binding\":\"byte_length\",\"wit\":\"byte-length\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"media-input-v2\"},\"MediaInputV2Kind\":{\"kind\":\"enum\",\"values\":[\"image\",\"audio\",\"video\",\"file\"],\"witName\":\"media-input-v2-kind\"},\"StreamEventV1Branch3\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"requestId\",\"binding\":\"request_id\",\"wit\":\"request-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"sequence\",\"binding\":\"sequence\",\"wit\":\"sequence\",\"type\":{\"kind\":\"primitive\",\"name\":\"u64\"}},{\"wire\":\"type\",\"binding\":\"type_\",\"wit\":\"type\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch3Type\"}},{\"wire\":\"payload\",\"binding\":\"payload\",\"wit\":\"payload\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch3Payload\"}}],\"witName\":\"stream-event-v1-branch3\"},\"StreamEventV1Branch3Type\":{\"kind\":\"enum\",\"values\":[\"usage\"],\"witName\":\"stream-event-v1-branch3-type\"},\"StreamEventV1Branch3Payload\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"measurements\",\"binding\":\"measurements\",\"wit\":\"measurements\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch3PayloadMeasurementsItem\"}}}],\"witName\":\"stream-event-v1-branch3-payload\"},\"StreamEventV1Branch3PayloadMeasurementsItem\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"metric\",\"binding\":\"metric\",\"wit\":\"metric\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"unit\",\"binding\":\"unit\",\"wit\":\"unit\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"amount\",\"binding\":\"amount\",\"wit\":\"amount\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"source\",\"binding\":\"source\",\"wit\":\"source\",\"type\":{\"kind\":\"named\",\"name\":\"StreamEventV1Branch3PayloadMeasurementsItemSource\"}}],\"witName\":\"stream-event-v1-branch3-payload-measurements-item\"},\"StreamEventV1Branch3PayloadMeasurementsItemSource\":{\"kind\":\"enum\",\"values\":[\"reported\"],\"witName\":\"stream-event-v1-branch3-payload-measurements-item-source\"},\"HostPortCallV2HostCheckpointReadArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"requestId\",\"binding\":\"request_id\",\"wit\":\"request-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-checkpoint-read-args\"},\"HostPortCallV2HostCheckpointReadResult\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"HostPortCallV2CheckpointRead\"},{\"kind\":\"primitive\",\"name\":\"()\"}],\"witName\":\"host-port-call-v2-host-checkpoint-read-result\"},\"HostPortCallV2CheckpointRead\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"revision\",\"binding\":\"revision\",\"wit\":\"revision\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"valueJson\",\"binding\":\"value_json\",\"wit\":\"value-json\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-checkpoint-read\"},\"HostPortCallV2HostCheckpointWriteArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"requestId\",\"binding\":\"request_id\",\"wit\":\"request-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"expectedRevision\",\"binding\":\"expected_revision\",\"wit\":\"expected-revision\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"valueJson\",\"binding\":\"value_json\",\"wit\":\"value-json\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-checkpoint-write-args\"},\"HostPortCallV2HostCheckpointWriteResult\":{\"kind\":\"alias\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2CheckpointWrite\"},\"witName\":\"host-port-call-v2-host-checkpoint-write-result\"},\"HostPortCallV2CheckpointWrite\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"revision\",\"binding\":\"revision\",\"wit\":\"revision\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-checkpoint-write\"},\"HostPortCallV2HostWebsocketOpenArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"plan\",\"binding\":\"plan\",\"wit\":\"plan\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2WebsocketPlan\"}},{\"wire\":\"credential\",\"binding\":\"credential\",\"wit\":\"credential\",\"type\":{\"kind\":\"Option\",\"item\":{\"kind\":\"primitive\",\"name\":\"String\"}}}],\"witName\":\"host-port-call-v2-host-websocket-open-args\"},\"HostPortCallV2WebsocketPlan\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"url\",\"binding\":\"url\",\"wit\":\"url\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"timeoutMs\",\"binding\":\"timeout_ms\",\"wit\":\"timeout-ms\",\"type\":{\"kind\":\"primitive\",\"name\":\"u32\"}},{\"wire\":\"maxMessageBytes\",\"binding\":\"max_message_bytes\",\"wit\":\"max-message-bytes\",\"type\":{\"kind\":\"primitive\",\"name\":\"u32\"}},{\"wire\":\"headers\",\"binding\":\"headers\",\"wit\":\"headers\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"HostPortCallV2Header\"}}},{\"wire\":\"generatedHeaders\",\"binding\":\"generated_headers\",\"wit\":\"generated-headers\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"named\",\"name\":\"HostPortCallV2GeneratedHeader\"}}}],\"witName\":\"host-port-call-v2-websocket-plan\"},\"HostPortCallV2HostWebsocketOpenResult\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"socketId\",\"binding\":\"socket_id\",\"wit\":\"socket-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-websocket-open-result\"},\"HostPortCallV2HostWebsocketReadArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"socketId\",\"binding\":\"socket_id\",\"wit\":\"socket-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"timeoutMs\",\"binding\":\"timeout_ms\",\"wit\":\"timeout-ms\",\"type\":{\"kind\":\"primitive\",\"name\":\"u32\"}}],\"witName\":\"host-port-call-v2-host-websocket-read-args\"},\"HostPortCallV2HostWebsocketReadResult\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch0\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch1\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch2\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch3\"}],\"witName\":\"host-port-call-v2-host-websocket-read-result\"},\"HostPortCallV2HostWebsocketReadResultBranch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch0Kind\"}},{\"wire\":\"text\",\"binding\":\"text\",\"wit\":\"text\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch0\"},\"HostPortCallV2HostWebsocketReadResultBranch0Kind\":{\"kind\":\"enum\",\"values\":[\"text\"],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch0-kind\"},\"HostPortCallV2HostWebsocketReadResultBranch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch1Kind\"}},{\"wire\":\"bytes\",\"binding\":\"bytes\",\"wit\":\"bytes\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"u8\"}}}],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch1\"},\"HostPortCallV2HostWebsocketReadResultBranch1Kind\":{\"kind\":\"enum\",\"values\":[\"binary\"],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch1-kind\"},\"HostPortCallV2HostWebsocketReadResultBranch2\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch2Kind\"}}],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch2\"},\"HostPortCallV2HostWebsocketReadResultBranch2Kind\":{\"kind\":\"enum\",\"values\":[\"idle\"],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch2-kind\"},\"HostPortCallV2HostWebsocketReadResultBranch3\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketReadResultBranch3Kind\"}}],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch3\"},\"HostPortCallV2HostWebsocketReadResultBranch3Kind\":{\"kind\":\"enum\",\"values\":[\"closed\"],\"witName\":\"host-port-call-v2-host-websocket-read-result-branch3-kind\"},\"HostPortCallV2HostWebsocketWriteArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"socketId\",\"binding\":\"socket_id\",\"wit\":\"socket-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}},{\"wire\":\"message\",\"binding\":\"message\",\"wit\":\"message\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketWriteArgsMessage\"}}],\"witName\":\"host-port-call-v2-host-websocket-write-args\"},\"HostPortCallV2HostWebsocketWriteArgsMessage\":{\"kind\":\"variant\",\"cases\":[{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketWriteArgsMessageBranch0\"},{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketWriteArgsMessageBranch1\"}],\"witName\":\"host-port-call-v2-host-websocket-write-args-message\"},\"HostPortCallV2HostWebsocketWriteArgsMessageBranch0\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind\"}},{\"wire\":\"text\",\"binding\":\"text\",\"wit\":\"text\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-websocket-write-args-message-branch0\"},\"HostPortCallV2HostWebsocketWriteArgsMessageBranch0Kind\":{\"kind\":\"enum\",\"values\":[\"text\"],\"witName\":\"host-port-call-v2-host-websocket-write-args-message-branch0-kind\"},\"HostPortCallV2HostWebsocketWriteArgsMessageBranch1\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"kind\",\"binding\":\"kind\",\"wit\":\"kind\",\"type\":{\"kind\":\"named\",\"name\":\"HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind\"}},{\"wire\":\"bytes\",\"binding\":\"bytes\",\"wit\":\"bytes\",\"type\":{\"kind\":\"Vec\",\"item\":{\"kind\":\"primitive\",\"name\":\"u8\"}}}],\"witName\":\"host-port-call-v2-host-websocket-write-args-message-branch1\"},\"HostPortCallV2HostWebsocketWriteArgsMessageBranch1Kind\":{\"kind\":\"enum\",\"values\":[\"binary\"],\"witName\":\"host-port-call-v2-host-websocket-write-args-message-branch1-kind\"},\"HostPortCallV2HostWebsocketCloseArgs\":{\"kind\":\"record\",\"fields\":[{\"wire\":\"socketId\",\"binding\":\"socket_id\",\"wit\":\"socket-id\",\"type\":{\"kind\":\"primitive\",\"name\":\"String\"}}],\"witName\":\"host-port-call-v2-host-websocket-close-args\"}}";
+    pub const PORT_SIGNATURES_JSON: &str = "{\"host-http.execute\":{\"args\":\"HostPortCallV2HostHttpExecuteArgs\",\"result\":\"HostPortCallV2HostHttpExecuteResult\",\"error\":\"HostPortCallV2HostError\"},\"host-http-stream.open\":{\"args\":\"HostPortCallV2HostHttpStreamOpenArgs\",\"result\":\"HostPortCallV2HostHttpStreamOpenResult\",\"error\":\"HostPortCallV2HostError\"},\"host-http-stream.read\":{\"args\":\"HostPortCallV2HostHttpStreamReadArgs\",\"result\":\"HostPortCallV2HostHttpStreamReadResult\",\"error\":\"HostPortCallV2HostError\"},\"host-http-stream.close\":{\"args\":\"HostPortCallV2HostHttpStreamCloseArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-media.info\":{\"args\":\"HostPortCallV2HostMediaInfoArgs\",\"result\":\"HostPortCallV2HostMediaInfoResult\",\"error\":\"HostPortCallV2HostError\"},\"host-media.read\":{\"args\":\"HostPortCallV2HostMediaReadArgs\",\"result\":\"HostPortCallV2HostMediaReadResult\",\"error\":\"HostPortCallV2HostError\"},\"host-media.create\":{\"args\":\"HostPortCallV2HostMediaCreateArgs\",\"result\":\"HostPortCallV2HostMediaCreateResult\",\"error\":\"HostPortCallV2HostError\"},\"host-media.write\":{\"args\":\"HostPortCallV2HostMediaWriteArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-media.finish\":{\"args\":\"HostPortCallV2HostMediaFinishArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-media.release\":{\"args\":\"HostPortCallV2HostMediaReleaseArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-credential.capabilities\":{\"args\":\"HostPortCallV2HostCredentialCapabilitiesArgs\",\"result\":\"HostPortCallV2HostCredentialCapabilitiesResult\",\"error\":\"HostPortCallV2HostError\"},\"host-credential.sign\":{\"args\":\"HostPortCallV2HostCredentialSignArgs\",\"result\":\"HostPortCallV2HostCredentialSignResult\",\"error\":\"HostPortCallV2HostError\"},\"host-state.get\":{\"args\":\"HostPortCallV2HostStateGetArgs\",\"result\":\"HostPortCallV2HostStateGetResult\",\"error\":\"HostPortCallV2HostError\"},\"host-state.put\":{\"args\":\"HostPortCallV2HostStatePutArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-log.log\":{\"args\":\"HostPortCallV2HostLogLogArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-stream.emit-event\":{\"args\":\"HostPortCallV2HostStreamEmitEventArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-checkpoint.read\":{\"args\":\"HostPortCallV2HostCheckpointReadArgs\",\"result\":\"HostPortCallV2HostCheckpointReadResult\",\"error\":\"HostPortCallV2HostError\"},\"host-checkpoint.write\":{\"args\":\"HostPortCallV2HostCheckpointWriteArgs\",\"result\":\"HostPortCallV2HostCheckpointWriteResult\",\"error\":\"HostPortCallV2HostError\"},\"host-websocket.open\":{\"args\":\"HostPortCallV2HostWebsocketOpenArgs\",\"result\":\"HostPortCallV2HostWebsocketOpenResult\",\"error\":\"HostPortCallV2HostError\"},\"host-websocket.read\":{\"args\":\"HostPortCallV2HostWebsocketReadArgs\",\"result\":\"HostPortCallV2HostWebsocketReadResult\",\"error\":\"HostPortCallV2HostError\"},\"host-websocket.write\":{\"args\":\"HostPortCallV2HostWebsocketWriteArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"},\"host-websocket.close\":{\"args\":\"HostPortCallV2HostWebsocketCloseArgs\",\"result\":null,\"error\":\"HostPortCallV2HostError\"}}";
+
+    pub fn decode_binding(model: &Value, name: &str, value: &Value) -> Result<Value, HostError> {
+        fn walk(model: &Value, ty: &Value, value: &Value) -> Result<Value, HostError> {
+            let bad =
+                || crate::host::invalid_wire("Component value does not match the generated ABI");
+            match ty["kind"].as_str() {
+                Some("Vec") => Ok(Value::Array(
+                    value
+                        .as_array()
+                        .ok_or_else(bad)?
+                        .iter()
+                        .map(|v| walk(model, &ty["item"], v))
+                        .collect::<Result<_, _>>()?,
+                )),
+                Some("Option") => {
+                    if value.is_null() {
+                        Ok(Value::Null)
+                    } else {
+                        walk(model, &ty["item"], value)
+                    }
+                }
+                Some("primitive") => {
+                    if ty["name"] == "()" && !value.is_null() {
+                        Err(bad())
+                    } else {
+                        Ok(value.clone())
+                    }
+                }
+                Some("named") => decode_binding(model, ty["name"].as_str().ok_or_else(bad)?, value),
+                _ => Err(bad()),
+            }
+        }
+        let bad = || crate::host::invalid_wire("Component value does not match the generated ABI");
+        let shape = model.get(name).ok_or_else(bad)?;
+        match shape["kind"].as_str() {
+            Some("constant") => {
+                if value == &shape["value"] {
+                    Ok(value.clone())
+                } else {
+                    Err(bad())
+                }
+            }
+            Some("enum") => shape["values"]
+                .as_array()
+                .ok_or_else(bad)?
+                .iter()
+                .enumerate()
+                .find(|(i, _)| value.as_str() == Some(alloc::format!("V{i}").as_str()))
+                .map(|(_, v)| v.clone())
+                .ok_or_else(bad),
+            Some("variant") => {
+                for (i, ty) in shape["cases"]
+                    .as_array()
+                    .ok_or_else(bad)?
+                    .iter()
+                    .enumerate()
+                {
+                    let key = alloc::format!("V{i}");
+                    if value.as_str() == Some(&key) && ty["name"] == "()" {
+                        return Ok(Value::Null);
+                    }
+                    if value.as_object().is_some_and(|o| o.len() == 1) {
+                        if let Some(payload) = value.get(&key) {
+                            return walk(model, ty, payload);
+                        }
+                    }
+                }
+                Err(bad())
+            }
+            Some("record") => {
+                let fields = shape["fields"].as_array().ok_or_else(bad)?;
+                let object = value.as_object().ok_or_else(bad)?;
+                if object.len() != fields.len() {
+                    return Err(bad());
+                }
+                let mut result = serde_json::Map::new();
+                for field in fields {
+                    let binding = field["binding"].as_str().ok_or_else(bad)?;
+                    let input = object.get(binding).ok_or_else(bad)?;
+                    result.insert(
+                        field["wire"].as_str().ok_or_else(bad)?.into(),
+                        walk(model, &field["type"], input)?,
+                    );
+                }
+                Ok(Value::Object(result))
+            }
+            Some("alias") => walk(model, &shape["type"], value),
+            _ => Err(bad()),
         }
     }
-    let bad=||crate::host::invalid_wire("Component value does not match the generated ABI");
-    let shape=model.get(name).ok_or_else(bad)?;
-    match shape["kind"].as_str(){
-        Some("constant")=>if value==&shape["value"]{Ok(value.clone())}else{Err(bad())},
-        Some("enum")=>shape["values"].as_array().ok_or_else(bad)?.iter().enumerate().find(|(i,_)|value.as_str()==Some(alloc::format!("V{i}").as_str())).map(|(_,v)|v.clone()).ok_or_else(bad),
-        Some("variant")=>{
-            for (i,ty) in shape["cases"].as_array().ok_or_else(bad)?.iter().enumerate(){
-                let key=alloc::format!("V{i}");
-                if value.as_str()==Some(&key)&&ty["name"]=="()"{return Ok(Value::Null);}
-                if value.as_object().is_some_and(|o|o.len()==1){if let Some(payload)=value.get(&key){return walk(model,ty,payload);}}
-            }Err(bad())
-        },
-        Some("record")=>{
-            let fields=shape["fields"].as_array().ok_or_else(bad)?;let object=value.as_object().ok_or_else(bad)?;
-            if object.len()!=fields.len(){return Err(bad());}
-            let mut result=serde_json::Map::new();
-            for field in fields{let binding=field["binding"].as_str().ok_or_else(bad)?;let input=object.get(binding).ok_or_else(bad)?;
-                result.insert(field["wire"].as_str().ok_or_else(bad)?.into(),walk(model,&field["type"],input)?);}
-            Ok(Value::Object(result))
-        },
-        Some("alias")=>walk(model,&shape["type"],value),
-        _=>Err(bad()),
+    pub fn port_arguments_to_wire(
+        model: &Value,
+        method: &str,
+        args: &Value,
+    ) -> Result<HostPortCallV2, HostError> {
+        let signatures: Value =
+            serde_json::from_str(PORT_SIGNATURES_JSON).expect("generated port signatures");
+        let name = signatures
+            .get(method)
+            .and_then(|s| s["args"].as_str())
+            .ok_or_else(|| crate::host::invalid_wire("Unknown component port"))?;
+        let args = decode_binding(model, name, args)?;
+        serde_json::from_value(serde_json::json!({"method":method,"args":args}))
+            .map_err(|_| crate::host::invalid_wire("Invalid component port arguments"))
     }
-}
-pub fn port_arguments_to_wire(model:&Value,method:&str,args:&Value)->Result<HostPortCallV2,HostError>{
-    let signatures:Value=serde_json::from_str(PORT_SIGNATURES_JSON).expect("generated port signatures");
-    let name=signatures.get(method).and_then(|s|s["args"].as_str()).ok_or_else(||crate::host::invalid_wire("Unknown component port"))?;
-    let args=decode_binding(model,name,args)?;
-    serde_json::from_value(serde_json::json!({"method":method,"args":args})).map_err(|_|crate::host::invalid_wire("Invalid component port arguments"))
-}
-pub fn port_result_to_binding(method:&str,value:Value)->Result<Value,HostError>{match method{
-"host-http.execute"=>{ let typed:HostPortCallV2HostHttpExecuteResult=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid typed host result"))?;serde_json::to_value(to_host_port_call_v2_host_http_execute_result(typed)?).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-http-stream.open"=>{ let typed:HostPortCallV2HostHttpStreamOpenResult=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid typed host result"))?;serde_json::to_value(to_host_port_call_v2_host_http_stream_open_result(typed)?).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-http-stream.read"=>{ let typed:HostPortCallV2HostHttpStreamReadResult=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid typed host result"))?;serde_json::to_value(to_host_port_call_v2_host_http_stream_read_result(typed)?).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-http-stream.close"=>{ let typed:()=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid null host result"))?;serde_json::to_value(typed).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-media.info"=>{ let typed:HostPortCallV2HostMediaInfoResult=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid typed host result"))?;serde_json::to_value(to_host_port_call_v2_host_media_info_result(typed)?).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-media.read"=>{ let typed:HostPortCallV2HostMediaReadResult=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid typed host result"))?;serde_json::to_value(to_host_port_call_v2_host_media_read_result(typed)?).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-media.create"=>{ let typed:HostPortCallV2HostMediaCreateResult=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid typed host result"))?;serde_json::to_value(to_host_port_call_v2_host_media_create_result(typed)?).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-media.write"=>{ let typed:()=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid null host result"))?;serde_json::to_value(typed).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-media.finish"=>{ let typed:()=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid null host result"))?;serde_json::to_value(typed).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-media.release"=>{ let typed:()=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid null host result"))?;serde_json::to_value(typed).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-credential.capabilities"=>{ let typed:HostPortCallV2HostCredentialCapabilitiesResult=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid typed host result"))?;serde_json::to_value(to_host_port_call_v2_host_credential_capabilities_result(typed)?).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-credential.sign"=>{ let typed:HostPortCallV2HostCredentialSignResult=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid typed host result"))?;serde_json::to_value(to_host_port_call_v2_host_credential_sign_result(typed)?).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-state.get"=>{ let typed:HostPortCallV2HostStateGetResult=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid typed host result"))?;serde_json::to_value(to_host_port_call_v2_host_state_get_result(typed)?).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-state.put"=>{ let typed:()=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid null host result"))?;serde_json::to_value(typed).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-log.log"=>{ let typed:()=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid null host result"))?;serde_json::to_value(typed).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-stream.emit-event"=>{ let typed:()=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid null host result"))?;serde_json::to_value(typed).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-checkpoint.read"=>{ let typed:HostPortCallV2HostCheckpointReadResult=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid typed host result"))?;serde_json::to_value(to_host_port_call_v2_host_checkpoint_read_result(typed)?).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-checkpoint.write"=>{ let typed:HostPortCallV2HostCheckpointWriteResult=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid typed host result"))?;serde_json::to_value(to_host_port_call_v2_host_checkpoint_write_result(typed)?).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-websocket.open"=>{ let typed:HostPortCallV2HostWebsocketOpenResult=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid typed host result"))?;serde_json::to_value(to_host_port_call_v2_host_websocket_open_result(typed)?).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-websocket.read"=>{ let typed:HostPortCallV2HostWebsocketReadResult=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid typed host result"))?;serde_json::to_value(to_host_port_call_v2_host_websocket_read_result(typed)?).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-websocket.write"=>{ let typed:()=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid null host result"))?;serde_json::to_value(typed).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-"host-websocket.close"=>{ let typed:()=serde_json::from_value(value).map_err(|_|crate::host::invalid_wire("Invalid null host result"))?;serde_json::to_value(typed).map_err(|_|crate::host::invalid_wire("Invalid component host result")) },
-_=>Err(crate::host::invalid_wire("Unknown component port")),
-}}
-pub fn call_component(call: HostPortCallV2) -> Result<Value, HostError> {
-match call {
-HostPortCallV2::V0(call) => { let args = to_host_port_call_v2_host_http_execute_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_http::execute(&args) { Ok(result) => serde_json::to_value(from_host_port_call_v2_host_http_execute_result(result)?).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V1(call) => { let args = to_host_port_call_v2_host_http_stream_open_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_http_stream::open(&args) { Ok(result) => serde_json::to_value(from_host_port_call_v2_host_http_stream_open_result(result)?).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V2(call) => { let args = to_host_port_call_v2_host_http_stream_read_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_http_stream::read(&args) { Ok(result) => serde_json::to_value(from_host_port_call_v2_host_http_stream_read_result(result)?).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V3(call) => { let args = to_host_port_call_v2_host_http_stream_close_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_http_stream::close(&args) { Ok(()) => serde_json::to_value(()).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V4(call) => { let args = to_host_port_call_v2_host_media_info_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_media::info(&args) { Ok(result) => serde_json::to_value(from_host_port_call_v2_host_media_info_result(result)?).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V5(call) => { let args = to_host_port_call_v2_host_media_read_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_media::read(&args) { Ok(result) => serde_json::to_value(from_host_port_call_v2_host_media_read_result(result)?).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V6(call) => { let args = to_host_port_call_v2_host_media_create_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_media::create(&args) { Ok(result) => serde_json::to_value(from_host_port_call_v2_host_media_create_result(result)?).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V7(call) => { let args = to_host_port_call_v2_host_media_write_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_media::write(&args) { Ok(()) => serde_json::to_value(()).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V8(call) => { let args = to_host_port_call_v2_host_media_finish_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_media::finish(&args) { Ok(()) => serde_json::to_value(()).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V9(call) => { let args = to_host_port_call_v2_host_media_release_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_media::release(&args) { Ok(()) => serde_json::to_value(()).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V10(call) => { let args = to_host_port_call_v2_host_credential_capabilities_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_credential::capabilities(&args) { Ok(result) => serde_json::to_value(from_host_port_call_v2_host_credential_capabilities_result(result)?).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V11(call) => { let args = to_host_port_call_v2_host_credential_sign_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_credential::sign(&args) { Ok(result) => serde_json::to_value(from_host_port_call_v2_host_credential_sign_result(result)?).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V12(call) => { let args = to_host_port_call_v2_host_state_get_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_state::get(&args) { Ok(result) => serde_json::to_value(from_host_port_call_v2_host_state_get_result(result)?).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V13(call) => { let args = to_host_port_call_v2_host_state_put_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_state::put(&args) { Ok(()) => serde_json::to_value(()).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V14(call) => { let args = to_host_port_call_v2_host_log_log_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_log::log(&args) { Ok(()) => serde_json::to_value(()).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V15(call) => { let args = to_host_port_call_v2_host_stream_emit_event_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_stream::emit_event(&args) { Ok(()) => serde_json::to_value(()).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V16(call) => { let args = to_host_port_call_v2_host_checkpoint_read_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_checkpoint::read(&args) { Ok(result) => serde_json::to_value(from_host_port_call_v2_host_checkpoint_read_result(result)?).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V17(call) => { let args = to_host_port_call_v2_host_checkpoint_write_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_checkpoint::write(&args) { Ok(result) => serde_json::to_value(from_host_port_call_v2_host_checkpoint_write_result(result)?).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V18(call) => { let args = to_host_port_call_v2_host_websocket_open_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_websocket::open(&args) { Ok(result) => serde_json::to_value(from_host_port_call_v2_host_websocket_open_result(result)?).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V19(call) => { let args = to_host_port_call_v2_host_websocket_read_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_websocket::read(&args) { Ok(result) => serde_json::to_value(from_host_port_call_v2_host_websocket_read_result(result)?).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V20(call) => { let args = to_host_port_call_v2_host_websocket_write_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_websocket::write(&args) { Ok(()) => serde_json::to_value(()).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-HostPortCallV2::V21(call) => { let args = to_host_port_call_v2_host_websocket_close_args(call.r#args)?;
-match crate::__bindings::bgxiong::vendor_adapter::host_websocket::close(&args) { Ok(()) => serde_json::to_value(()).map_err(|_|crate::host::invalid_wire("Invalid host result")), Err(error) => Err(from_host_port_call_v2_host_error(error)?) } },
-}
-}
+    pub fn port_result_to_binding(method: &str, value: Value) -> Result<Value, HostError> {
+        match method {
+            "host-http.execute" => {
+                let typed: HostPortCallV2HostHttpExecuteResult = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid typed host result"))?;
+                serde_json::to_value(to_host_port_call_v2_host_http_execute_result(typed)?)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-http-stream.open" => {
+                let typed: HostPortCallV2HostHttpStreamOpenResult =
+                    serde_json::from_value(value)
+                        .map_err(|_| crate::host::invalid_wire("Invalid typed host result"))?;
+                serde_json::to_value(to_host_port_call_v2_host_http_stream_open_result(typed)?)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-http-stream.read" => {
+                let typed: HostPortCallV2HostHttpStreamReadResult =
+                    serde_json::from_value(value)
+                        .map_err(|_| crate::host::invalid_wire("Invalid typed host result"))?;
+                serde_json::to_value(to_host_port_call_v2_host_http_stream_read_result(typed)?)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-http-stream.close" => {
+                let typed: () = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid null host result"))?;
+                serde_json::to_value(typed)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-media.info" => {
+                let typed: HostPortCallV2HostMediaInfoResult = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid typed host result"))?;
+                serde_json::to_value(to_host_port_call_v2_host_media_info_result(typed)?)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-media.read" => {
+                let typed: HostPortCallV2HostMediaReadResult = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid typed host result"))?;
+                serde_json::to_value(to_host_port_call_v2_host_media_read_result(typed)?)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-media.create" => {
+                let typed: HostPortCallV2HostMediaCreateResult = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid typed host result"))?;
+                serde_json::to_value(to_host_port_call_v2_host_media_create_result(typed)?)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-media.write" => {
+                let typed: () = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid null host result"))?;
+                serde_json::to_value(typed)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-media.finish" => {
+                let typed: () = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid null host result"))?;
+                serde_json::to_value(typed)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-media.release" => {
+                let typed: () = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid null host result"))?;
+                serde_json::to_value(typed)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-credential.capabilities" => {
+                let typed: HostPortCallV2HostCredentialCapabilitiesResult =
+                    serde_json::from_value(value)
+                        .map_err(|_| crate::host::invalid_wire("Invalid typed host result"))?;
+                serde_json::to_value(to_host_port_call_v2_host_credential_capabilities_result(
+                    typed,
+                )?)
+                .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-credential.sign" => {
+                let typed: HostPortCallV2HostCredentialSignResult =
+                    serde_json::from_value(value)
+                        .map_err(|_| crate::host::invalid_wire("Invalid typed host result"))?;
+                serde_json::to_value(to_host_port_call_v2_host_credential_sign_result(typed)?)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-state.get" => {
+                let typed: HostPortCallV2HostStateGetResult = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid typed host result"))?;
+                serde_json::to_value(to_host_port_call_v2_host_state_get_result(typed)?)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-state.put" => {
+                let typed: () = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid null host result"))?;
+                serde_json::to_value(typed)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-log.log" => {
+                let typed: () = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid null host result"))?;
+                serde_json::to_value(typed)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-stream.emit-event" => {
+                let typed: () = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid null host result"))?;
+                serde_json::to_value(typed)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-checkpoint.read" => {
+                let typed: HostPortCallV2HostCheckpointReadResult =
+                    serde_json::from_value(value)
+                        .map_err(|_| crate::host::invalid_wire("Invalid typed host result"))?;
+                serde_json::to_value(to_host_port_call_v2_host_checkpoint_read_result(typed)?)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-checkpoint.write" => {
+                let typed: HostPortCallV2HostCheckpointWriteResult = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid typed host result"))?;
+                serde_json::to_value(to_host_port_call_v2_host_checkpoint_write_result(typed)?)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-websocket.open" => {
+                let typed: HostPortCallV2HostWebsocketOpenResult = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid typed host result"))?;
+                serde_json::to_value(to_host_port_call_v2_host_websocket_open_result(typed)?)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-websocket.read" => {
+                let typed: HostPortCallV2HostWebsocketReadResult = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid typed host result"))?;
+                serde_json::to_value(to_host_port_call_v2_host_websocket_read_result(typed)?)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-websocket.write" => {
+                let typed: () = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid null host result"))?;
+                serde_json::to_value(typed)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            "host-websocket.close" => {
+                let typed: () = serde_json::from_value(value)
+                    .map_err(|_| crate::host::invalid_wire("Invalid null host result"))?;
+                serde_json::to_value(typed)
+                    .map_err(|_| crate::host::invalid_wire("Invalid component host result"))
+            }
+            _ => Err(crate::host::invalid_wire("Unknown component port")),
+        }
+    }
+    pub fn call_component(call: HostPortCallV2) -> Result<Value, HostError> {
+        match call {
+            HostPortCallV2::V0(call) => {
+                let args = to_host_port_call_v2_host_http_execute_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_http::execute(&args) {
+                    Ok(result) => serde_json::to_value(
+                        from_host_port_call_v2_host_http_execute_result(result)?,
+                    )
+                    .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V1(call) => {
+                let args = to_host_port_call_v2_host_http_stream_open_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_http_stream::open(&args) {
+                    Ok(result) => serde_json::to_value(
+                        from_host_port_call_v2_host_http_stream_open_result(result)?,
+                    )
+                    .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V2(call) => {
+                let args = to_host_port_call_v2_host_http_stream_read_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_http_stream::read(&args) {
+                    Ok(result) => serde_json::to_value(
+                        from_host_port_call_v2_host_http_stream_read_result(result)?,
+                    )
+                    .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V3(call) => {
+                let args = to_host_port_call_v2_host_http_stream_close_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_http_stream::close(&args) {
+                    Ok(()) => serde_json::to_value(())
+                        .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V4(call) => {
+                let args = to_host_port_call_v2_host_media_info_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_media::info(&args) {
+                    Ok(result) => {
+                        serde_json::to_value(from_host_port_call_v2_host_media_info_result(result)?)
+                            .map_err(|_| crate::host::invalid_wire("Invalid host result"))
+                    }
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V5(call) => {
+                let args = to_host_port_call_v2_host_media_read_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_media::read(&args) {
+                    Ok(result) => {
+                        serde_json::to_value(from_host_port_call_v2_host_media_read_result(result)?)
+                            .map_err(|_| crate::host::invalid_wire("Invalid host result"))
+                    }
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V6(call) => {
+                let args = to_host_port_call_v2_host_media_create_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_media::create(&args) {
+                    Ok(result) => serde_json::to_value(
+                        from_host_port_call_v2_host_media_create_result(result)?,
+                    )
+                    .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V7(call) => {
+                let args = to_host_port_call_v2_host_media_write_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_media::write(&args) {
+                    Ok(()) => serde_json::to_value(())
+                        .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V8(call) => {
+                let args = to_host_port_call_v2_host_media_finish_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_media::finish(&args) {
+                    Ok(()) => serde_json::to_value(())
+                        .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V9(call) => {
+                let args = to_host_port_call_v2_host_media_release_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_media::release(&args) {
+                    Ok(()) => serde_json::to_value(())
+                        .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V10(call) => {
+                let args = to_host_port_call_v2_host_credential_capabilities_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_credential::capabilities(
+                    &args,
+                ) {
+                    Ok(result) => serde_json::to_value(
+                        from_host_port_call_v2_host_credential_capabilities_result(result)?,
+                    )
+                    .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V11(call) => {
+                let args = to_host_port_call_v2_host_credential_sign_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_credential::sign(&args) {
+                    Ok(result) => serde_json::to_value(
+                        from_host_port_call_v2_host_credential_sign_result(result)?,
+                    )
+                    .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V12(call) => {
+                let args = to_host_port_call_v2_host_state_get_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_state::get(&args) {
+                    Ok(result) => {
+                        serde_json::to_value(from_host_port_call_v2_host_state_get_result(result)?)
+                            .map_err(|_| crate::host::invalid_wire("Invalid host result"))
+                    }
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V13(call) => {
+                let args = to_host_port_call_v2_host_state_put_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_state::put(&args) {
+                    Ok(()) => serde_json::to_value(())
+                        .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V14(call) => {
+                let args = to_host_port_call_v2_host_log_log_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_log::log(&args) {
+                    Ok(()) => serde_json::to_value(())
+                        .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V15(call) => {
+                let args = to_host_port_call_v2_host_stream_emit_event_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_stream::emit_event(&args) {
+                    Ok(()) => serde_json::to_value(())
+                        .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V16(call) => {
+                let args = to_host_port_call_v2_host_checkpoint_read_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_checkpoint::read(&args) {
+                    Ok(result) => serde_json::to_value(
+                        from_host_port_call_v2_host_checkpoint_read_result(result)?,
+                    )
+                    .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V17(call) => {
+                let args = to_host_port_call_v2_host_checkpoint_write_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_checkpoint::write(&args) {
+                    Ok(result) => serde_json::to_value(
+                        from_host_port_call_v2_host_checkpoint_write_result(result)?,
+                    )
+                    .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V18(call) => {
+                let args = to_host_port_call_v2_host_websocket_open_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_websocket::open(&args) {
+                    Ok(result) => serde_json::to_value(
+                        from_host_port_call_v2_host_websocket_open_result(result)?,
+                    )
+                    .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V19(call) => {
+                let args = to_host_port_call_v2_host_websocket_read_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_websocket::read(&args) {
+                    Ok(result) => serde_json::to_value(
+                        from_host_port_call_v2_host_websocket_read_result(result)?,
+                    )
+                    .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V20(call) => {
+                let args = to_host_port_call_v2_host_websocket_write_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_websocket::write(&args) {
+                    Ok(()) => serde_json::to_value(())
+                        .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+            HostPortCallV2::V21(call) => {
+                let args = to_host_port_call_v2_host_websocket_close_args(call.r#args)?;
+                match crate::__bindings::bgxiong::vendor_adapter::host_websocket::close(&args) {
+                    Ok(()) => serde_json::to_value(())
+                        .map_err(|_| crate::host::invalid_wire("Invalid host result")),
+                    Err(error) => Err(from_host_port_call_v2_host_error(error)?),
+                }
+            }
+        }
+    }
 }

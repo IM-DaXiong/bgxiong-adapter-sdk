@@ -128,7 +128,10 @@ async fn event_ack_order_and_usage_replacement_require_an_independent_final_resp
         .await
         .unwrap();
     assert!(!publisher.final_response_validated());
-    publisher.emit(usage(6, "unavailable"), None, &control).await.unwrap();
+    publisher
+        .emit(usage(6, "unavailable"), None, &control)
+        .await
+        .unwrap();
     let completion = publisher
         .finish(&invocation(), &response(), None, &control)
         .await

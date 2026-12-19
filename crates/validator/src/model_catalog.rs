@@ -3,11 +3,7 @@
 //! SDK remains strictly platform-neutral: it validates snapshot binding identity,
 //! duplicate model IDs, declared operation schema pointers, and read-only probe
 //! contracts without referencing any product domain, account, price or billing DTO.
-use crate::{
-    capabilities::Binding,
-    package::VerifiedPackage,
-    ContractError, SchemaRegistry,
-};
+use crate::{capabilities::Binding, package::VerifiedPackage, ContractError, SchemaRegistry};
 use bgx_adapter_v2_sdk::CapabilityContractV2;
 use serde_json::Value;
 use std::collections::BTreeSet;
@@ -87,7 +83,11 @@ pub fn validate_snapshot(
     }
 
     let input_schema_id = operation["inputSchema"]["id"].as_str().unwrap();
-    validate_models_array(snapshot["models"].as_array().unwrap(), input_schema_id, registry)
+    validate_models_array(
+        snapshot["models"].as_array().unwrap(),
+        input_schema_id,
+        registry,
+    )
 }
 
 /// Validates a `probe(kind=model_catalog)` request against the package's discovered
@@ -163,7 +163,11 @@ pub fn validate_probe_result(
         return Err(invalid("/kind", "probe result kind must be model_catalog"));
     }
     let input_schema_id = operation["inputSchema"]["id"].as_str().unwrap();
-    validate_models_array(result["models"].as_array().unwrap(), input_schema_id, registry)
+    validate_models_array(
+        result["models"].as_array().unwrap(),
+        input_schema_id,
+        registry,
+    )
 }
 
 fn validate_models_array(

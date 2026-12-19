@@ -85,8 +85,13 @@ fn redact_parsed_url(mut url: url::Url, vault: &CredentialVault) -> String {
     }
     if url.query().is_some() {
         // Provider-issued signatures need not be present in the credential vault.
-        let keys: Vec<_> = url.query_pairs().map(|(key, _)| vault.redact(&key)).collect();
-        url.query_pairs_mut().clear().extend_pairs(keys.iter().map(|key| (key, "[REDACTED]")));
+        let keys: Vec<_> = url
+            .query_pairs()
+            .map(|(key, _)| vault.redact(&key))
+            .collect();
+        url.query_pairs_mut()
+            .clear()
+            .extend_pairs(keys.iter().map(|key| (key, "[REDACTED]")));
     }
     vault.redact(url.as_str())
 }
@@ -103,7 +108,10 @@ mod tests {
             &vault,
         );
         let url = url::Url::parse(&audit).unwrap();
-        assert_eq!(url.origin().ascii_serialization(), "https://example.invalid:8443");
+        assert_eq!(
+            url.origin().ascii_serialization(),
+            "https://example.invalid:8443"
+        );
         assert_eq!(url.path(), "/media%20file");
         assert!(url.username().is_empty());
         assert!(url.password().is_none());

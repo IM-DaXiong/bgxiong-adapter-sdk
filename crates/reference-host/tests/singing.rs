@@ -310,7 +310,13 @@ fn singing_convert_reference_host_registers_recovers_and_reaches_terminal_vocals
     }))
     .unwrap();
     assert!(recovered
-        .record_result_with_media(&mut store, &query.context, &bad_preview, &media, &query_scope)
+        .record_result_with_media(
+            &mut store,
+            &query.context,
+            &bad_preview,
+            &media,
+            &query_scope
+        )
         .is_err());
 
     // Valid terminal vocals result succeeds
