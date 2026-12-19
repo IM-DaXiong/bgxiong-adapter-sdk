@@ -20,7 +20,8 @@ pub fn checkpoint_candidate(
         || !checkpoint["resumeToken"].is_null()
         || !checkpoint["result"].is_null()
         || !matches!(basis, "before_submission" | "service_rejected")
-        || reason.is_empty() || reason.chars().count() > 4096
+        || reason.is_empty()
+        || reason.chars().count() > 4096
         || !evidence.is_object()
     {
         return Err("Rejection requires an unknown original submission and explicit evidence");
@@ -31,7 +32,9 @@ pub fn checkpoint_candidate(
     }
     let current = checkpoint["revision"].as_str().ok_or("Missing revision")?;
     let revision = current.parse::<u64>().map_err(|_| "Invalid revision")?;
-    if current != revision.to_string() { return Err("Noncanonical revision"); }
+    if current != revision.to_string() {
+        return Err("Noncanonical revision");
+    }
     let next_revision = revision.checked_add(1).ok_or("Revision exhausted")?;
     let mut next = checkpoint.clone();
     next["revision"] = json!(next_revision.to_string());

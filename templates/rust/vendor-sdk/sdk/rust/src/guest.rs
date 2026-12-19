@@ -1,38 +1,64 @@
-use crate::{Invocation,Response,Host};
+use crate::{Host, Invocation, Response};
+use core::marker::PhantomData;
 use serde::Serialize;
 use serde_json::json;
-use core::marker::PhantomData;
 
 pub trait Adapter {
-    fn invoke(request:Invocation,host:&mut dyn Host)->Response;
+    fn invoke(request: Invocation, host: &mut dyn Host) -> Response;
 }
 
 /// Canonical portable package paths; this is shared by authoring and workers.
-pub fn valid_package_path(path:&str)->bool{
-    !path.is_empty()&&!path.starts_with('/')&&!path.contains(['\\',':'])&&!path.chars().any(char::is_control)
-        &&path.split('/').all(|part|!part.is_empty()&&part!="."&&part!="..")
+pub fn valid_package_path(path: &str) -> bool {
+    !path.is_empty()
+        && !path.starts_with('/')
+        && !path.contains(['\\', ':'])
+        && !path.chars().any(char::is_control)
+        && path
+            .split('/')
+            .all(|part| !part.is_empty() && part != "." && part != "..")
 }
-pub fn parse_hash_inventory(source:&str)->Result<alloc::collections::BTreeMap<alloc::string::String,alloc::string::String>,&'static str>{
-    let mut files=alloc::collections::BTreeMap::new();
-    for line in source.lines(){let(hash,file)=line.split_once(' ').ok_or("Invalid package inventory line")?;
-        if hash.len()!=64||!hash.bytes().all(|c|c.is_ascii_digit()||(b'a'..=b'f').contains(&c))||!valid_package_path(file)
-            ||files.insert(file.into(),hash.into()).is_some(){return Err("Invalid, duplicate or unsafe package inventory entry");}}
+pub fn parse_hash_inventory(
+    source: &str,
+) -> Result<alloc::collections::BTreeMap<alloc::string::String, alloc::string::String>, &'static str>
+{
+    let mut files = alloc::collections::BTreeMap::new();
+    for line in source.lines() {
+        let (hash, file) = line
+            .split_once(' ')
+            .ok_or("Invalid package inventory line")?;
+        if hash.len() != 64
+            || !hash
+                .bytes()
+                .all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
+            || !valid_package_path(file)
+            || files.insert(file.into(), hash.into()).is_some()
+        {
+            return Err("Invalid, duplicate or unsafe package inventory entry");
+        }
+    }
     Ok(files)
 }
 
-pub fn completed_response<T:Serialize>(request:&Invocation,data:&T)->Result<Response,crate::host::HostError>{
-    let payload=serde_json::to_string(data).map_err(|_|crate::host::invalid_wire("Result cannot be encoded"))?;
-    serde_json::from_value(json!({"protocolVersion":2,"operation":request.r#operation,"dataJson":payload}))
-        .map_err(|_|crate::host::invalid_wire("Result envelope is invalid"))
+pub fn completed_response<T: Serialize>(
+    request: &Invocation,
+    data: &T,
+) -> Result<Response, crate::host::HostError> {
+    let payload = serde_json::to_string(data)
+        .map_err(|_| crate::host::invalid_wire("Result cannot be encoded"))?;
+    serde_json::from_value(
+        json!({"protocolVersion":2,"operation":request.r#operation,"dataJson":payload}),
+    )
+    .map_err(|_| crate::host::invalid_wire("Result envelope is invalid"))
 }
 
-#[cfg(feature="component-guest")]
+#[cfg(feature = "component-guest")]
 pub struct ComponentAdapter<A>(PhantomData<A>);
-#[cfg(feature="component-guest")]
-impl<A:Adapter> crate::__bindings::Guest for ComponentAdapter<A>{
-    fn invoke(request:crate::__bindings::Invocation)->crate::__bindings::Response{
+#[cfg(feature = "component-guest")]
+impl<A: Adapter> crate::__bindings::Guest for ComponentAdapter<A> {
+    fn invoke(request: crate::__bindings::Invocation) -> crate::__bindings::Response {
         use crate::generated::wire_abi as abi;
-        let operation=abi::from_invocation_operation(request.operation).expect("closed operation enum");
+        let operation =
+            abi::from_invocation_operation(request.operation).expect("closed operation enum");
         let response=match abi::from_invocation(request){
             Ok(request)=>A::invoke(request,&mut crate::host::ComponentHost),
             Err(error)=>serde_json::from_value(json!({"protocolVersion":2,"operation":operation,"error":{
@@ -45,7 +71,7 @@ impl<A:Adapter> crate::__bindings::Guest for ComponentAdapter<A>{
 
 /// Export the single invoke entry, no_std allocation and C ABI memory routines.
 /// The worker enforces memory/fuel limits. The adapter uses no_std on wasm32.
-#[cfg(feature="component-guest")]
+#[cfg(feature = "component-guest")]
 #[macro_export]
 macro_rules! export_adapter {
     ($adapter:ty) => {
@@ -77,24 +103,66 @@ macro_rules! export_adapter {
 
 #[doc(hidden)]
 pub mod memory {
-    use alloc::alloc::{alloc,dealloc,realloc,Layout};
-    pub unsafe fn copy(destination:*mut u8,source:*const u8,length:usize)->*mut u8{
-        for index in 0..length{destination.add(index).write_volatile(source.add(index).read_volatile());}destination
+    use alloc::alloc::{alloc, dealloc, realloc, Layout};
+    pub unsafe fn copy(destination: *mut u8, source: *const u8, length: usize) -> *mut u8 {
+        for index in 0..length {
+            destination
+                .add(index)
+                .write_volatile(source.add(index).read_volatile());
+        }
+        destination
     }
-    pub unsafe fn move_bytes(destination:*mut u8,source:*const u8,length:usize)->*mut u8{
-        if (destination as usize)<(source as usize){copy(destination,source,length)}else{
-            for index in (0..length).rev(){destination.add(index).write_volatile(source.add(index).read_volatile());}destination}
+    pub unsafe fn move_bytes(destination: *mut u8, source: *const u8, length: usize) -> *mut u8 {
+        if (destination as usize) < (source as usize) {
+            copy(destination, source, length)
+        } else {
+            for index in (0..length).rev() {
+                destination
+                    .add(index)
+                    .write_volatile(source.add(index).read_volatile());
+            }
+            destination
+        }
     }
-    pub unsafe fn set(destination:*mut u8,value:u8,length:usize)->*mut u8{
-        for index in 0..length{destination.add(index).write_volatile(value);}destination
+    pub unsafe fn set(destination: *mut u8, value: u8, length: usize) -> *mut u8 {
+        for index in 0..length {
+            destination.add(index).write_volatile(value);
+        }
+        destination
     }
-    pub unsafe fn compare(a:*const u8,b:*const u8,length:usize)->i32{
-        for index in 0..length{let left=a.add(index).read_volatile();let right=b.add(index).read_volatile();if left!=right{return i32::from(left)-i32::from(right);}}0
+    pub unsafe fn compare(a: *const u8, b: *const u8, length: usize) -> i32 {
+        for index in 0..length {
+            let left = a.add(index).read_volatile();
+            let right = b.add(index).read_volatile();
+            if left != right {
+                return i32::from(left) - i32::from(right);
+            }
+        }
+        0
     }
-    pub unsafe fn reallocate(pointer:*mut u8,old:usize,alignment:usize,new:usize)->*mut u8{
-        let layout=|size|Layout::from_size_align(size,alignment).expect("invalid component allocation layout");
-        if new==0{if old!=0{dealloc(pointer,layout(old));}return alignment as *mut u8;}
-        let output=if old==0{alloc(layout(new))}else{realloc(pointer,layout(old),new)};
-        if output.is_null(){alloc::alloc::handle_alloc_error(layout(new));}output
+    pub unsafe fn reallocate(
+        pointer: *mut u8,
+        old: usize,
+        alignment: usize,
+        new: usize,
+    ) -> *mut u8 {
+        let layout = |size| {
+            Layout::from_size_align(size, alignment).expect("invalid component allocation layout")
+        };
+        if new == 0 {
+            if old != 0 {
+                dealloc(pointer, layout(old));
+            }
+            return alignment as *mut u8;
+        }
+        let output = if old == 0 {
+            alloc(layout(new))
+        } else {
+            realloc(pointer, layout(old), new)
+        };
+        if output.is_null() {
+            alloc::alloc::handle_alloc_error(layout(new));
+        }
+        output
     }
 }
