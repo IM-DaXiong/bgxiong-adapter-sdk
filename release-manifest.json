@@ -1987,7 +1987,7 @@
     {
       "source": "templates/rust/template-lock.json",
       "target": "templates/rust/template-lock.json",
-      "sha256": "3d255ecb11c150d36b0ad2b1097f25b48243405a643cfdcbb992ec3a446e0717",
+      "sha256": "9977677ce8f6cf6099fbac0eeb3afc14556bc47a588f6cae7e9242bce294904c",
       "required": true
     },
     {
@@ -1999,31 +1999,31 @@
     {
       "source": "templates/rust/vendor-sdk/sdk/rust/src/generated.rs",
       "target": "templates/rust/vendor-sdk/sdk/rust/src/generated.rs",
-      "sha256": "53a62b70f12ac5b550f927f26c3665b872fc7452f3675a2c6bdfb1bd4bedd62c",
+      "sha256": "239592bc44aa4bc9a1748709c35ea22bd0d9fa22cf1f49b722424b3055a49e2c",
       "required": true
     },
     {
       "source": "templates/rust/vendor-sdk/sdk/rust/src/guest.rs",
       "target": "templates/rust/vendor-sdk/sdk/rust/src/guest.rs",
-      "sha256": "4e40cb630952253b446c84feff110bf1a772df11292fa872259ff727c67e25a8",
+      "sha256": "1472fbb61da620afa84f39640be5d6ac23ca9245e88bb93828c1183821d85e8d",
       "required": true
     },
     {
       "source": "templates/rust/vendor-sdk/sdk/rust/src/host.rs",
       "target": "templates/rust/vendor-sdk/sdk/rust/src/host.rs",
-      "sha256": "1b23f99a57a80bd0e791c1e1c6dfcd119941d1514fe4cd289362bd7d4fd05d7e",
+      "sha256": "a0290e988a9b30490fc5ad27d708961006bc7a66480bbbbea2a5275107fc5891",
       "required": true
     },
     {
       "source": "templates/rust/vendor-sdk/sdk/rust/src/lib.rs",
       "target": "templates/rust/vendor-sdk/sdk/rust/src/lib.rs",
-      "sha256": "4e26f027691c3d64bfe69006f2a877fe721919fa0332597bcb6e176a06dd29df",
+      "sha256": "d285a6f56a1c32a72de7ae12d0105de5455de62d955550744d5e14a1a7b86dde",
       "required": true
     },
     {
       "source": "templates/rust/vendor-sdk/sdk/rust/src/submission_rejection.rs",
       "target": "templates/rust/vendor-sdk/sdk/rust/src/submission_rejection.rs",
-      "sha256": "e0a91cc6475ed5e67a2c327e20c9efbfbcdd66ce5d7813d2b9d7eac91617dab2",
+      "sha256": "4b09e222a81de530d08072fe28caeffd4096b1429ed80f5a45986500cf130556",
       "required": true
     },
     {
@@ -2065,7 +2065,7 @@
     {
       "source": "templates/template-lock.json",
       "target": "templates/template-lock.json",
-      "sha256": "3d255ecb11c150d36b0ad2b1097f25b48243405a643cfdcbb992ec3a446e0717",
+      "sha256": "9977677ce8f6cf6099fbac0eeb3afc14556bc47a588f6cae7e9242bce294904c",
       "required": true
     },
     {
