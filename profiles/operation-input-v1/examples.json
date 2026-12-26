@@ -1,4 +1,19 @@
 {
+  "resultBindingSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "x-resultBinding": {
+      "key": "outputId",
+      "expiresKey": "expiresAt",
+      "label": "Source ID",
+      "resolutions": ["small", "large"]
+    },
+    "required": ["sourceRef", "resolution"],
+    "properties": {
+      "sourceRef": {"type": "string", "minLength": 1, "maxLength": 128, "readOnly": true},
+      "resolution": {"type": "string", "enum": ["small", "large"], "readOnly": true}
+    }
+  },
   "draft": {
     "schemaVersion": 1,
     "selection": {

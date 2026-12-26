@@ -22,3 +22,9 @@ The wire examples in `examples.json` show one draft, a probe, and both result br
 2. In a fresh development workspace call `probe` with the exact selection and media facts. Replay the same probe with an intentionally illegal combination and inspect its field diagnostics. Prepare-only commands do not load the provider credential or issue HTTP.
 3. Use the sealed preparation for `submit`. With a separately declared mock fixture, record the actual probe and submit calls and use the SDK `replay` and `conform` commands. Preserve the original reference for query and cancel. Keep real provider receipts separate from fixtures.
 4. Try the preparation with modified input, material, environment revision, package or media. It must fail before submission. Run the same JSON against another package whose declaration or business rule differs and record its actual decision.
+
+## Read-only result binding
+
+Require `operation-result-binding-v1` and use the root `x-resultBinding` declaration shown in resultBindingSchema in examples.json. This operation uses no media slots or prompt and has no editable controls for its read-only fields. Resolve one authorized, successful, selected output in the same account, model and source scope. The key names an opaque public string ID and expiresKey names its Unix expiry in UTC milliseconds. Display the ID under label in the read-only prompt area. Populate read-only sourceRef and resolution from the selected result and target or sole resolution. Do not send the original prompt, media or duration.
+
+At quote and submission the host revalidates identity, expiry, scope, account and target. Reject ambiguous, expired, unavailable or changed sources. Run normal preflight after binding. Never accept pasted references, override read-only values or fall back to free text. The SDK validates the declaration and frozen input without accessing application storage.

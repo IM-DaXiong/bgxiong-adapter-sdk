@@ -121,6 +121,17 @@ pub fn validate_contract(contract: &CapabilityContractV2) -> Result<(), Contract
         for key in ["inputSchema", "outputSchema", "resumeSchema"] {
             check_ref(&r, &c, &op[key])?;
         }
+        let schema = r.schema(op["inputSchema"]["id"].as_str().unwrap()).unwrap();
+        if crate::operation_input::result_binding(schema)?.is_some()
+            && (!crate::operation_input::uses_profile(op)
+                || !op["mediaSlots"].as_array().is_some_and(Vec::is_empty))
+        {
+            return Err(ContractError::new(
+                "INVALID_PACKAGE",
+                "/x-resultBinding",
+                "result binding requires operation input preflight and no media slots",
+            ));
+        }
         crate::form_options::validate_declaration(op, &r)?;
         if op["execution"]["resumable"] == true
             && op["execution"]["mode"] == "asynchronous"

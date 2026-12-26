@@ -517,7 +517,7 @@
     {
       "source": "crates/validator/src/capabilities.rs",
       "target": "crates/validator/src/capabilities.rs",
-      "sha256": "538f1c4d33c59618990e42f99820a7adda0390c1309b4ed0ecef2506a4cd0fa8",
+      "sha256": "c243559365495e8a96319b9134965b012617f13bbf7bf9960c5cff80efbb0a34",
       "required": true
     },
     {
@@ -547,7 +547,7 @@
     {
       "source": "crates/validator/src/input.rs",
       "target": "crates/validator/src/input.rs",
-      "sha256": "cacd631faf3b2bad0e790e12c4553cacf9c4293e5ea8d99845232b56fda105d1",
+      "sha256": "b5dc4adf85f667f5fe1655b9bd2e2661c3f671d3a9c733bb5bf99bb372eaf968",
       "required": true
     },
     {
@@ -583,7 +583,7 @@
     {
       "source": "crates/validator/src/operation_input.rs",
       "target": "crates/validator/src/operation_input.rs",
-      "sha256": "5a8906d85aedad476703c5a7227f6e911e489ac771773eb5a7b856f2796bfd83",
+      "sha256": "720444dcf81d02b79e19563385bfcb8c9b9ea0000f8baa02abffd20e307f8dfd",
       "required": true
     },
     {
@@ -637,7 +637,7 @@
     {
       "source": "crates/validator/tests/capability_registry.rs",
       "target": "crates/validator/tests/capability_registry.rs",
-      "sha256": "9ac5d855489c3606abd571f572d24f0cc17209b325e844c41a710106292b4789",
+      "sha256": "13dd74a8150fd9b079398765c55b6c50771dc0805c03d830e485efae1d6bbb57",
       "required": true
     },
     {
@@ -1231,19 +1231,19 @@
     {
       "source": "profiles/operation-input-v1/README.en.md",
       "target": "profiles/operation-input-v1/README.en.md",
-      "sha256": "42a340d329e0da90122ea11d736650f387dc578a4de2635b48b01eff4ce149c5",
+      "sha256": "8952772c149e4cb6ad89cde6cb1b37833d7e6605baf7e0d442350d054284b2db",
       "required": true
     },
     {
       "source": "profiles/operation-input-v1/README.zh-CN.md",
       "target": "profiles/operation-input-v1/README.zh-CN.md",
-      "sha256": "59ddd3d83dab51e4d2ee09cbbba0d8d7d2b72de14711a1991c904c95fc962bcc",
+      "sha256": "9cd3d38e3ab27b7557b5db816735218dc7895f3521949019e70c142397ab4552",
       "required": true
     },
     {
       "source": "profiles/operation-input-v1/examples.json",
       "target": "profiles/operation-input-v1/examples.json",
-      "sha256": "9f346d7c76588299f9f2bc7f83249590bbb3d04c53503ac269810f28108d9839",
+      "sha256": "18f4fe588837159cf00aae985ab9ac01ff63165df91ffcf8163af5c13ab1dafb",
       "required": true
     },
     {
@@ -1669,7 +1669,7 @@
     {
       "source": "protocol/host-feature-catalog.json",
       "target": "protocol/host-feature-catalog.json",
-      "sha256": "02e8ba7f62d819b1417c565d78a28fd47f152384aaf4ea5536e215549c865109",
+      "sha256": "28c5df429938f2d8c9762fc3a457c70ac55b595769bfa2bc0505778349371e31",
       "required": true
     },
     {
@@ -1681,7 +1681,7 @@
     {
       "source": "protocol/schema-policy.json",
       "target": "protocol/schema-policy.json",
-      "sha256": "0e054d1e6b8ee8e2d5bd09858388cc3e7bb7e1ffaf13d5cde36b1361c93a7b1c",
+      "sha256": "6f53d54f9c33725a88253d44246418fd7661bbff6282a9b12b2380f6028ebfb1",
       "required": true
     },
     {
@@ -2119,7 +2119,7 @@
     {
       "source": "tools/form-reference/dist/protocol/schema-policy.json",
       "target": "tools/form-reference/dist/protocol/schema-policy.json",
-      "sha256": "6356967e3ff98e4fcc6c503c1de11e6dd66ac33a622531d1d8e1e026285a1126",
+      "sha256": "7b6b6f55ce10aa96a39eb8c6ea6cda2252fdae728eb0e849cb4457129f135ada",
       "required": true
     },
     {

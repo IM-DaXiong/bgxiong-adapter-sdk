@@ -63,7 +63,8 @@
     "x-resourceHint",
     "x-portraitDefault",
     "x-targetTracking",
-    "x-mediaTargetRangeRepair"
+    "x-mediaTargetRangeRepair",
+    "x-resultBinding"
   ],
   "formatPolicy": "assert-known-formats-reject-unknown",
   "limits": {

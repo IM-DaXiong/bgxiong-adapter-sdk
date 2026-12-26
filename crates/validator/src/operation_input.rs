@@ -15,6 +15,72 @@ pub const FEATURE: &str = "operation-input-preflight-v2";
 const PROFILE: &str = "operation-input-v1";
 const SCHEMA: &str = "https://bgxiong.local/vendor-adapter/v2/operation-input.schema.json";
 
+pub const RESULT_BINDING_FEATURE: &str = "operation-result-binding-v1";
+
+/// The source ID is opaque. The host resolves one authorized output, then
+/// freezes its reference and the selected resolution before normal preflight.
+#[derive(Clone, Debug, PartialEq, Eq, serde::Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct ResultBinding {
+    pub key: String,
+    pub expires_key: String,
+    pub label: String,
+    pub resolutions: Vec<String>,
+}
+
+/// Only two fixed, non-editable destinations are allowed. There is no
+/// pointer language and the selection cannot write to arbitrary input fields.
+pub fn result_binding(schema: &Value) -> Result<Option<ResultBinding>, ContractError> {
+    let Some(raw) = schema.get("x-resultBinding") else {
+        return Ok(None);
+    };
+    let invalid = || {
+        ContractError::new(
+            "INVALID_PACKAGE",
+            "/x-resultBinding",
+            "invalid result reference, resolution or read-only destination",
+        )
+    };
+    let binding: ResultBinding = serde_json::from_value(raw.clone()).map_err(|_| invalid())?;
+    let identifier = |s: &str| {
+        s.len() <= 64
+            && s.as_bytes().first().is_some_and(u8::is_ascii_alphabetic)
+            && s.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
+    };
+    let fields = &schema["properties"];
+    let required = schema["required"].as_array().ok_or_else(invalid)?;
+    if !identifier(&binding.key)
+        || !identifier(&binding.expires_key)
+        || binding.key == binding.expires_key
+        || binding.label.trim().is_empty()
+        || binding.label.chars().count() > 40
+        || binding.label.chars().any(char::is_control)
+        || !(1..=16).contains(&binding.resolutions.len())
+        || binding.resolutions.iter().enumerate().any(|(i, r)| {
+            r.is_empty()
+                || r.len() > 32
+                || !r.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+                || binding.resolutions[..i].contains(r)
+        })
+        || schema["type"] != "object"
+        || schema["additionalProperties"] != false
+        || fields.get("prompt").is_some()
+        || ["sourceRef", "resolution"].iter().any(|&key| {
+            fields[key]["type"] != "string"
+                || fields[key]["readOnly"] != true
+                || !required.iter().any(|v| v == key)
+                || fields[key].get("default").is_some()
+                || fields[key].get("const").is_some()
+        })
+        || fields["resolution"]["enum"] != raw["resolutions"]
+        || fields["sourceRef"]["minLength"] != 1
+        || !matches!(fields["sourceRef"]["maxLength"].as_u64(), Some(1..=128))
+    {
+        return Err(invalid());
+    }
+    Ok(Some(binding))
+}
+
 pub fn is_probe(value: &Value) -> bool {
     value["kind"] == bgx_adapter_v2_sdk::OPERATION_INPUT_PREFLIGHT_KIND
 }

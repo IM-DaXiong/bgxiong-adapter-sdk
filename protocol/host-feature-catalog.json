@@ -70,6 +70,12 @@
       "semantics": "Metadata-only preflight bound to the selected package, operation, configuration, environment and unmodified JSON input. The package supplies diagnostics and opaque preparation material."
     },
     {
+      "id": "operation-result-binding-v1",
+      "requiredImports": [],
+      "invocationFeature": false,
+      "semantics": "Resolve one authorized prior output into read-only sourceRef and resolution before operation input preflight."
+    },
+    {
       "id": "operation-form-options-v1",
       "requiredImports": [],
       "invocationFeature": false,

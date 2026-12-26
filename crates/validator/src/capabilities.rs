@@ -177,6 +177,22 @@ impl CapabilityRegistry {
                 let version = operation["version"].as_u64().unwrap();
                 validate_operation_namespace(package.namespace(), id)?;
                 crate::operation_input::validate_declaration(package, operation)?;
+                let input_schema = registry
+                    .schema(operation["inputSchema"]["id"].as_str().unwrap())
+                    .unwrap();
+                if input_schema.get("x-resultBinding").is_some()
+                    && !package.manifest()["requiredFeatures"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .any(|f| f == crate::operation_input::RESULT_BINDING_FEATURE)
+                {
+                    return Err(ContractError::new(
+                        "UNSUPPORTED_FEATURE",
+                        "/x-resultBinding",
+                        "result binding must be negotiated as a required feature",
+                    ));
+                }
                 if operation["uiSchema"]["dynamicOptions"].is_array()
                     && !package
                         .enabled_features()

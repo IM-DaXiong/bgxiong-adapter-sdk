@@ -993,3 +993,36 @@ fn local_separation_v3_round_trips_and_keeps_the_url_profile_frozen() {
         }
     }
 }
+
+#[test]
+fn result_binding_only_freezes_declared_read_only_destinations() {
+    use bgx_adapter_v2_validator::operation_input::result_binding;
+    let schema = json!({
+        "type":"object", "additionalProperties":false,
+        "x-resultBinding":{"key":"outputId","expiresKey":"expiresAt","label":"Source ID","resolutions":["small","large"]},
+        "required":["sourceRef","resolution"],
+        "properties":{
+            "sourceRef":{"type":"string","minLength":1,"maxLength":128,"readOnly":true},
+            "resolution":{"type":"string","enum":["small","large"],"readOnly":true}
+        }
+    });
+    assert!(result_binding(&json!({})).unwrap().is_none());
+    let binding = result_binding(&schema).unwrap().unwrap();
+    assert_eq!(binding.key, "outputId");
+    for (path, value) in [
+        ("/properties/sourceRef/readOnly", json!(false)),
+        ("/properties/resolution/enum", json!(["large"])),
+        ("/required", json!(["sourceRef"])),
+        ("/x-resultBinding/key", json!("../raw")),
+        ("/x-resultBinding/expiresKey", json!("outputId")),
+        ("/x-resultBinding/resolutions", json!([])),
+        ("/x-resultBinding/label", json!("")),
+    ] {
+        let mut bad = schema.clone();
+        *bad.pointer_mut(path).unwrap() = value;
+        assert!(result_binding(&bad).is_err(), "{path}");
+    }
+    let mut bad = schema;
+    bad["properties"]["prompt"] = json!({"type":"string"});
+    assert!(result_binding(&bad).is_err());
+}
