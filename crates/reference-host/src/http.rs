@@ -652,6 +652,11 @@ impl HttpBroker {
             .await?;
         let opened_at = Instant::now();
         let status = opened.response.status().as_u16();
+        // Some guests keep the original API JSON as a media receipt. Never duplicate
+        // an unbounded file or grant links from anonymous downloads.
+        let remember = (200..300).contains(&status) && credential.is_some()
+            && self.managed_recovery_route.is_none()
+            && value["url"].as_str().is_some_and(|url| url.starts_with("https://"));
         let mut headers = vec![];
         let mut header_bytes = 0usize;
         for (name, value) in opened.response.headers() {
@@ -721,6 +726,9 @@ impl HttpBroker {
                         }
                         bytes.extend_from_slice(&chunk);
                     } else {
+                        if remember && received <= 2 * 1024 * 1024 {
+                            bytes.extend_from_slice(&chunk);
+                        }
                         for piece in chunk.chunks(
                             resource_policy()["limits"]["maxHttpChunkBytes"]
                                 .as_u64()
@@ -739,15 +747,12 @@ impl HttpBroker {
                     let h = handle.clone();
                     let c = opened.control.clone();
                     self.media.run(move |b, s| b.finish(s, &h, &c)).await?;
+                    if remember && received == bytes.len() as u64 {
+                        self.result_links.remember(&bytes);
+                    }
                     json!({"kind":"media","handle":handle})
                 } else {
-                    if (200..300).contains(&status)
-                        && credential.is_some()
-                        && self.managed_recovery_route.is_none()
-                        && value["url"]
-                            .as_str()
-                            .is_some_and(|url| url.starts_with("https://"))
-                    {
+                    if remember {
                         self.result_links.remember(&bytes);
                     }
                     json!({"kind":"buffered","bytes":bytes})
